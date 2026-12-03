@@ -1,0 +1,72 @@
+name: Broken link
+description: Report a dead, redirected or incorrect link on the site or in the repository documentation.
+title: "[Broken link]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include the page where the link appears and the destination that fails.
+        Do not report links that are intentionally excluded from automated checks because the host blocks bots; those are still worth fixing manually.
+
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or repository path
+      placeholder: https://awscertifications.github.io/AWSCertificationsWiki/...
+    validations:
+      required: true
+
+  - type: input
+    id: broken
+    attributes:
+      label: Broken URL
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: input
+    id: status
+    attributes:
+      label: What happens
+      description: For example 404, 403, timeout, redirect loop or wrong destination.
+      placeholder: 404 Not Found
+    validations:
+      required: true
+
+  - type: input
+    id: replacement
+    attributes:
+      label: Suggested replacement URL
+      description: Leave blank if you could not find one.
+      placeholder: https://...
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Link type
+      options:
+        - Official AWS or exam-provider link
+        - Community discussion link
+        - Third-party course or resource
+        - Internal site link
+        - Repository or documentation link
+    validations:
+      required: true
+
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the link
+      placeholder: "2026-12-02"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I opened the link and recorded the actual result.
+          required: true
+        - label: The replacement, if any, is the official or original destination rather than a mirror.
+          required: true

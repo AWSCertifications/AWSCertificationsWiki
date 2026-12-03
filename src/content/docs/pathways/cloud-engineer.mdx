@@ -1,0 +1,100 @@
+---
+title: Cloud engineer pathway
+description: A community-recommended AWS route for operations and infrastructure generalists, from Cloud Practitioner through Solutions Architect and CloudOps to DevOps Professional.
+---
+
+Cloud engineer is a role, not an AWS certification. The work mixes infrastructure, operations, automation and cost control, and the certification route below reflects that breadth. It is a recommendation assembled from community guides, not an AWS-mandated sequence.
+
+## At a glance
+
+| Stage | Exam | Why it appears here |
+| --- | --- | --- |
+| Optional foundation | [CLF-C02 Cloud Practitioner](../../certs/foundational/cloud-practitioner/) | Vocabulary and cloud concepts for people new to IT |
+| Core breadth | [SAA-C03 Solutions Architect - Associate](../../certs/associate/solutions-architect-associate/) | Broad AWS service and architecture context |
+| Operations depth | [SOA-C03 CloudOps Engineer - Associate](../../certs/associate/cloudops-engineer-associate/) | Day-to-day operations, monitoring and reliability |
+| Optional professional step | [DOP-C02 DevOps Engineer - Professional](../../certs/professional/devops-engineer-professional/) | Automation, delivery and operating at scale |
+
+None of these is a formal prerequisite for the next. The sequence is about building context before depth.
+
+## Suggested sequence
+
+### 1. Build console fluency first
+
+Before or alongside the first exam, get comfortable with IAM, VPC basics, EC2, S3, CloudWatch, the AWS CLI and billing alarms. Community guides consistently recommend hands-on work at associate level, preferably in a sandbox or an account you have deliberately hardened. This step has no exam and no certificate. It is the part that makes the later exams mean something.
+
+### 2. Start with CLF-C02 if cloud is new
+
+[CLF-C02](../../certs/foundational/cloud-practitioner/) is the gentlest entry point. It covers cloud concepts, security, core services and billing at a high level. Candidates changing careers often use it to prove to themselves that they can finish an AWS exam before committing to a longer route.
+
+If you already work in IT, this step is optional. Many community guides recommend going straight to SAA-C03 instead, especially when the goal is a technical role.
+
+### 3. Take SAA-C03 for breadth
+
+[SAA-C03](../../certs/associate/solutions-architect-associate/) is the common core of almost every technical pathway on this site. It forces you to reason about secure, resilient, high-performing and cost-optimised designs rather than memorising individual services.
+
+The community SAA guide treats it as a broad foundation, not a pure architect job ticket. Its author notes that no coding is required for the exam, though basic CLI and scripting familiarity helps. That is a useful signal for operations candidates: you do not need to become a software engineer first, but you do need to be comfortable with more than the console.
+
+### 4. Add SOA-C03 for operations
+
+[SOA-C03](../../certs/associate/cloudops-engineer-associate/) is the operations-focused associate exam. It replaced the older SysOps Administrator version and keeps the same general territory: monitoring, reliability, deployment, security and networking.
+
+The community CloudOps guide describes the change as a rename plus a revision rather than an entirely new discipline. Its practical warning is more important than the label: some providers updated a course title without re-recording the content. Check a course outline against the current exam guide rather than trusting "C03" in the marketing copy.
+
+### 5. Consider DOP-C02 later
+
+[DOP-C02](../../certs/professional/devops-engineer-professional/) is the professional-level automation and operations exam. It is a reasonable long-term goal for a cloud engineer, but it is not the only one, and it is not required to be employable.
+
+The community DevOps guide argues that professional courses assume associate-level knowledge and skip fundamentals. It also warns that some patterns, such as cross-account and AWS Organizations work, are hard to reproduce in a small sandbox. Treat DOP-C02 as a step to take after you have operated something real, not as the immediate next purchase after SOA-C03.
+
+## Entry points by background
+
+| Your background | Sensible start | Reasoning |
+| --- | --- | --- |
+| No IT or cloud experience | CLF-C02, then SAA-C03 | Builds vocabulary before architecture |
+| Career changer with home labs | CLF-C02 or direct to SAA-C03 | Depends on confidence and time |
+| Sysadmin or support engineer | SAA-C03, then SOA-C03 | Existing operations experience maps well |
+| Software developer moving to platform work | SAA-C03, then SOA-C03 or DVA-C03 | Choose by whether you want operations or delivery depth |
+| Experienced cloud engineer | SOA-C03 or DOP-C02, after checking scope | Avoid re-taking material you already know |
+
+## Hands-on versus exam-only
+
+An exam-only cloud engineer pathway is weak preparation for the role. The community guides repeatedly point to labs, sandboxes, billing alarms and small projects. Useful practice areas include:
+
+- IAM roles, policies and permission boundaries;
+- VPC design, subnets, routing and security groups;
+- EC2, Auto Scaling and load balancing;
+- S3 lifecycle, versioning and access controls;
+- CloudWatch metrics, alarms and logs;
+- infrastructure as code with CloudFormation or Terraform;
+- a small CI/CD pipeline.
+
+You do not need all of this before the first exam. You do need some of it before claiming operational experience.
+
+## Community reasoning and caveats
+
+The CloudOps guide by u/madrasi2021 (2025-09-09, last edited 2025-10-01) is the closest thing to a pathway document for this role. Its main argument is that SOA-C03 is a revision of an existing certification, so older study material is not automatically useless. The safer approach is to study the older material you already own, then diff it against the current exam guide and fill the gaps.
+
+The same guide says one course and one practice-exam set are usually enough, and that free-only preparation is hard but possible. It also contains provider-coverage comments that were accurate for late 2025 and may not be accurate now. Course providers update on their own schedules.
+
+The SAA guide by the same author (2024-06-01, last edited 2025-06-07) is older and the author estimated in November 2026 that it was roughly 80% current. Use it for study approach and resource categories, not as a statement of the current exam scope.
+
+Two further caveats:
+
+- **Renewal effects are not a reason to choose a path.** The community guides describe which certificates a later pass may renew. Those relationships are worth checking against AWS's current recertification rules before you rely on them.
+- **A certification sequence is not a skills sequence.** SOA-C03 after SAA-C03 does not guarantee operational competence, and DOP-C02 does not guarantee a DevOps job.
+
+## Related pathways
+
+- [DevOps engineer](../devops/) for a delivery-and-automation emphasis.
+- [Solutions architect](../solutions-architect/) for a design-and-consulting emphasis.
+- [Security engineer](../security/) if operations work pulls you toward security.
+
+## Sources
+
+- [AWS Certified CloudOps Engineer - Associate (SOA-C03) - Resources](https://www.reddit.com/r/AWSCertifications/comments/1ncudf1/aws_certified_cloudops_engineer_associate_soac03/) — u/madrasi2021, posted 2025-09-09, last edited 2025-10-01. Research note inspected 12 of 18 comments; provider updates reported later in the thread are not reflected in the body.
+- [AWS Certified Solutions Architect Associate (SAA-C03) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/) — u/madrasi2021, posted 2024-06-01, last edited 2025-06-07. Research note inspected 30 of 161 comments; the author estimated the guide was about 80% current in November 2026.
+- [AWS Certified DevOps Engineer Professional (DOP-C02) resources](https://www.reddit.com/r/AWSCertifications/comments/1hpk48l/aws_certified_devops_engineer_professional_dopc02/) — u/madrasi2021, posted 2024-12-30, last edited 2025-03-20. Research note inspected 6 of 10 comments; the source has an unfinished additional-material section.
+
+Community views are not official AWS guidance. Comments were sampled, so dissenting views may be missing.
+
+_Pathway review date: 2026-12-02._

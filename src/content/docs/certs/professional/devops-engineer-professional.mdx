@@ -1,0 +1,178 @@
+---
+title: AWS Certified DevOps Engineer - Professional
+description: Verified DevOps Engineer Professional exam facts with community course notes, practice warnings and hands-on pipeline guidance.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+<CertificationPage
+  code="DOP-C02"
+  related={['SAA-C03', 'DVA-C03', 'SOA-C03']}
+  threads={[
+    {
+      id: '1hpk48l',
+      author: 'u/madrasi2021',
+      commentsReviewed: 6,
+      commentsAvailable: 10,
+    },
+  ]}
+>
+
+## Audience and prerequisites
+
+The community guide targets candidates with Developer Associate and operations-associate knowledge.
+It argues professional courses skip fundamentals, so associate-level experience should come first.
+
+No formal prerequisite is recorded in the verified data. The official guide is the authority on the
+target candidate and recommended experience.
+
+## Community preparation
+
+The author's path is one video course, AWS whitepapers, and one reputable practice-exam set. He
+recommends reaching associate level first and practising long scenario questions. The guide was last
+edited in March 2025, so its re:Invent references and provider notes are dated.
+
+The thread is also candid about two defects: the "Additional Material" section was left unfinished,
+and the linked "AWS Official Practice exam" actually points to a Solutions Architect Professional
+practice exam. Do not reuse that link.
+
+## Video courses
+
+- [Skill Builder DOP-C02 exam-prep category](https://skillbuilder.aws/category/exam-prep/devops-engineer-professional-DOP-C02) —
+  free and subscription items. **Compatibility: potentially-reusable-not-verified.** The legacy guide
+  describes the free exam-prep material as a high-level domain review, not a full course. Check each
+  item's access label.
+- [Adrian Cantrill's courses](https://learn.cantrill.io/) — paid.
+  **Compatibility: potentially-reusable-not-verified.** Deeper than exam scope; the community
+  generally treats it as practical rather than exam-only.
+- [Stephane Maarek's course via DataCumulus](https://courses.datacumulus.com/) — paid.
+  **Compatibility: potentially-reusable-not-verified.**
+- [QA DevOps Engineer learning path](https://platform.qa.com/learning-paths/aws-devops-engineer-professional-dop-c02-certification-preparation-for-aws-1-9637/) —
+  paid. **Compatibility: potentially-reusable-not-verified.** The legacy guide says it includes a
+  practice exam.
+- ExamPro's DevOps course — the author declines to recommend it because it describes itself as only
+  partially complete. **Compatibility: unknown.**
+- The thread says it could not find a Neil Davis video course for this exam at publication.
+  Availability may have changed; **unknown**.
+
+## Documentation
+
+- [AWS whitepapers](https://aws.amazon.com/whitepapers/)
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
+
+The guide points to Operational Excellence and Reliability material, plus core services:
+
+- CI/CD and infrastructure: [CodePipeline](https://aws.amazon.com/codepipeline/),
+  [CodeBuild](https://aws.amazon.com/codebuild/), [CodeDeploy](https://aws.amazon.com/codedeploy/),
+  [CodeCommit](https://aws.amazon.com/codecommit/), [CloudFormation](https://aws.amazon.com/cloudformation/)
+  and [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/).
+- Operations and monitoring: [CloudWatch](https://aws.amazon.com/cloudwatch/),
+  [CloudTrail](https://aws.amazon.com/cloudtrail/), [AWS Config](https://aws.amazon.com/config/)
+  and [Systems Manager](https://aws.amazon.com/systems-manager/).
+- Security: [IAM](https://aws.amazon.com/iam/), [KMS](https://aws.amazon.com/kms/) and
+  [Secrets Manager](https://aws.amazon.com/secrets-manager/).
+
+These are study areas from the community guide, not verified domain weights.
+
+## Practice tests
+
+- [TutorialsDojo DOP-C02 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-devops-engineer-professional-practice-exams/) — paid.
+  **Compatibility: potentially-reusable-not-verified.** The author's preferred independent bank;
+  buy direct for review mode.
+- [Neal Davis practice exams on Udemy](https://www.udemy.com/course/aws-certified-devops-engineer-professional-practice-exams-course) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- The legacy guide also listed a separate Maarek practice set; it is sold through the same DataCumulus
+  portal listed under video courses, and its current edition was not verified.
+- The thread's official practice-exam link is wrong. It resolves to a Solutions Architect
+  Professional exam, not this certification. Do not use it; find the current official practice exam
+  from the AWS page.
+
+Comments promoting dump sites are spam and contradict the guide's own anti-dump stance.
+
+## Hands-on practice
+
+The guide recommends hands-on work but warns that cross-account and Organizations patterns are hard
+to reproduce in a sandbox. Practice areas:
+
+- Multi-stage CI/CD pipelines across environments.
+- CloudFormation nested stacks, StackSets and custom resources.
+- Systems Manager for patching, configuration and compliance.
+- Centralized logging, X-Ray tracing and composite alarms.
+- Automated security response with Lambda, Config and EventBridge.
+
+Use a sandbox or a protected account with billing alarms.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Associate-level knowledge first; professional courses assume it.
+- One course and one practice bank are enough; extra material is for depth.
+- Read whitepapers and recent AWS announcements, not only the course.
+- Consider a test centre because the exam is long, and request language accommodations before
+  booking if eligible.
+- Passing this exam renews active Developer Associate, operations-associate and Cloud Practitioner
+  certifications. That is community guidance; confirm current policy with AWS.
+
+## Strategy
+
+Use the official domain list above to audit your course. The community guide is useful for sequencing
+and for its warning that professional questions are long and scenario-heavy. It is not reliable for
+current logistics or provider coverage.
+
+Build one pipeline that includes infrastructure as code, automated tests, deployment, monitoring and
+rollback. Then use practice tests to find weak domains, not to memorise answers.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic and are not reproduced. Its useful logistics are
+already above: the exam is long (180 minutes for 75 questions), a test centre is easier for breaks,
+and language accommodations must be requested before booking. Those are community recommendations,
+not official policy.
+
+## FAQ
+
+**Do I need Developer Associate and CloudOps Associate first?**
+
+The community guide says you need the curriculum, not necessarily the certificates. Professional
+courses assume that knowledge.
+
+**Is the guide's official practice-exam link usable?**
+
+No. The thread's own extraction records that it points to a Solutions Architect Professional exam.
+Use the current AWS page instead.
+
+**Are dumps worth it?**
+
+No. The thread contains dump-site promotion, but the guide explicitly warns against it. This wiki
+does not link to dumps.
+
+**Is the guide current?**
+
+It was last edited in March 2025. Treat provider availability and re:Invent references as dated.
+
+**Do I need all this material?**
+
+No. The guide says one course, selected whitepapers and one practice bank are enough.
+
+**Can someone new to IT take this exam?**
+
+No. The guide says a professional exam expects significant real-world AWS experience.
+
+**Are books recommended?**
+
+No. The guide says books go out of date too quickly; use a current course and AWS documentation.
+
+**What practice score should I aim for?**
+
+There is no magic number. Reviewing incorrect answers matters more than the score.
+
+**Can I skip a topic because someone said it was not on their exam?**
+
+No. Each candidate receives a different set from a large pool; study the whole exam guide.
+
+</CertificationPage>

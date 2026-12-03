@@ -1,0 +1,29 @@
+---
+title: Certifications
+description: Browse current AWS certification guides by tier, with verified lifecycle, exam details and community preparation notes.
+---
+
+import ExamHubGrid from '../../../components/ExamHubGrid.astro';
+import { EXAMS, RETIRED_EXAMS } from '../../../data/exams';
+import { withBase } from '../../../lib/paths';
+
+Every record separates official AWS facts from community advice. Lifecycle, fee, duration, score, domains and official links stay hidden or marked pending until a source is verified. Community sections are attributed to their authors and are not AWS guidance.
+
+## Browse by tier
+
+- <a href={withBase('/certs/business/')}>Business</a> — AI strategy and adoption roles.
+- <a href={withBase('/certs/foundational/')}>Foundational</a> — entry-level cloud and AI literacy.
+- <a href={withBase('/certs/associate/')}>Associate</a> — hands-on architecture, development and operations.
+- <a href={withBase('/certs/professional/')}>Professional</a> — senior architecture, DevOps and generative AI roles.
+- <a href={withBase('/certs/specialty/')}>Specialty</a> — deep security and networking practice.
+- <a href={withBase('/certs/archive/')}>Archive</a> — retired and transition versions kept for history.
+
+## Current certifications
+
+<ExamHubGrid exams={EXAMS} id="current-certs" />
+
+<p class="certs-note">
+  {EXAMS.length} current records and {RETIRED_EXAMS.length} archived versions are tracked. A
+  certification listed here is not a promise that AWS will keep the exam unchanged; check the
+  official page before booking.
+</p>

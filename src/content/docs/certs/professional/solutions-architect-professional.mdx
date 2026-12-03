@@ -1,0 +1,149 @@
+---
+title: AWS Certified Solutions Architect - Professional
+description: Verified Solutions Architect Professional exam facts with guidance on the SAP-C02-to-SAP-C03 transition and older community material.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+
+<CertificationPage code="SAP-C03" related={['SAA-C03', 'DOP-C02', 'SCS-C03', 'ANS-C01']}>
+
+## Audience and prerequisites
+
+This is a professional-level architecture exam. The community material written for the previous
+version assumes associate-level AWS knowledge and several years of architecture experience. The
+official description focuses on complex, secure, cost-optimized, resilient and automated
+multi-account architectures.
+
+No formal prerequisite is recorded in the verified data. The official guide is the authority on the
+target candidate.
+
+## Community preparation
+
+There is no r/AWSCertifications thread for this exam version in the wiki's sources yet. The
+available guide was written for SAP-C02 and last edited in April 2026. It has not been refreshed for
+this version.
+
+Its durable advice: become comfortable at associate level first, choose one course, read
+Well-Architected material, and practise long scenario questions. Its exam-specific course and
+practice recommendations are **outdated** for this version.
+
+The previous version is documented at
+<a href={withBase('/certs/archive/solutions-architect-professional-sap-c02/')}>the SAP-C02 archive page</a>.
+
+## Video courses
+
+No current-version third-party course has been verified by this wiki.
+
+- Stephane Maarek, Neal Davis, Adrian Cantrill and Andrew Brown all had SAP-C02-era courses.
+  **Compatibility: outdated** for this version until the provider publishes a current outline.
+- QA's SAP-C02 learning path and the older TutorialsDojo question bank are likewise
+  **outdated** for version-specific preparation.
+- The previous thread warns that some providers rename a course without re-recording it. Check the
+  outline rather than the title.
+
+## Documentation
+
+The official guide above is the current scope document. The previous thread's useful background
+reading was:
+
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
+- [AWS whitepapers](https://aws.amazon.com/whitepapers/)
+- [AWS Transform (formerly Migration Hub)](https://aws.amazon.com/transform/)
+- [Networking and Content Delivery blog](https://aws.amazon.com/blogs/networking-and-content-delivery/)
+
+These are architecture references, not a verified mapping to the current task statements.
+
+## Practice tests
+
+No practice set has been verified for this version.
+
+- SAP-C02 practice banks are **outdated** and may not reflect the current organization, governance
+  or cost scenarios.
+- The previous thread's advice to avoid dumps still applies.
+- Do not use a beta or old-version score as a readiness guarantee.
+
+## Hands-on practice
+
+Professional-level scenarios need more than a single sandbox account. Practice areas from the
+legacy guide include:
+
+- Multi-account organizations, SCPs and delegated administration.
+- Hybrid networking with VPN, Direct Connect and Transit Gateway.
+- Migration and modernization with AWS Transform (formerly Migration Hub), DMS and MGN.
+- Disaster recovery with cross-region replication and failover.
+
+Some cross-account patterns are difficult to reproduce in a shared sandbox. Note the limits rather
+than pretending a lab covers them.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Learn the associate curriculum before attempting professional material.
+- The previous version's exam was three hours with long, wordy questions; practise scanning answers
+  and eliminating distractors.
+- Consider a test centre for a long exam, and request language accommodations before booking if
+  eligible.
+- Passing the professional exam renews only active associate and foundational certifications. That
+  is community guidance from the older thread; confirm current policy with AWS.
+
+## Strategy
+
+Read the current official guide and map its domains to architecture decisions you have made. If you
+use SAP-C02 material, keep the architecture fundamentals and mark anything version-specific as
+outdated. Build or review a multi-account design, a migration plan and a cost-optimization case.
+
+Practice with long scenarios under time pressure, but review explanations more than scores.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic and are not reproduced. Its useful logistics are
+already above: the exam is long (180 minutes for 75 questions), a test centre is easier for breaks,
+and language accommodations must be requested before booking. Those are community recommendations,
+not official policy.
+
+## FAQ
+
+**Is there a community guide for this version?**
+
+Not yet. The available thread covers SAP-C02 and was last edited before this version launched.
+
+**Can I use SAP-C02 courses?**
+
+For architecture fundamentals, possibly. For exam-specific preparation, label them **outdated** until
+the provider confirms current coverage.
+
+**Where is the old exam record?**
+
+See the SAP-C02 archive page linked above.
+
+**Does this exam have labs?**
+
+The previous thread did not settle that question, and this wiki has not verified a current answer.
+Check the official guide.
+
+**Can I skip Solutions Architect Associate?**
+
+The legacy guidance says you must learn the associate-level curriculum even if you do not take the
+exam. Professional courses assume that knowledge.
+
+**Can someone new to IT take this exam?**
+
+No. The legacy guide says a professional exam expects an IT and AWS background.
+
+**Are books recommended?**
+
+No. The legacy guide says books go out of date too quickly and recommends video plus current AWS
+documentation instead.
+
+**Is coding required?**
+
+Basic CLI and scripting knowledge helps, but the exam is architecture-focused. That is community
+guidance; check the official guide for the current task statements.
+
+</CertificationPage>

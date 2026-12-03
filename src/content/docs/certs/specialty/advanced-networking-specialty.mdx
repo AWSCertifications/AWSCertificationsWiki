@@ -1,0 +1,174 @@
+---
+title: AWS Certified Advanced Networking - Specialty
+description: Verified Advanced Networking Specialty exam facts, retirement status and community networking study guidance.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+<CertificationPage
+  code="ANS-C01"
+  related={['SAA-C03', 'SCS-C03', 'SAP-C03']}
+  threads={[
+    {
+      id: '1iqaqck',
+      author: 'u/madrasi2021',
+      commentsReviewed: 7,
+      commentsAvailable: 10,
+    },
+  ]}
+>
+
+## Audience and prerequisites
+
+The community guide is aimed at people with existing networking depth: IP addressing, routing, BGP
+and subnetting. It explicitly says this is not an easy exam for someone without that background and
+recommends against taking it as a first AWS certification.
+
+No formal prerequisite is recorded in the verified data. The official guide is the authority on the
+target candidate.
+
+## Community preparation
+
+The author's path is one video course, the AWS whitepapers, and one practice-exam provider. He prefers
+TutorialsDojo and says free-only preparation is unlikely to be enough.
+
+Important correction: the community thread's header carried a retirement date that does not match
+the verified lifecycle record on this page. The official AWS page, reflected in the data above, is
+authoritative. The thread also still recommends preparing for the exam while announcing retirement;
+do not treat that tension as current guidance. Check the date above before booking.
+
+## Video courses
+
+- [Skill Builder ANS-C01 exam-prep category](https://skillbuilder.aws/category/exam-prep/advanced-networking-specialty-ANS-C01) —
+  free and subscription items. **Compatibility: potentially-reusable-not-verified.** The legacy guide
+  describes this as a high-level review, not a full course. Check access labels before relying on it.
+- [Adrian Cantrill's courses](https://learn.cantrill.io/) — paid.
+  **Compatibility: potentially-reusable-not-verified.** Deeper and longer than the exam.
+- [Stephane Maarek's courses via DataCumulus](https://courses.datacumulus.com/) — paid.
+  **Compatibility: potentially-reusable-not-verified.**
+- [Neal Davis's Advanced Networking course on Udemy](https://www.udemy.com/course/aws-advanced-networking-specialty-ans/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [QA Advanced Networking learning path](https://platform.qa.com/learning-paths/aws-advanced-networking-specialty-ans-c01-certification-preparation-for-aws-1-7410/) —
+  paid. **Compatibility: unknown.**
+- CBT Nuggets was mentioned favourably by one commenter, with a caveat about possible errors in
+  transit gateway material. **Compatibility: unknown.**
+
+The thread's body mislabels the Maarek and Neal Davis entries as security courses. The links point to
+networking material; the labels are typos, not separate resources.
+
+## Documentation
+
+The thread says these three AWS whitepapers are the core reading:
+
+- [Building a Scalable and Secure Multi-VPC AWS Network Infrastructure](https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html)
+- [Amazon Virtual Private Cloud Connectivity Options](https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/welcome.html)
+
+The legacy guide's third reading, the High Performance Computing whitepaper, is a 404 and has been
+removed. It also points to the Networking Core knowledge-badge path and a re:Invent 2024 advanced VPC
+design session, but the legacy page captured no stable URLs for either. These are background, not a
+current task-statement map.
+
+## Practice tests
+
+- [Official 20-question practice set](https://skillbuilder.aws/learn/VCYQ5V8ZXS/official-practice-question-set-aws-certified-advanced-networking--specialty-ansc01--english/Y7JQK1D6P1) —
+  free. **Compatibility: potentially-reusable-not-verified.** The author says it is worth only a
+  glance and is not indicative of the real exam.
+- [TutorialsDojo practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-advanced-networking-specialty-practice-exams/) —
+  paid. **Compatibility: potentially-reusable-not-verified.** The author's top pick.
+- [Neal Davis practice exams on Udemy](https://www.udemy.com/course/aws-certified-advanced-networking-specialty-practice-exams-ans/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+
+The Skill Builder ANS-C01 category listed under video courses also includes practice material and
+subscription labs. **Compatibility: potentially-reusable-not-verified.**
+
+The legacy guide also listed a separate Maarek practice set; it is sold through the same DataCumulus
+portal listed under video courses, and its current edition was not verified.
+
+## Hands-on practice
+
+The guide recommends a hosted sandbox and warns that personal accounts left running produce bills.
+Practice areas from the legacy guide:
+
+- Multi-tier VPCs with public and private subnets, NAT and endpoints.
+- Transit Gateway routing across VPCs and on-premises networks.
+- Route 53 routing policies and private hosted zones.
+- Direct Connect virtual interfaces and failover.
+- Network Firewall rules and intrusion prevention.
+- Cross-zone load balancing and connection draining.
+
+Advanced routing and hybrid scenarios may not be reproducible in a shared sandbox.
+
+A small build that exercises the exam's service list: two VPCs with overlapping and non-overlapping
+CIDRs, a Transit Gateway with separate route tables, one shared-services VPC, Route 53 private hosted
+zones, and a Network Firewall policy on the inspection path. Document the routing decisions and tear
+it down with infrastructure as code.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Use the exam guide, not just a course or mock exams. A commenter who passed reported that Cloud WAN
+  and other guide topics were under-covered by popular courses.
+- Read recent pass posts before booking, but treat them as anecdotes.
+- One commenter found a couple of misleading statements in a provider's transit gateway section.
+  Verify against AWS docs.
+- Ignore book links from unauthorised-copy channels; they are not legitimate sources.
+
+## Strategy
+
+Read the official guide and the three whitepapers before buying more practice. If you have a
+networking background, spend time on AWS-specific constructs rather than basic routing. If you do
+not, this is the wrong first exam.
+
+Confirm that booking is still open before you start a long study plan. The lifecycle data above is
+the wiki's verified position.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic and are not reproduced. The verified format is 170
+minutes for 65 questions. Because the exam retires after 2026-12-31, confirm that your preferred
+appointment date and language are still available before starting a long study plan.
+
+## FAQ
+
+**Is this exam still available?**
+
+Check the lifecycle and retirement date above. The verified record is authoritative, not the older
+date in the community thread.
+
+**Can this be my first AWS certification?**
+
+The community guide says no. It expects networking depth and AWS experience.
+
+**Are the three whitepapers required?**
+
+The community guide treats them as core reading, but they are not an official requirement. The official
+exam guide defines scope.
+
+**Is free preparation enough?**
+
+The author says it is unlikely to be enough for this exam and recommends at least a good practice set.
+
+**Are books recommended?**
+
+The legacy guide says books are largely out of date. A Sybex guide exists, but video and current AWS
+documentation are preferred.
+
+**Should I buy TutorialsDojo on Udemy?**
+
+The legacy guide says the Security/Networking practice sets are not available on Udemy; buy from
+TutorialsDojo directly. That was true for that edition, not a permanent rule.
+
+**What practice score should I aim for?**
+
+There is no magic number. Reviewing incorrect answers matters more than the score.
+
+**Can I skip a topic because someone said it was not on their exam?**
+
+No. Each candidate receives a different set from a large pool; study the whole exam guide.
+
+</CertificationPage>

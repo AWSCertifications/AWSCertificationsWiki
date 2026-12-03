@@ -1,7 +1,9 @@
 # Build output
 site/
+dist/
+.astro/
 
-# Python
+# Python (legacy MkDocs toolchain)
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -21,8 +23,23 @@ Thumbs.db
 
 # Dependencies
 node_modules/
+.pnpm-store/
 
 # Temp / screenshots
 *.bak
 *.tmp
+*.log
 screenshots/
+sources/*-screenshots/
+sources/reddit-raw/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+.playwright/
+
+# Local agent tooling and machine-specific MCP configuration
+.agents/
+.opencode/
+opencode.json
+skills-lock.json
+sources/design-tooling-audit.md
+sources/design-tooling-inventory.md

@@ -1,0 +1,177 @@
+---
+import { publicValue } from '../data/evidence';
+import type { ExamMeta } from '../data/exams';
+
+interface Props {
+  exam: ExamMeta;
+}
+
+interface FactRow {
+  label: string;
+  value: string;
+}
+
+const { exam } = Astro.props;
+
+const formatUsd = (value: number): string =>
+  `${new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(value)} USD`;
+
+const duration = publicValue(exam.durationMinutes);
+const questionCount = publicValue(exam.questionCount);
+const feeUsd = publicValue(exam.feeUsd);
+const passingScore = publicValue(exam.passingScore);
+
+const facts: FactRow[] = [];
+if (duration !== null) facts.push({ label: 'Duration', value: `${duration} minutes` });
+if (questionCount !== null) facts.push({ label: 'Questions', value: String(questionCount) });
+if (feeUsd !== null) facts.push({ label: 'Fee', value: formatUsd(feeUsd) });
+if (passingScore !== null) facts.push({ label: 'Passing score', value: String(passingScore) });
+
+const isHttpUrl = (value: string | null): value is string =>
+  value !== null && /^https?:\/\//i.test(value);
+
+const guideUrl = publicValue(exam.officialGuideUrl);
+const pageUrl = publicValue(exam.officialPageUrl);
+const officialUrl = isHttpUrl(guideUrl) ? guideUrl : isHttpUrl(pageUrl) ? pageUrl : null;
+const officialLabel = isHttpUrl(guideUrl) ? 'Official exam guide' : 'Official exam page';
+const lastVerified = exam.lastVerified ?? null;
+---
+
+<section class="exam-meta" aria-label="Verified exam details">
+  <div class="exam-meta__head">
+    <p class="exam-meta__eyebrow">Verified exam facts</p>
+    {officialUrl && (
+      <a class="exam-meta__link" href={officialUrl}>
+        {officialLabel} <span aria-hidden="true">↗</span>
+      </a>
+    )}
+  </div>
+
+  {facts.length > 0 ? (
+    <dl class="exam-meta__list">
+      {facts.map((fact) => (
+        <div class="exam-meta__item">
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : (
+    <p class="exam-meta__pending">Official exam details pending verification.</p>
+  )}
+
+  <p class="exam-meta__note">
+    {facts.length > 0
+      ? 'Only details verified against an official source are shown.'
+      : 'Fields without a verified official source are not shown.'}
+    {lastVerified && (
+      <>
+        {' '}
+        Last verified <time datetime={lastVerified}>{lastVerified}</time>.
+      </>
+    )}
+  </p>
+</section>
+
+<style>
+  .exam-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .exam-meta__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--atlas-border, #ddd8ce);
+  }
+
+  .exam-meta__eyebrow {
+    margin: 0;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .exam-meta__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.65rem 1.5rem;
+    margin: 0;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--atlas-border, #ddd8ce);
+  }
+
+  .exam-meta__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .exam-meta__item dt {
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .exam-meta__item dd {
+    margin: 0;
+    color: var(--atlas-ink, #242b32);
+    font-family: var(--font-sans, sans-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .exam-meta__pending {
+    margin: 0;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--atlas-border, #ddd8ce);
+    color: var(--atlas-ink-secondary, #58636d);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .exam-meta__link {
+    color: var(--atlas-accent-text, #8a4f12);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .exam-meta__link:hover {
+    color: var(--atlas-accent-hover, #6f3d0d);
+  }
+
+  .exam-meta__note {
+    margin: 0;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .exam-meta__note time {
+    color: var(--atlas-ink-secondary, #58636d);
+    font-family: var(--font-mono, monospace);
+    font-weight: 500;
+  }
+</style>

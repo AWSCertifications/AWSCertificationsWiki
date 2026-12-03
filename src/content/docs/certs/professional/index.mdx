@@ -1,0 +1,19 @@
+---
+title: Professional certifications
+description: AWS professional certifications in solutions architecture, DevOps and generative AI development.
+---
+
+import ExamHubGrid from '../../../../components/ExamHubGrid.astro';
+import { getExamsByTier } from '../../../../data/exams';
+import { withBase } from '../../../../lib/paths';
+
+Professional certifications assume associate-level knowledge and several years of hands-on AWS work. Questions are longer, scenarios are less forgiving, and course material ages quickly.
+
+## Exams in this tier
+
+<ExamHubGrid exams={getExamsByTier('Professional')} id="professional-certs" />
+
+<p class="certs-note">
+  Back to <a href={withBase('/certs/')}>all certifications</a>. The archive lists earlier versions
+  that are no longer used for new preparation.
+</p>

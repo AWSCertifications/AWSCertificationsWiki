@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AWS Certifications Wiki">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M32 9 50 19.5v25L32 55 14 44.5v-25z" fill="#ff9900"/>
+  <path d="m23.5 32.5 6 6 11.5-13" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

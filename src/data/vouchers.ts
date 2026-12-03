@@ -1,0 +1,393 @@
+import type { ExamTier } from './exams';
+import {
+  evidenceByIds,
+  isVerified,
+  verifiedFact,
+  type EvidenceSource,
+  type VerificationStatus,
+  type VerifiedFact,
+} from './evidence';
+
+/**
+ * Availability is deliberately separate from verification.
+ *
+ * `redemption-open` and `closed-to-new-purchases` exist because a campaign can
+ * stop selling vouchers while existing holders can still sit or retake an
+ * exam. Neither state is ever presented as a purchasable/active offer.
+ */
+export const VOUCHER_AVAILABILITY_STATUSES = [
+  'active',
+  'upcoming',
+  'closed-to-new-purchases',
+  'redemption-open',
+  'expired',
+  'historical',
+  'unverified',
+] as const;
+
+export type VoucherAvailabilityStatus = (typeof VOUCHER_AVAILABILITY_STATUSES)[number];
+
+/**
+ * Whether completing the stated steps actually awards a voucher.
+ * `conditional` means eligibility depends on unconfirmed programme terms or
+ * limited supply; registration alone is never presented as a guarantee.
+ */
+export const VOUCHER_AWARD_BASES = ['guaranteed', 'conditional', 'not-applicable'] as const;
+
+export type VoucherAwardBasis = (typeof VOUCHER_AWARD_BASES)[number];
+
+export interface VoucherEntry {
+  id: string;
+  title: string;
+  availabilityStatus: VoucherAvailabilityStatus;
+  discountLabel: string | null;
+  eligibility: string | null;
+  /** Who the offer is for. Kept separate from the conditions in `eligibility`. */
+  eligibleAudience: string | null;
+  countryOrRegion: string | null;
+  /** Geographic limits, exclusions or "not separately restricted" statement. */
+  geographicRestrictions: string | null;
+  examLevels: ExamTier[];
+  /** ISO date the offer window opens. */
+  startsAt: string | null;
+  /** ISO date the offer/purchase window ends, or the voucher expiry when no purchase applies. */
+  expiresAt: string | null;
+  /** ISO deadline to buy the voucher. Null when the offer is not purchased. */
+  purchaseDeadline: string | null;
+  /** ISO deadline to claim or activate a voucher. Null when no separate claim step is stated. */
+  claimDeadline: string | null;
+  /** ISO deadline for the first exam attempt covered by the voucher. */
+  initialExamDeadline: string | null;
+  /** ISO deadline for an eligible retake covered by the voucher. */
+  retakeDeadline: string | null;
+  awardBasis: VoucherAwardBasis;
+  officialSourceUrl: VerifiedFact<string>;
+  evidence: EvidenceSource[];
+  verificationStatus: VerificationStatus;
+  notes?: string;
+  sourceIds: string[];
+}
+
+export interface VoucherBuckets {
+  active: VoucherEntry[];
+  upcoming: VoucherEntry[];
+  /** Purchase closed, but an existing holder still has an open exam/retake window. */
+  redemption: VoucherEntry[];
+  expired: VoucherEntry[];
+  historical: VoucherEntry[];
+  unverified: VoucherEntry[];
+}
+
+/**
+ * Phase 2C verified the dated offers below. The standing 50% exam-pass benefit
+ * has no fixed date window and is documented on /vouchers/exam-pass-benefit/,
+ * not modelled as a dated voucher.
+ */
+export const VOUCHERS: VoucherEntry[] = [
+  {
+    id: 'reinvent-2026-in-person',
+    title: 'AWS re:Invent 2026 in-person attendee voucher',
+    availabilityStatus: 'active',
+    discountLabel: '50% off one AWS Certification exam',
+    eligibility:
+      'Register to attend AWS re:Invent 2026 in person. One voucher per individual; cannot be combined with other offers. Exams are not delivered onsite.',
+    eligibleAudience: 'In-person AWS re:Invent 2026 attendees. Virtual attendees are not eligible.',
+    countryOrRegion: 'In-person AWS re:Invent 2026 attendees, Las Vegas, 30 November - 4 December 2026',
+    geographicRestrictions:
+      'No separate country restriction is stated. The offer is tied to in-person attendance in Las Vegas, Nevada.',
+    examLevels: ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty'],
+    startsAt: '2026-11-30',
+    expiresAt: '2027-01-31',
+    purchaseDeadline: null,
+    claimDeadline: null,
+    initialExamDeadline: null,
+    retakeDeadline: null,
+    awardBasis: 'guaranteed',
+    officialSourceUrl: verifiedFact(
+      'https://aws.amazon.com/events/reinvent/faqs/',
+      evidenceByIds(['aws-reinvent-2026-faq'])
+    ),
+    evidence: evidenceByIds(['aws-reinvent-2026-faq']),
+    verificationStatus: 'verified',
+    notes:
+      'Voucher code is in the re:Invent Attendee Portal. The exam appointment must be before 2027-01-31; the voucher expires 2027-01-31 at 11:59 PM PDT. No separate purchase deadline is stated beyond registering to attend in person.',
+    sourceIds: ['aws-reinvent-2026-faq'],
+  },
+  {
+    id: 'apcr-2026',
+    title: 'AWS Partner Certification Readiness (APCR) 2026 voucher',
+    availabilityStatus: 'active',
+    discountLabel: 'Discounted certification exam voucher (amount not stated in the published terms)',
+    eligibility:
+      'Employees of an AWS Partner registered with the AWS Partner Network. Register for an APCR programme, complete more than 50% of the assigned self-paced learning plan, and attend more than one live session. One voucher per participant while supplies last.',
+    eligibleAudience:
+      'Employees of AWS Partner Network organisations. Registering for an APCR training cohort does not by itself guarantee a voucher.',
+    countryOrRegion:
+      'Global excluding Argentina, Brazil, France, Germany, Italy, Mexico, Quebec, Russia, Spain, Cuba, Iran, North Korea, Syria, and the Crimea region',
+    geographicRestrictions:
+      'Argentina, Brazil, France, Germany, Italy, Mexico, Quebec, Russia, Spain, Cuba, Iran, North Korea, Syria and the Crimea region are excluded.',
+    examLevels: [],
+    startsAt: '2026-01-01',
+    expiresAt: '2026-12-31',
+    purchaseDeadline: null,
+    claimDeadline: null,
+    initialExamDeadline: null,
+    retakeDeadline: null,
+    awardBasis: 'conditional',
+    officialSourceUrl: verifiedFact(
+      'https://pages.awscloud.com/GLOBAL_TRAINCERT_LN_Terms-and-conditions-APCR.html',
+      evidenceByIds(['aws-apcr-terms'])
+    ),
+    evidence: evidenceByIds(['aws-apcr-terms']),
+    verificationStatus: 'verified',
+    notes:
+      'Published terms do not state a percentage or fixed discount amount, or an exam-level restriction. A voucher is awarded only after the learning and live-session conditions are met, while supplies last, and must be used within 30 days of receipt; unused vouchers may be revoked. Programme ends 2026-12-31 5:00 PM PDT.',
+    sourceIds: ['aws-apcr-terms'],
+  },
+  {
+    id: 'aif2cloud-2026',
+    title: 'AWS AI & Cloud Foundational Certifications: 50% off AIF-C01 and free CLF-C02',
+    availabilityStatus: 'expired',
+    discountLabel: '50% off AIF-C01, then a free CLF-C02 attempt after passing AIF-C01',
+    eligibility:
+      'Individuals aged 18+. Register for and take AIF-C01 through Pearson VUE with promo code AIF2CLOUD. The AIF-C01 exam must be passed by 2026-09-30 to qualify for the free CLF-C02 attempt.',
+    eligibleAudience:
+      'Individuals aged 18+ who registered for AIF-C01 through Pearson VUE with the AIF2CLOUD promo code.',
+    countryOrRegion:
+      'Global excluding Cuba, Iran, North Korea, Syria, the Crimea region, and Russia',
+    geographicRestrictions:
+      'Cuba, Iran, North Korea, Syria, the Crimea region and Russia are excluded.',
+    examLevels: ['Foundational'],
+    startsAt: '2026-05-26',
+    expiresAt: '2026-11-30',
+    purchaseDeadline: null,
+    claimDeadline: null,
+    initialExamDeadline: '2026-09-30',
+    retakeDeadline: null,
+    awardBasis: 'not-applicable',
+    officialSourceUrl: verifiedFact(
+      'https://www.pearsonvue.com/us/en/aws/aif2cloud.html',
+      evidenceByIds(['pearsonvue-aif2cloud', 'aws-voucher-campaign-terms'])
+    ),
+    evidence: evidenceByIds(['pearsonvue-aif2cloud', 'aws-voucher-campaign-terms']),
+    verificationStatus: 'verified',
+    notes:
+      'Both deadlines passed before the 2026-12-02 reference date: AIF-C01 by 2026-09-30 and CLF-C02 by 2026-11-30. No voucher is issued for CLF-C02; the free attempt was applied at registration. No replacement programme is stated on the page.',
+    sourceIds: ['pearsonvue-aif2cloud', 'aws-voucher-campaign-terms'],
+  },
+  {
+    id: 'q2-2026-professional-specialty-retake',
+    title: 'Q2 2026 Professional or Specialty exam voucher with free retake',
+    availabilityStatus: 'redemption-open',
+    discountLabel: 'Prepaid exam voucher covering 100% of the initial exam, plus one free retake',
+    eligibility:
+      'Voucher had to be purchased before 2026-06-30 16:00 UTC through the Pearson-AWS Mindhub voucher store. Initial exam must be completed by 2026-12-31; a failed first attempt may be retaken by 2027-04-30.',
+    eligibleAudience:
+      'Candidates who already purchased the Q2 2026 Professional or Specialty voucher. New purchases are closed.',
+    countryOrRegion:
+      'Global excluding Cuba, Iran, North Korea, Syria, Russia, and the Crimea region',
+    geographicRestrictions:
+      'Cuba, Iran, North Korea, Syria, Russia and the Crimea region are excluded.',
+    examLevels: ['Professional', 'Specialty'],
+    startsAt: '2026-04-15',
+    expiresAt: '2026-06-30',
+    purchaseDeadline: '2026-06-30',
+    claimDeadline: null,
+    initialExamDeadline: '2026-12-31',
+    retakeDeadline: '2027-04-30',
+    awardBasis: 'guaranteed',
+    officialSourceUrl: verifiedFact(
+      'https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/',
+      evidenceByIds(['aws-voucher-campaign-terms'])
+    ),
+    evidence: evidenceByIds(['aws-voucher-campaign-terms']),
+    verificationStatus: 'verified',
+    notes:
+      'Purchases closed 2026-06-30 at 16:00 UTC. Buyers who already hold a voucher can still take the initial exam through 2026-12-31, and an eligible failed first attempt can be retaken through 2027-04-30. The free retake applies only to the first unsuccessful attempt of the same exam version after the 14-calendar-day retake wait. No new voucher can be acquired under these terms.',
+    sourceIds: ['aws-voucher-campaign-terms'],
+  },
+  {
+    id: 'cee-ai-get-certified-2026',
+    title: 'AWS AI Get Certified Challenge for Central and Eastern Europe',
+    availabilityStatus: 'closed-to-new-purchases',
+    discountLabel: '50% off one AWS AI/ML certification exam for eligible participants',
+    eligibility:
+      'Developers residing in the listed Central and Eastern European countries who registered by the deadline, completed the learning programme, and passed the pre-assessment. One voucher per person.',
+    eligibleAudience:
+      'Registered participants in the Central and Eastern Europe challenge who completed the learning programme and passed the pre-assessment. Registration is closed.',
+    countryOrRegion:
+      'Albania, Armenia, Azerbaijan, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Greece, Hungary, Kosovo, Malta, Moldova, Mongolia, Montenegro, North Macedonia, Romania, Serbia, Slovakia, Slovenia, and Ukraine',
+    geographicRestrictions:
+      'Limited to residents of the listed Central and Eastern European countries.',
+    examLevels: ['Foundational', 'Associate', 'Professional'],
+    startsAt: '2026-06-30',
+    expiresAt: '2026-08-25',
+    purchaseDeadline: '2026-08-25',
+    claimDeadline: null,
+    initialExamDeadline: null,
+    retakeDeadline: null,
+    awardBasis: 'conditional',
+    officialSourceUrl: verifiedFact(
+      'https://builder.aws.com/content/3Er1Y5Olh0D4EuNKiyDAQbpyzQk/join-the-aws-ai-and-ml-get-certified-challenge-for-central-and-eastern-europe',
+      evidenceByIds(['builder-aws-get-certified-cee'])
+    ),
+    evidence: evidenceByIds(['builder-aws-get-certified-cee']),
+    verificationStatus: 'verified',
+    notes:
+      'Applications closed on 2026-08-25; the AWS page says registration had been expected to close on 15 August but records 25 August as the deadline. Registered participants may still receive a voucher after the December 2026 pre-assessment. No new registrations are accepted and no replacement programme is stated.',
+    sourceIds: ['builder-aws-get-certified-cee'],
+  },
+];
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+const parseDate = (value: string | null): Date | null => {
+  if (!value || !ISO_DATE.test(value)) return null;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toISOString().slice(0, 10) === value ? date : null;
+};
+
+const dayStart = (date: Date): number =>
+  Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+
+const hasHttpUrl = (value: string | null): boolean =>
+  value !== null && /^https?:\/\//i.test(value);
+
+const hasExactTerms = (voucher: VoucherEntry): boolean =>
+  Boolean(
+    voucher.discountLabel?.trim() &&
+      voucher.eligibility?.trim() &&
+      voucher.eligibleAudience?.trim() &&
+      voucher.countryOrRegion?.trim() &&
+      voucher.geographicRestrictions?.trim() &&
+      voucher.startsAt &&
+      voucher.expiresAt &&
+      voucher.evidence.some((source) => hasHttpUrl(source.url))
+  );
+
+const isOpenOn = (value: string | null, reference: number): boolean => {
+  const date = parseDate(value);
+  return date !== null && dayStart(date) >= reference;
+};
+
+const hasOpenRedemptionWindow = (voucher: VoucherEntry, reference: number): boolean =>
+  [voucher.claimDeadline, voucher.initialExamDeadline, voucher.retakeDeadline].some((deadline) =>
+    isOpenOn(deadline, reference)
+  );
+
+const purchaseHasClosed = (voucher: VoucherEntry, reference: number): boolean => {
+  const deadline = parseDate(voucher.purchaseDeadline);
+  return deadline !== null && dayStart(deadline) < reference;
+};
+
+/**
+ * Bucket vouchers by verification and availability.
+ *
+ * Only a verified entry with a verified official source, exact terms and an
+ * open purchase window can be active. An entry whose purchase deadline has
+ * passed is demoted out of active even if its stored status is stale, and an
+ * expired entry is never active.
+ */
+export const splitVouchersByExpiry = (
+  vouchers: readonly VoucherEntry[],
+  referenceDate: Date
+): VoucherBuckets => {
+  const buckets: VoucherBuckets = {
+    active: [],
+    upcoming: [],
+    redemption: [],
+    expired: [],
+    historical: [],
+    unverified: [],
+  };
+
+  if (Number.isNaN(referenceDate.getTime())) {
+    buckets.unverified.push(...vouchers);
+    return buckets;
+  }
+
+  const reference = dayStart(referenceDate);
+
+  for (const voucher of vouchers) {
+    if (
+      voucher.verificationStatus !== 'verified' ||
+      !isVerified(voucher.officialSourceUrl) ||
+      !hasHttpUrl(voucher.officialSourceUrl.value) ||
+      !voucher.officialSourceUrl.evidence.some((source) => hasHttpUrl(source.url)) ||
+      !hasExactTerms(voucher)
+    ) {
+      buckets.unverified.push(voucher);
+      continue;
+    }
+
+    const startsAt = parseDate(voucher.startsAt);
+    const expiresAt = parseDate(voucher.expiresAt);
+    if (!startsAt || !expiresAt || expiresAt.getTime() < startsAt.getTime()) {
+      buckets.unverified.push(voucher);
+      continue;
+    }
+
+    if (voucher.availabilityStatus === 'historical') {
+      buckets.historical.push(voucher);
+      continue;
+    }
+
+    if (voucher.availabilityStatus === 'unverified') {
+      buckets.unverified.push(voucher);
+      continue;
+    }
+
+    if (voucher.availabilityStatus === 'expired') {
+      buckets.expired.push(voucher);
+      continue;
+    }
+
+    if (
+      voucher.availabilityStatus === 'redemption-open' ||
+      voucher.availabilityStatus === 'closed-to-new-purchases'
+    ) {
+      if (hasOpenRedemptionWindow(voucher, reference)) {
+        buckets.redemption.push(voucher);
+      } else {
+        buckets.expired.push(voucher);
+      }
+      continue;
+    }
+
+    if (voucher.availabilityStatus === 'upcoming') {
+      if (dayStart(startsAt) > reference) {
+        buckets.upcoming.push(voucher);
+      } else if (dayStart(expiresAt) < reference) {
+        buckets.expired.push(voucher);
+      } else {
+        buckets.active.push(voucher);
+      }
+      continue;
+    }
+
+    // availabilityStatus === 'active'
+    if (dayStart(expiresAt) < reference) {
+      buckets.expired.push(voucher);
+      continue;
+    }
+
+    if (dayStart(startsAt) > reference) {
+      buckets.upcoming.push(voucher);
+      continue;
+    }
+
+    if (purchaseHasClosed(voucher, reference)) {
+      if (hasOpenRedemptionWindow(voucher, reference)) {
+        buckets.redemption.push(voucher);
+      } else {
+        buckets.expired.push(voucher);
+      }
+      continue;
+    }
+
+    buckets.active.push(voucher);
+  }
+
+  return buckets;
+};

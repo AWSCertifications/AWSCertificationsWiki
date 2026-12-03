@@ -1,0 +1,95 @@
+name: Add or update an exam preparation resource
+description: Suggest a course, practice exam, lab, notes or video for an AWS certification page.
+title: "[Resource]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Resources are listed with their compatibility with the current exam version and their author or publisher.
+        Paid, affiliate and sponsored resources must be disclosed.
+
+  - type: input
+    id: certification
+    attributes:
+      label: Certification and exam code
+      placeholder: AWS Certified Solutions Architect - Associate (SAA-C03)
+    validations:
+      required: true
+
+  - type: input
+    id: resource
+    attributes:
+      label: Resource name and URL
+      placeholder: Example course — https://example.com/course
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Resource type
+      options:
+        - Course
+        - Practice exam
+        - Hands-on lab or project
+        - Video
+        - Notes or cheat sheet
+        - Book
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: fit
+    attributes:
+      label: Why it belongs on this page
+      description: What it covers, who it suits, and any limits or caveats.
+    validations:
+      required: true
+
+  - type: input
+    id: compatibility
+    attributes:
+      label: Exam version compatibility
+      description: State the exam code and version the resource was made for, or say that it was not verified.
+      placeholder: SAA-C03; not verified against the current exam guide
+    validations:
+      required: true
+
+  - type: input
+    id: attribution
+    attributes:
+      label: Author or publisher
+      description: Credit the person or organisation that created the resource.
+    validations:
+      required: true
+
+  - type: textarea
+    id: access
+    attributes:
+      label: Cost, access and disclosure
+      description: Free or paid, account required, affiliate link, sponsorship or other relationship with the project.
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source or official listing URL
+      description: A page that documents the resource. Community recommendations need their original thread.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The resource is relevant to the current exam version or its compatibility limit is stated.
+          required: true
+        - label: The author or publisher is credited.
+          required: true
+        - label: Any paid, affiliate or sponsorship relationship is disclosed.
+          required: true
+        - label: I did not copy a full Reddit post, comment tree or paid course material.
+          required: true

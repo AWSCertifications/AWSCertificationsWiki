@@ -1,0 +1,190 @@
+---
+title: AWS Certified Cloud Practitioner
+description: Verified Cloud Practitioner exam facts plus community preparation notes, course compatibility and practice-resource warnings.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+<CertificationPage
+  code="CLF-C02"
+  related={['AIF-C01', 'SAA-C03']}
+  threads={[
+    {
+      id: '1d1xg1p',
+      author: 'u/madrasi2021',
+      commentsReviewed: 30,
+      commentsAvailable: 164,
+    },
+  ]}
+>
+
+## Audience and prerequisites
+
+The community guide describes this certification as suitable for complete beginners, students and
+career changers. It also argues that experienced developers and cloud professionals can read the
+material but skip the exam and move to associate level. Those are the author's views, not an AWS
+eligibility rule.
+
+No formal prerequisite is recorded in this wiki's verified data. Use the official exam guide for
+the target-candidate description and recommended experience.
+
+## Community preparation
+
+The r/AWSCertifications guide recommends a deliberately small path: complete one video course,
+study the Cloud Adoption Framework (CAF) and Well-Architected Framework (WAF) at a useful level, then
+work through one reputable practice-exam set. The author warns against collecting multiple courses
+or multiple question banks.
+
+The thread was last edited in November 2025. Some linked training and pricing details are older.
+Re-check availability before buying anything.
+
+## Video courses
+
+The community guide treats one course as enough. These are the options it records; none has been
+re-verified for the current exam guide by this wiki.
+
+- [Andrew Brown's 2024 Cloud Practitioner course on freeCodeCamp](https://youtu.be/NhDYbskXRgc) —
+  free. **Compatibility: potentially-reusable-not-verified.** The thread calls it the preferred free
+  option, but its coverage of the current guide is not established.
+- [Search Skill Builder for AWS Cloud Practitioner Essentials](https://skillbuilder.aws/search?searchText=aws%20cloud%20practitioner%20essentials) —
+  introductory official course. **Compatibility: potentially-reusable-not-verified.** The old
+  `explore.skillbuilder.aws` deep link no longer resolves, so search by course name and check the
+  access label. The author says it is not sufficient on its own.
+- [Stephane Maarek's course via DataCumulus](https://courses.datacumulus.com/) — paid.
+  **Compatibility: potentially-reusable-not-verified.**
+- [Neal Davis's course on Udemy](https://www.udemy.com/course/aws-certified-cloud-practitioner-training-course/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [ExamPro Cloud Practitioner courses](https://www.exampro.co/) — free and paid.
+  **Compatibility: unknown.** Listed in the legacy guide; the current catalogue and edition were not
+  verified here.
+
+The author also notes that Adrian Cantrill does not publish a Cloud Practitioner course; his
+material starts at associate level.
+
+## Documentation
+
+These are official AWS reading links recorded in the community thread. They explain frameworks
+rather than exam-version-specific facts.
+
+- [AWS Cloud Adoption Framework](https://aws.amazon.com/cloud-adoption-framework/)
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
+
+The legacy guide also linked the Skill Builder introductions to the Cloud Adoption Framework and
+Well-Architected Foundations. Those deep links no longer resolve; search Skill Builder by course name
+if you want the short courses. The author recommends knowing the WAF pillars at a high level rather
+than memorising every detail.
+
+[TutorialsDojo cheat sheets](https://tutorialsdojo.com/aws-cheat-sheets-overview/) and
+[Digital Cloud Training cheat sheets](https://digitalcloud.training/category/aws-cheat-sheets/aws-cloud-practitioner/)
+are listed as revision aids, not primary study material.
+
+The popular [CLF-C02 notes by u/cgreciano](https://psychedelic-cuticle-e7b.notion.site/AWS-Cloud-Practitioner-CLF-C02-1cb86c7395e78094a7cfff1bcec54c81)
+are a personal supplement, not a sole source. The notes author also has a
+[personal site](https://www.christiangreciano.com/).
+
+## Practice tests
+
+- [Official 20-question practice set](https://skillbuilder.aws/learn/E4W52ZKK6P/exam-prep-official-question-set-aws-certified-cloud-practitioner-clf-c02-english/RJSZKD3MG3) —
+  free. **Compatibility: potentially-reusable-not-verified.** The author considers it of limited
+  value.
+- [Search Skill Builder for the official CLF-C02 practice exam](https://skillbuilder.aws/search?searchText=aws%20certified%20cloud%20practitioner%20official%20practice%20exam) —
+  paid or subscription. **Compatibility: potentially-reusable-not-verified.** The old deep link is
+  dead; search by name and check the access tier. The former free trial was already removed when the
+  thread was updated.
+- [TutorialsDojo practice exams](https://tutorialsdojo.com/) — paid.
+  **Compatibility: potentially-reusable-not-verified.** The author prefers the explanations and
+  review mode.
+- [Neal Davis practice exams on Udemy](https://www.udemy.com/course/aws-certified-cloud-practitioner-practice-exams-c/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [Whizlabs practice exams](https://www.whizlabs.com/aws-certified-cloud-practitioner/) — paid.
+  **Compatibility: unknown.** Listed without a personal endorsement from the author.
+
+Maarek's practice sets are sold through the same DataCumulus portal listed under video courses; the
+specific edition was not verified.
+
+The author treats claims that a question bank closely matches the live exam as a dump warning, not
+as evidence of quality. Do not use recalled questions.
+
+## Hands-on practice
+
+Hands-on work is recommended but optional at this level in the community guide. It suggests the
+Cloud Quest role-playing game as a gamified way to reinforce core services.
+[AWS immersive learning](https://aws.amazon.com/training/digital/immersive-learning/) is the current
+entry point for Cloud Quest and Builder Labs. **Compatibility: potentially-reusable-not-verified.**
+The old Cloud Quest deep link no longer resolves, and access tiers vary.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- One course, one practice set, and a reasonable understanding of CAF and WAF. Extra courses are
+  optional.
+- Skip this exam if you are aiming at associate level; the material is still useful, but the
+  credential adds little for experienced practitioners.
+- Avoid dumps and "guaranteed questions" offers. The author frames the disqualification risk as
+  higher than any shortcut.
+- Commenters reported a wide range of pass scores and study times. Those are self-reported
+  anecdotes, not benchmarks.
+
+## Strategy
+
+Use the official domain list above to decide what to study, then let the community path fill the
+gaps: a course for coverage, CAF and WAF for context, and one practice set for feedback. Review
+every wrong or guessed answer before taking another test.
+
+The 2025 discount and retake discussion linked from the thread is historical. Check current voucher
+terms separately rather than acting on that thread.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic (sleep, read carefully, eliminate wrong answers, flag
+and return). They are not repeated here as certification-specific guidance. Practise the 90-minute,
+65-question pace at least once, and treat a practice percentage as feedback rather than a pass
+prediction.
+
+## FAQ
+
+**Do I need hands-on experience?**
+
+The community guide says it is recommended but optional at this level. No formal hands-on
+prerequisite is recorded in the verified data.
+
+**Can I skip Cloud Practitioner and start at associate level?**
+
+The guide's author says yes for candidates aiming beyond foundational level. The material is still
+useful background.
+
+**Does AI Practitioner renew Cloud Practitioner?**
+
+In the AI Practitioner thread, the same author answered that AIF does not renew CLF and pointed to
+the Cloud Quest recertification route instead. That answer is community guidance; confirm current
+recertification policy with AWS.
+
+**Are practice dumps worth using?**
+
+The community guide says no, and warns that exact-question overlap claims are a sign of dump-derived
+content. This wiki does not link to dumps.
+
+**Do I need all this material?**
+
+No. The guide says one course, CAF/WAF reading and one practice set are enough. Extra courses are
+optional, not a substitute for reviewing wrong answers.
+
+**Can I pass with free resources only?**
+
+Possible, but the guide strongly recommends paying for a reputable practice set. Free digital badges
+and Cloud Quest are alternatives for building familiarity, not a guaranteed pass route.
+
+**Is coding required?**
+
+No. The community guide describes this as a beginner-level exam with no coding.
+
+**Can someone new to IT take this exam?**
+
+Yes. The guide presents it as an entry point that assumes no technical background.
+
+</CertificationPage>

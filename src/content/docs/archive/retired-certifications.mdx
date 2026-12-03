@@ -1,0 +1,64 @@
+---
+title: Retired certifications
+description: AWS certification exam versions that are no longer bookable, with last test dates and successor links only where the verified data supports them.
+---
+
+import { withBase } from '../../../lib/paths';
+
+This page lists exam versions that have retired or are in their final transition. They are historical records. Do not book, schedule or build a study plan around a retired exam.
+
+The dates below come from the wiki's verified exam data, last updated on 2026-12-02. Exam retirement is not the same as certification validity: a credential earned earlier may remain valid for its own period, so check AWS and your certification record rather than assuming either that it is void or that it renews automatically.
+
+## Retired exam versions
+
+| Exam | Version | Last test date | Successor or current route | Archived guide |
+| --- | --- | --- | --- | --- |
+| AWS Certified Developer - Associate | DVA-C02 | 2026-11-30 | <a href={withBase('/certs/associate/developer-associate/')}>DVA-C03</a> | <a href={withBase('/certs/archive/developer-associate-dva-c02/')}>DVA-C02 archive</a> |
+| AWS Certified Solutions Architect - Professional | SAP-C02 | 2026-11-16 | <a href={withBase('/certs/professional/solutions-architect-professional/')}>SAP-C03</a> | <a href={withBase('/certs/archive/solutions-architect-professional-sap-c02/')}>SAP-C02 archive</a> |
+| AWS Certified SysOps Administrator - Associate | SOA-C02 | 2025-09-29 | <a href={withBase('/certs/associate/cloudops-engineer-associate/')}>SOA-C03, renamed CloudOps Engineer - Associate</a> | <a href={withBase('/certs/archive/cloudops-engineer-associate-soa-c02/')}>SOA-C02 archive</a> |
+| AWS Certified Security - Specialty | SCS-C02 | 2025-12-01 | <a href={withBase('/certs/specialty/security-specialty/')}>SCS-C03</a> | <a href={withBase('/certs/archive/security-specialty-scs-c02/')}>SCS-C02 archive</a> |
+| AWS Certified Machine Learning Engineer - Associate | MLA-C01 | 2027-01-14 in all languages; English delivery ended 2026-09-28 | <a href={withBase('/certs/associate/machine-learning-engineer-associate/')}>MLA-C02</a>, in beta until GA on 2027-01-14 | <a href={withBase('/certs/archive/machine-learning-engineer-associate-mla-c01/')}>MLA-C01 archive</a> |
+| AWS Certified Machine Learning - Specialty | MLS-C01 | 2026-03-31 | No single successor is named. AWS points candidates to its AI and ML certification portfolio. | <a href={withBase('/certs/archive/machine-learning-specialty/')}>MLS-C01 archive</a> |
+
+Notes on the successor column:
+
+- A successor link is included only when the verified data identifies one. MLS-C01 has no single replacement in the current data, so the table does not invent one.
+- MLA-C01 is still available in some languages until 2027-01-14. Its successor, MLA-C02, is in beta on the reference date and reaches general availability on the same day MLA-C01 retires. Check both pages before planning an exam.
+- SOA-C02 was renamed rather than replaced by an unrelated certification. The current certification is CloudOps Engineer - Associate.
+- DVA-C02 and SAP-C02 retired within the last month of the reference date. Old courses labeled for those versions may still be on sale.
+
+## Not yet retired: ANS-C01
+
+AWS Certified Advanced Networking - Specialty (ANS-C01) is retiring, but its last test date is 2026-12-31, after the 2026-12-02 reference date. It is therefore listed on the current <a href={withBase('/certs/specialty/advanced-networking-specialty/')}>Advanced Networking page</a>, not in this archive. AWS has not named a replacement certification.
+
+## Using study material for a retired exam
+
+Old material is not automatically useless, but it is not automatically current either. Before reusing a course, book or practice test written for a retired version:
+
+1. **Check the exam code.** Material for DVA-C02 is not a DVA-C03 guide. Material for SAP-C02 is not a SAP-C03 guide.
+2. **Compare the domains.** Use the current exam guide linked from the current certification page. A course that covers old domain weights may still teach useful services but miss new scope.
+3. **Check the publication or update date.** A course last refreshed before the successor launch is unlikely to cover the new material.
+4. **Label the resource.** Use one of the wiki's compatibility labels: `verified-for-current-exam`, `potentially-reusable-not-verified`, `outdated` or `unknown`. Do not present an old course as current because the fundamentals are similar.
+5. **Do not use old dump material.** A retired exam's recalled questions are still exam content and still prohibited. See the <a href={withBase('/community/rules/')}>academic integrity policy</a>.
+
+## If you already hold the certification
+
+Holders often ask whether a retired exam invalidates their credential. That is a separate question from whether the exam can still be booked. Read the current AWS Certification Agreement and check your certification record for the validity period and recertification options. This wiki does not provide legal or credential-status advice, and it does not state that a credential remains valid indefinitely because its exam has retired.
+
+## Related pages
+
+- <a href={withBase('/archive/')}>Archive index</a>
+- <a href={withBase('/certs/')}>Current certification catalogue</a>
+- <a href={withBase('/certs/archive/')}>Certification archive</a>
+- <a href={withBase('/pathways/')}>Learning pathways</a>
+- <a href={withBase('/archive/discontinued-programs/')}>Discontinued programs</a>
+
+## Sources and verification
+
+- `src/data/exams.ts`, `RETIRED_EXAMS` and `EXAMS`, last verified 2026-12-02. It supplied the exam codes, retirement dates, successor statements and the ANS-C01 last test date.
+- Official AWS announcements cited in that data for the DVA, SAP, SOA, SCS and MLA transitions.
+- The individual archived guide pages linked above for each exam's historical context.
+
+No Reddit thread was used as a source for the dates on this page. Where the data records an unresolved historical detail, the archived guide says so rather than filling the gap.
+
+Last reviewed: 2026-12-02.

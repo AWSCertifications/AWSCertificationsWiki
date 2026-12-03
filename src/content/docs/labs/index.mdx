@@ -1,0 +1,54 @@
+---
+title: Hands-on
+description: AWS labs, projects and sandboxes for certification preparation, with clear free, paid and potentially chargeable usage labels.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Reading about AWS and operating AWS are different skills. Scenario questions ask you to choose between services under constraints; a lab makes those constraints concrete. The community hands-on guide puts it simply: reading and video alone leave a gap that shows up in scenario questions.
+
+This section covers where to practise and how to do it without an avoidable bill.
+
+## Where to start
+
+| Page | Use it for |
+| --- | --- |
+| [Projects](../labs/projects/) | Free AWS labs and workshops, project-based learning, and selected paid programmes |
+| [AWS Builder Center Sandbox](../labs/builder-center-sandbox/) | Official temporary environments through supported Builder Center workshops |
+| [AWS Skill Builder](../labs/aws-skill-builder/) | Guided labs, exam prep and free/paid catalogues in AWS's learning platform |
+| [Free tier](../labs/free-tier/) | Running labs in your own account without losing control of the bill |
+
+## Cost labels
+
+| Label | Meaning in this section |
+| --- | --- |
+| **Free to access** | The instructions or workshop page cost nothing. AWS usage may still be charged. |
+| **Free lab account** | The lab supplies a temporary AWS environment. You do not pay for the resources in it, within the provider's limits. |
+| **Free tier** | Your own AWS account is covered only up to the included usage. Beyond that, you pay. |
+| **Paid** | The learning platform or lab programme charges a fee. AWS usage may be separate. |
+| **Varies** | Access depends on the lab, subscription, region or current catalogue. |
+
+<Aside type="caution" title="The account is the cost boundary">
+  A free workshop that asks you to sign in to your own AWS account is not a free lab. The workshop instructions are free; the resources you create are billed to you. Use a temporary sandbox or lab account for experiments, or set a budget alarm before you start.
+</Aside>
+
+## A safe order of operations
+
+1. **Use a hosted lab first.** No account setup, no card, automatic cleanup.
+2. **Use your own account only when the lab requires it.** Set a budget alarm and know how to delete every resource.
+3. **Prefer infrastructure as code for teardown.** A CloudFormation stack or Terraform configuration is easier to destroy than a pile of manually created resources.
+4. **Check the billing dashboard after the session**, not only during it.
+5. **Do not leave idle resources running** to "finish later". That is how lab bills grow.
+
+## What hands-on does not fix
+
+- It does not replace exam-guide study. A lab can be deep on one service and silent on half the blueprint.
+- It does not make a practice score predictive. See [Practice exam scores](../prepare/practice-exam-scores/).
+- It does not guarantee recall under time pressure. Practise explaining what you built and why.
+
+## Sources and attribution
+
+- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) — u/zojjaz, r/AWSCertifications, posted 2025-10-26, last edited 2025-11-23. All 4 reported comments inspected at retrieval on 2026-12-02.
+- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) — u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02.
+
+Community views are not official AWS guidance. Free/paid status and AWS usage charges change; check the provider and your own billing dashboard.

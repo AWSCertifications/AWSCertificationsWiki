@@ -1,0 +1,170 @@
+---
+title: AWS Certified CloudOps Engineer - Associate
+description: Verified CloudOps Engineer exam facts with community notes on the SysOps rename, course compatibility and operations practice.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+<CertificationPage
+  code="SOA-C03"
+  related={['SAA-C03', 'DVA-C03', 'DOP-C02']}
+  threads={[
+    {
+      id: '1ncudf1',
+      author: 'u/madrasi2021',
+      commentsReviewed: 12,
+      commentsAvailable: 18,
+    },
+  ]}
+>
+
+## Audience and prerequisites
+
+The community guide is aimed at candidates preparing for the renamed and revised operations
+certification. It says the usual associate-level recipe applies: one course, one practice set, and
+hands-on operations work.
+
+The author says the exam no longer contains a labs section and describes it as multiple-choice style.
+That is a community statement; confirm delivery details with AWS before booking.
+
+## Community preparation
+
+The thread was published immediately after the rename. Its central warning is still useful: many
+third-party providers had not updated their material at publication, and some simply renamed a
+SysOps course without changing the content. The author recommends comparing every course outline
+with the official exam guide.
+
+Later comments report that at least one provider refreshed its course during 2026. Those reports are
+not reflected in the body and have not been independently verified here.
+
+## Video courses
+
+- [Andrew Brown / ExamPro free CloudOps Engineer course](https://youtu.be/5JTBS09e7ew) — free.
+  **Compatibility: potentially-reusable-not-verified.** The thread says it was published for the
+  new code, but this wiki has not re-checked its outline.
+- [CloudOps Engineer curriculum overview on Skill Builder](https://skillbuilder.aws/learn/6S13G6FCZA/aws-cloudops-engineer-curriculum-overview/U6HXMFG5R8) —
+  free, short introduction. **Compatibility: potentially-reusable-not-verified.**
+- [Exam Prep Plan for the current exam](https://skillbuilder.aws/learning-plan/S427S3T7B5/exam-prep-plan-aws-certified-cloudops-engineer--associate-soac03--english/D46WYPBKRS) —
+  free and paid tiers. **Compatibility: potentially-reusable-not-verified.** The body calls it an
+  outline rather than a full course.
+- Adrian Cantrill's course — the thread's body said it had not been updated, while a later comment
+  reported a CloudOps refresh. **Compatibility: unknown.**
+- Stephane Maarek's course — the thread says it had not been updated at publication.
+  **Compatibility: unknown.**
+- Neal Davis's course — still titled for SysOps at publication.
+  **Compatibility: potentially-reusable-not-verified**, but check the outline.
+- [QA CloudOps learning path](https://platform.qa.com/learning-paths/aws-cloudops-engineer-associate-soa-c03-certification-preparation-for-aws-16964/) —
+  paid. **Compatibility: potentially-reusable-not-verified.** The thread describes it as a new path
+  that includes a practice exam.
+
+## Documentation
+
+- [AWS blog on the operations certification rename](https://aws.amazon.com/blogs/training-and-certification/exam-update-and-new-name-for-operations-certification/)
+- [AWS CLI user guide](https://docs.aws.amazon.com/cli/latest/userguide/)
+- [TutorialsDojo cheat sheets](https://tutorialsdojo.com/aws-cheat-sheets/)
+- [Digital Cloud Training CloudOps cheat sheets](https://digitalcloud.training/category/aws-cheat-sheets/aws-cloudops-engineer-associate/)
+
+The legacy guide recommends basic shell scripting alongside the CLI. That is practical advice, not an
+official prerequisite.
+
+## Practice tests
+
+- [Official 20-question practice set](https://skillbuilder.aws/learn/P9D6ZEQPZD/official-practice-question-set-aws-certified--cloudops-engineer--associate-soac03--english/GSPTRV2VHG) —
+  free. **Compatibility: potentially-reusable-not-verified.**
+- [Official pretest](https://skillbuilder.aws/learn/MSQ77TVTZK/official-pretest-aws-certified--cloudops-engineer--associate-soac03--english/9UZZ6GYDKF) —
+  subscription. **Compatibility: potentially-reusable-not-verified.**
+- [TutorialsDojo CloudOps practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-cloudops-engineer-associate-practice-exams/) —
+  paid. **Compatibility: potentially-reusable-not-verified.** The listing claims coverage of the
+  current code; the thread notes the reviewer was still being migrated at publication.
+- [Neal Davis SysOps practice exams on Udemy](https://www.udemy.com/course/aws-certified-sysops-administrator-associate-aws-practice-exams/) —
+  paid, older SysOps branding. **Compatibility: potentially-reusable-not-verified.**
+- [Whizlabs SysOps/CloudOps practice exams](https://www.whizlabs.com/aws-sysops-administrator-associate/) —
+  paid, older SysOps branding. **Compatibility: outdated** until the listing is updated for SOA-C03.
+- [ExamPro CloudOps page](https://www.exampro.co/soa-c03) — mixed free and paid.
+  **Compatibility: potentially-reusable-not-verified.**
+
+The legacy guide also listed a separate Maarek practice set; it is sold through the same DataCumulus
+portal listed under video courses, and its current edition was not verified.
+
+Ignore comments that promote question banks with similarity percentages. The thread's own warning
+about dumps applies.
+
+## Hands-on practice
+
+Operations skills need console and CLI time. The legacy guide suggests practising:
+
+- CloudFormation templates and stack updates.
+- Systems Manager for patching and remote commands.
+- CloudWatch metrics, alarms, dashboards and Logs Insights.
+- EventBridge rules for event-driven automation.
+- AWS Config for compliance tracking.
+- Auto Scaling policies.
+
+The community thread recommends a sandbox over an unprotected personal account, and repeats the
+billing-alarm warning.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Compare course outlines with the official guide; a renamed course is not necessarily re-recorded.
+- Older operations material can be studied if you explicitly close gaps against the current guide.
+- The author says free-only preparation is hard but possible, and recommends at least buying good
+  practice exams.
+- Skipping Cloud Practitioner is acceptable; courses generally teach from scratch.
+
+## Strategy
+
+Treat the rename as a version change, not a new discipline. Core operations services carry over, but
+the current guide decides the weighting and any newer services. Build a small operations project with
+CloudFormation, Systems Manager and CloudWatch, then use practice tests to expose gaps.
+
+Do not trust a course because its title contains the new name. Check the outline and the last-updated
+date.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic and are not reproduced. The verified format is 130
+minutes for 65 questions. The community author says the current exam is multiple-choice only and has
+no labs section; confirm delivery details with AWS before booking.
+
+## FAQ
+
+**Is this just a renamed SysOps exam?**
+
+The community guide describes it as a rename plus revision, not a wholly new certification. Confirm
+the current scope with the official guide.
+
+**Are there labs in the exam?**
+
+The community author says no, and describes multiple-choice delivery. This wiki has not verified that
+against a current AWS statement.
+
+**Can I use SOA-C02 courses?**
+
+The thread says older content may be usable if you diff it against the current guide. Do not assume a
+renamed course has new content.
+
+**Does this certification renew Cloud Practitioner?**
+
+The community guide says a CloudOps pass renews an active Cloud Practitioner. Treat that as community
+guidance and confirm current recertification policy with AWS.
+
+**Are books recommended?**
+
+No. The legacy guide says books go out of date quickly and does not recommend one.
+
+**What practice score should I aim for?**
+
+There is no magic number. The legacy guide calls high 80s a reasonable signal, but reviewing wrong
+answers matters more than the score.
+
+**Can I skip a topic because someone said it was not on their exam?**
+
+No. Each candidate receives a different set from a large pool; study the whole exam guide.
+
+</CertificationPage>

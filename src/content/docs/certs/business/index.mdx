@@ -1,0 +1,18 @@
+---
+title: Business certifications
+description: AWS certifications for business, strategy and AI adoption roles, with verified lifecycle and exam details.
+---
+
+import ExamHubGrid from '../../../../components/ExamHubGrid.astro';
+import { getExamsByTier } from '../../../../data/exams';
+import { withBase } from '../../../../lib/paths';
+
+Business-tier certifications target people who decide how AI and cloud investments are governed, funded and adopted rather than people who implement the workloads.
+
+## Exams in this tier
+
+<ExamHubGrid exams={getExamsByTier('Business')} id="business-certs" />
+
+<p class="certs-note">
+  Back to <a href={withBase('/certs/')}>all certifications</a>.
+</p>

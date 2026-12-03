@@ -1,0 +1,19 @@
+---
+title: Specialty certifications
+description: AWS specialty certifications in security and advanced networking, with lifecycle and retirement details.
+---
+
+import ExamHubGrid from '../../../../components/ExamHubGrid.astro';
+import { getExamsByTier } from '../../../../data/exams';
+import { withBase } from '../../../../lib/paths';
+
+Specialty certifications go deep into one domain. They are intended for practitioners who already work with the relevant services, not as entry points to AWS.
+
+## Exams in this tier
+
+<ExamHubGrid exams={getExamsByTier('Specialty')} id="specialty-certs" />
+
+<p class="certs-note">
+  Back to <a href={withBase('/certs/')}>all certifications</a>. Check each record's lifecycle before
+  booking: one specialty exam in this tier has a published retirement date.
+</p>

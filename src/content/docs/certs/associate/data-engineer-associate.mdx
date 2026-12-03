@@ -1,0 +1,167 @@
+---
+title: AWS Certified Data Engineer - Associate
+description: Verified Data Engineer Associate exam facts with community course, practice and hands-on data-pipeline guidance.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+<CertificationPage
+  code="DEA-C01"
+  related={['SAA-C03', 'MLA-C02', 'AIP-C01']}
+  threads={[
+    {
+      id: '195sbcj',
+      author: 'u/madrasi2021',
+      commentsReviewed: 30,
+      commentsAvailable: 82,
+    },
+  ]}
+>
+
+## Audience and prerequisites
+
+The community guide is written for data-engineering candidates and assumes some AWS familiarity.
+The legacy page recommends two to three years of data engineering experience and one to two years of
+AWS experience, while noting that this is guidance rather than a strict requirement.
+
+A commenter new to AWS was advised to build Cloud Practitioner or broader AWS familiarity first. The
+author also suggested becoming comfortable with Solutions Architect material without necessarily
+taking that exam.
+
+## Community preparation
+
+The author's path is the official exam guide, free Skill Builder analytics fundamentals, one paid
+video course and one practice-exam set. QA Learning is his first choice when free access is available;
+otherwise the Stephane Maarek and Frank Kane course is the main paid option.
+
+The post has been edited through January 2026 and still points to a separate note about exam-guide
+changes. The body may not reflect every change, so read the official guide first.
+
+## Video courses
+
+- [Search Skill Builder for Fundamentals of Data Analytics on AWS](https://skillbuilder.aws/search?searchText=fundamentals%20of%20analytics%20on%20aws) —
+  free. **Compatibility: potentially-reusable-not-verified.** The legacy Part 1 and Part 2 deep
+  links no longer resolve; search by name and check the access label.
+- [Skill Builder DEA-C01 exam-prep category](https://skillbuilder.aws/category/exam-prep/data-engineer-associate-DEA-C01) —
+  free and subscription items. **Compatibility: potentially-reusable-not-verified.** The legacy
+  Standard and Enhanced courses now sit under this category; the author describes the standard
+  material as a high-level domain overview. The former seven-day trial is not assumed to exist.
+- [Stephane Maarek and Frank Kane's course on Udemy](https://www.udemy.com/course/aws-data-engineer/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [QA Data Engineer learning path](https://platform.qa.com/learning-paths/aws-certified-data-engineer-associate-dea-c01-certification-preparation-for-aws-1-12529/) —
+  paid. **Compatibility: potentially-reusable-not-verified.** The author's first choice when access
+  is free; includes labs.
+- Nikolai Schuler's Udemy course is listed as community-contributed, not an endorsement.
+  **Compatibility: unknown.**
+
+Adrian Cantrill had not announced a Data Engineer course when the guide was written. Do not imply
+that one exists.
+
+## Documentation
+
+The official guide above is the scope boundary. The legacy guide mentions the Well-Architected
+Analytics Lens as background reading. That is a general AWS document, not a version-specific mapping
+for this exam.
+
+The author says the older Data Analytics specialty course was too high-level for this associate exam
+and would not make it a first choice. That is his opinion, not an official mapping.
+
+## Practice tests
+
+The DEA-C01 Skill Builder category listed under video courses also holds the free official
+20-question set and the paid/subscription pretest. **Compatibility: potentially-reusable-not-verified.**
+The old deep links no longer resolve.
+
+- [TutorialsDojo free sampler](https://portal.tutorialsdojo.com/courses/free-aws-certified-data-engineer-associate-practice-exam-sampler/) —
+  free, 20 questions. **Compatibility: potentially-reusable-not-verified.**
+- [TutorialsDojo full practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-data-engineer-associate-practice-exam-dea-c01/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [Neal Davis / Digital Cloud Training practice exams](https://www.udemy.com/course/aws-certified-data-engineer-associate-practice-exams-dea) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [Stephane Maarek's practice exams](https://www.udemy.com/course/practice-exams-aws-certified-data-engineer-associate-r/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- Thomas Hass and Paweł Krakowiak sets are listed as community-contributed.
+  **Compatibility: unknown.**
+
+A March 2024 comment advertised a Pearson VUE free-retake offer. That offer is expired and is not a
+current benefit.
+
+## Hands-on practice
+
+The legacy guide names these services as practice areas, based on the exam guide and community
+feedback:
+
+- AWS Glue: crawlers, ETL jobs, DataBrew, Studio and the Data Catalog.
+- Athena for querying data lakes.
+- EMR for Spark and Hadoop workloads.
+- Redshift for warehousing and spectrum queries.
+- Kinesis for streaming ingestion and transformation.
+- Lake Formation for fine-grained data-lake access control.
+
+The author's emphasis on Glue and Apache data products is his impression, not an official domain
+weighting. Confirm scope with the current guide.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Free Skill Builder material alone is not enough; pair it with a course and practice.
+- If QA is available through work, use its labs, but combine it with a second practice provider
+  rather than relying on one bank.
+- A newcomer should build broader AWS familiarity before attempting this exam.
+- The exam was considered hard by beta candidates. Beta-era reports are historical and may not
+  describe the current exam.
+- The legacy guide linked seven 2024 pass reports. They are not mirrored here because they predate
+  the January 2026 exam-guide update and are individual anecdotes, not current scope guidance.
+
+## Strategy
+
+Read the official guide and map each task statement to a service you have actually used. Glue is a
+reasonable place to spend extra time, but do not let one author's emphasis replace the official
+domain list. Build one end-to-end pipeline: ingest, transform, catalog, query, secure and monitor it.
+
+Practice with explanations, not answer memorisation. The thread's own passing reports are anecdotes,
+not schedules.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic and are not reproduced as certification-specific
+advice. The verified format is 130 minutes for 65 questions. Beta-era difficulty reports are
+historical; use a current practice set to judge pacing.
+
+## FAQ
+
+**Is Solutions Architect Associate a prerequisite?**
+
+Not officially, according to the legacy guide. The author recommends SAA familiarity for candidates
+new to AWS, without requiring the exam.
+
+**Can I take this as my first AWS certification?**
+
+The community advice is cautious. Beta testers found it hard, and a newcomer was advised to build
+cloud fundamentals first.
+
+**Does the exam require coding?**
+
+The legacy guide says Python and SQL comfort is useful. The official guide's task statements are the
+authority on what is in scope.
+
+**Is the old Data Analytics Specialty course enough?**
+
+The author says no; it was a different, higher-level exam. Use Data Engineer-specific material.
+
+**How long does preparation take?**
+
+The legacy guide reports three to four weeks for candidates with AWS and data background, or three
+to four months starting from scratch. Those are community self-reports, not a schedule.
+
+**Can I use the 50% exam benefit?**
+
+The legacy guide says the benefit applies after passing another AWS exam. This wiki has not verified
+current eligibility or terms for DEA-C01; check the vouchers page and AWS before relying on it.
+
+</CertificationPage>

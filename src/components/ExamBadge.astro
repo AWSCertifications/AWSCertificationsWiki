@@ -1,0 +1,76 @@
+---
+import type { ExamTier } from '../data/exams';
+import { getExamBadgeSrc } from '../lib/exam-badges';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  code: string;
+  tier?: ExamTier;
+  /** Set only when the tile carries meaning on its own. */
+  label?: string;
+}
+
+const { code, tier, label } = Astro.props;
+const src = getExamBadgeSrc(code);
+const token = code.split('-')[0]?.trim().toUpperCase() || tier?.toUpperCase() || 'AWS';
+---
+
+<span
+  class:list={['exam-badge', { 'exam-badge--art': src }]}
+  aria-hidden={label ? undefined : true}
+>
+  {src ? (
+    <img
+      class="exam-badge__image"
+      src={withBase(src)}
+      alt={label ?? ''}
+      width="600"
+      height="600"
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <span class="exam-badge__fallback">
+      <span class="exam-badge__token">{token}</span>
+    </span>
+  )}
+</span>
+
+<style>
+  .exam-badge {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--exam-badge-size, 3.5rem);
+    height: var(--exam-badge-size, 3.5rem);
+    aspect-ratio: 1;
+  }
+
+  .exam-badge__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .exam-badge__fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--atlas-border, #ddd8ce);
+    background: var(--atlas-surface, #fffdf8);
+    color: var(--atlas-ink-secondary, #58636d);
+    line-height: 1;
+  }
+
+  .exam-badge__token {
+    color: var(--atlas-ink, #242b32);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+</style>

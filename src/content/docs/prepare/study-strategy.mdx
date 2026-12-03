@@ -1,0 +1,119 @@
+---
+title: Study strategy
+description: A community-derived study and review loop for AWS certifications, with the limits of practice scores and the disagreements worth knowing about.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+There is no official AWS study schedule, and no community thread can tell you how many hours you personally need. The guides summarised here share a loop: define the scope, learn it once, test yourself, then spend most of your time on what the test exposed.
+
+This page describes that loop. It is community guidance, not AWS policy, and it is not a pass guarantee.
+
+## The loop
+
+### 1. Define the scope before buying anything
+
+Open your certification page and download the current exam guide from it. The guide lists in-scope tasks, out-of-scope topics and domain weights. Treat it as the boundary for everything else.
+
+- If a course spends hours outside the guide, that is not automatically bad, but it is not exam preparation.
+- If a course is missing a domain in the guide, that is the expensive problem.
+- Check the version. A course recorded for an older exam code can still be useful, but its coverage is unverified until you compare it with the current guide.
+
+The [Certifications](../../certs/) section links each current exam page and guide. [Getting started](../../guide/getting-started/) covers the logistics.
+
+### 2. Learn the material once, with one primary source
+
+The failure mode both resource guides call out is resource stacking: three video courses, four question banks, and no completed pass through any of them. The CLF-C02 resource guide recommends one video course, targeted study of the Cloud Adoption Framework and Well-Architected Framework, and one reputable practice set. The SCS-C03 guide makes the same argument more strongly: buy one video course, watch it end to end, and put the saved time into practice and review.
+
+Choose by fit, not by hype:
+
+- A course that covers the current guide.
+- A teacher you can actually finish.
+- A format you can use consistently (video, text, labs).
+- A price you are willing to pay. One community guide treats free material as viable at foundational level; a specialty-level guide argues that free-only preparation is unlikely to be enough there.
+
+Do not interpret "one course" as "one resource forever". It means one primary path at a time, so that gaps are attributable.
+
+### 3. Practise retrieval with a question set
+
+Practice exams are diagnostic instruments. They expose gaps in coverage, exam technique and reading accuracy. They do not predict your official result.
+
+- Keep the first pass through a bank unspoiled where you can. Later passes increasingly measure memory of the bank, not knowledge of AWS.
+- Use exam mode for timing and review mode for learning, if the provider offers both.
+- Do not chase a particular percentage. The community score bands are informal observations, explained on [Practice exam scores](../practice-exam-scores/).
+- Do not use dumps. A bank built from recalled exam questions teaches the bank, risks your eligibility, and is explicitly rejected by the community guides. See [Practice exams](../practice-exams/).
+
+### 4. Review until the miss is explained
+
+After each attempt, work through:
+
+1. Every incorrect answer.
+2. Every answer you flagged as unsure, even if correct.
+3. Every answer you got right by elimination or luck.
+4. Every careless error: misread "most", "least", "not", single versus multiple response, or ran out of time.
+
+Then classify the cause:
+
+| Cause | What to do |
+| --- | --- |
+| Did not know the service or feature | Re-read the relevant documentation or course section |
+| Knew the service, missed the distinction | Write the comparison in your own words; test yourself on it later |
+| Misread the question | Slow down; practise the same question type |
+| Ran out of time | Change your pacing and flag-and-return rules, not your knowledge base |
+
+A useful review note records why the right answer is right and why your choice was wrong. A note that only records the correct letter is memorisation.
+
+### 5. Put the knowledge into a console
+
+Reading and video leave a gap that shows up in scenario questions. The hands-on resource guide argues that operating a service is different from recognising its name, and recommends starting with free AWS-owned labs before paying for third-party programmes.
+
+Use [Hands-on](../../labs/) for the options, and prefer a temporary sandbox or lab account for experiments that could create charges.
+
+### 6. Track domains, not just totals
+
+A total score hides the shape of the problem. Use the domain weights in the official exam guide to decide where a weak area matters most. A candidate who is strong in a heavily weighted domain but weak in a lightly weighted one has a different plan from the reverse.
+
+Do not import a third-party domain breakdown without checking it against the current guide.
+
+## Am I ready?
+
+The community answer is: readiness is a pattern, not a number.
+
+Signals that carry more weight than a single score:
+
+- Scores trend upward across fresh questions, not repeated ones.
+- You can explain why wrong answers are wrong.
+- Weak domains have been revisited and retested.
+- You can finish a timed set without guessing at the clock.
+- You are not relying on remembered answer keys.
+
+Signals that should give you pause:
+
+- Scores improve only on a bank you have already seen.
+- You recognise questions rather than reasoning about them.
+- You have never done a timed full set.
+- You are avoiding one domain because it feels unpleasant.
+
+The [practice-score page](../practice-exam-scores/) covers the informal 60/70/80 bands and why they are not a guarantee.
+
+## Disagreements in the community
+
+These are genuine differences of opinion, not settled facts:
+
+- **Whether to take a foundational exam first.** The CLF-C02 guide says candidates aiming beyond foundational level can skip it and start at associate level. That is a sequencing opinion, not an AWS requirement.
+- **How much paid material is needed.** Foundational candidates can assemble a credible free path. Specialty-level guides argue that one paid course plus one paid practice set is the realistic minimum. The right answer depends on your existing experience.
+- **Which practice provider is "closest".** The practice-score guide explicitly says not to over-index on this. The official question bank varies, and individual question draws vary more.
+- **How long preparation takes.** No source here provides a defensible number. Pass reports are anecdotes, not medians.
+
+## A note on official facts
+
+Exam codes, fees, durations, domain weights and passing scores change. Use the current certification page and exam guide, not a course description, a Reddit comment or this page. The [Certifications](../../certs/) pages publish only verified official values and show pending fields as pending.
+
+## Sources and attribution
+
+- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/) — u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-11-13. 30 of 164 reported comments inspected at retrieval on 2026-12-02; not a full comment-tree audit.
+- [Mapping practice exam results to predicting real exam performance - "Am I ready?"](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/) — u/madrasi2021, r/AWSCertifications, posted 2023-08-10. 4 of 5 reported comments inspected at retrieval on 2026-12-02.
+- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) — u/zojjaz, r/AWSCertifications, posted 2025-10-26, last edited 2025-11-23. All 4 reported comments inspected at retrieval on 2026-12-02.
+- [AWS Certified Security - Specialty (SCS-C03) resources](https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/) — u/madrasi2021, r/AWSCertifications, posted 2025-11-30, last edited 2026-03-09. All 4 reported comments inspected at retrieval on 2026-12-02.
+
+Community views are not official AWS guidance. These threads describe individual approaches; they do not establish a study schedule, a pass rate or a provider guarantee.

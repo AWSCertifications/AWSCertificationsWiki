@@ -1,0 +1,82 @@
+---
+title: Learning pathways
+description: Community-recommended AWS certification routes by role, with current exam codes, entry points for beginners and career changers, and honest caveats.
+---
+
+AWS does not publish a single required order for its certifications, and passing one exam is not a formal prerequisite for another. The pathways on this site are **community recommendations**: they describe sequences that experienced candidates and the r/AWSCertifications resource guides commonly suggest, not rules imposed by AWS.
+
+Use them to plan a direction. Check the official exam page before you book anything, and treat every step as preparation rather than eligibility.
+
+## The eight pathways
+
+| Pathway | Best starting point | Main credential | Common next step |
+| --- | --- | --- | --- |
+| [Cloud engineer](cloud-engineer/) | CLF-C02, or SAA-C03 with existing IT experience | SAA-C03 then SOA-C03 | DOP-C02 |
+| [Solutions architect](solutions-architect/) | SAA-C03 | SAA-C03 | SAP-C03 |
+| [Developer](developer/) | SAA-C03 | DVA-C03 | DOP-C02 or AIP-C01 |
+| [DevOps engineer](devops/) | SAA-C03 | SOA-C03 or DVA-C03, then DOP-C02 | Platform and reliability work |
+| [Data engineer](data-engineer/) | SAA-C03, or AWS fundamentals without the exam | DEA-C01 | Data-platform specialisation |
+| [Machine learning engineer](machine-learning/) | AIF-C01 or SAA-C03 | MLA-C02 | AIP-C01 |
+| [Security engineer](security/) | SAA-C03 | SCS-C03 | Security operations and governance |
+| [Networking engineer](networking/) | SAA-C03 | ANS-C01, which is retiring | Skills refresh, not a like-for-like cert |
+
+The Business-tier [AI Business Strategist](../certs/business/ai-business-strategist/) sits outside these technical pathways. It is aimed at strategy and governance work rather than hands-on engineering.
+
+## Entry points for beginners and career changers
+
+There are two honest on-ramps.
+
+**1. Start with the Cloud Practitioner.** [CLF-C02](../certs/foundational/cloud-practitioner/) assumes no technical background and gives you the vocabulary. Many community guides then send readers to [SAA-C03](../certs/associate/solutions-architect-associate/). This is the slower route, but it is easier to combine with a full-time job or a career change.
+
+**2. Start with hands-on AWS learning, not an exam.** The beginner guide by u/madrasi2021 deliberately optimises for free, badge-bearing learning before certification study: AWS Educate, a Cloud Essentials readiness path, and free labs, ending at roughly Cloud Practitioner-level knowledge. That is a legitimate alternative to buying an exam first. The guide's own author goes further and suggests skipping the foundational exam for SAA, but he presents that as an opinion shaped by 2025 voucher economics, not as an AWS rule.
+
+Whichever on-ramp you choose, add real console work. A pathway made only of exams produces exam knowledge, not operational judgement.
+
+## If you already work in IT
+
+You probably do not need CLF-C02. Candidates with existing infrastructure, development, networking or security experience commonly begin at [SAA-C03](../certs/associate/solutions-architect-associate/) because it covers the broad AWS service set that the associate and specialty exams assume.
+
+That is a recommendation about background knowledge, not a claim that AWS waives anything. If the exam guide's scope looks unfamiliar, the foundational step is cheaper than a failed attempt.
+
+## Hands-on experience versus exam-only progression
+
+| What you are building | Useful evidence | What it does not prove |
+| --- | --- | --- |
+| Exam knowledge | Practice scores, finished courses, exam passes | That you can operate a real account |
+| Hands-on skill | Labs, small projects, a documented build, troubleshooting notes | That you know the full exam scope |
+| Role readiness | Both, plus the ability to explain trade-offs | A job offer or a salary outcome |
+
+The community guides repeatedly recommend hands-on work at associate level and above, preferably in a sandbox or a personal account protected by billing alarms. They also warn that courses alone are not enough. The same logic applies to a certification sequence: SAA followed by SOA does not by itself make someone a cloud engineer.
+
+## What changed recently
+
+Pathway planning has to account for exam versions, not just tiers.
+
+- **DVA-C03** is the current Developer - Associate exam. Content written for the earlier version may still be useful, but check the current exam guide for gaps.
+- **SAP-C03** is the current Solutions Architect - Professional exam. Community study guides that predate it describe the previous scope.
+- **MLA-C02** is in beta, with general availability scheduled for 2027-01-14. The previous ML Engineer - Associate version retires on the same day.
+- **ANS-C01** is retiring at the end of 2026 and AWS names no replacement certification. The networking pathway is therefore a skills route, not a durable credential plan.
+- **AIB-C01** is a beta Business-tier exam. It is not part of the eight technical pathways.
+
+The [certification catalogue](../certs/) carries the verified lifecycle and exam details. This page does not repeat fees, durations or domain weights.
+
+## How much community agreement is there?
+
+Less than a resource list makes it look. The guides are popular, but their comment sections were sampled, not exhaustively audited, and the authors disagree on details such as whether to skip CLF. The shared themes are:
+
+- one good course and one good practice-exam set are usually enough;
+- dumps and "exact question" promises are a risk, not a shortcut;
+- hands-on practice matters more as you move up the tiers;
+- associate-level breadth is a safer foundation than starting with a specialty.
+
+Those are recurring recommendations, not a measured consensus. Where a guide is stale, the pathway page says so.
+
+## Sources
+
+- [Frequently Asked Questions on this subreddit](https://www.reddit.com/r/AWSCertifications/comments/1nf3cab/frequently_asked_questions_on_this_subreddit/) — u/madrasi2021, posted 2025-09-12, last edited 2026-06-14. Research note inspected 20 of 25 comments.
+- [Absolute beginners guide to starting on AWS and working way up to Certification levels](https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/) — u/madrasi2021, posted 2025-02-19, last edited 2026-03-08. Research note inspected 26 of 63 comments; link drift and badge counts are unresolved in the source.
+- [AWS Certified Solutions Architect Associate (SAA-C03) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/) — u/madrasi2021, posted 2024-06-01, last edited 2025-06-07. Research note inspected 30 of 161 comments; the author estimated the guide was about 80% current in November 2026.
+
+Community views are not official AWS guidance. Comments were sampled, so dissenting views may be missing.
+
+_Pathway review date: 2026-12-02._

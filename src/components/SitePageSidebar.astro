@@ -1,0 +1,245 @@
+---
+import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
+import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+import { publicValue } from '../data/evidence';
+import {
+  EXAMS,
+  RETIRED_EXAMS,
+  getPublicLifecycle,
+  type ExamLifecycle,
+  type ExamMeta,
+} from '../data/exams';
+import { getExamRoute } from '../lib/exam-links';
+import { withBase } from '../lib/paths';
+
+/**
+ * Starlight's right rail with one addition: certification pages get a compact
+ * fact sheet and related-record shortcuts above "On this page". The rail has a
+ * fixed, scrolling column on desktop and becomes Starlight's normal collapsible
+ * TOC on smaller screens.
+ */
+const route = Astro.locals.starlightRoute;
+const entryId = route.entry.id.replace(/^\/+|\/+$/g, '');
+
+const lifecycleLabels: Record<ExamLifecycle, string> = {
+  current: 'Current exam',
+  new: 'New exam',
+  beta: 'Beta exam',
+  retiring: 'Retiring exam',
+  retired: 'Retired exam',
+  unknown: 'Unverified',
+};
+
+const allExams: readonly ExamMeta[] = [...EXAMS, ...RETIRED_EXAMS];
+const exam = allExams.find(
+  (candidate) => getExamRoute(candidate).replace(/^\/+|\/+$/g, '') === entryId
+);
+
+const formatUsd = (value: number): string =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(value);
+
+const fact = (value: string | number | null, suffix = ''): string | null =>
+  value === null ? null : `${value}${suffix}`;
+
+const duration = exam ? publicValue(exam.durationMinutes) : null;
+const questions = exam ? publicValue(exam.questionCount) : null;
+const fee = exam ? publicValue(exam.feeUsd) : null;
+
+const quickFacts = exam
+  ? [
+      { label: 'Duration', value: fact(duration, ' min') },
+      { label: 'Questions', value: fact(questions) },
+      { label: 'Fee', value: fee === null ? null : formatUsd(fee) },
+    ].filter((row): row is { label: string; value: string } => row.value !== null)
+  : [];
+
+const lifecycle = exam ? getPublicLifecycle(exam) : null;
+const peers = exam
+  ? EXAMS.filter((candidate) => candidate.tier === exam.tier && candidate.id !== exam.id).slice(0, 3)
+  : [];
+
+const guideUrl = exam ? publicValue(exam.officialGuideUrl) : null;
+const pageUrl = exam ? publicValue(exam.officialPageUrl) : null;
+const isHttpUrl = (value: string | null): value is string =>
+  value !== null && /^https?:\/\//i.test(value);
+const officialGuide = isHttpUrl(guideUrl) ? guideUrl : null;
+const officialPage = isHttpUrl(pageUrl) ? pageUrl : null;
+const tierHref = exam ? withBase(`/certs/${exam.tier.toLowerCase()}/`) : null;
+---
+
+{route.toc && (
+  <>
+    <div class="lg:sl-hidden"><MobileTableOfContents /></div>
+    <div class="right-sidebar-panel sl-hidden lg:sl-block">
+      <div class="sl-container">
+        {exam && (
+          <aside class="cert-rail" aria-label={`${exam.code} quick facts and related records`}>
+            <div class="cert-rail__block">
+              <p class="cert-rail__eyebrow">Exam quick facts</p>
+              <dl class="cert-rail__facts">
+                <div>
+                  <dt>Code</dt>
+                  <dd>{exam.code}</dd>
+                </div>
+                <div>
+                  <dt>Tier</dt>
+                  <dd>{exam.tier}</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>{lifecycle ? lifecycleLabels[lifecycle] : 'Unverified'}</dd>
+                </div>
+                {quickFacts.map((row) => (
+                  <div>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div class="cert-rail__block">
+              <p class="cert-rail__eyebrow">Official sources</p>
+              <ul class="cert-rail__links">
+                {officialGuide && (
+                  <li>
+                    <a href={officialGuide}>Official exam guide <span aria-hidden="true">↗</span></a>
+                  </li>
+                )}
+                {officialPage && (
+                  <li>
+                    <a href={officialPage}>AWS certification page <span aria-hidden="true">↗</span></a>
+                  </li>
+                )}
+                {tierHref && (
+                  <li>
+                    <a href={tierHref}>All {exam.tier} certifications</a>
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {peers.length > 0 && (
+              <div class="cert-rail__block">
+                <p class="cert-rail__eyebrow">Related in {exam.tier}</p>
+                <ul class="cert-rail__links cert-rail__links--records">
+                  {peers.map((peer) => (
+                    <li>
+                      <a href={withBase(getExamRoute(peer))}>
+                        <span class="cert-rail__code">{peer.code}</span>
+                        {peer.shortTitle ?? peer.title.replace(/^AWS Certified /, '')}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </aside>
+        )}
+
+        <TableOfContents />
+      </div>
+    </div>
+  </>
+)}
+
+<style>
+  .cert-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.95rem;
+    border-bottom: 1px solid var(--atlas-border);
+  }
+
+  .cert-rail__block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .cert-rail__eyebrow {
+    margin: 0;
+    color: var(--atlas-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .cert-rail__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.65rem;
+    margin: 0;
+  }
+
+  .cert-rail__facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    min-width: 0;
+  }
+
+  .cert-rail__facts dt {
+    color: var(--atlas-ink-muted);
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .cert-rail__facts dd {
+    margin: 0;
+    color: var(--atlas-ink);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .cert-rail__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cert-rail__links a {
+    display: block;
+    padding: 0.18rem 0;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .cert-rail__links a:hover {
+    color: var(--atlas-accent-text);
+    text-decoration: underline;
+  }
+
+  .cert-rail__links--records a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .cert-rail__code {
+    flex: none;
+    color: var(--atlas-ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+</style>

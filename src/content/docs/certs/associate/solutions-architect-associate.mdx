@@ -1,0 +1,180 @@
+---
+title: AWS Certified Solutions Architect - Associate
+description: Verified Solutions Architect Associate exam facts with community course comparisons, whitepaper guidance and practice-test notes.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+<CertificationPage
+  code="SAA-C03"
+  related={['CLF-C02', 'DVA-C03', 'SOA-C03', 'SAP-C03']}
+  threads={[
+    {
+      id: '1d5kkuw',
+      author: 'u/madrasi2021',
+      commentsReviewed: 30,
+      commentsAvailable: 161,
+    },
+  ]}
+>
+
+## Audience and prerequisites
+
+The community guide is written for candidates who want practical architecture knowledge, not only
+exam recall. It says no coding is required, but basic CLI and scripting familiarity helps. The
+legacy guide recommends roughly one year of hands-on AWS experience.
+
+No formal prerequisite is recorded in the verified data. Use the official guide for the
+target-candidate description.
+
+## Community preparation
+
+The author's path is one video course, selected Well-Architected and AWS whitepapers, and one
+practice-exam provider. He prefers TutorialsDojo and argues that reviewing explanations matters more
+than the practice score.
+
+Important caveat: in November 2026 the author estimated the guide was only about 80% current and
+said wiki migration work had reduced his updating. Treat the linked course editions and
+re:Invent references as dated. The guide is not a complete map of every newer service.
+
+## Video courses
+
+- [Skill Builder SAA-C03 exam-prep category](https://skillbuilder.aws/category/exam-prep/solutions-architect-associate-SAA-C03) —
+  free and subscription items. **Compatibility: potentially-reusable-not-verified.** The legacy guide
+  describes this as a high-level domain review, not a full course. Access varies by item.
+- [Andrew Brown's 2024 Solutions Architect Associate course on freeCodeCamp](https://youtu.be/c3Cn4xYfxJY) —
+  free, roughly 50 hours according to the thread. **Compatibility: potentially-reusable-not-verified.**
+  Commenters disagreed about its presentation style; the author defends it as a strong free option.
+- [Adrian Cantrill's courses](https://learn.cantrill.io/) — paid.
+  **Compatibility: potentially-reusable-not-verified.** Deeper and longer than exam-only courses.
+- [Stephane Maarek's course via DataCumulus](https://courses.datacumulus.com/) — paid.
+  **Compatibility: potentially-reusable-not-verified.** The thread presents it as concise and
+  exam-focused.
+- [Neal Davis's course on Udemy](https://www.udemy.com/course/aws-certified-solutions-architect-associate-hands-on/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [QA Learning path](https://platform.qa.com/learning-paths/aws-solutions-architect-associate-saa-c03-certification-preparation-for-aws-1-7446/) —
+  paid; the legacy guide says it includes a practice exam.
+  **Compatibility: potentially-reusable-not-verified.**
+
+The thread says one course is enough. A 2025 commenter asked whether Cantrill's course was still
+relevant after a February 2025 update; the extraction records no definitive author answer.
+
+## Documentation
+
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
+- [AWS whitepapers](https://aws.amazon.com/whitepapers/)
+
+The author specifically recommends the reliability and cost-optimisation material rather than
+trying to read the whole whitepaper library. Cheat sheets from
+[TutorialsDojo](https://tutorialsdojo.com/aws-cheat-sheets/) and
+[Digital Cloud Training](https://digitalcloud.training/category/aws-cheat-sheets/aws-solutions-architect-associate/)
+are revision aids.
+
+## Practice tests
+
+- [Official 20-question practice set](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=free&searchText=%22official+practice+question+set%22) —
+  free. **Compatibility: potentially-reusable-not-verified.** The thread calls it a short sample
+  of limited value.
+- [Official practice exams](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=subscription_needed&searchText=%22official+practice+exam%22) —
+  subscription. **Compatibility: potentially-reusable-not-verified.**
+- [TutorialsDojo practice exams](https://tutorialsdojo.com/) — paid.
+  **Compatibility: potentially-reusable-not-verified.** The author recommends buying direct for
+  review mode and faster updates.
+- [Whizlabs practice exams](https://www.whizlabs.com/aws-solutions-architect-associate/) — paid.
+  **Compatibility: unknown.**
+- [ExamPro](https://www.exampro.co/) — free and paid. **Compatibility: potentially-reusable-not-verified.**
+
+The legacy guide also listed a separate Maarek practice set; it is sold through the same DataCumulus
+portal listed under video courses, and its current edition was not verified.
+
+The author directly challenged a commenter who recommended Skillcertpro, calling it a dump site.
+High question overlap is not a quality signal.
+
+## Hands-on practice
+
+The guide recommends hands-on work at associate level. Use a sandbox or a personal account with
+billing alarms. Architecture practice areas named in the legacy guide include VPC design, EC2 auto
+scaling, S3 lifecycle policies and RDS configuration.
+
+The Cloud Resume Challenge is mentioned in the legacy guide as a community project that touches
+several exam-relevant services. **Compatibility: unknown.**
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Build things; do not only watch videos.
+- Read selected whitepapers, especially reliability and cost optimisation.
+- Review every wrong answer instead of chasing a practice score.
+- Treat generative-AI study assistants cautiously; check their answers against AWS documentation.
+- The author says the guide is roughly 80% current and predates newer re:Invent material.
+
+## Strategy
+
+Pick one course according to budget and depth, then use the official domain list above to spot
+coverage gaps. Read the Well-Architected material before practice tests so the explanations make
+sense. When a practice answer surprises you, go back to the AWS documentation rather than memorising
+the question.
+
+The thread is candid that its re:Invent 2023 and 2024 references are stale for a December 2026
+publication. Supplement them with current AWS announcements.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic and are not reproduced as certification-specific
+advice. The exam is 130 minutes for 65 questions, so practise full-length pacing. Reviewing wrong
+answers is more useful than collecting another question bank.
+
+## FAQ
+
+**Do I need coding?**
+
+The community guide says no coding is required, though basic CLI and scripting familiarity helps.
+
+**Can I skip Cloud Practitioner?**
+
+The guide says yes; most associate courses teach from scratch. Be prepared for a larger time
+commitment.
+
+**Should I buy TutorialsDojo on Udemy or direct?**
+
+The author says the questions appeared to be the same but recommends buying direct for review mode
+and update frequency. That is a community preference, not an official requirement.
+
+**Is the guide current?**
+
+The author estimated about 80% currency in November 2026. Use it as a structured starting point and
+verify service coverage against the official guide.
+
+**Do I need all this material?**
+
+No. The guide says one course, selected whitepapers and one practice provider are enough. Extra
+courses are optional.
+
+**Do I need hands-on work?**
+
+Yes. The guide strongly recommends it at associate level; use a sandbox or an account with billing
+alarms.
+
+**Can someone new to IT take this exam?**
+
+Yes, but expect a significant time investment. The guide says most courses teach from scratch.
+
+**Can I use ChatGPT or Amazon Q to study?**
+
+Use them cautiously. They can produce incorrect answers; check every claim against AWS documentation.
+
+**What practice score should I aim for?**
+
+There is no magic number. The guide says the learning from reviewing incorrect answers matters more
+than the score.
+
+**Can I skip a topic because someone said it was not on their exam?**
+
+No. Each candidate receives a different set from a large pool; study the whole exam guide.
+
+</CertificationPage>

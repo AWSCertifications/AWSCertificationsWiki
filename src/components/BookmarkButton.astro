@@ -1,0 +1,164 @@
+---
+interface Props {
+  title?: string;
+  url?: string;
+}
+
+const { title, url } = Astro.props;
+const pageUrl = url ?? Astro.url.pathname;
+---
+
+<div class="bookmark-control">
+  <button
+    type="button"
+    class="bookmark-toggle"
+    data-bookmark-button
+    data-bookmark-url={pageUrl}
+    data-bookmark-title={title}
+    aria-pressed="false"
+    title={title ? `Save ${title} to bookmarks` : 'Save this page to bookmarks'}
+    hidden
+  >
+    <svg
+      class="bookmark-icon"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.5a1 1 0 0 1 1-1Z"></path>
+    </svg>
+    <span data-bookmark-label>Save</span>
+  </button>
+  <noscript>
+    <span class="bookmark-unavailable">Bookmarks need JavaScript.</span>
+  </noscript>
+</div>
+
+<script>
+  import {
+    isBookmarked,
+    isBookmarkStorageAvailable,
+    subscribeBookmarks,
+    toggleBookmark,
+  } from '../lib/bookmarks.ts';
+
+  const labelFor = (saved: boolean) => (saved ? 'Saved' : 'Save');
+
+  const setupButton = (button: HTMLButtonElement) => {
+    if (button.dataset.bookmarkReady === 'true') return;
+    button.dataset.bookmarkReady = 'true';
+
+    const label = button.querySelector<HTMLElement>('[data-bookmark-label]');
+    const url = button.dataset.bookmarkUrl || window.location.pathname;
+    const title =
+      button.dataset.bookmarkTitle ||
+      document.querySelector('h1')?.textContent?.trim() ||
+      document.title ||
+      url;
+
+    const render = () => {
+      const saved = isBookmarked(url);
+      button.setAttribute('aria-pressed', String(saved));
+      button.title = saved ? `Remove ${title} from bookmarks` : `Save ${title} to bookmarks`;
+      if (label) label.textContent = labelFor(saved);
+    };
+
+    if (!isBookmarkStorageAvailable()) {
+      button.disabled = true;
+      button.title = 'Bookmarks are unavailable in this browser.';
+      if (label) label.textContent = 'Bookmarks unavailable';
+      button.removeAttribute('hidden');
+      return;
+    }
+
+    button.removeAttribute('hidden');
+    render();
+
+    button.addEventListener('click', () => {
+      toggleBookmark(url, title);
+      render();
+    });
+
+    subscribeBookmarks(() => {
+      // Keep the label in sync with edits from the drawer or another tab.
+      render();
+    });
+  };
+
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-bookmark-button]')
+    .forEach(setupButton);
+</script>
+
+<style>
+  .bookmark-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block: 0.35rem;
+  }
+
+  .bookmark-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--sl-color-hairline, #cbd5e1);
+    border-radius: 999px;
+    background: var(--sl-color-bg, #ffffff);
+    color: var(--sl-color-text, #0f172a);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .bookmark-toggle:hover {
+    border-color: var(--aws-amber);
+    color: var(--sl-color-text-accent, #b45309);
+  }
+
+  .bookmark-toggle[aria-pressed='true'] {
+    border-color: var(--aws-amber);
+    background: var(--aws-amber-soft);
+    color: var(--aws-amber-strong);
+  }
+
+  :global(:root[data-theme='dark']) .bookmark-toggle[aria-pressed='true'] {
+    background: rgb(255 153 0 / 0.16);
+    color: var(--aws-amber);
+  }
+
+  .bookmark-toggle[aria-pressed='true'] .bookmark-icon {
+    fill: currentColor;
+  }
+
+  .bookmark-toggle:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  .bookmark-toggle[hidden] {
+    display: none;
+  }
+
+  .bookmark-icon {
+    flex: none;
+  }
+
+  .bookmark-unavailable {
+    color: var(--sl-color-gray-3, #64748b);
+    font-size: 0.75rem;
+  }
+
+  :global(:root[data-theme='dark']) .bookmark-unavailable {
+    color: var(--sl-color-gray-2, #94a3b8);
+  }
+</style>

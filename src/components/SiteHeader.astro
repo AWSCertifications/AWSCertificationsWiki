@@ -1,0 +1,622 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { DISCORD_LABEL, DISCORD_URL, GITHUB_URL, REDDIT_URL } from '../data/community';
+import { withBase } from '../lib/paths';
+
+const route = Astro.locals.starlightRoute;
+
+const primaryNav = [
+  { label: 'Home', href: '/' },
+  { label: 'Updates', href: '/updates/' },
+  { label: 'Certification Hub', href: '/certs/' },
+  { label: 'Community', href: '/community/' },
+] as const;
+
+const docsNav = [
+  { label: 'Home', href: '/', description: 'Start here' },
+  { label: 'Updates', href: '/updates/', description: 'Verified lifecycle and voucher changes' },
+  { label: 'Certifications', href: '/certs/', description: 'Catalogue and tier directories' },
+  { label: 'Learning Paths', href: '/pathways/', description: 'Role-based routes through the tiers' },
+  { label: 'Exam Guide', href: '/guide/', description: 'Choose, book and sit an AWS exam' },
+  { label: 'Vouchers', href: '/vouchers/', description: 'Verified discounts and eligibility' },
+  { label: 'Preparation', href: '/prepare/', description: 'Study plans, free learning and practice' },
+  { label: 'Hands-on', href: '/labs/', description: 'Labs, projects and sandboxes' },
+  { label: 'Programs', href: '/programs/', description: 'AWS training and community programs' },
+  { label: 'Community', href: '/community/', description: 'Rules, integrity and contribution' },
+] as const;
+
+const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
+const currentPath = normalize(Astro.url.pathname);
+
+const isExact = (href: string) => normalize(withBase(href.split('#')[0] || '/')) === currentPath;
+const isActive = (href: string) => {
+  const path = href.split('#')[0];
+  return (
+    isExact(path) ||
+    (path !== '/' && currentPath.startsWith(`${normalize(withBase(path))}/`))
+  );
+};
+
+const githubUrl = GITHUB_URL;
+const redditUrl = REDDIT_URL;
+const discordUrl = DISCORD_URL;
+---
+
+<script is:inline>
+  // Only hide Starlight's mobile sidebar toggle when scripting can offer the
+  // richer primary menu and a "browse all pages" entry in its place.
+  document.documentElement.classList.add('js');
+</script>
+
+<div class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <div class="site-header__top">
+      <a class="site-brand" href={route.siteTitleHref}>
+        <span class="site-brand__mark" aria-hidden="true">
+          <img
+            src={withBase('/aws-logo.svg')}
+            alt=""
+            width="30"
+            height="18"
+            decoding="async"
+          />
+        </span>
+        <span class="site-brand__text">
+          <span class="site-brand__name" translate="no">
+            <span class="site-brand__name-long">AWS Certifications</span>
+            <span class="site-brand__name-short">AWS Certs</span>
+          </span>
+          <span class="site-brand__sub">Wiki</span>
+        </span>
+      </a>
+
+      <div class="site-header__search">
+        <Search />
+      </div>
+
+      <div class="site-header__end">
+        <nav class="site-nav site-header__nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            {primaryNav.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li>
+                  <a
+                    class:list={['site-nav__link', { 'is-active': active }]}
+                    href={withBase(item.href)}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <div class="site-header__community">
+            <a
+              class="site-icon-button site-header__reddit"
+              href={redditUrl}
+              aria-label="Open r/AWSCertifications"
+            >
+              <Icon name="reddit" size="1.05rem" />
+            </a>
+
+            <a
+              class="site-icon-button site-header__discord"
+              href={discordUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${DISCORD_LABEL} (community-run, not AWS-endorsed)`}
+            >
+              <Icon name="discord" size="1.05rem" />
+            </a>
+
+            <a
+              class="site-icon-button site-header__github"
+              href={githubUrl}
+              aria-label="Open the AWS Certifications Wiki GitHub repository"
+            >
+              <Icon name="github" size="1.05rem" />
+            </a>
+          </div>
+
+          <div class="site-bookmarks" data-site-bookmarks>
+            <button
+              type="button"
+              class="site-icon-button site-bookmarks__trigger"
+              data-site-bookmarks-open
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="site-bookmarks-panel"
+              aria-label="Open saved pages"
+              hidden
+            >
+              <svg
+                class="site-icon-button__svg"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.5a1 1 0 0 1 1-1Z"></path>
+              </svg>
+              <span class="site-bookmarks__count" data-site-bookmarks-count hidden>0</span>
+            </button>
+          </div>
+
+          <div class="site-header__theme">
+            <ThemeSelect />
+          </div>
+
+          <button
+            type="button"
+            class="site-icon-button site-menu-toggle"
+            popovertarget="site-mobile-menu"
+            aria-expanded="false"
+            aria-controls="site-mobile-menu"
+            aria-label="Open site menu"
+            data-site-menu-toggle
+          >
+            <Icon name="bars" class="site-menu-toggle__open" size="1.15rem" />
+            <Icon name="close" class="site-menu-toggle__close" size="1.15rem" />
+          </button>
+
+          <button
+            type="button"
+            class="site-icon-button site-sidebar-close"
+            popovertarget="starlight__sidebar"
+            aria-label="Close documentation menu"
+          >
+            <Icon name="close" size="1.15rem" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="site-menu"
+    id="site-mobile-menu"
+    popover="auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="site-menu-heading"
+  >
+    <div class="site-menu__inner">
+      <div class="site-menu__head">
+        <h2 class="site-menu__eyebrow" id="site-menu-heading">Navigation</h2>
+        <button
+          type="button"
+          class="site-icon-button site-menu__close"
+          aria-label="Close site menu"
+          data-site-menu-close
+          autofocus
+        >
+          <Icon name="close" size="1.05rem" />
+        </button>
+      </div>
+
+      <button type="button" class="site-menu__search" data-site-menu-search>
+        <Icon name="magnifier" size="1rem" />
+        <span>Search documentation</span>
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </button>
+
+      <nav class="site-menu__nav" aria-label="Documentation">
+        <ul>
+          {docsNav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li>
+                <a
+                  class:list={['site-menu__link', { 'is-active': active }]}
+                  href={withBase(item.href)}
+                  aria-current={active ? 'true' : undefined}
+                >
+                  <span class="site-menu__link-copy">
+                    <span class="site-menu__link-label">{item.label}</span>
+                    <span class="site-menu__link-desc">{item.description}</span>
+                  </span>
+                  <Icon name="right-caret" size="0.85rem" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div class="site-menu__utility">
+        <button type="button" class="site-menu__utility-button" data-site-menu-bookmarks>
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.5a1 1 0 0 1 1-1Z"></path>
+          </svg>
+          Saved pages
+        </button>
+        {route.hasSidebar && (
+          <button type="button" class="site-menu__utility-button" data-site-menu-docs>
+            <Icon name="open-book" size="1rem" />
+            All documentation
+          </button>
+        )}
+      </div>
+
+      <div class="site-menu__theme-row">
+        <span>Theme</span>
+        <ThemeSelect />
+      </div>
+
+      <div class="site-menu__external">
+        <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size="1rem" />
+          GitHub
+        </a>
+        <a href={redditUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="reddit" size="1rem" />
+          r/AWSCertifications
+        </a>
+        <a href={discordUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="discord" size="1rem" />
+          {DISCORD_LABEL}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <dialog
+    class="site-bookmarks__panel"
+    id="site-bookmarks-panel"
+    aria-labelledby="site-bookmarks-heading"
+  >
+    <div class="site-bookmarks__panel-inner">
+      <header class="site-bookmarks__head">
+        <div>
+          <p class="site-bookmarks__eyebrow">Saved locally</p>
+          <h2 id="site-bookmarks-heading">Bookmarks</h2>
+        </div>
+        <button
+          type="button"
+          class="site-icon-button"
+          data-site-bookmarks-close
+          aria-label="Close bookmarks"
+        >
+          <Icon name="close" size="1.05rem" />
+        </button>
+      </header>
+
+      <p class="site-bookmarks__empty" data-site-bookmarks-empty>
+        No saved pages yet. Use the Save button on a page to keep it here.
+      </p>
+      <ul class="site-bookmarks__list" data-site-bookmarks-list hidden></ul>
+      <p class="site-bookmarks__privacy">
+        Stored in this browser only. Nothing is sent to a server.
+      </p>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import {
+    getBookmarks,
+    isBookmarkStorageAvailable,
+    removeBookmark,
+    subscribeBookmarks,
+    type Bookmark,
+  } from '../lib/bookmarks';
+
+  // Starlight's search button includes the visible shortcut hint in its text
+  // content. Keep the hint out of the accessible name so the control announces
+  // as "Search" rather than "Search Ctrl K".
+  const searchButton = document.querySelector<HTMLButtonElement>(
+    'site-search button[data-open-modal]',
+  );
+  if (searchButton) {
+    const compactSearch = window.matchMedia('(max-width: 49.999rem)');
+    const syncSearchLabel = () => {
+      if (compactSearch.matches) {
+        searchButton.setAttribute('aria-label', 'Search');
+      } else {
+        searchButton.removeAttribute('aria-label');
+        searchButton.querySelectorAll('[aria-hidden="true"]').forEach((element) => {
+          element.removeAttribute('aria-hidden');
+        });
+      }
+    };
+
+    syncSearchLabel();
+    compactSearch.addEventListener('change', syncSearchLabel);
+  }
+
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (!header) throw new Error('SiteHeader: header root missing');
+
+  // Markdown tables scroll horizontally on narrow screens. Give the scroll
+  // container a keyboard focus target only when it actually overflows.
+  const markScrollableTables = () => {
+    document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table').forEach((table) => {
+      const scrollable = table.scrollWidth > table.clientWidth + 1;
+      const previous = table.previousElementSibling;
+      const hasHint =
+        previous instanceof HTMLElement && previous.classList.contains('table-scroll-hint');
+
+      if (scrollable) {
+        if (!table.hasAttribute('tabindex')) table.tabIndex = 0;
+        if (!table.hasAttribute('aria-label')) {
+          table.setAttribute('aria-label', 'Table, scroll horizontally if needed');
+        }
+        if (!hasHint) {
+          const hint = document.createElement('p');
+          hint.className = 'table-scroll-hint';
+          hint.setAttribute('aria-hidden', 'true');
+          hint.textContent = 'Scroll table horizontally →';
+          table.before(hint);
+        }
+      } else {
+        table.removeAttribute('tabindex');
+        table.removeAttribute('aria-label');
+        if (hasHint) previous.remove();
+      }
+    });
+  };
+
+  markScrollableTables();
+  if (document.fonts) document.fonts.ready.then(markScrollableTables);
+  let tableResizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(tableResizeTimer);
+    tableResizeTimer = window.setTimeout(markScrollableTables, 150);
+  });
+
+  // Static Markdown task lists render disabled checkboxes without labels.
+  // Give each one the task text so screen readers can announce the state.
+  document
+    .querySelectorAll<HTMLInputElement>('.sl-markdown-content input[type="checkbox"]')
+    .forEach((input) => {
+      if (input.hasAttribute('aria-label')) return;
+      const text = input
+        .closest('li')
+        ?.textContent?.replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 120);
+      input.setAttribute('aria-label', text || 'Task');
+    });
+
+  const outerHeader = header.closest<HTMLElement>('.header');
+  const setScrolled = () => {
+    outerHeader?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  };
+  setScrolled();
+  window.addEventListener('scroll', setScrolled, { passive: true });
+
+  // ---------------------------------------------------------------------------
+  // Mobile primary menu
+  // ---------------------------------------------------------------------------
+  const menu = document.getElementById('site-mobile-menu');
+  const menuToggle = header.querySelector<HTMLButtonElement>('[data-site-menu-toggle]');
+  const focusableSelector =
+    'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  const getMenuFocusables = () =>
+    Array.from(menu?.querySelectorAll<HTMLElement>(focusableSelector) ?? []).filter(
+      (element) => element.getClientRects().length > 0,
+    );
+
+  if (menu && menuToggle) {
+    const setExpanded = (open: boolean) => {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close site menu' : 'Open site menu');
+      menuToggle.toggleAttribute('data-open', open);
+      document.body.toggleAttribute('data-site-menu-open', open);
+      document
+        .querySelectorAll<HTMLElement>('.main-frame, .sl-skip-link')
+        .forEach((element) => element.toggleAttribute('inert', open));
+    };
+
+    menu.addEventListener('toggle', (event) => {
+      const open = (event as ToggleEvent).newState === 'open';
+      setExpanded(open);
+
+      if (open) {
+        window.requestAnimationFrame(() => {
+          const first = menu.querySelector<HTMLElement>('[data-site-menu-close]');
+          first?.focus();
+        });
+      } else if (menu.contains(document.activeElement)) {
+        menuToggle.focus();
+      }
+    });
+
+    menu.querySelector('[data-site-menu-close]')?.addEventListener('click', () => {
+      menu.hidePopover();
+    });
+
+    const closeMenu = () => {
+      if (menu.matches(':popover-open')) menu.hidePopover();
+    };
+
+    menu.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    menu.querySelector('[data-site-menu-search]')?.addEventListener('click', () => {
+      closeMenu();
+      window.setTimeout(() => {
+        document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.click();
+      }, 0);
+    });
+
+    menu.querySelector('[data-site-menu-bookmarks]')?.addEventListener('click', () => {
+      closeMenu();
+      window.setTimeout(() => {
+        header.querySelector<HTMLButtonElement>('[data-site-bookmarks-open]')?.click();
+      }, 0);
+    });
+
+    menu.querySelector('[data-site-menu-docs]')?.addEventListener('click', () => {
+      closeMenu();
+      window.setTimeout(() => {
+        document.getElementById('starlight__sidebar')?.showPopover();
+      }, 0);
+    });
+
+    const desktopQuery = window.matchMedia('(min-width: 80rem)');
+    desktopQuery.addEventListener('change', (event) => {
+      if (event.matches && menu.matches(':popover-open')) menu.hidePopover();
+    });
+
+    const onMenuKeydown = (event: KeyboardEvent) => {
+      const { key, shiftKey } = event;
+      if (key !== 'Tab' || !menu.matches(':popover-open')) return;
+
+      const focusable = getMenuFocusables();
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      const active = document.activeElement;
+      if (!menu.contains(active)) {
+        event.preventDefault();
+        (shiftKey ? last : first).focus();
+      } else if (shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onMenuKeydown);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Header bookmarks
+  // ---------------------------------------------------------------------------
+  const bookmarkRoot = header.querySelector<HTMLElement>('[data-site-bookmarks]');
+  if (bookmarkRoot) {
+    const trigger = bookmarkRoot.querySelector<HTMLButtonElement>('[data-site-bookmarks-open]');
+    const dialog = header.querySelector<HTMLDialogElement>('#site-bookmarks-panel');
+    const closeButton = header.querySelector<HTMLButtonElement>('[data-site-bookmarks-close]');
+    const list = header.querySelector<HTMLUListElement>('[data-site-bookmarks-list]');
+    const empty = header.querySelector<HTMLElement>('[data-site-bookmarks-empty]');
+    const count = bookmarkRoot.querySelector<HTMLElement>('[data-site-bookmarks-count]');
+
+    if (trigger && dialog && closeButton && list && empty) {
+      void (() => {
+        const render = (bookmarks: Bookmark[]) => {
+        const hasBookmarks = bookmarks.length > 0;
+
+        list.replaceChildren();
+        list.hidden = !hasBookmarks;
+        empty.hidden = hasBookmarks;
+        trigger.setAttribute(
+          'aria-label',
+          hasBookmarks ? `Open saved pages (${bookmarks.length})` : 'Open saved pages',
+        );
+
+        if (count) {
+          count.textContent = String(bookmarks.length);
+          count.hidden = !hasBookmarks;
+        }
+
+        for (const bookmark of bookmarks) {
+          const item = document.createElement('li');
+          item.className = 'site-bookmarks__item';
+
+          const link = document.createElement('a');
+          link.className = 'site-bookmarks__link';
+          link.href = bookmark.url;
+          link.textContent = bookmark.title;
+
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'site-bookmarks__remove';
+          remove.dataset.siteBookmarkRemove = bookmark.url;
+          remove.setAttribute('aria-label', `Remove ${bookmark.title} from saved pages`);
+          remove.textContent = 'Remove';
+
+          item.append(link, remove);
+          list.append(item);
+        }
+      };
+
+      const close = () => {
+        if (dialog.open && typeof dialog.close === 'function') dialog.close();
+      };
+
+      if (!isBookmarkStorageAvailable()) {
+        trigger.hidden = true;
+        document.querySelector<HTMLElement>('[data-site-menu-bookmarks]')?.setAttribute('hidden', '');
+        return;
+      }
+
+      trigger.hidden = false;
+      render(getBookmarks());
+      subscribeBookmarks(render);
+
+      trigger.addEventListener('click', () => {
+        render(getBookmarks());
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+        trigger.setAttribute('aria-expanded', 'true');
+        closeButton.focus();
+      });
+
+      closeButton.addEventListener('click', close);
+
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        close();
+      });
+
+      dialog.addEventListener('close', () => {
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      });
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) close();
+      });
+
+      list.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const button = target.closest<HTMLButtonElement>('[data-site-bookmark-remove]');
+        if (!button) return;
+
+        const buttons = Array.from(
+          list.querySelectorAll<HTMLButtonElement>('[data-site-bookmark-remove]'),
+        );
+        const index = buttons.indexOf(button);
+        const url = button.dataset.siteBookmarkRemove;
+
+        if (url) render(removeBookmark(url));
+
+        const remaining = list.querySelectorAll<HTMLButtonElement>('[data-site-bookmark-remove]');
+        const next = remaining[Math.min(index, remaining.length - 1)];
+        (next ?? closeButton ?? trigger).focus();
+      });
+      })();
+    }
+  }
+</script>
