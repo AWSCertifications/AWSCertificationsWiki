@@ -1,0 +1,1589 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import {
+  CHANGELOG,
+  getVerifiedChangelog,
+} from '../data/changelog';
+import {
+  DISCORD_DESCRIPTION,
+  DISCORD_DISCLAIMER,
+  DISCORD_LABEL,
+  DISCORD_URL,
+  GITHUB_URL,
+  REDDIT_URL,
+} from '../data/community';
+import {
+  EXAMS,
+  RETIRED_EXAMS,
+  getPublicLifecycle,
+  type ExamMeta,
+  type ExamTier,
+} from '../data/exams';
+import { splitVouchersByExpiry, VOUCHERS, type VoucherEntry } from '../data/vouchers';
+import { getExamRoute } from '../lib/exam-links';
+import { withBase } from '../lib/paths';
+import HomeCertDirectory from './HomeCertDirectory.astro';
+
+type StatusTone = 'new' | 'live' | 'beta' | 'warning' | 'neutral' | 'changed';
+type OfferTone = 'active' | 'conditional' | 'redemption';
+
+interface StatusEntry {
+  code: string;
+  title: string;
+  tag: string;
+  tone: StatusTone;
+  href: string;
+}
+
+const referenceDate = new Date();
+const voucherBuckets = splitVouchersByExpiry(VOUCHERS, referenceDate);
+const verifiedChanges = getVerifiedChangelog(CHANGELOG);
+
+const levelCount = new Set(EXAMS.map((exam) => exam.tier)).size;
+const latestVerified = EXAMS.map((exam) => exam.lastVerified)
+  .filter((date): date is string => Boolean(date))
+  .sort()
+  .at(-1);
+
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const formatDate = (value: string): string => {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
+};
+
+const shortTitle = (exam: ExamMeta): string =>
+  exam.shortTitle ?? exam.title.replace(/^AWS Certified /, '');
+
+const examHref = (exam: ExamMeta): string => withBase(getExamRoute(exam));
+
+const statusToneFor = (tag: StatusEntry['tag']): StatusTone => {
+  switch (tag) {
+    case 'NEW':
+      return 'live';
+    case 'BETA':
+      return 'beta';
+    case 'RETIRING':
+      return 'warning';
+    case 'CHANGED':
+      return 'changed';
+    default:
+      return 'neutral';
+  }
+};
+
+const statusFromExam = (exam: ExamMeta, tag: string): StatusEntry => ({
+  code: exam.code,
+  title: shortTitle(exam),
+  tag,
+  tone: statusToneFor(tag),
+  href: examHref(exam),
+});
+
+// Verified current records whose lifecycle is explicitly beta or retiring.
+const betaEntries = EXAMS.filter((exam) => getPublicLifecycle(exam) === 'beta').map((exam) =>
+  statusFromExam(exam, 'BETA'),
+);
+const retiringEntries = EXAMS.filter((exam) => getPublicLifecycle(exam) === 'retiring').map(
+  (exam) => statusFromExam(exam, 'RETIRING'),
+);
+
+// Current records whose version changed in the verified changelog.
+const changedCodes = ['DVA-C03', 'SAP-C03'];
+const changedEntries = EXAMS.filter((exam) => changedCodes.includes(exam.code)).map((exam) =>
+  statusFromExam(exam, 'NEW'),
+);
+const legacyChangedEntries = EXAMS.filter((exam) =>
+  ['SCS-C03', 'AIP-C01'].includes(exam.code),
+).map((exam) => statusFromExam(exam, 'CHANGED'));
+
+const statusEntries: StatusEntry[] = [
+  ...changedEntries,
+  ...betaEntries,
+  ...retiringEntries,
+  ...legacyChangedEntries,
+].slice(0, 7);
+
+const tierOrder: readonly ExamTier[] = [
+  'Business',
+  'Foundational',
+  'Associate',
+  'Professional',
+  'Specialty',
+];
+
+const tierCopy: Record<ExamTier, string> = {
+  Business: 'AI strategy and adoption',
+  Foundational: 'Cloud and AI literacy',
+  Associate: 'Architecture, development and operations',
+  Professional: 'Senior architecture and DevOps',
+  Specialty: 'Security and networking depth',
+};
+
+const levelEntries = tierOrder.map((tier) => {
+  const count = EXAMS.filter((exam) => exam.tier === tier).length;
+  return {
+    tier,
+    count,
+    copy: tierCopy[tier],
+    href: withBase(`/certs/${tier.toLowerCase()}/`),
+  };
+});
+
+const offerEntries = [...voucherBuckets.active, ...voucherBuckets.redemption];
+
+const offerStatus = (voucher: VoucherEntry): { label: string; tone: OfferTone } => {
+  if (voucherBuckets.redemption.some((entry) => entry.id === voucher.id)) {
+    return { label: 'Redemption — existing holders only', tone: 'redemption' };
+  }
+  return voucher.awardBasis === 'conditional'
+    ? { label: 'Conditional', tone: 'conditional' }
+    : { label: 'Active', tone: 'active' };
+};
+
+const offerDate = (voucher: VoucherEntry): string | null => {
+  if (voucherBuckets.redemption.some((entry) => entry.id === voucher.id)) {
+    const parts: string[] = [];
+    if (voucher.initialExamDeadline) {
+      parts.push(`Initial exam by ${formatDate(voucher.initialExamDeadline)}`);
+    }
+    if (voucher.retakeDeadline) {
+      parts.push(`retake by ${formatDate(voucher.retakeDeadline)}`);
+    }
+    return parts.length > 0 ? parts.join(' · ') : null;
+  }
+
+  const date = voucher.expiresAt ?? voucher.claimDeadline ?? voucher.purchaseDeadline;
+  return date ? `Ends ${formatDate(date)}` : null;
+};
+
+const steps = [
+  {
+    index: '01',
+    title: 'Read the guide',
+    href: '/guide/getting-started/',
+  },
+  {
+    index: '02',
+    title: 'Find your exam',
+    href: '/certs/',
+  },
+  {
+    index: '03',
+    title: 'Prepare efficiently',
+    href: '/prepare/study-strategy/',
+  },
+] as const;
+
+const quickLinks = [
+  {
+    icon: 'laptop',
+    title: 'Hands-on',
+    copy: 'Labs, projects and sandboxes.',
+    href: '/labs/',
+  },
+  {
+    icon: 'star',
+    title: 'Vouchers',
+    copy: 'Verified offers and eligibility.',
+    href: '/vouchers/',
+  },
+  {
+    icon: 'information',
+    title: 'Updates',
+    copy: 'Lifecycle and exam-version changes.',
+    href: '/updates/',
+  },
+  {
+    icon: 'notes',
+    title: 'Preparation',
+    copy: 'Study plans and practice guidance.',
+    href: '/prepare/',
+  },
+  {
+    icon: 'puzzle',
+    title: 'Pathways',
+    copy: 'Role-based certification routes.',
+    href: '/pathways/',
+  },
+] as const;
+
+const communityLinks = [
+  {
+    icon: 'reddit',
+    title: 'r/AWSCertifications',
+    href: REDDIT_URL,
+    external: true,
+    description: null,
+  },
+  {
+    icon: 'discord',
+    title: DISCORD_LABEL,
+    href: DISCORD_URL,
+    external: true,
+    description: DISCORD_DESCRIPTION,
+  },
+  {
+    icon: 'github',
+    title: 'GitHub repository',
+    href: GITHUB_URL,
+    external: true,
+    description: null,
+  },
+  {
+    icon: 'pencil',
+    title: 'Contribute',
+    href: withBase('/community/contributing/'),
+    external: false,
+    description: null,
+  },
+] as const;
+
+const footerLinks = [
+  { icon: 'reddit', label: 'Reddit', href: REDDIT_URL, external: true },
+  { icon: 'discord', label: 'Discord', href: DISCORD_URL, external: true },
+  { icon: 'github', label: 'GitHub', href: GITHUB_URL, external: true },
+  { icon: 'rss', label: 'RSS', href: withBase('/rss.xml'), external: false },
+  {
+    icon: 'pencil',
+    label: 'Contribute',
+    href: withBase('/community/contributing/'),
+    external: false,
+  },
+] as const;
+
+const latestChange = verifiedChanges[0];
+const latestChangeExam = latestChange
+  ? EXAMS.find((exam) => latestChange.id.startsWith(`${exam.code.toLowerCase()}-`))
+  : undefined;
+const latestChangeHref = latestChangeExam ? examHref(latestChangeExam) : withBase('/certs/');
+---
+
+<div class="hub-home">
+  <section class="hub-hero" aria-labelledby="hub-hero-title" id="_top">
+    <div class="hub-hero__top">
+      <p class="hub-eyebrow">AWS Certification Hub</p>
+      <a class="hub-announce" href={latestChangeHref}>
+        <span class="hub-announce__dot" aria-hidden="true"></span>
+        <span class="hub-announce__label">Latest verified</span>
+        <span class="hub-announce__text">
+          {latestChange
+            ? latestChange.title
+            : `${EXAMS.length} current AWS certifications, verified against official sources.`}
+        </span>
+        <span class="hub-announce__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <h1 class="hub-hero__title" id="hub-hero-title">
+      The community guide to AWS certifications
+    </h1>
+    <p class="hub-hero__lede">
+      Current exams, verified lifecycle dates, vouchers and study guidance.
+    </p>
+    <div class="hub-hero__actions">
+      <a class="hub-cta hub-cta--primary" href={withBase('/certs/')}>
+        Browse Certifications
+        <span aria-hidden="true">→</span>
+      </a>
+      <a class="hub-cta hub-cta--secondary" href={withBase('/vouchers/')}>
+        Vouchers &amp; Benefits
+      </a>
+    </div>
+
+    <nav class="hub-level-index" aria-label="Browse certifications by level">
+      <span class="hub-level-index__label">By level</span>
+      <ul>
+        {levelEntries.map((level) => (
+          <li>
+            <a href={level.href} title={level.copy}>
+              <span>{level.tier}</span>
+              <span class="hub-level-index__count">{level.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+
+  <HomeCertDirectory />
+
+  <div class="hub-layout">
+    <div class="hub-main">
+      <article class="hub-card hub-onboarding" aria-labelledby="hub-onboarding-title">
+        <p class="hub-card__eyebrow hub-card__eyebrow--orange">New here?</p>
+        <h2 id="hub-onboarding-title">A short route from exam code to study plan.</h2>
+        <p class="hub-onboarding__lede">
+          Start with the current exam guide, find your exam, then move directly into the
+          preparation resources that match your goal.
+        </p>
+
+        <div class="hub-steps">
+          {steps.map((step) => (
+            <a class="hub-step" href={withBase(step.href)}>
+              <span class="hub-step__index">{step.index}</span>
+              <span class="hub-step__title">{step.title}</span>
+            </a>
+          ))}
+        </div>
+      </article>
+
+      <section class="hub-card hub-quick" aria-labelledby="hub-quick-title">
+        <div class="hub-card__head">
+          <div>
+            <p class="hub-card__eyebrow hub-card__eyebrow--orange">Quick links</p>
+            <h2 id="hub-quick-title">Go straight to the useful part.</h2>
+          </div>
+        </div>
+
+        <nav aria-label="Quick links">
+          <ul class="hub-quick__list">
+            {quickLinks.map((link) => (
+              <li>
+                <a class="hub-quick__item" href={withBase(link.href)}>
+                  <span class="hub-quick__icon" aria-hidden="true">
+                    <Icon name={link.icon} size="1.15rem" />
+                  </span>
+                  <span class="hub-quick__copy">
+                    <span class="hub-quick__title">{link.title}</span>
+                    <span class="hub-quick__desc">{link.copy}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </section>
+
+      <section class="hub-card hub-offers" aria-labelledby="hub-offers-title">
+        <div class="hub-card__head">
+          <div>
+            <p class="hub-card__eyebrow hub-card__eyebrow--orange">Offer board</p>
+            <h2 id="hub-offers-title">Vouchers &amp; benefits</h2>
+          </div>
+          <a class="hub-card__link" href={withBase('/vouchers/')}>All vouchers</a>
+        </div>
+        <p class="hub-card__lede">
+          Verified offers with an official source and dates. Conditional awards are marked and
+          are never presented as guaranteed.
+        </p>
+
+        {offerEntries.length > 0 ? (
+          <ul class="hub-offer-list">
+            {offerEntries.map((voucher) => {
+              const status = offerStatus(voucher);
+              const date = offerDate(voucher);
+              const inRedemption = voucherBuckets.redemption.some(
+                (entry) => entry.id === voucher.id,
+              );
+              return (
+                <li>
+                  <a href={withBase(inRedemption ? '/vouchers/archive/' : '/vouchers/active/')}>
+                    <span class="hub-offer__copy">
+                      <span class="hub-offer__title">{voucher.title}</span>
+                      <span class="hub-offer__meta">
+                        {voucher.discountLabel ?? 'Discount not recorded'}
+                        {date ? ` · ${date}` : ''}
+                      </span>
+                    </span>
+                    <span class:list={['hub-chip', `hub-chip--${status.tone}`]}>
+                      {status.label}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p class="hub-empty">
+            No verified active offers are listed. Expired and closed campaigns stay in the
+            voucher archive.
+          </p>
+        )}
+
+        <div class="hub-offers__actions">
+          <a class="hub-offers__more" href={withBase('/vouchers/')}>
+            View all vouchers
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="hub-offers__archive" href={withBase('/vouchers/archive/')}>Voucher archive</a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="hub-side">
+      <section class="hub-card hub-community" aria-labelledby="hub-community-title">
+        <div class="hub-card__head">
+          <div>
+            <p class="hub-card__eyebrow hub-card__eyebrow--orange">Study together</p>
+            <h2 id="hub-community-title">Community</h2>
+          </div>
+        </div>
+        <p class="hub-card__lede">
+          Questions, exam experiences and corrections from the AWS certification community.
+        </p>
+
+        <ul class="hub-community__list">
+          {communityLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >
+                <span class="hub-community__link-icon" aria-hidden="true">
+                  <Icon name={link.icon} size="1rem" />
+                </span>
+                <span class="hub-community__copy">
+                  <span class="hub-community__label">{link.title}</span>
+                  {link.description && (
+                    <span class="hub-community__desc">{link.description}</span>
+                  )}
+                </span>
+                <span class="hub-community__chevron" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="hub-community__note">{DISCORD_DISCLAIMER}</p>
+      </section>
+
+      <section class="hub-card hub-status" id="changes" aria-labelledby="hub-status-title">
+        <div class="hub-card__head">
+          <div>
+            <p class="hub-card__eyebrow hub-card__eyebrow--orange">Watch the catalog</p>
+            <h2 id="hub-status-title">Recent lifecycle changes</h2>
+          </div>
+          <a class="hub-card__link" href={withBase('/updates/')}>All updates</a>
+        </div>
+        <p class="hub-card__lede">
+          New versions, beta and retiring records. Every marker is backed by a verified official
+          source.
+        </p>
+
+        <ul class="hub-status__list">
+          {statusEntries.map((entry) => (
+            <li>
+              <a href={entry.href}>
+                <span class="hub-status__copy">
+                  <span class="hub-status__code">{entry.code}</span>
+                  <span class="hub-status__title">{entry.title}</span>
+                </span>
+                <span class:list={['hub-chip', `hub-chip--${entry.tone}`]}>{entry.tag}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="hub-status__footer">
+          <a href={withBase('/certs/archive/')}>
+            {RETIRED_EXAMS.length} retired or transition versions in the archive
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="hub-footer">
+    <div class="hub-footer__top">
+      <p>
+        Independent community project. AWS Certifications Wiki is not affiliated with, endorsed
+        by or sponsored by Amazon Web Services.
+      </p>
+      <nav class="hub-footer__links" aria-label="Community and feeds">
+        {footerLinks.map((link) => (
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            aria-label={
+              link.label === 'Discord'
+                ? `${DISCORD_LABEL} (community-run, not AWS-endorsed)`
+                : undefined
+            }
+          >
+            <Icon name={link.icon} size="0.9rem" />
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <p class="hub-meta">
+      {EXAMS.length} current certifications across {levelCount} levels · {RETIRED_EXAMS.length}
+      {' '}retired records · verified {latestVerified ? formatDate(latestVerified) : 'as dated on each page'}
+    </p>
+  </footer>
+</div>
+
+<style>
+  .hub-home {
+    width: 100%;
+    max-width: var(--layout-wide);
+    margin-inline: auto;
+    padding: 2.5rem var(--gutter) 4rem;
+    min-width: 0;
+  }
+
+  @media (min-width: 58rem) {
+    .hub-home {
+      width: min(100%, calc(100vw - 4rem), var(--layout-wide));
+    }
+  }
+
+  /* The splash page title panel is replaced by the editorial hero. */
+  :global(main:has(.hub-home) > .content-panel:first-child) {
+    display: none;
+  }
+
+  /* Hero ------------------------------------------------------------------ */
+
+  .hub-hero {
+    max-width: none;
+    padding-bottom: 0;
+    border-bottom: 0;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+
+  .hub-hero__top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .hub-eyebrow,
+  .hub-card__eyebrow {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hub-eyebrow {
+    color: var(--hub-amber-text);
+    font-size: 0.875rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hub-hero__title {
+    max-width: none;
+    margin: 1.15rem 0 0;
+    color: var(--atlas-ink);
+    font-family: var(--font-sans);
+    font-size: clamp(3rem, 4vw, 3.625rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .hub-hero__lede {
+    max-width: 52rem;
+    margin: 0.85rem 0 0;
+    color: var(--atlas-ink-secondary);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .hub-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.35rem;
+  }
+
+  .hub-level-index {
+    margin-top: 1.55rem;
+  }
+
+  .hub-level-index__label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--atlas-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hub-level-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 1.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hub-level-index li {
+    display: inline-flex;
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  .hub-level-index a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.55rem 0;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .hub-level-index li + li a {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .hub-level-index li + li::before {
+    content: '·';
+    margin-inline-end: 1.05rem;
+    color: var(--atlas-border-strong);
+  }
+
+  .hub-level-index a:hover {
+    color: var(--atlas-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+  }
+
+  .hub-level-index a:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .hub-level-index__count {
+    color: var(--hub-amber-text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .hub-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .hub-cta:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .hub-cta--primary {
+    border-color: var(--hub-amber);
+    background: var(--hub-amber);
+    color: var(--hub-amber-ink);
+  }
+
+  .hub-cta--primary:hover {
+    border-color: var(--hub-amber-hover);
+    background: var(--hub-amber-hover);
+    color: var(--hub-amber-ink);
+  }
+
+  .hub-cta--secondary {
+    border-color: var(--atlas-border-strong);
+    background: transparent;
+    color: var(--atlas-ink);
+  }
+
+  .hub-cta--secondary:hover {
+    border-color: var(--atlas-ink);
+    background: var(--atlas-surface);
+    color: var(--atlas-ink);
+  }
+
+  /* Compact verified-update announcement ---------------------------------- */
+
+  .hub-announce {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: 100%;
+    min-height: 1.9rem;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid var(--atlas-border);
+    border-radius: 999px;
+    background: var(--atlas-surface);
+    color: var(--atlas-ink-secondary);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition:
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .hub-announce:hover {
+    border-color: var(--hub-charcoal);
+    color: var(--atlas-ink);
+  }
+
+  .hub-announce:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .hub-announce__dot {
+    flex: none;
+    width: 0.38rem;
+    height: 0.38rem;
+    border-radius: 50%;
+    background: var(--hub-amber);
+  }
+
+  .hub-announce__label {
+    flex: none;
+    color: var(--hub-amber-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hub-announce__text {
+    overflow: hidden;
+    color: var(--atlas-ink);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hub-announce__arrow {
+    flex: none;
+    color: var(--atlas-ink-muted);
+  }
+
+  /* Layout ---------------------------------------------------------------- */
+
+  .hub-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+
+  .hub-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    grid-column: span 7;
+    min-width: 0;
+  }
+
+  /* Starlight adds vertical rhythm to block children; the grid gap owns it. */
+  .hub-main > .hub-quick,
+  .hub-main > .hub-offers,
+  .hub-side > .hub-status {
+    margin-top: 0;
+  }
+
+  .hub-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    grid-column: span 5;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .hub-card {
+    padding: 1.5rem;
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--radius-xl);
+    background: var(--atlas-surface);
+  }
+
+  .hub-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .hub-card__eyebrow--orange {
+    color: var(--hub-amber-text);
+    font-size: 0.75rem;
+  }
+
+  .hub-card h2 {
+    margin: 0.5rem 0 0;
+    color: var(--atlas-ink);
+    font-family: var(--font-sans);
+    font-size: 1.5625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .hub-card__lede {
+    max-width: 34rem;
+    margin: 0.55rem 0 0;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .hub-card__link {
+    flex: none;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .hub-card__link:hover {
+    color: var(--atlas-ink);
+    text-decoration: underline;
+  }
+
+  /* Onboarding ------------------------------------------------------------ */
+
+  .hub-onboarding {
+    padding: 2rem;
+    border-color: var(--hub-slate);
+    background: var(--hub-onboarding-bg);
+    color: var(--atlas-dark-card-text);
+  }
+
+  .hub-onboarding .hub-card__eyebrow {
+    color: var(--hub-amber-on-dark);
+  }
+
+  .hub-onboarding h2 {
+    max-width: 34rem;
+    margin-top: 1.5rem;
+    color: #ffffff;
+    font-size: 2.25rem;
+    line-height: 1.11;
+    letter-spacing: -0.025em;
+  }
+
+  .hub-onboarding__lede {
+    max-width: 32rem;
+    margin: 1rem 0 0;
+    color: var(--atlas-dark-card-muted);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .hub-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hub-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-height: 5rem;
+    padding: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    border-radius: var(--radius-lg);
+    background: rgb(255 255 255 / 0.1);
+    color: #ffffff;
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .hub-step:hover {
+    border-color: rgb(255 255 255 / 0.3);
+    background: rgb(255 255 255 / 0.15);
+  }
+
+  .hub-step:focus-visible {
+    outline: 2px solid var(--hub-amber-on-dark);
+    outline-offset: 2px;
+  }
+
+  .hub-step__index {
+    color: var(--hub-amber-on-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .hub-step__title {
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* Quick links ----------------------------------------------------------- */
+
+  .hub-quick__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin: 1rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--atlas-border);
+    list-style: none;
+  }
+
+  .hub-quick__list li {
+    min-width: 0;
+    border-bottom: 1px solid var(--atlas-border);
+  }
+
+  .hub-quick__list li + li {
+    border-inline-start: 1px solid var(--atlas-border);
+  }
+
+  .hub-quick__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 0.85rem 0.7rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--transition-fast);
+  }
+
+  .hub-quick__item:hover {
+    background: var(--atlas-row-hover);
+  }
+
+  .hub-quick__item:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .hub-quick__icon {
+    color: var(--hub-amber-text);
+  }
+
+  .hub-quick__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .hub-quick__title {
+    color: var(--atlas-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .hub-quick__desc {
+    color: var(--atlas-ink-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  /* Offers ---------------------------------------------------------------- */
+
+  .hub-offers h2 {
+    font-size: 1.5625rem;
+  }
+
+  .hub-offer-list,
+  .hub-status__list,
+  .hub-community__list {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--atlas-border);
+  }
+
+  .hub-offer-list li,
+  .hub-status__list li,
+  .hub-community__list li {
+    border-bottom: 1px solid var(--atlas-border);
+  }
+
+  .hub-offer-list a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hub-offer-list a:hover .hub-offer__title {
+    color: var(--atlas-ink);
+    text-decoration: underline;
+  }
+
+  .hub-offer-list a:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .hub-offer__copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .hub-offer__title {
+    color: var(--atlas-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .hub-offer__meta {
+    color: var(--atlas-ink-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .hub-offers__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 1.25rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--atlas-border);
+  }
+
+  .hub-offers__more,
+  .hub-offers__archive {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--atlas-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hub-offers__archive {
+    color: var(--atlas-ink-muted);
+    font-weight: 400;
+  }
+
+  .hub-offers__more:hover,
+  .hub-offers__archive:hover {
+    color: var(--atlas-ink);
+    text-decoration: underline;
+  }
+
+  .hub-empty {
+    margin: 1rem 0 0;
+    color: var(--atlas-ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  /* Community ------------------------------------------------------------- */
+
+  .hub-community__list a {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hub-community__list a:hover .hub-community__label {
+    color: var(--atlas-ink);
+    text-decoration: underline;
+  }
+
+  .hub-community__list a:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .hub-community__link-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    color: var(--hub-amber-text);
+  }
+
+  .hub-community__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .hub-community__label {
+    color: var(--atlas-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .hub-community__desc {
+    color: var(--atlas-ink-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .hub-community__chevron {
+    flex: none;
+    color: var(--atlas-ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .hub-community__note {
+    margin: 0.75rem 0 0;
+    color: var(--atlas-ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  /* Status ---------------------------------------------------------------- */
+
+  .hub-status__list {
+    margin-top: 1rem;
+  }
+
+  .hub-status__list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0.5rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hub-status__copy {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .hub-status__code {
+    flex: none;
+    color: var(--atlas-ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .hub-status__title {
+    overflow: hidden;
+    color: var(--atlas-ink-muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hub-status__list a:hover .hub-status__code {
+    color: var(--atlas-ink);
+    text-decoration: underline;
+  }
+
+  .hub-status__list a:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .hub-status__footer {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--atlas-border);
+  }
+
+  .hub-status__footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .hub-status__footer a:hover {
+    color: var(--atlas-ink);
+    text-decoration: underline;
+  }
+
+  .hub-status__footer a:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  /* Chips ----------------------------------------------------------------- */
+
+  .hub-chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: var(--voucher-expired-bg);
+    color: var(--voucher-expired-fg);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hub-chip--new,
+  .hub-chip--live,
+  .hub-chip--active {
+    background: var(--voucher-active-bg);
+    color: var(--voucher-active-fg);
+  }
+
+  .hub-chip--beta {
+    background: var(--chip-beta-bg);
+    color: var(--chip-beta-fg);
+  }
+
+  .hub-chip--redemption {
+    max-width: 14rem;
+    background: var(--voucher-redemption-bg);
+    color: var(--voucher-redemption-fg);
+    white-space: normal;
+  }
+
+  .hub-chip--warning {
+    background: var(--chip-warning-bg);
+    color: var(--chip-warning-fg);
+  }
+
+  .hub-chip--conditional {
+    background: var(--voucher-conditional-bg);
+    color: var(--voucher-conditional-fg);
+  }
+
+  .hub-chip--changed,
+  .hub-chip--neutral,
+  .hub-chip--expired {
+    background: var(--voucher-expired-bg);
+    color: var(--voucher-expired-fg);
+  }
+
+  /* Footer ---------------------------------------------------------------- */
+
+  .hub-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--atlas-border);
+  }
+
+  .hub-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .hub-footer p {
+    max-width: 48rem;
+    margin: 0;
+    color: var(--atlas-ink-muted);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  .hub-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.15rem;
+  }
+
+  .hub-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.35rem;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.84rem;
+    text-decoration: none;
+  }
+
+  .hub-footer__links a:hover {
+    color: var(--atlas-ink);
+    text-decoration: underline;
+  }
+
+  .hub-footer__links a:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .hub-meta {
+    margin: 0.75rem 0 0;
+    color: var(--atlas-ink-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  /* Responsive ------------------------------------------------------------ */
+
+  /* Narrower desktops need more room for the voucher rows; widen the main
+     column until the layout stacks. */
+  @media (min-width: 58.01rem) and (max-width: 70rem) {
+    .hub-status__title {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 70rem) {
+    .hub-quick__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hub-quick__list li + li {
+      border-inline-start: 0;
+    }
+
+    .hub-quick__list li:nth-child(even) {
+      border-inline-start: 1px solid var(--atlas-border);
+    }
+
+    .hub-quick__list li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      border-inline-start: 0;
+    }
+  }
+
+  @media (max-width: 58rem) {
+    .hub-home {
+      padding-top: 2.25rem;
+    }
+
+    .hub-main {
+      grid-column: span 12;
+    }
+
+    .hub-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-column: span 12;
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hub-home {
+      padding: 2rem 2rem 3.5rem;
+    }
+
+    .hub-hero__title {
+      font-size: 2.4rem;
+    }
+
+    .hub-level-index ul {
+      gap: 0.15rem 1rem;
+    }
+
+    .hub-side {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hub-quick__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hub-quick__list li + li {
+      border-inline-start: 0;
+    }
+
+    .hub-quick__list li:nth-child(even) {
+      border-inline-start: 1px solid var(--atlas-border);
+    }
+
+    .hub-quick__list li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      border-inline-start: 0;
+    }
+
+    .hub-footer__top {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .hub-announce {
+      flex-wrap: wrap;
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .hub-announce__text {
+      order: 4;
+      flex-basis: 100%;
+      overflow: visible;
+      margin-top: 0.1rem;
+      white-space: normal;
+    }
+
+    .hub-announce__arrow {
+      order: 3;
+      margin-inline-start: auto;
+    }
+
+    .hub-hero__title {
+      margin-top: 1rem;
+      font-size: 2rem;
+      line-height: 1.08;
+    }
+
+    .hub-hero__lede {
+      font-size: 1.0625rem;
+    }
+
+    .hub-hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hub-cta {
+      width: 100%;
+    }
+
+    .hub-status__list a {
+      align-items: flex-start;
+      padding: 0.65rem 0;
+    }
+
+    .hub-status__copy {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+    }
+
+    .hub-status__title {
+      overflow: visible;
+      font-size: 0.8rem;
+      text-overflow: clip;
+      white-space: normal;
+    }
+
+    .hub-quick__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hub-quick__list li:nth-child(even) {
+      border-inline-start: 0;
+    }
+
+    .hub-quick__item {
+      display: grid;
+      grid-template-columns: 1.25rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.65rem 0;
+    }
+
+    .hub-quick__icon {
+      grid-row: span 2;
+    }
+
+    .hub-onboarding {
+      padding: 1.5rem;
+    }
+
+    .hub-onboarding h2 {
+      font-size: 1.875rem;
+    }
+
+    .hub-steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hub-step {
+      min-height: 0;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .hub-card {
+      padding: 1.25rem;
+    }
+
+    .hub-offer-list a {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .hub-offer-list a .hub-chip {
+      order: 3;
+      width: 100%;
+      max-width: none;
+      justify-content: flex-start;
+    }
+
+    .hub-chip--redemption {
+      max-width: none;
+      text-align: start;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .hub-home {
+      padding-inline: 1.5rem;
+    }
+
+    .hub-hero__title {
+      font-size: 1.85rem;
+    }
+
+    .hub-level-index a {
+      font-size: 0.82rem;
+    }
+  }
+</style>

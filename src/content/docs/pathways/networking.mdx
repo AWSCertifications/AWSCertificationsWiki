@@ -1,0 +1,111 @@
+---
+title: Networking engineer pathway
+description: A community-recommended AWS networking route, with an important caveat about the retiring Advanced Networking Specialty exam and its missing replacement.
+---
+
+Networking on AWS is a deep specialty: VPC design, hybrid connectivity, routing, DNS, inspection and multi-account network segmentation. The certification route is short, but its endpoint is changing.
+
+## Important status note
+
+[ANS-C01 Advanced Networking - Specialty](../../certs/specialty/advanced-networking-specialty/) is **retiring**. AWS lists 2026-12-31 as the last day to take it and names no replacement certification. New certifications will not be issued after retirement.
+
+That changes the purpose of this page. It documents the community's AWS networking study route and the skills worth building. It is **not** a durable certification ladder. Do not start a multi-year plan that assumes ANS-C01 will still be available.
+
+If you are reading before the last testing date and already have the required background, the exam may still be an option. Check the [certification page](../../certs/specialty/advanced-networking-specialty/) for the verified status before booking. After retirement, use the skills sections below and the official AWS networking documentation instead of chasing a replacement badge that AWS has not announced.
+
+## At a glance
+
+| Stage | Exam | Why it appears here |
+| --- | --- | --- |
+| Optional foundation | [CLF-C02 Cloud Practitioner](../../certs/foundational/cloud-practitioner/) | Cloud vocabulary for career changers |
+| Core breadth | [SAA-C03 Solutions Architect - Associate](../../certs/associate/solutions-architect-associate/) | VPC, security groups, hybrid connectivity and DNS context |
+| Specialty, retiring | [ANS-C01 Advanced Networking - Specialty](../../certs/specialty/advanced-networking-specialty/) | Advanced network design, implementation and operations |
+
+ANS-C01 is not a formal prerequisite for any role, and SAA-C03 is not an official eligibility requirement. The community guide argues that ANS-C01 should not be a first AWS certification.
+
+## Suggested sequence
+
+### 1. Build general AWS breadth
+
+[SAA-C03](../../certs/associate/solutions-architect-associate/) is the common feeder. It covers the VPC and security foundations that advanced networking assumes, and it gives you a working map of the services networks connect.
+
+If you already have strong AWS operations experience, you may not need the certificate. You do need the knowledge.
+
+### 2. Build networking depth, with or without the exam
+
+The community ANS-C01 guide by u/madrasi2021 says the exam is not easy unless you already have networking depth: IP addressing, routing, BGP and subnetting. It recommends one video course, one practice-exam set, AWS whitepapers and recent re:Invent material.
+
+If the exam is no longer available, the same study areas remain valuable:
+
+- VPC design, subnetting and route tables;
+- security groups, NACLs and network firewalls;
+- Transit Gateway and multi-VPC topologies;
+- Site-to-Site VPN and Direct Connect;
+- Route 53, private DNS and hybrid name resolution;
+- BGP and routing policy;
+- Cloud WAN and multi-region connectivity;
+- network inspection and centralized egress.
+
+### 3. Decide what replaces the credential
+
+There is no announced like-for-like replacement. Possible directions:
+
+- deepen hands-on networking and document real designs;
+- add [SCS-C03](../../certs/specialty/security-specialty/) if network security is the focus;
+- add [SAP-C03](../../certs/professional/solutions-architect-professional/) if the work is architecture;
+- pursue vendor-neutral or networking-vendor certifications outside AWS if a credential is required.
+
+Those are career options, not an AWS-sanctioned sequence.
+
+## Entry points by background
+
+| Your background | Sensible start | Reasoning |
+| --- | --- | --- |
+| Network engineer with CCNA/CCNP-level knowledge | SAA-C03, then networking depth | AWS concepts are the gap, not routing |
+| Cloud engineer moving into networking | SAA-C03, then hands-on VPC and hybrid work | Operations context helps |
+| Career changer with no networking background | Networking fundamentals first | The specialty assumes IP, routing and BGP |
+| Security engineer focused on network controls | SAA-C03, then SCS-C03 or networking depth | Choose by whether you want security or network depth |
+| Experienced AWS network architect | Hands-on design work, not another entry cert | A retiring exam is a weak long-term goal |
+
+## Hands-on versus exam-only
+
+Networking is one of the least exam-only specialties. The community guide recommends hands-on work in a hosted sandbox and warns that personal accounts left running produce bills. Useful practice:
+
+- design a multi-VPC environment with centralized egress;
+- connect two VPCs with Transit Gateway and explain the route tables;
+- configure hybrid DNS with Route 53 Resolver;
+- build a Site-to-Site VPN and test failover;
+- trace a packet through security groups, NACLs and a firewall;
+- summarise BGP path selection in a design document;
+- estimate cost for Direct Connect versus VPN.
+
+If you cannot explain the packet path, the certification will not fix that.
+
+## Community reasoning and caveats
+
+The community ANS-C01 guide (2025-02-15, last edited 2026-06-18) is written for people with existing networking depth. Its durable advice:
+
+- do not take ANS-C01 as a first AWS certification;
+- pick one course and finish it;
+- read the AWS whitepapers and recent re:Invent material;
+- use the exam guide, not only a course, because courses under-cover some services;
+- prefer a sandbox over an unhardened personal account.
+
+One commenter who passed reported that a meaningful share of their questions covered topics absent from popular courses, with Cloud WAN prominent. That is a single report, but it reinforces the guide-first advice.
+
+The guide also contains an earlier retirement date than the one currently verified. That is exactly the kind of stale detail the [certification page](../../certs/specialty/advanced-networking-specialty/) exists to settle. Trust the verified catalogue for lifecycle, not a community post.
+
+## Related pathways
+
+- [Security engineer](../security/) for network security and governance.
+- [Solutions architect](../solutions-architect/) for hybrid and multi-account design.
+- [Cloud engineer](../cloud-engineer/) for operations.
+
+## Sources
+
+- [AWS Certified Advanced Networking - Specialty (ANS-C01) resources](https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/) — u/madrasi2021, posted 2025-02-15, last edited 2026-06-18. Research note inspected 7 of 10 comments; the source's retirement date is outdated and its nested replies were not included.
+- [AWS Certified Solutions Architect Associate (SAA-C03) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/) — u/madrasi2021, posted 2024-06-01, last edited 2025-06-07. Research note inspected 30 of 161 comments.
+
+Community views are not official AWS guidance. Comments were sampled, so dissenting views may be missing.
+
+_Pathway review date: 2026-12-02._

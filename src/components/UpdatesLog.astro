@@ -1,0 +1,140 @@
+---
+import { CHANGELOG, getVerifiedChangelog, type ChangelogCategory } from '../data/changelog';
+
+const entries = getVerifiedChangelog(CHANGELOG);
+
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const formatDate = (value: string): string => {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
+};
+
+const categoryLabels: Record<ChangelogCategory, string> = {
+  certification: 'Certification',
+  'exam-guide': 'Exam guide',
+  retirement: 'Retirement',
+  voucher: 'Voucher',
+  resource: 'Resource',
+  community: 'Community',
+};
+---
+
+<ul class="updates-log">
+  {entries.map((entry) => (
+    <li>
+      <div class="updates-log__meta">
+        <time datetime={entry.date}>{formatDate(entry.date)}</time>
+        <span class="updates-log__category">{categoryLabels[entry.category]}</span>
+      </div>
+      <h2>{entry.title}</h2>
+      <p>{entry.summary}</p>
+      {entry.evidence.some((source) => source.url && /^https?:\/\//i.test(source.url)) && (
+        <div class="updates-log__sources">
+          <span>Sources</span>
+          <ul>
+            {entry.evidence
+              .filter((source) => source.url && /^https?:\/\//i.test(source.url))
+              .map((source) => (
+                <li>
+                  <a href={source.url} rel="noreferrer noopener">
+                    {source.title}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
+    </li>
+  ))}
+</ul>
+
+<p class="updates-log__note">
+  The certification catalogue and individual guides carry the full verified record for each exam.
+  This log is a dated index, not a substitute for the current exam page.
+</p>
+
+<style>
+  .updates-log {
+    margin: 2rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--atlas-border);
+    list-style: none;
+  }
+
+  .updates-log > li {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--atlas-border);
+  }
+
+  .updates-log__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+    color: var(--atlas-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .updates-log__category {
+    color: var(--hub-amber-text);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .updates-log h2 {
+    margin: 0.45rem 0 0;
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .updates-log p {
+    max-width: 72ch;
+    margin: 0.5rem 0 0;
+  }
+
+  .updates-log__sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
+    margin-top: 0.65rem;
+    color: var(--atlas-ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .updates-log__sources > span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .updates-log__sources ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .updates-log__sources a {
+    color: var(--atlas-accent-text);
+  }
+
+  .updates-log__note {
+    margin-top: 1.25rem;
+    color: var(--atlas-ink-muted);
+    font-size: 0.85rem;
+  }
+</style>

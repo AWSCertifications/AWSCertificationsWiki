@@ -1,0 +1,110 @@
+---
+title: Digital badges
+description: AWS Knowledge and training badges explained, including what is free, what changes, and why a badge is not a certification.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+AWS training badges are small, shareable credentials for completing a defined piece of learning and an assessment. They are useful evidence that you studied a topic. They are **not** AWS Certifications, and they do not carry the same weight in hiring or job requirements.
+
+Two things are called "badges" in AWS material:
+
+- **Training and Knowledge badges**, earned from Skill Builder learning, often with an unproctored assessment, and usually issued through Credly.
+- **Certification badges**, issued after you pass a proctored AWS certification exam.
+
+This page is about the first kind. The certification badge for an exam is covered on that exam's page.
+
+## Where to find the current list
+
+| Resource | What it gives you |
+| --- | --- |
+| [AWS Training Badges](https://aws.amazon.com/training/badges/) | AWS's own entry point for training badges |
+| [Credly: AWS customer learning programmes](https://www.credly.com/organizations/amazon-web-services/collections/customer-learning-programs/badge_templates) | The badge collection the author recommends for discovering the current catalogue |
+
+The Credly collection is a better discovery tool than searching Skill Builder, because each badge page states its earning criteria and links to the learning. That was the author's recommendation in the May 2026 thread. The collection, not a post's count, is the authority.
+
+<Aside type="caution" title="The count is a snapshot, not a fact to quote">
+  The May 2026 community post said there were 32 AWS Knowledge badges. The author had already seen earlier badges removed, and admitted not every badge was checked for free status. Earlier threads in the same series said 10 or 11 AWS Educate badges. None of those numbers should be treated as the current total.
+</Aside>
+
+## How earning works
+
+The community description of the flow:
+
+1. Open the Credly collection and pick a badge.
+2. Read its earning criteria and follow the link into Skill Builder.
+3. Complete the learning journey, or attempt the assessment directly if you already know the topic.
+4. Pass the unproctored assessment.
+5. Claim or share the badge through Credly.
+
+The author describes the assessment as pauseable, retakeable after roughly 24 hours, and available with only an AWS Builder ID or email. **Those details are the author's experience, not AWS policy.** Retake intervals and attempt limits can change and should be checked on the assessment page.
+
+Skipping the training and taking only the assessment is technically possible when you know the domain. The author still recommends the training, because the assessment samples a topic rather than proving operational skill.
+
+## What is free, and what is not
+
+- **Most Knowledge badge learning and assessments are free**, according to the community threads. "Most" is not "all".
+- **Some learning paths include labs or subscription content.** A free badge can sit behind a path with paid components.
+- **Lab costs are the unresolved part.** [u/No-Positive-3918](https://www.reddit.com/r/AWSCertifications/comments/1t9buyp/32_aws_knowledge_digital_badges_most_are_free/ol1v29a/) worried that lab charges would fall on the learner. The author replied that few badges involve labs, that free-tier usage covers much of the work, and that a lot can be learned without spending money. That is an anecdotal answer, not an AWS billing guarantee.
+- **The assessment being free does not make the whole path free.** Check the price label on each item before starting.
+
+If a badge path sends you into your own AWS account, set a budget alarm and clean up. See [Free tier](../../labs/free-tier/).
+
+## Which badges are worth doing?
+
+The author posted a ranked "Good / Bad / Ugly" comment, but the captured copy was truncated after the Security entry, so the full ranking is not available. Do not treat the partial list as a complete recommendation.
+
+Badges the thread names as useful starting points:
+
+- **AWS Knowledge: Cloud Essentials** — recommended for people starting AWS, compared by the author to Cloud Practitioner level.
+- **AWS Knowledge: Serverless** — described as good coverage of serverless solutions.
+- **AWS Knowledge: Security Champion** — named in the author's "Good" group; the rationale was truncated.
+- **AWS Knowledge: Compute**, **Amazon ECS** and **Amazon EKS** — listed in the ranked comment; the individual rationales did not survive truncation.
+- **AWS Well-Architected Proficient** — used as the example of following earning criteria from Credly into Skill Builder.
+
+- [u/jk_here4all](https://www.reddit.com/r/AWSCertifications/comments/1t9buyp/32_aws_knowledge_digital_badges_most_are_free/ol1rn2z/) completed the Well-Architected badge and said it helped with corporate governance questions. That supports the broader claim that the material transfers beyond exam prep, but it is one person's use case.
+
+<Aside type="note" title="Niche services are a real use case">
+  [u/rekt_by_inflation](https://www.reddit.com/r/AWSCertifications/comments/1t9buyp/32_aws_knowledge_digital_badges_most_are_free/ol33b8e/), close to holding all 12 certifications, asked whether the Amazon Connect badges were worth the effort and noted that niche services such as Connect and IoT are barely covered by certification exams. Badges can fill gaps that exams ignore, even though they carry less status.
+</Aside>
+
+## What badges are good for
+
+- A low-cost way to structure learning when an exam fee is out of reach.
+- A concrete artifact for a CV, LinkedIn or interview conversation.
+- A checkpoint that forces retrieval rather than passive watching.
+- Coverage of services that certifications under-sample.
+
+## What they are not
+
+- They are not certifications and should not be listed as such.
+- They do not replace proctored exam validation.
+- They do not guarantee a job, an interview or a salary outcome.
+- They can be retired or removed from the catalogue.
+- A badge's assessment is unproctored, so it validates study, not exam conditions.
+
+## Safety and ethics
+
+- **Do not buy, sell or transfer badges or voucher offers.** A commenter offered an SAA 100%-off voucher by DM in the May 2026 thread. That is an unverified personal offer, not an AWS programme, and transferring benefits may breach AWS terms. The wiki does not facilitate it.
+- **Do not use dumps to pass an assessment.** The same anti-dump rule applies here as for exams: see [Practice exams](../practice-exams/#no-dumps).
+- **Do not misrepresent a badge as a certification** on a CV or profile.
+
+## Digital badges versus microcredentials
+
+| Feature | Training / Knowledge badge | Skill Builder microcredential | AWS Certification |
+| --- | --- | --- | --- |
+| Issuer | AWS, usually via Credly | AWS, via Skill Builder/Credly | AWS, via Credly |
+| Assessment | Usually an unproctored assessment | Hands-on assessment per community description | Proctored exam |
+| Scope | One topic or service | One practical topic | Broad exam blueprint |
+| Certification status | No | No | Yes |
+| Cost | Mostly free; varies | Free since 2026-04-23 per AWS | Paid exam |
+
+See [Microcredentials](../microcredentials/) for the separate programme and its unresolved count.
+
+## Sources and attribution
+
+- [32 AWS Knowledge Digital Badges & most are FREE](https://www.reddit.com/r/AWSCertifications/comments/1t9buyp/32_aws_knowledge_digital_badges_most_are_free/) — u/madrasi2021, r/AWSCertifications, posted 2026-05-10. 10 of 15 reported comments inspected at retrieval on 2026-12-02; the author's ranked comment was truncated after the Security entry. Not a full comment-tree audit.
+- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) — u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02.
+- [5 official AWS "Microcredentials" for FREE! Hands on Validation of skills!](https://www.reddit.com/r/AWSCertifications/comments/1u5rc9m/5_official_aws_microcredentials_for_free_hands_on/) — u/madrasi2021, r/AWSCertifications, posted 2026-06-14. 8 of 10 reported comments inspected at retrieval on 2026-12-02.
+
+Community views are not official AWS guidance. Badge counts, free status and assessment rules change; the live Credly and Skill Builder pages control.

@@ -1,0 +1,710 @@
+---
+import {
+  EXAMS,
+  getPublicLifecycle,
+  type ExamLifecycle,
+  type ExamMeta,
+  type ExamTier,
+} from '../data/exams';
+import { getExamRoute } from '../lib/exam-links';
+import { withBase } from '../lib/paths';
+
+const tierOrder: readonly ExamTier[] = [
+  'Business',
+  'Foundational',
+  'Associate',
+  'Professional',
+  'Specialty',
+];
+
+const tierIndex = (tier: ExamTier): number => tierOrder.indexOf(tier);
+
+const lifecycleLabels: Record<ExamLifecycle, string> = {
+  current: 'Current',
+  new: 'New',
+  beta: 'Beta',
+  retiring: 'Retiring',
+  retired: 'Retired',
+  unknown: 'Unverified',
+};
+
+const lifecycleTone: Record<ExamLifecycle, string> = {
+  current: 'live',
+  new: 'live',
+  beta: 'beta',
+  retiring: 'warning',
+  retired: 'neutral',
+  unknown: 'neutral',
+};
+
+const rows = [...EXAMS].sort(
+  (a, b) => tierIndex(a.tier) - tierIndex(b.tier) || a.code.localeCompare(b.code),
+);
+
+const filters = [
+  { value: 'All', label: 'All', count: EXAMS.length },
+  ...tierOrder.map((tier) => ({
+    value: tier,
+    label: tier,
+    count: EXAMS.filter((exam) => exam.tier === tier).length,
+  })),
+] as const;
+
+const displayName = (exam: ExamMeta): string => exam.title.replace(/^AWS Certified /, '');
+---
+
+<section
+  class="cert-directory not-content"
+  data-cert-directory
+  data-directory-storage-key="awscert_directory_expanded_v1"
+  aria-labelledby="cert-directory-title"
+>
+  <header class="cert-directory__head">
+    <div class="cert-directory__intro">
+      <p class="cert-directory__eyebrow">Certification directory</p>
+      <h2 class="cert-directory__title" id="cert-directory-title">
+        <button
+          class="cert-directory__toggle"
+          type="button"
+          data-directory-toggle
+          aria-expanded="true"
+          aria-controls="cert-directory-body"
+          disabled
+        >
+          <span class="cert-directory__toggle-label">
+            {EXAMS.length} current AWS certifications
+          </span>
+          <span class="cert-directory__toggle-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </span>
+        </button>
+      </h2>
+    </div>
+    <a class="cert-directory__catalogue" href={withBase('/certs/')}>
+      Full catalogue <span aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <div class="cert-directory__panel" id="cert-directory-body" data-directory-body>
+    <div class="cert-directory__panel-inner">
+      <p class="cert-directory__lede">
+        Every current exam, with its verified lifecycle and tier. Open a record for fees, domains
+        and preparation.
+      </p>
+
+      <div class="cert-directory__toolbar">
+        <div
+          class="cert-directory__filters"
+          role="group"
+          aria-label="Filter certifications by tier"
+        >
+          {filters.map((filter) => (
+            <button
+              class="cert-directory__filter"
+              type="button"
+              data-directory-filter={filter.value}
+              aria-pressed={filter.value === 'All' ? 'true' : 'false'}
+            >
+              {filter.label}
+              <span class="cert-directory__filter-count">{filter.count}</span>
+            </button>
+          ))}
+        </div>
+        <p class="cert-directory__count" data-directory-count role="status" aria-live="polite">
+          Showing all {EXAMS.length} certifications
+        </p>
+      </div>
+
+      <div class="cert-directory__table">
+        <div class="cert-directory__header" aria-hidden="true">
+          <span>Code</span>
+          <span>Certification</span>
+          <span>Tier</span>
+          <span>Lifecycle</span>
+        </div>
+
+        <ul class="cert-directory__list">
+          {rows.map((exam) => {
+            const lifecycle = getPublicLifecycle(exam);
+            return (
+              <li data-directory-row data-directory-tier={exam.tier}>
+                <a class="cert-directory__row" href={withBase(getExamRoute(exam))}>
+                  <span class="cert-directory__code">{exam.code}</span>
+                  <span class="cert-directory__name">{displayName(exam)}</span>
+                  <span class="cert-directory__tier">{exam.tier}</span>
+                  <span class="cert-directory__lifecycle">
+                    {lifecycle ? (
+                      <>
+                        <span
+                          class:list={[
+                            'cert-directory__dot',
+                            `cert-directory__dot--${lifecycleTone[lifecycle]}`,
+                          ]}
+                          aria-hidden="true"
+                        />
+                        {lifecycleLabels[lifecycle]}
+                      </>
+                    ) : (
+                      <span class="cert-directory__pending">Not verified</span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <p class="cert-directory__empty" data-directory-empty hidden>
+        No certifications match this tier.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Apply the stored directory state during parsing so the collapsed default
+  // does not flash expanded before the module below runs. No JS leaves the
+  // server-rendered expanded fallback and the disabled toggle intact.
+  (() => {
+    const root = document.currentScript?.previousElementSibling;
+    if (!(root instanceof HTMLElement) || !root.matches('[data-cert-directory]')) return;
+
+    const storageKey = root.dataset.directoryStorageKey || 'awscert_directory_expanded_v1';
+    let expanded = false;
+
+    try {
+      expanded = window.localStorage.getItem(storageKey) === 'true';
+    } catch {
+      expanded = false;
+    }
+
+    if (expanded) return;
+
+    root.setAttribute('data-collapsed', '');
+    root.querySelector('[data-directory-toggle]')?.setAttribute('aria-expanded', 'false');
+    const panel = root.querySelector('[data-directory-body]');
+    if (panel) {
+      panel.setAttribute('aria-hidden', 'true');
+      panel.setAttribute('inert', '');
+    }
+  })();
+</script>
+
+<script>
+  const plural = (count: number) => `${count} certification${count === 1 ? '' : 's'}`;
+
+  document.querySelectorAll<HTMLElement>('[data-cert-directory]').forEach((root) => {
+    const filters = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-directory-filter]'),
+    );
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-directory-row]'));
+    const count = root.querySelector<HTMLElement>('[data-directory-count]');
+    const empty = root.querySelector<HTMLElement>('[data-directory-empty]');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-directory-toggle]');
+    const panel = root.querySelector<HTMLElement>('[data-directory-body]');
+
+    if (toggle && panel) {
+      const storageKey = root.dataset.directoryStorageKey || 'awscert_directory_expanded_v1';
+
+      const readExpanded = () => {
+        try {
+          return window.localStorage.getItem(storageKey) === 'true';
+        } catch {
+          return false;
+        }
+      };
+
+      const persistExpanded = (expanded: boolean) => {
+        try {
+          window.localStorage.setItem(storageKey, String(expanded));
+        } catch {
+          // Storage unavailable: keep the control usable for this page view.
+        }
+      };
+
+      const setCollapsed = (collapsed: boolean) => {
+        root.toggleAttribute('data-collapsed', collapsed);
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+        if (collapsed) {
+          panel.setAttribute('aria-hidden', 'true');
+          panel.setAttribute('inert', '');
+        } else {
+          panel.removeAttribute('aria-hidden');
+          panel.removeAttribute('inert');
+        }
+      };
+
+      toggle.disabled = false;
+      root.setAttribute('data-directory-ready', '');
+      setCollapsed(!readExpanded());
+      toggle.addEventListener('click', () => {
+        const collapsed = !root.hasAttribute('data-collapsed');
+        setCollapsed(collapsed);
+        persistExpanded(!collapsed);
+      });
+    }
+
+    if (filters.length === 0 || rows.length === 0) return;
+
+    const apply = (value: string) => {
+      let visible = 0;
+
+      for (const button of filters) {
+        button.setAttribute('aria-pressed', String(button.dataset.directoryFilter === value));
+      }
+
+      for (const row of rows) {
+        const matches = value === 'All' || row.dataset.directoryTier === value;
+        row.hidden = !matches;
+        if (matches) visible += 1;
+      }
+
+      if (count) {
+        count.textContent =
+          value === 'All'
+            ? `Showing all ${plural(visible)}`
+            : `Showing ${plural(visible)} in ${value}`;
+      }
+
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        apply(button.dataset.directoryFilter ?? 'All');
+      });
+    }
+  });
+</script>
+
+<style>
+  .cert-directory {
+    margin-top: 2.5rem;
+    min-width: 0;
+  }
+
+  .cert-directory__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+
+  .cert-directory__intro {
+    max-width: 46rem;
+    min-width: 0;
+  }
+
+  .cert-directory__eyebrow {
+    margin: 0;
+    color: var(--hub-amber-text);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .cert-directory__title {
+    margin: 0.45rem 0 0;
+    color: var(--atlas-ink);
+    font-family: var(--font-sans);
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .cert-directory__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    max-width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .cert-directory__toggle:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+
+  .cert-directory__toggle-label {
+    min-width: 0;
+  }
+
+  .cert-directory__toggle-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-top: 0.1rem;
+    border: 1px solid var(--atlas-border);
+    border-radius: 50%;
+    color: var(--atlas-ink-secondary);
+    transition:
+      transform var(--transition-base),
+      border-color var(--transition-fast),
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .cert-directory__toggle:hover .cert-directory__toggle-label {
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+  }
+
+  .cert-directory__toggle:hover .cert-directory__toggle-icon {
+    border-color: var(--atlas-border-strong);
+    background: var(--atlas-row-hover);
+    color: var(--atlas-ink);
+  }
+
+  .cert-directory[data-collapsed] .cert-directory__toggle-icon {
+    transform: rotate(-90deg);
+  }
+
+  .cert-directory:not([data-directory-ready]) .cert-directory__toggle-icon {
+    display: none;
+  }
+
+  .cert-directory__panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    min-width: 0;
+    transition: grid-template-rows var(--transition-base);
+  }
+
+  .cert-directory[data-collapsed] .cert-directory__panel {
+    grid-template-rows: 0fr;
+  }
+
+  .cert-directory__panel-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .cert-directory__lede {
+    max-width: 44rem;
+    margin: 0.55rem 0 0;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .cert-directory__catalogue {
+    flex: none;
+    color: var(--atlas-ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cert-directory__catalogue:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .cert-directory__catalogue:focus-visible,
+  .cert-directory__toggle:focus-visible,
+  .cert-directory__filter:focus-visible,
+  .cert-directory__row:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+  }
+
+  .cert-directory__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.35rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--atlas-border);
+  }
+
+  .cert-directory__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.1rem;
+  }
+
+  .cert-directory__filter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.3rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--atlas-ink-secondary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .cert-directory__filter:hover {
+    color: var(--atlas-ink);
+  }
+
+  .cert-directory__filter[aria-pressed='true'] {
+    border-bottom-color: var(--hub-amber);
+    color: var(--atlas-ink);
+  }
+
+  .cert-directory__filter-count {
+    color: var(--atlas-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .cert-directory__count {
+    margin: 0;
+    color: var(--atlas-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .cert-directory__table {
+    min-width: 0;
+  }
+
+  .cert-directory__header,
+  .cert-directory__row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) 7.5rem 7.5rem;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cert-directory__header {
+    padding: 0.55rem 0.25rem 0.4rem;
+    color: var(--atlas-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .cert-directory__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cert-directory__list li {
+    border-bottom: 1px solid var(--atlas-border);
+  }
+
+  .cert-directory__list li[hidden] {
+    display: none;
+  }
+
+  .cert-directory__row {
+    padding: 0.62rem 0.25rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--transition-fast);
+  }
+
+  .cert-directory__row:hover {
+    background: var(--atlas-row-hover);
+  }
+
+  .cert-directory__code {
+    color: var(--atlas-ink);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .cert-directory__name {
+    overflow: hidden;
+    color: var(--atlas-ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cert-directory__row:hover .cert-directory__name {
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+  }
+
+  .cert-directory__tier {
+    color: var(--atlas-ink-muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .cert-directory__lifecycle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.82rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .cert-directory__dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--atlas-ink-muted);
+  }
+
+  .cert-directory__dot--live {
+    background: var(--status-current-fg);
+  }
+
+  .cert-directory__dot--beta {
+    background: var(--chip-beta-fg);
+  }
+
+  .cert-directory__dot--warning {
+    background: var(--status-danger-fg);
+  }
+
+  .cert-directory__dot--neutral {
+    background: var(--atlas-ink-muted);
+  }
+
+  .cert-directory__pending {
+    color: var(--atlas-ink-muted);
+  }
+
+  .cert-directory__empty {
+    margin: 1rem 0 0;
+    color: var(--atlas-ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  :global(html:not(.js)) .cert-directory__filters,
+  :global(html:not(.js)) .cert-directory__count {
+    display: none;
+  }
+
+  @media (max-width: 48rem) {
+    .cert-directory {
+      margin-top: 2rem;
+    }
+
+    .cert-directory__title {
+      font-size: 1.7rem;
+    }
+
+    .cert-directory__toggle {
+      gap: 0.5rem;
+    }
+
+    .cert-directory__toggle-icon {
+      width: 1.85rem;
+      height: 1.85rem;
+    }
+
+    .cert-directory__header {
+      display: none;
+    }
+
+    .cert-directory__row {
+      grid-template-columns: 4.8rem minmax(0, 1fr) auto;
+      grid-template-areas:
+        'code name lifecycle'
+        'code tier lifecycle';
+      gap: 0.1rem 0.75rem;
+      padding: 0.7rem 0.25rem;
+    }
+
+    .cert-directory__code {
+      grid-area: code;
+    }
+
+    .cert-directory__name {
+      grid-area: name;
+      overflow: visible;
+      text-overflow: clip;
+      white-space: normal;
+    }
+
+    .cert-directory__tier {
+      grid-area: tier;
+      font-size: 0.78rem;
+    }
+
+    .cert-directory__lifecycle {
+      grid-area: lifecycle;
+      justify-self: end;
+      font-size: 0.78rem;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .cert-directory__filters {
+      gap: 0 0.8rem;
+    }
+
+    .cert-directory__filter {
+      font-size: 0.82rem;
+    }
+
+    .cert-directory__row {
+      grid-template-columns: 4.2rem minmax(0, 1fr) auto;
+    }
+
+    .cert-directory__name {
+      font-size: 0.9rem;
+    }
+
+    .cert-directory__code {
+      font-size: 0.78rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cert-directory__panel,
+    .cert-directory__toggle-icon,
+    .cert-directory__row {
+      transition: none;
+    }
+  }
+</style>

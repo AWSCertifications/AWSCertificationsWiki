@@ -1,0 +1,489 @@
+{
+  "generatedAt": "2026-12-02T08:27:57.368Z",
+  "repository": "AWSCertifications/AWSCertificationsWiki",
+  "productionUrl": "https://awscertifications.github.io/AWSCertificationsWiki/",
+  "basePath": "/AWSCertificationsWiki",
+  "phase": 3,
+  "routePolicy": "All 32 legacy public routes are preserved. 30 legacy routes are served by static meta-refresh redirect pages generated under public/, and each target includes the /AWSCertificationsWiki base path. The home route / and /404.html are retained without redirects.",
+  "totalLegacyPages": 32,
+  "legacyMarkdownFiles": 32,
+  "redirectedPages": 30,
+  "retainedPages": 2,
+  "routes": [
+    {
+      "legacyPath": "/404.html",
+      "legacyFile": "docs/404.md",
+      "targetPath": "/404.html",
+      "targetFile": "src/pages/404.astro",
+      "section": "System",
+      "action": "retain",
+      "status": "complete",
+      "redirectRequired": false,
+      "examCode": null,
+      "sources": [],
+      "notes": "Retained. Custom src/pages/404.astro renders the not-found page and Starlight's injected 404 route stays disabled."
+    },
+    {
+      "legacyPath": "/associate/cloudops/",
+      "legacyFile": "docs/associate/cloudops.md",
+      "targetPath": "/certs/associate/cloudops-engineer-associate/",
+      "targetFile": "src/content/docs/certs/associate/cloudops-engineer-associate.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "SOA-C03",
+      "sources": [
+        "1ncudf1"
+      ],
+      "notes": "Legacy CloudOps route consolidated into the current exam page. Static redirect generated at public/associate/cloudops/index.html."
+    },
+    {
+      "legacyPath": "/associate/data-engineer/",
+      "legacyFile": "docs/associate/data-engineer.md",
+      "targetPath": "/certs/associate/data-engineer-associate/",
+      "targetFile": "src/content/docs/certs/associate/data-engineer-associate.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "DEA-C01",
+      "sources": [
+        "195sbcj"
+      ],
+      "notes": "Legacy tier route consolidated into the current exam page. Static redirect generated at public/associate/data-engineer/index.html."
+    },
+    {
+      "legacyPath": "/associate/developer/",
+      "legacyFile": "docs/associate/developer.md",
+      "targetPath": "/certs/associate/developer-associate/",
+      "targetFile": "src/content/docs/certs/associate/developer-associate.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "DVA-C02",
+      "sources": [
+        "1db1vhf"
+      ],
+      "notes": "Legacy DVA-C02 route redirects to the current Developer Associate page, which covers DVA-C03. Static redirect generated at public/associate/developer/index.html."
+    },
+    {
+      "legacyPath": "/associate/machine-learning/",
+      "legacyFile": "docs/associate/machine-learning.md",
+      "targetPath": "/certs/associate/machine-learning-engineer-associate/",
+      "targetFile": "src/content/docs/certs/associate/machine-learning-engineer-associate.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "MLA",
+      "sources": [
+        "1fn0hrw"
+      ],
+      "notes": "Legacy MLA route redirects to the current Machine Learning Engineer Associate page (MLA-C02). Static redirect generated at public/associate/machine-learning/index.html."
+    },
+    {
+      "legacyPath": "/associate/solutions-architect/",
+      "legacyFile": "docs/associate/solutions-architect.md",
+      "targetPath": "/certs/associate/solutions-architect-associate/",
+      "targetFile": "src/content/docs/certs/associate/solutions-architect-associate.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "SAA-C03",
+      "sources": [
+        "1d5kkuw"
+      ],
+      "notes": "Legacy tier route consolidated into the current exam page. Static redirect generated at public/associate/solutions-architect/index.html."
+    },
+    {
+      "legacyPath": "/aws-cloud-institute/",
+      "legacyFile": "docs/aws-cloud-institute.md",
+      "targetPath": "/programs/cloud-institute/",
+      "targetFile": "src/content/docs/programs/cloud-institute.mdx",
+      "section": "Programs",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [],
+      "notes": "The concluded program keeps a dated historical record under Programs. Static redirect generated at public/aws-cloud-institute/index.html."
+    },
+    {
+      "legacyPath": "/aws-community-builder/",
+      "legacyFile": "docs/aws-community-builder.md",
+      "targetPath": "/programs/community-builder/",
+      "targetFile": "src/content/docs/programs/community-builder.mdx",
+      "section": "Programs",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [],
+      "notes": "Program page now lives under Programs, with current-cycle status stated explicitly. Static redirect generated at public/aws-community-builder/index.html."
+    },
+    {
+      "legacyPath": "/builder-center-sandbox/",
+      "legacyFile": "docs/builder-center-sandbox.md",
+      "targetPath": "/labs/builder-center-sandbox/",
+      "targetFile": "src/content/docs/labs/builder-center-sandbox.mdx",
+      "section": "Hands-on",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1ogjkqf"
+      ],
+      "notes": "Sandbox guidance now lives under Hands-on. Static redirect generated at public/builder-center-sandbox/index.html."
+    },
+    {
+      "legacyPath": "/certification-pathways/",
+      "legacyFile": "docs/certification-pathways.md",
+      "targetPath": "/pathways/",
+      "targetFile": "src/content/docs/pathways/index.mdx",
+      "section": "Pathways",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1it2onf"
+      ],
+      "notes": "Role-based pathway content was reorganized into the Pathways hub and eight role pages. Static redirect generated at public/certification-pathways/index.html."
+    },
+    {
+      "legacyPath": "/contributor-guide/",
+      "legacyFile": "docs/contributor-guide.md",
+      "targetPath": "/community/contributing/",
+      "targetFile": "src/content/docs/community/contributing.mdx",
+      "section": "Community",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [],
+      "notes": "Contribution guidance was rewritten for the Astro and Starlight workflow. Static redirect generated at public/contributor-guide/index.html."
+    },
+    {
+      "legacyPath": "/digital-badges/",
+      "legacyFile": "docs/digital-badges.md",
+      "targetPath": "/prepare/digital-badges/",
+      "targetFile": "src/content/docs/prepare/digital-badges.mdx",
+      "section": "Prepare",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1t9buyp",
+        "199nbun"
+      ],
+      "notes": "Badge guidance now lives under Preparation. Static redirect generated at public/digital-badges/index.html."
+    },
+    {
+      "legacyPath": "/etc-rewards/",
+      "legacyFile": "docs/etc-rewards.md",
+      "targetPath": "/programs/rewards/",
+      "targetFile": "src/content/docs/programs/rewards.mdx",
+      "section": "Programs",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1kx9s2q"
+      ],
+      "notes": "Historical ETC rewards record is preserved in the Rewards page, with no active reward claimed. Static redirect generated at public/etc-rewards/index.html."
+    },
+    {
+      "legacyPath": "/exam-benefits/",
+      "legacyFile": "docs/exam-benefits.md",
+      "targetPath": "/vouchers/exam-pass-benefit/",
+      "targetFile": "src/content/docs/vouchers/exam-pass-benefit.mdx",
+      "section": "Vouchers & Benefits",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1hliosn",
+        "1prmdv5"
+      ],
+      "notes": "Canonical Exam Pass Benefit page replaces the legacy benefits route. Static redirect generated at public/exam-benefits/index.html."
+    },
+    {
+      "legacyPath": "/exam-results/",
+      "legacyFile": "docs/exam-results.md",
+      "targetPath": "/guide/exam-experience/",
+      "targetFile": "src/content/docs/guide/exam-experience.mdx",
+      "section": "Guides",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1l1pmnr"
+      ],
+      "notes": "Result timing and post-exam guidance are covered by the exam experience guide. Static redirect generated at public/exam-results/index.html."
+    },
+    {
+      "legacyPath": "/faq/",
+      "legacyFile": "docs/faq.md",
+      "targetPath": "/guide/",
+      "targetFile": "src/content/docs/guide/index.mdx",
+      "section": "Guides",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1nf3cab"
+      ],
+      "notes": "The parent FAQ route redirects to the exam guide hub, which indexes the reorganized guide pages. Static redirect generated at public/faq/index.html."
+    },
+    {
+      "legacyPath": "/foundational/ai-practitioner/",
+      "legacyFile": "docs/foundational/ai-practitioner.md",
+      "targetPath": "/certs/foundational/ai-practitioner/",
+      "targetFile": "src/content/docs/certs/foundational/ai-practitioner.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "AIF-C01",
+      "sources": [
+        "1eazhs2"
+      ],
+      "notes": "Legacy tier route consolidated under the certification catalogue. Static redirect generated at public/foundational/ai-practitioner/index.html."
+    },
+    {
+      "legacyPath": "/foundational/cloud-practitioner/",
+      "legacyFile": "docs/foundational/cloud-practitioner.md",
+      "targetPath": "/certs/foundational/cloud-practitioner/",
+      "targetFile": "src/content/docs/certs/foundational/cloud-practitioner.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "CLF-C02",
+      "sources": [
+        "1d1xg1p"
+      ],
+      "notes": "Legacy tier route consolidated under the certification catalogue. Static redirect generated at public/foundational/cloud-practitioner/index.html."
+    },
+    {
+      "legacyPath": "/free-learning/",
+      "legacyFile": "docs/free-learning.md",
+      "targetPath": "/prepare/free-learning/",
+      "targetFile": "src/content/docs/prepare/free-learning.mdx",
+      "section": "Prepare",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "199nbun",
+        "1d1o522"
+      ],
+      "notes": "Free learning guidance now lives under Preparation, including cost and account caveats. Static redirect generated at public/free-learning/index.html."
+    },
+    {
+      "legacyPath": "/",
+      "legacyFile": "docs/index.md",
+      "targetPath": "/",
+      "targetFile": "src/content/docs/index.mdx",
+      "section": "Home",
+      "action": "migrate",
+      "status": "complete",
+      "redirectRequired": false,
+      "examCode": null,
+      "sources": [
+        "1nf3cab"
+      ],
+      "notes": "Retained. Home is the search-first portal with verified catalogue, voucher and changelog data plus links to every live section."
+    },
+    {
+      "legacyPath": "/microcredentials/",
+      "legacyFile": "docs/microcredentials.md",
+      "targetPath": "/prepare/microcredentials/",
+      "targetFile": "src/content/docs/prepare/microcredentials.mdx",
+      "section": "Prepare",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1u5rc9m"
+      ],
+      "notes": "Microcredential guidance now lives under Preparation and points to the live AWS catalogue. Static redirect generated at public/microcredentials/index.html."
+    },
+    {
+      "legacyPath": "/practice-exam-scores/",
+      "legacyFile": "docs/practice-exam-scores.md",
+      "targetPath": "/prepare/practice-exam-scores/",
+      "targetFile": "src/content/docs/prepare/practice-exam-scores.mdx",
+      "section": "Prepare",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "15n62c8"
+      ],
+      "notes": "Score interpretation now lives under Preparation without readiness percentages. Static redirect generated at public/practice-exam-scores/index.html."
+    },
+    {
+      "legacyPath": "/professional/devops-engineer-pro/",
+      "legacyFile": "docs/professional/devops-engineer-pro.md",
+      "targetPath": "/certs/professional/devops-engineer-professional/",
+      "targetFile": "src/content/docs/certs/professional/devops-engineer-professional.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "DOP-C02",
+      "sources": [
+        "1hpk48l"
+      ],
+      "notes": "Legacy professional route consolidated under the certification catalogue. Static redirect generated at public/professional/devops-engineer-pro/index.html."
+    },
+    {
+      "legacyPath": "/professional/genai-developer-pro/",
+      "legacyFile": "docs/professional/genai-developer-pro.md",
+      "targetPath": "/certs/professional/generative-ai-developer-professional/",
+      "targetFile": "src/content/docs/certs/professional/generative-ai-developer-professional.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "AIP-C01",
+      "sources": [
+        "1ovzn53"
+      ],
+      "notes": "Legacy professional route consolidated under the certification catalogue. Static redirect generated at public/professional/genai-developer-pro/index.html."
+    },
+    {
+      "legacyPath": "/professional/solutions-architect-pro/",
+      "legacyFile": "docs/professional/solutions-architect-pro.md",
+      "targetPath": "/certs/professional/solutions-architect-professional/",
+      "targetFile": "src/content/docs/certs/professional/solutions-architect-professional.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "SAP-C02",
+      "sources": [
+        "1go5tv9"
+      ],
+      "notes": "Legacy SAP-C02 route redirects to the current Solutions Architect Professional page (SAP-C03). Static redirect generated at public/professional/solutions-architect-pro/index.html."
+    },
+    {
+      "legacyPath": "/programs-similar-skills-to-jobs/",
+      "legacyFile": "docs/programs-similar-skills-to-jobs.md",
+      "targetPath": "/programs/",
+      "targetFile": "src/content/docs/programs/index.mdx",
+      "section": "Programs",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [],
+      "notes": "The program directory covers student, women, military and skills-to-jobs routes with dated status notes. Static redirect generated at public/programs-similar-skills-to-jobs/index.html."
+    },
+    {
+      "legacyPath": "/projects-hands-on/",
+      "legacyFile": "docs/projects-hands-on.md",
+      "targetPath": "/labs/projects/",
+      "targetFile": "src/content/docs/labs/projects.mdx",
+      "section": "Hands-on",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1ogjkqf"
+      ],
+      "notes": "Hands-on project guidance now lives under Hands-on. Static redirect generated at public/projects-hands-on/index.html."
+    },
+    {
+      "legacyPath": "/specialty/advanced-networking/",
+      "legacyFile": "docs/specialty/advanced-networking.md",
+      "targetPath": "/certs/specialty/advanced-networking-specialty/",
+      "targetFile": "src/content/docs/certs/specialty/advanced-networking-specialty.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "ANS-C01",
+      "sources": [
+        "1iqaqck"
+      ],
+      "notes": "Legacy specialty route consolidated under the certification catalogue, including the verified retirement status. Static redirect generated at public/specialty/advanced-networking/index.html."
+    },
+    {
+      "legacyPath": "/specialty/security/",
+      "legacyFile": "docs/specialty/security.md",
+      "targetPath": "/certs/specialty/security-specialty/",
+      "targetFile": "src/content/docs/certs/specialty/security-specialty.mdx",
+      "section": "Certifications",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": "SCS-C03",
+      "sources": [
+        "1pahzk0"
+      ],
+      "notes": "Legacy specialty route redirects to the current Security Specialty page (SCS-C03). Static redirect generated at public/specialty/security/index.html."
+    },
+    {
+      "legacyPath": "/subreddit-rules/",
+      "legacyFile": "docs/subreddit-rules.md",
+      "targetPath": "/community/rules/",
+      "targetFile": "src/content/docs/community/rules.mdx",
+      "section": "Community",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1prmdv5"
+      ],
+      "notes": "Rules and academic-integrity policy now live under Community. Static redirect generated at public/subreddit-rules/index.html."
+    },
+    {
+      "legacyPath": "/tutorialsdojo/",
+      "legacyFile": "docs/tutorialsdojo.md",
+      "targetPath": "/prepare/tutorials-dojo/",
+      "targetFile": "src/content/docs/prepare/tutorials-dojo.mdx",
+      "section": "Prepare",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1l1t7a4"
+      ],
+      "notes": "Tutorials Dojo guidance now lives under Preparation with the Udemy-versus-direct distinction preserved. Static redirect generated at public/tutorialsdojo/index.html."
+    },
+    {
+      "legacyPath": "/vouchers-discounts/",
+      "legacyFile": "docs/vouchers-discounts.md",
+      "targetPath": "/vouchers/",
+      "targetFile": "src/content/docs/vouchers/index.mdx",
+      "section": "Vouchers & Benefits",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [
+        "1q0vu4p",
+        "1hliosn",
+        "1prmdv5"
+      ],
+      "notes": "The stale legacy voucher page redirects to the verified voucher hub, which separates active, redemption-period and expired offers. Static redirect generated at public/vouchers-discounts/index.html."
+    }
+  ]
+}

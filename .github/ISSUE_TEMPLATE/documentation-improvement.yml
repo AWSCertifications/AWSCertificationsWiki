@@ -1,0 +1,50 @@
+name: Documentation improvement
+description: Suggest clearer wording, a missing section, a correction or a navigation improvement.
+title: "[Docs]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for structure, clarity, accessibility or navigation feedback.
+        Use the certification, resource, broken-link or voucher templates for factual changes.
+
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or repository path
+      placeholder: https://awscertifications.github.io/AWSCertificationsWiki/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is unclear or missing
+      description: Describe the problem a reader would hit.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested improvement
+      description: Draft wording, outline or navigation change. Keep factual claims sourced.
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Supporting source
+      description: Required if the improvement introduces or changes a factual claim.
+      placeholder: https://...
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This request is about documentation, not a factual correction covered by another template.
+          required: true
+        - label: Any factual claim included here has a source URL.
+          required: true

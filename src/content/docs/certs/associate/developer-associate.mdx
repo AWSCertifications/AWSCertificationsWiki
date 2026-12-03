@@ -1,0 +1,128 @@
+---
+title: AWS Certified Developer - Associate
+description: Verified Developer Associate exam facts for the current exam version, with a clear warning about older DVA-C02 courses and community notes.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+
+<CertificationPage code="DVA-C03" related={['SAA-C03', 'SOA-C03', 'DOP-C02']}>
+
+## Audience and prerequisites
+
+This version is aimed at developers who build, test, deploy and debug applications on AWS. The
+official description highlights modern CI/CD workflows and AI-assisted development, so candidates
+should expect the current guide to differ from older developer-associate material.
+
+No formal prerequisite is recorded in the verified data. The retired community guide assumed
+associate-level AWS familiarity and some experience with developer tooling. Use the official guide
+for the current target-candidate statement.
+
+## Community preparation
+
+There is no r/AWSCertifications resource thread for this exam version in the wiki's sources yet.
+The earlier community guide was written for the previous version and was last edited in July 2025;
+it has not been refreshed for this exam.
+
+That older guide is still useful for general advice: pick one course, one practice set, and practise
+the services rather than memorising questions. Its exam-specific coverage, Skill Builder links and
+topic list are **outdated** for this version.
+
+The old record is kept at
+<a href={withBase('/certs/archive/developer-associate-dva-c02/')}>the archived Developer - Associate page</a>.
+
+## Video courses
+
+No current-version third-party course has been verified by this wiki.
+
+- DVA-C02-era courses from Stephane Maarek, Neal Davis, Adrian Cantrill and Andrew Brown are
+  **outdated** for this exam version. Some providers rename a course without re-recording the new
+  scope; check the outline against the official guide rather than the title.
+- The legacy guide's free option was Andrew Brown's 2024 freeCodeCamp course. **Compatibility:
+  outdated.** It predates this version.
+- Skill Builder developer learning paths exist, but the specific current exam-prep path has not been
+  verified in this wiki. **Compatibility: unknown.**
+
+## Documentation
+
+The official exam guide linked above is the only scope document this wiki has verified for this
+version. The legacy guide also pointed to AWS developer documentation for Lambda, API Gateway,
+DynamoDB, CodePipeline and CloudFormation; those service docs remain useful background, but they are
+not a substitute for the current task statements.
+
+## Practice tests
+
+No practice set has been verified for this exam version.
+
+- DVA-C02 practice banks are **outdated** and may not cover the current scope.
+- Claims that an older bank "still matches" should be treated as unverified, especially when the
+  provider has not published a new outline.
+- The legacy guide's dump warning still applies: recalled questions are not legitimate practice and
+  carry account risk.
+
+## Hands-on practice
+
+The previous community guide recommended building serverless and CI/CD projects. Those skills remain
+relevant background:
+
+- Lambda functions with S3, DynamoDB Streams and API Gateway triggers.
+- REST or HTTP APIs with authentication, throttling and caching.
+- DynamoDB table design, secondary indexes and streams.
+- CodePipeline, CodeBuild and CodeDeploy delivery pipelines.
+- S3 event notifications, versioning and static hosting.
+
+These are legacy suggestions, not a verified mapping to the current domains. Check the official guide
+for the current emphasis, particularly the newer AI-assisted development and CI/CD material.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Do not assume a renamed DVA-C02 course covers this version. Compare its outline with the official
+  guide.
+- The older guide's "one course is enough" advice assumed a stable exam scope. That assumption is
+  weaker immediately after a version change.
+- Use practice tests for feedback, not as a prediction of the live question set.
+
+## Strategy
+
+Start from the official guide and its task statements. If you already own older developer-associate
+material, use it for core services but mark the gaps against the current domains. Buy or start a
+practice set only after confirming that it targets this version.
+
+Allow more time than the old guide suggests. A version transition is exactly when course catalogues
+and practice banks lag.
+
+## Exam-day notes
+
+The previous community guide's exam-day tips were generic and are not reproduced here. The verified
+format is 130 minutes for 65 questions. Practise pacing and check the current official guide for the
+newer AI-assisted development and CI/CD task statements before booking.
+
+## FAQ
+
+**Is there a community guide for this version?**
+
+Not yet. The wiki has not found an r/AWSCertifications thread for the current version, so this page
+does not pretend an older guide is current.
+
+**Can I still use DVA-C02 courses?**
+
+For general AWS developer knowledge, yes. For exam-specific preparation, label them **outdated**
+until the provider publishes a current outline.
+
+**Where is the old exam record?**
+
+See the archived Developer - Associate page linked above. It documents the previous version and the
+community thread written for it.
+
+**Are old practice tests still accurate?**
+
+Unverified. Treat them as outdated unless the provider explicitly states coverage of the current
+exam version.
+
+</CertificationPage>

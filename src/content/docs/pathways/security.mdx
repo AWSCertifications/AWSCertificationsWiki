@@ -1,0 +1,99 @@
+---
+title: Security engineer pathway
+description: A community-recommended AWS route for security work, from Solutions Architect Associate to Security Specialty, with entry points for career changers and caveats about the current exam version.
+---
+
+Security engineering on AWS combines identity, detection, incident response, infrastructure protection, data protection and governance. The certification route is deliberately late: the specialty exam assumes AWS fluency that is easier to build at associate level.
+
+## At a glance
+
+| Stage | Exam | Why it appears here |
+| --- | --- | --- |
+| Optional foundation | [CLF-C02 Cloud Practitioner](../../certs/foundational/cloud-practitioner/) | Cloud vocabulary for people new to IT |
+| Core breadth | [SAA-C03 Solutions Architect - Associate](../../certs/associate/solutions-architect-associate/) | IAM, networking, encryption and shared-responsibility context |
+| Security depth | [SCS-C03 Security - Specialty](../../certs/specialty/security-specialty/) | Detection, incident response, identity and data protection |
+
+SCS-C03 does not formally require SAA-C03. The community guide's recommendation is about readiness: candidates should already hold, or have deep hands-on experience at, associate level before attempting the specialty.
+
+## Suggested sequence
+
+### 1. Build AWS breadth first
+
+[SAA-C03](../../certs/associate/solutions-architect-associate/) is the usual feeder. It covers the security fundamentals the specialty builds on: IAM policy structure, VPC boundaries, encryption at rest and in transit, logging and the shared responsibility model.
+
+If you already work in security but not with AWS, do not skip this context. On-premises security experience transfers, but AWS identity and network boundaries do not map one-to-one.
+
+### 2. Take SCS-C03
+
+[SCS-C03](../../certs/specialty/security-specialty/) is the current Security - Specialty exam. The community guide by u/madrasi2021 recommends reading the exam guide first, buying one video course and one practice-exam set, and reviewing wrong answers against AWS documentation.
+
+The guide's most useful warning is about version drift: after the C03 revision, some courses changed their title without re-recording the content. It explicitly says renaming is not re-recording. Check a course outline against the current domains rather than trusting the code in the marketing copy.
+
+### 3. Choose depth after the specialty
+
+There is no single "next" certification. Common directions include:
+
+- cloud security operations and incident response;
+- identity and access management;
+- application and GenAI security;
+- governance, risk and compliance;
+- security architecture, which may lead back toward [SAP-C03](../../certs/professional/solutions-architect-professional/).
+
+These are role directions, not AWS certification requirements.
+
+## Entry points by background
+
+| Your background | Sensible start | Reasoning |
+| --- | --- | --- |
+| No IT or security experience | CLF-C02, then IT/security fundamentals | Specialty assumes too much |
+| IT support or sysadmin | SAA-C03, then SCS-C03 | Operations context plus AWS breadth |
+| Security analyst from an on-premises environment | SAA-C03, then SCS-C03 | AWS identity and network boundaries are the gap |
+| Software developer moving into AppSec | SAA-C03, then SCS-C03 | Application context helps; AWS security is still new |
+| Experienced AWS security engineer | SCS-C03 after checking scope | Avoid re-taking material you know |
+
+## Hands-on versus exam-only
+
+The community guide says hands-on practice is expected at specialty level and recommends a hosted sandbox over a personal account unless the account is already hardened. Useful practice:
+
+- write and debug IAM policies, permission boundaries and SCPs;
+- encrypt data with KMS and explain key policies;
+- enable CloudTrail, GuardDuty, Config and Security Hub in a small account;
+- build a detection and response runbook for a simulated key leak;
+- restrict network paths with security groups, NACLs and VPC endpoints;
+- apply least privilege to a CI/CD role;
+- test Bedrock guardrails or another GenAI security control;
+- review the shared responsibility model for a managed service.
+
+The exam can be passed with less. The role cannot.
+
+## Community reasoning and caveats
+
+The community Security Specialty guide (2025-11-30, last edited 2026-03-09) is recent and better aligned to the current exam than most sources on this site. Its main claims:
+
+- the C03 revision restructured domains and added GenAI/ML security topics such as guardrails and OWASP Top 10 for LLMs;
+- old material is not useless, but study focus should shift;
+- one course plus one practice set is the minimum viable stack;
+- free-only preparation is unlikely to be sufficient for this exam.
+
+The first two points came partly from a commenter, not from an AWS scope statement. They are consistent with the current exam description, but the official exam guide remains the authority.
+
+The guide's provider coverage notes are snapshots. It says one provider had not covered the new domains at the time of writing, another had a practice exam still labelled with an older code, and a third had not visibly refreshed. Those observations may be stale now. Check each provider's current outline.
+
+One commenter reported passing SCS-C03 with a free YouTube playlist plus one practice-exam provider. That is a single first-hand report, not a recommended minimum.
+
+Do not treat the specialty as an entry-level security certification. The guide itself recommends associate-level knowledge or deep hands-on experience first.
+
+## Related pathways
+
+- [Solutions architect](../solutions-architect/) for security architecture.
+- [Cloud engineer](../cloud-engineer/) for operations and incident response.
+- [Networking engineer](../networking/) for network security depth, with a retirement caveat.
+
+## Sources
+
+- [AWS Certified Security - Specialty (SCS-C03) resources](https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/) — u/madrasi2021, posted 2025-11-30, last edited 2026-03-09. Research note inspected 4 of 4 comments; provider coverage claims are author spot checks.
+- [AWS Certified Solutions Architect Associate (SAA-C03) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/) — u/madrasi2021, posted 2024-06-01, last edited 2025-06-07. Research note inspected 30 of 161 comments.
+
+Community views are not official AWS guidance. Comments were sampled, so dissenting views may be missing.
+
+_Pathway review date: 2026-12-02._

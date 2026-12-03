@@ -1,0 +1,18 @@
+---
+title: Associate certifications
+description: AWS associate certifications for architecture, development, operations, data and machine learning roles.
+---
+
+import ExamHubGrid from '../../../../components/ExamHubGrid.astro';
+import { getExamsByTier } from '../../../../data/exams';
+import { withBase } from '../../../../lib/paths';
+
+Associate certifications sit between foundational literacy and professional depth. They expect practical familiarity with AWS services and are the usual first serious certification for cloud practitioners.
+
+## Exams in this tier
+
+<ExamHubGrid exams={getExamsByTier('Associate')} id="associate-certs" />
+
+<p class="certs-note">
+  Back to <a href={withBase('/certs/')}>all certifications</a>.
+</p>

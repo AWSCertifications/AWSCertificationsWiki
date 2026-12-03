@@ -1,0 +1,91 @@
+---
+title: Practice exam scores
+description: How to interpret AWS practice exam scores as diagnostic signals, not pass predictions, and how to review misses properly.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Practice exam scores are diagnostic. They tell you where your knowledge or technique broke down. They do not tell you whether you will pass the real exam.
+
+That is not a slogan. The real exam draws from a large question bank, and the questions you receive vary. A practice set is a sample of one provider's idea of the exam, not a parallel form of it.
+
+## The community score bands
+
+One community post on this topic offers rough bands from the author's observations in r/AWSCertifications. The author explicitly calls them non-scientific and says no one can guarantee a threshold.
+
+| Practice score | The author's informal reading |
+| --- | --- |
+| **60%+** | May be workable if the misses are careless and you slow down. Genuine domain-level misses mean more study. |
+| **70%+** | Closer, but the remaining 30% still needs review. |
+| **80%+** | May indicate strong knowledge, or may indicate answer memorisation. Focus on the missed 20%. |
+
+<Aside type="caution" title="These bands are not AWS guidance">
+  They come from a 2023 community post, not from AWS, and they are not measured correlations. Do not treat 80% as a guarantee or 60% as an automatic failure. The official exam uses a scaled passing score, not the raw percentage a practice test reports.
+</Aside>
+
+## Why a practice score is a weak prediction
+
+- **Different question pool.** The official exam's question draw is not the provider's draw.
+- **Different difficulty mix.** A bank can over-represent easy recall or hard scenario questions.
+- **Different scoring.** Official results are scaled. A raw practice percentage is not the same scale.
+- **Memory contamination.** On a second pass, you may recognise the question rather than reason to the answer.
+- **Provider bias.** A bank written by one author reflects that author's view of what matters.
+
+The practical consequence: use the score to decide what to study next, not to decide whether to book.
+
+## The review routine
+
+The review is the part that changes your result. After each attempt:
+
+1. **Review every incorrect answer.** Read the explanation, then check the underlying AWS documentation for the service or feature.
+2. **Review every flagged answer**, including the ones you got right. A flag means you were not sure.
+3. **Review lucky guesses.** A correct answer reached by elimination is still a gap.
+4. **Separate careless from conceptual misses.** Misreading "least", "most", "not", or a multi-response question is a technique problem, not a knowledge problem.
+5. **Write the distinction in your own words.** "Service A does X; Service B does Y; the question asked for Y" is useful. "Answer is B" is not.
+6. **Retest the weak domain with fresh questions** before returning to a full set.
+
+A useful test: can you explain why each wrong option is wrong? If not, you have not finished reviewing.
+
+## Protect the first pass
+
+[u/Sirwired](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/jvkoiid/) adds a refinement the original post did not state directly: the first, unspoiled pass through a question bank is the only pass with much predictive value. Later passes are still useful for review, but they increasingly measure familiarity with the bank.
+
+Practical rules:
+
+- Do not exhaust an entire bank in one sitting and then immediately repeat it.
+- Study between attempts, especially the domains you missed.
+- If you repeat a bank, expect the score to overstate your readiness.
+- Prefer a fresh provider or fresh questions for a final readiness check if you have already memorised your main bank.
+
+## Memorisation is not automatically bad
+
+[u/360mm](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/jvumiqh/) pushed back on the anti-memorisation warning: memorising the reasoning behind an answer ("the why") is different from memorising the answer ("the how"). That is a fair distinction. The problem is not memory; it is memory that replaces reasoning.
+
+If your score rises because you recognise the question wording, that is not learning. If it rises because you can reconstruct the decision, that is.
+
+## A real limit on self-assessment
+
+A 2025 comment from [u/capitibuscontribus](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/nlhqvf4/) reported accidentally memorising questions across three commercial banks and scoring 64% on a third attempt after nearly a week. They felt that full understanding without memorisation could take about a year. That is one person's experience, not a rule, but it is a useful warning: multiple banks do not automatically produce independent evidence.
+
+## When should you book?
+
+There is no community or official threshold that guarantees readiness. The signals that carry more weight than a score:
+
+- You score consistently across fresh questions, not repeated ones.
+- You can explain the missed domain, not just the missed answer.
+- You have completed at least one timed full set.
+- Your weak domains have been retested and improved.
+- You are not depending on a specific provider's phrasing.
+
+If you are scoring well only on a bank you have already seen, you have a familiarity signal, not a readiness signal.
+
+## Official scoring, briefly
+
+AWS exam guides publish a minimum scaled passing score for each exam. That is not a percentage of questions correct, and it is not comparable to a third-party practice percentage. Use the official guide linked from your [certification page](../../certs/) for the only score that matters, and do not convert between the two scales.
+
+## Sources and attribution
+
+- [Mapping practice exam results to predicting real exam performance - "Am I ready?"](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/) — u/madrasi2021, r/AWSCertifications, posted 2023-08-10. The thread reported 5 comments; 4 were inspected at retrieval on 2026-12-02. Specific commenters cited above: u/Sirwired, u/360mm and u/capitibuscontribus.
+- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/) — u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-11-13. 30 of 164 reported comments inspected at retrieval on 2026-12-02.
+
+Community views are not official AWS guidance. The score bands are informal observations, not data, policy or a pass guarantee. This page does not reproduce question-bank content and does not recommend dumps.

@@ -1,0 +1,142 @@
+---
+title: AWS Certified Machine Learning Engineer - Associate
+description: Verified Machine Learning Engineer Associate facts for the current beta version, with guidance on using older MLA-C01 material.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+
+<CertificationPage code="MLA-C02" related={['AIF-C01', 'DEA-C01', 'AIP-C01']}>
+
+## Audience and prerequisites
+
+The certification targets people who build, deploy, monitor and operate machine learning or
+generative AI solutions on AWS. The current version explicitly includes foundation models and
+agentic workflows, so candidates need more than classical ML engineering coverage.
+
+Community advice from the older thread suggests starting with AI Practitioner if AI concepts are new,
+and notes overlap with Data Engineer - Associate for data preparation. That is peer guidance, not an
+official prerequisite.
+
+## Community preparation
+
+The available r/AWSCertifications thread was written for the previous MLA-C01 version and edited
+through October 2025. It contains beta-era wording, old voucher links and no coverage of the current
+version's added generative AI scope.
+
+Its durable advice still applies: read the official guide first, combine more than one learning
+source because no single course was considered comprehensive, and make your own notes. Its specific
+course, practice-test and pricing recommendations are **outdated** for this version.
+
+The previous version is documented at
+<a href={withBase('/certs/archive/machine-learning-engineer-associate-mla-c01/')}>the MLA-C01 archive page</a>.
+
+## Video courses
+
+No third-party course for this version has been verified by this wiki.
+
+- Stephane Maarek's MLA-C01 course, QA's MLA-C01 learning path and the older TutorialsDojo MLA-C01
+  sets are **outdated** for this version.
+- The previous thread says the paid Skill Builder tier was unusually valuable for MLA because
+  third-party coverage was thin. That was an MLA-C01 observation; current plan contents are
+  **unknown**.
+- AWS Skill Builder's current learning plans should be checked directly. **Compatibility: unknown.**
+
+## Documentation
+
+Use the official guide above. The previous thread also recommended the
+[Machine Learning Lens](https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/)
+as architecture reading. That is a background document, not a version-specific scope statement.
+
+## Practice tests
+
+No practice set has been verified for this version.
+
+- MLA-C01 practice banks are **outdated**. Their coverage of foundation models, agents and current
+  operations tasks is unverified.
+- The older thread contains conflicting reports about TutorialsDojo MLA quality: one commenter
+  described question errors, while another found a competing provider's tests error-free but
+  harder than the course. Neither report covers the current version.
+- Do not treat a beta-era practice score as a GA readiness signal.
+
+## Hands-on practice
+
+The previous guide's practice areas remain useful foundations:
+
+- Amazon SageMaker for training, tuning and endpoint deployment.
+- Amazon Bedrock for foundation models, knowledge bases, agents and guardrails.
+- Lambda for preprocessing and inference workflows.
+- Comprehend, Rekognition and Transcribe for managed AI service examples.
+
+The current version's added generative AI and agentic scope means Bedrock practice matters more than
+the old guide assumed. Confirm the exact tasks in the official guide.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Read the guide before buying a course, especially during a version transition.
+- No single MLA course was considered comprehensive; combine sources and verify against AWS docs.
+- Build your own notes or flashcards. Third-party notes are a complement.
+- Books and course editions age quickly in this domain.
+- The older thread explicitly labelled Machine Learning Specialty retirement speculation as
+  speculation. Do not reuse that speculation as lifecycle fact.
+
+## Strategy
+
+Treat this as a new version, not a refresh of the old course list. Start with the official domains
+above, then decide which gaps a course can fill. If you already studied MLA-C01 material, keep the
+classical ML and operations sections and add current generative AI, foundation model and agentic
+workflow material.
+
+Confirm the delivery format and result timing with AWS before booking. Do not rely on beta-era
+community reports for current logistics.
+
+## Exam-day notes
+
+The current version is a beta exam: the verified format is 170 minutes for 85 questions, with a USD
+75 beta fee. Standard GA delivery begins 2027-01-14. The legacy guide's generic exam-day tips are not
+reproduced; use the official page for beta logistics and rescheduling rules.
+
+## FAQ
+
+**Is there a community guide for this version?**
+
+Not yet. The available thread covers MLA-C01 and predates the current version's added generative AI
+scope.
+
+**Can I reuse MLA-C01 courses?**
+
+For classical ML fundamentals, possibly. For exam-specific preparation, treat them as **outdated**
+until the provider publishes a current outline. **Compatibility: outdated.**
+
+**Should I take AI Practitioner first?**
+
+Community advice suggests it for candidates new to AI. It is not recorded as a formal prerequisite.
+
+**Where is the old version?**
+
+See the MLA-C01 archive page linked above. It documents the preceding version and its community
+thread.
+
+**Is the exam still in beta?**
+
+Yes. Verified beta delivery began 2026-09-29, and GA delivery begins 2027-01-14. The archive page
+documents MLA-C01, which remains available in some languages until that date.
+
+**Does MLA-C02 renew AI Practitioner?**
+
+The MLA-C01-era community guide says a pass renewed an active AIF certification. That is a
+community claim for the previous version; this wiki has not verified the current renewal rule.
+Check AWS's recertification policy.
+
+**What happens if I fail the beta exam?**
+
+The legacy guide says beta exams cannot be retaken. That is a historical community statement, not a
+verified current policy. Check the official page before booking.
+
+</CertificationPage>

@@ -1,0 +1,415 @@
+---
+const panelId = 'bookmarks-panel';
+const headingId = 'bookmarks-heading';
+---
+
+<div class="bookmarks-drawer" data-bookmarks-drawer>
+  <button
+    type="button"
+    class="bookmarks-trigger"
+    data-bookmarks-open
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls={panelId}
+    hidden
+  >
+    <svg
+      class="bookmarks-icon"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.5a1 1 0 0 1 1-1Z"></path>
+    </svg>
+    <span>Bookmarks</span>
+    <span class="bookmarks-count" data-bookmarks-count hidden>0</span>
+  </button>
+
+  <dialog
+    id={panelId}
+    class="bookmarks-panel"
+    data-bookmarks-panel
+    aria-labelledby={headingId}
+    aria-modal="true"
+  >
+    <div class="bookmarks-panel-inner">
+      <header class="bookmarks-header">
+        <h2 id={headingId} class="bookmarks-heading">Saved pages</h2>
+        <button
+          type="button"
+          class="bookmarks-close"
+          data-bookmarks-close
+          aria-label="Close bookmarks"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </header>
+
+      <p class="bookmarks-empty" data-bookmarks-empty>
+        No saved pages yet. Use the Save button on any page to keep it here.
+      </p>
+
+      <ul class="bookmarks-list" data-bookmarks-list hidden></ul>
+
+      <p class="bookmarks-privacy">
+        Saved in this browser only. Nothing is sent to a server.
+      </p>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import {
+    getBookmarks,
+    isBookmarkStorageAvailable,
+    removeBookmark,
+    subscribeBookmarks,
+  } from '../lib/bookmarks.ts';
+  import type { Bookmark } from '../lib/bookmarks.ts';
+
+  const setupDrawer = (root: HTMLElement) => {
+    const trigger = root.querySelector<HTMLButtonElement>('[data-bookmarks-open]');
+    const dialog = root.querySelector<HTMLDialogElement>('[data-bookmarks-panel]');
+    const list = root.querySelector<HTMLUListElement>('[data-bookmarks-list]');
+    const empty = root.querySelector<HTMLElement>('[data-bookmarks-empty]');
+    const count = root.querySelector<HTMLElement>('[data-bookmarks-count]');
+    const closeButton = root.querySelector<HTMLButtonElement>('[data-bookmarks-close]');
+
+    if (!trigger || !dialog || !list || !empty) return;
+
+    const render = (bookmarks: Bookmark[]) => {
+      const hasBookmarks = bookmarks.length > 0;
+
+      list.replaceChildren();
+      list.hidden = !hasBookmarks;
+      empty.hidden = hasBookmarks;
+
+      if (count) {
+        count.textContent = String(bookmarks.length);
+        count.hidden = !hasBookmarks;
+      }
+
+      for (const bookmark of bookmarks) {
+        const item = document.createElement('li');
+        item.className = 'bookmarks-item';
+
+        const link = document.createElement('a');
+        link.className = 'bookmarks-link';
+        link.href = bookmark.url;
+        link.textContent = bookmark.title;
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'bookmarks-remove';
+        remove.dataset.bookmarkRemove = bookmark.url;
+        remove.setAttribute('aria-label', `Remove ${bookmark.title} from bookmarks`);
+        remove.textContent = 'Remove';
+
+        item.append(link, remove);
+        list.append(item);
+      }
+    };
+
+    const open = () => {
+      render(getBookmarks());
+
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+
+      trigger.setAttribute('aria-expanded', 'true');
+      closeButton?.focus();
+    };
+
+    const close = () => {
+      if (typeof dialog.close === 'function' && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+    };
+
+    if (!isBookmarkStorageAvailable()) {
+      // No usable storage: hide rather than exposing a control that cannot work.
+      trigger.hidden = true;
+      return;
+    }
+
+    trigger.hidden = false;
+    render(getBookmarks());
+    subscribeBookmarks(render);
+
+    trigger.addEventListener('click', open);
+    closeButton?.addEventListener('click', close);
+
+    dialog.addEventListener('cancel', (event) => {
+      // Escape: keep focus restoration under our control.
+      event.preventDefault();
+      close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      const { key, shiftKey } = event;
+
+      if (key === 'Escape') {
+        event.preventDefault();
+        close();
+        return;
+      }
+
+      if (key !== 'Tab') return;
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!shiftKey && (active === last || !dialog.contains(active))) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+
+    list.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const button = target.closest<HTMLButtonElement>('[data-bookmark-remove]');
+      if (!button) return;
+
+      const buttons = Array.from(
+        list.querySelectorAll<HTMLButtonElement>('[data-bookmark-remove]'),
+      );
+      const index = buttons.indexOf(button);
+      const url = button.dataset.bookmarkRemove;
+
+      if (url) render(removeBookmark(url));
+
+      const remaining = list.querySelectorAll<HTMLButtonElement>('[data-bookmark-remove]');
+      const next = remaining[Math.min(index, remaining.length - 1)];
+      (next ?? closeButton ?? trigger).focus();
+    });
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-bookmarks-drawer]').forEach(setupDrawer);
+</script>
+
+<style>
+  .bookmarks-drawer {
+    display: inline-flex;
+  }
+
+  .bookmarks-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--sl-color-hairline, #cbd5e1);
+    border-radius: 999px;
+    background: var(--sl-color-bg, #ffffff);
+    color: var(--sl-color-text, #0f172a);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .bookmarks-trigger:hover {
+    border-color: var(--aws-amber);
+    color: var(--sl-color-text-accent, #b45309);
+  }
+
+  .bookmarks-trigger[hidden] {
+    display: none;
+  }
+
+  .bookmarks-count {
+    min-width: 1.4rem;
+    padding: 0.05rem 0.35rem;
+    border-radius: 999px;
+    background: var(--aws-amber);
+    color: #111827;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .bookmarks-icon {
+    flex: none;
+  }
+
+  .bookmarks-panel {
+    width: min(27rem, calc(100vw - 2rem));
+    max-height: min(80vh, 40rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--sl-color-hairline, #cbd5e1);
+    border-radius: 0.75rem;
+    background: var(--sl-color-bg, #ffffff);
+    color: var(--sl-color-text, #0f172a);
+    box-shadow: 0 24px 60px rgb(2 6 23 / 0.35);
+  }
+
+  .bookmarks-panel::backdrop {
+    background: rgb(2 6 23 / 0.55);
+  }
+
+  .bookmarks-panel-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-height: inherit;
+    overflow-y: auto;
+    padding: 1rem 1.1rem 1.15rem;
+  }
+
+  .bookmarks-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--sl-color-hairline, #e2e8f0);
+  }
+
+  .bookmarks-heading {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .bookmarks-close {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .bookmarks-close:hover {
+    border-color: var(--sl-color-hairline, #cbd5e1);
+    background: var(--sl-color-bg-nav, #f8fafc);
+  }
+
+  .bookmarks-empty {
+    margin: 0;
+    color: var(--sl-color-gray-3, #475569);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .bookmarks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bookmarks-list[hidden] {
+    display: none;
+  }
+
+  .bookmarks-list :global(.bookmarks-item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.55rem;
+    border: 1px solid var(--sl-color-hairline, #e2e8f0);
+    border-radius: 0.5rem;
+  }
+
+  .bookmarks-list :global(.bookmarks-link) {
+    flex: 1;
+    color: var(--sl-color-text-accent, #b45309);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .bookmarks-list :global(.bookmarks-remove) {
+    flex: none;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--sl-color-hairline, #cbd5e1);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: var(--sl-color-gray-2, #475569);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bookmarks-list :global(.bookmarks-remove:hover) {
+    border-color: #dc2626;
+    color: #dc2626;
+  }
+
+  .bookmarks-privacy {
+    margin: 0;
+    color: var(--sl-color-gray-3, #64748b);
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  :global(:root[data-theme='dark']) .bookmarks-panel {
+    border-color: var(--aws-slate-800);
+    background: var(--aws-slate-900);
+  }
+
+  :global(:root[data-theme='dark']) .bookmarks-empty,
+  :global(:root[data-theme='dark']) .bookmarks-privacy {
+    color: var(--sl-color-gray-2, #cbd5e1);
+  }
+</style>

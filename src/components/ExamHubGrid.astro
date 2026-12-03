@@ -1,0 +1,702 @@
+---
+import {
+  EXAMS,
+  getPublicLifecycle,
+  type ExamLifecycle,
+  type ExamMeta,
+  type ExamTier,
+} from '../data/exams';
+import ExamCard from './ExamCard.astro';
+
+interface Props {
+  exams?: readonly ExamMeta[];
+  heading?: string;
+  id?: string;
+}
+
+const { exams = EXAMS, heading, id = 'exam-hub' } = Astro.props;
+
+const tierOrder: readonly ExamTier[] = [
+  'Business',
+  'Foundational',
+  'Associate',
+  'Professional',
+  'Specialty',
+];
+
+const lifecycleOrder: readonly ExamLifecycle[] = ['current', 'new', 'beta', 'retiring', 'retired'];
+
+const lifecycleLabels: Record<ExamLifecycle, string> = {
+  current: 'Current',
+  new: 'New',
+  beta: 'Beta',
+  retiring: 'Retiring',
+  retired: 'Retired',
+  unknown: 'Unverified',
+};
+
+const presentTiers = new Set(exams.map((exam) => exam.tier));
+const groups = tierOrder
+  .filter((tier) => presentTiers.has(tier))
+  .map((tier) => {
+    const tierExams = exams.filter((exam) => exam.tier === tier);
+    return { tier, exams: tierExams, count: tierExams.length };
+  });
+
+const presentLifecycles = new Set(exams.map((exam) => getPublicLifecycle(exam)));
+const lifecycleFilters = lifecycleOrder.filter((lifecycle) => presentLifecycles.has(lifecycle));
+
+const searchId = `${id}-search`;
+const sortId = `${id}-sort`;
+const headingId = `${id}-heading`;
+const countId = `${id}-count`;
+---
+
+<section
+  class="exam-hub not-content"
+  data-exam-hub
+  data-tier-order={tierOrder.join(',')}
+  aria-labelledby={heading ? headingId : undefined}
+  aria-label={heading ? undefined : 'AWS certification catalogue'}
+>
+  {heading && <h2 class="exam-hub__heading" id={headingId}>{heading}</h2>}
+
+  <div class="exam-hub__toolbar">
+    <div class="exam-hub__search">
+      <label class="exam-hub__label" for={searchId}>Search certifications</label>
+      <div class="exam-hub__search-field">
+        <svg
+          class="exam-hub__search-icon"
+          viewBox="0 0 20 20"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="8.5" cy="8.5" r="5.25" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+          <path d="m12.5 12.5 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        <input
+          class="exam-hub__input"
+          id={searchId}
+          name="q"
+          data-exam-search
+          type="search"
+          placeholder="Search by name or exam code"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <div class="exam-hub__sort">
+      <label class="exam-hub__label" for={sortId}>Sort</label>
+      <select class="exam-hub__select" id={sortId} data-exam-sort>
+        <option value="tier">Tier and title</option>
+        <option value="az">Title A–Z</option>
+        <option value="code">Code A–Z</option>
+      </select>
+    </div>
+
+    <button class="exam-hub__clear" type="button" data-exam-clear disabled>
+      Clear filters
+    </button>
+  </div>
+
+  <div class="exam-hub__tabs" role="group" aria-label="Filter by certification tier">
+    <button class="exam-hub__tab" type="button" data-filter-tier="all" aria-pressed="true">
+      All tiers
+    </button>
+    {groups.map((group) => (
+      <button class="exam-hub__tab" type="button" data-filter-tier={group.tier} aria-pressed="false">
+        {group.tier}
+      </button>
+    ))}
+  </div>
+
+  {lifecycleFilters.length > 0 && (
+    <div class="exam-hub__lifecycle" role="group" aria-label="Filter by verified lifecycle">
+      <span class="exam-hub__lifecycle-label">Lifecycle</span>
+      {lifecycleFilters.map((lifecycle) => (
+        <button
+          class="exam-hub__lifecycle-button"
+          type="button"
+          data-filter-lifecycle={lifecycle}
+          aria-pressed="false"
+        >
+          {lifecycleLabels[lifecycle]}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <p class="exam-hub__count" id={countId} data-exam-count role="status" aria-live="polite">
+    {exams.length === 0
+      ? 'No certifications are listed yet.'
+      : `Showing all ${exams.length} certification${exams.length === 1 ? '' : 's'}`}
+  </p>
+
+  <noscript>
+    <p class="exam-hub__noscript">
+      JavaScript is off, so search, filters and sorting are unavailable. All {exams.length}
+      certifications are listed below.
+    </p>
+  </noscript>
+
+  <div class="exam-hub__groups" data-exam-list>
+    {groups.map((group) => (
+      <section
+        class="exam-hub__group-block"
+        data-exam-group
+        data-exam-group-tier={group.tier}
+        aria-labelledby={`${id}-${group.tier.toLowerCase()}-heading`}
+      >
+        <header class="exam-hub__group-head">
+          <h3 id={`${id}-${group.tier.toLowerCase()}-heading`}>{group.tier}</h3>
+          <span class="exam-hub__group-count" data-group-count>
+            {group.count} {group.count === 1 ? 'certification' : 'certifications'}
+          </span>
+        </header>
+
+        <ul class="exam-hub__grid" data-exam-group-list>
+          {group.exams.map((exam) => {
+            const lifecycle = getPublicLifecycle(exam);
+            return (
+              <li
+                class="exam-hub__item"
+                data-exam-item
+                data-exam-code={exam.code}
+                data-exam-title={`${exam.title} ${exam.shortTitle ?? ''}`.trim()}
+                data-exam-tier={exam.tier}
+                data-exam-lifecycle={lifecycle ?? 'unverified'}
+              >
+                <ExamCard exam={exam} />
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <p class="exam-hub__empty" data-exam-empty hidden={exams.length > 0}>
+    No certifications match these filters. Try a different search or clear the filters.
+  </p>
+</section>
+
+<script>
+  const plural = (count: number) => `${count} certification${count === 1 ? '' : 's'}`;
+
+  document.querySelectorAll<HTMLElement>('[data-exam-hub]').forEach((hub) => {
+    const search = hub.querySelector<HTMLInputElement>('[data-exam-search]');
+    const sort = hub.querySelector<HTMLSelectElement>('[data-exam-sort]');
+    const count = hub.querySelector<HTMLElement>('[data-exam-count]');
+    const empty = hub.querySelector<HTMLElement>('[data-exam-empty]');
+    const list = hub.querySelector<HTMLElement>('[data-exam-list]');
+    const items = Array.from(hub.querySelectorAll<HTMLElement>('[data-exam-item]'));
+    const groupBlocks = Array.from(hub.querySelectorAll<HTMLElement>('[data-exam-group]'));
+    const tierButtons = Array.from(hub.querySelectorAll<HTMLButtonElement>('[data-filter-tier]'));
+    const lifecycleButtons = Array.from(
+      hub.querySelectorAll<HTMLButtonElement>('[data-filter-lifecycle]')
+    );
+    const clearButton = hub.querySelector<HTMLButtonElement>('[data-exam-clear]');
+
+    if (!search || !list || items.length === 0) return;
+
+    let tier: string | null = null;
+    let lifecycle: string | null = null;
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get('q');
+    const initialTier = params.get('tier');
+    const initialLifecycle = params.get('lifecycle');
+    const initialSort = params.get('sort');
+
+    if (initialQuery) search.value = initialQuery;
+    if (initialTier && tierButtons.some((button) => button.dataset.filterTier === initialTier)) {
+      tier = initialTier;
+    }
+    if (
+      initialLifecycle &&
+      lifecycleButtons.some((button) => button.dataset.filterLifecycle === initialLifecycle)
+    ) {
+      lifecycle = initialLifecycle;
+    }
+    if (initialSort && sort && Array.from(sort.options).some((option) => option.value === initialSort)) {
+      sort.value = initialSort;
+    }
+
+    const titleOf = (item: HTMLElement) =>
+      (item.dataset.examTitle ?? item.textContent ?? '').trim();
+    const codeOf = (item: HTMLElement) => item.dataset.examCode ?? '';
+
+    const compare = (a: HTMLElement, b: HTMLElement, mode: string): number => {
+      if (mode === 'code') {
+        return codeOf(a).localeCompare(codeOf(b), undefined, { sensitivity: 'base' });
+      }
+      return titleOf(a).localeCompare(titleOf(b), undefined, { sensitivity: 'base' });
+    };
+
+    const applySort = () => {
+      const mode = sort?.value ?? 'tier';
+      for (const block of groupBlocks) {
+        const groupList = block.querySelector<HTMLElement>('[data-exam-group-list]');
+        if (!groupList) continue;
+        const groupItems = Array.from(
+          groupList.querySelectorAll<HTMLElement>('[data-exam-item]')
+        );
+        groupItems
+          .sort((a, b) => compare(a, b, mode))
+          .forEach((item) => groupList.append(item));
+      }
+    };
+
+    const syncPressed = (
+      buttons: HTMLButtonElement[],
+      active: string | null,
+      key: 'filterTier' | 'filterLifecycle'
+    ) => {
+      for (const button of buttons) {
+        const value = button.dataset[key] ?? null;
+        const pressed = key === 'filterTier' && value === 'all' ? active === null : value === active;
+        button.setAttribute('aria-pressed', String(pressed));
+      }
+    };
+
+    const syncUrl = () => {
+      const url = new URL(window.location.href);
+      const query = search.value.trim();
+
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+
+      if (tier) url.searchParams.set('tier', tier);
+      else url.searchParams.delete('tier');
+
+      if (lifecycle) url.searchParams.set('lifecycle', lifecycle);
+      else url.searchParams.delete('lifecycle');
+
+      if (sort && sort.value !== 'tier') url.searchParams.set('sort', sort.value);
+      else url.searchParams.delete('sort');
+
+      window.history.replaceState(null, '', url);
+    };
+
+    const applyFilters = () => {
+      const query = search.value.trim().toLowerCase();
+      const hasFilters = query !== '' || tier !== null || lifecycle !== null;
+      let visible = 0;
+
+      syncUrl();
+
+      applySort();
+
+      for (const item of items) {
+        const title = (item.dataset.examTitle ?? '').toLowerCase();
+        const code = (item.dataset.examCode ?? '').toLowerCase();
+        const matchesQuery = query === '' || title.includes(query) || code.includes(query);
+        const matchesTier = tier === null || item.dataset.examTier === tier;
+        const matchesLifecycle = lifecycle === null || item.dataset.examLifecycle === lifecycle;
+        const matches = matchesQuery && matchesTier && matchesLifecycle;
+
+        item.hidden = !matches;
+        if (matches) visible += 1;
+      }
+
+      for (const block of groupBlocks) {
+        const groupItems = Array.from(
+          block.querySelectorAll<HTMLElement>('[data-exam-item]')
+        );
+        const visibleInGroup = groupItems.filter((item) => !item.hidden).length;
+        block.hidden = visibleInGroup === 0;
+        const groupCount = block.querySelector<HTMLElement>('[data-group-count]');
+        if (groupCount) {
+          groupCount.textContent = `${visibleInGroup} ${
+            visibleInGroup === 1 ? 'certification' : 'certifications'
+          }`;
+        }
+      }
+
+      syncPressed(tierButtons, tier, 'filterTier');
+      syncPressed(lifecycleButtons, lifecycle, 'filterLifecycle');
+
+      if (clearButton) clearButton.disabled = !hasFilters;
+
+      if (count) {
+        if (visible === 0) {
+          count.textContent = 'No certifications match these filters.';
+        } else if (!hasFilters && visible === items.length) {
+          count.textContent = `Showing all ${plural(items.length)}`;
+        } else {
+          count.textContent = `Showing ${visible} of ${plural(items.length)}`;
+        }
+      }
+
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    for (const button of tierButtons) {
+      button.addEventListener('click', () => {
+        const value = button.dataset.filterTier ?? null;
+        tier = value === 'all' || tier === value ? null : value;
+        applyFilters();
+      });
+    }
+
+    for (const button of lifecycleButtons) {
+      button.addEventListener('click', () => {
+        const value = button.dataset.filterLifecycle ?? null;
+        lifecycle = lifecycle === value ? null : value;
+        applyFilters();
+      });
+    }
+
+    search.addEventListener('input', applyFilters);
+    sort?.addEventListener('change', applyFilters);
+
+    clearButton?.addEventListener('click', () => {
+      search.value = '';
+      tier = null;
+      lifecycle = null;
+      applyFilters();
+      search.focus();
+    });
+
+    applyFilters();
+  });
+</script>
+
+<style>
+  .exam-hub {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exam-hub__heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .exam-hub__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .exam-hub__search {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .exam-hub__label {
+    color: var(--atlas-ink-muted, #737373);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .exam-hub__search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .exam-hub__search-icon {
+    position: absolute;
+    left: 0.7rem;
+    color: var(--atlas-ink-muted, #737373);
+    pointer-events: none;
+  }
+
+  .exam-hub__input {
+    width: 100%;
+    min-width: 0;
+    height: 2.25rem;
+    padding: 0.4rem 0.75rem 0.4rem 2.25rem;
+    border: 1px solid var(--atlas-border, #d4d4d4);
+    border-radius: var(--radius-md, 8px);
+    background: var(--atlas-surface, #ffffff);
+    color: var(--atlas-ink, #171717);
+    font: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .exam-hub__input::placeholder {
+    color: var(--atlas-ink-muted, #737373);
+    opacity: 1;
+  }
+
+  .exam-hub__input:focus-visible,
+  .exam-hub__select:focus-visible,
+  .exam-hub__tab:focus-visible,
+  .exam-hub__lifecycle-button:focus-visible,
+  .exam-hub__clear:focus-visible {
+    outline: 2px solid var(--atlas-focus, #1d4ed8);
+    outline-offset: 2px;
+  }
+
+  .exam-hub__sort {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .exam-hub__select {
+    min-width: 10rem;
+    height: 2.25rem;
+    padding: 0.4rem 1.9rem 0.4rem 0.65rem;
+    border: 1px solid var(--atlas-border, #d4d4d4);
+    border-radius: var(--radius-md, 8px);
+    background-color: var(--atlas-surface, #ffffff);
+    color: var(--atlas-ink, #171717);
+    font: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .exam-hub__clear {
+    height: 2.25rem;
+    padding: 0 0.65rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md, 8px);
+    background: transparent;
+    color: var(--atlas-ink-secondary, #525252);
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+
+  .exam-hub__clear:hover:not(:disabled) {
+    color: var(--atlas-accent-text, #1d4ed8);
+  }
+
+  .exam-hub__clear:disabled {
+    cursor: default;
+    opacity: 0.45;
+    text-decoration: none;
+  }
+
+  .exam-hub__tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0 0.5rem;
+    margin-top: 1.25rem;
+    border-bottom: 1px solid var(--atlas-border, #d4d4d4);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .exam-hub__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .exam-hub__tab {
+    flex: none;
+    padding: 0.7rem 0.75rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--atlas-ink-secondary, #525252);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    margin-bottom: -1px;
+  }
+
+  .exam-hub__tab:hover {
+    color: var(--atlas-ink, #171717);
+  }
+
+  .exam-hub__tab[aria-pressed='true'] {
+    border-bottom-color: var(--atlas-accent-text, #1d4ed8);
+    color: var(--atlas-accent-text, #1d4ed8);
+  }
+
+  .exam-hub__lifecycle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  .exam-hub__lifecycle-label {
+    color: var(--atlas-ink-muted, #737373);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .exam-hub__lifecycle-button {
+    padding: 0.15rem 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--atlas-ink-secondary, #525252);
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .exam-hub__lifecycle-button:hover {
+    color: var(--atlas-ink, #171717);
+  }
+
+  .exam-hub__lifecycle-button[aria-pressed='true'] {
+    border-bottom-color: var(--atlas-accent-text, #1d4ed8);
+    color: var(--atlas-accent-text, #1d4ed8);
+  }
+
+  .exam-hub__count {
+    margin: 0.9rem 0 0;
+    color: var(--atlas-ink-muted, #737373);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .exam-hub__noscript {
+    margin: 1rem 0 0;
+    padding: 0.75rem;
+    border: 1px solid var(--atlas-border, #d4d4d4);
+    border-radius: var(--radius-md, 8px);
+    color: var(--atlas-ink-secondary, #525252);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .exam-hub__groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .exam-hub__group-block[hidden],
+  .exam-hub__item[hidden],
+  .exam-hub__empty[hidden] {
+    display: none;
+  }
+
+  .exam-hub__group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .exam-hub__group-head h3 {
+    margin: 0;
+    color: var(--atlas-ink, #171717);
+    font-family: var(--font-display, serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .exam-hub__group-count {
+    flex: none;
+    color: var(--atlas-ink-muted, #737373);
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .exam-hub__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .exam-hub__item {
+    display: flex;
+    min-width: 0;
+  }
+
+  .exam-hub__empty {
+    margin: 1.5rem 0 0;
+    padding: 1.25rem;
+    border: 1px dashed var(--atlas-border-strong, #a3a3a3);
+    border-radius: var(--radius-lg, 12px);
+    color: var(--atlas-ink-secondary, #525252);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 42rem) {
+    .exam-hub__toolbar {
+      align-items: stretch;
+    }
+
+    .exam-hub__search {
+      flex: 1 1 100%;
+    }
+
+    .exam-hub__sort {
+      flex: 1 1 10rem;
+    }
+
+    .exam-hub__select {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .exam-hub__clear {
+      padding-inline: 0;
+    }
+
+    .exam-hub__tabs {
+      flex-wrap: wrap;
+      gap: 0 0.15rem;
+      overflow-x: visible;
+      border-bottom: 0;
+    }
+
+    .exam-hub__tab {
+      padding: 0.6rem 0.55rem;
+      border-bottom: 1px solid transparent;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .exam-hub__tab[aria-pressed='true'] {
+      border-bottom-color: var(--atlas-accent-text, #1d4ed8);
+    }
+
+    .exam-hub__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .exam-hub__groups {
+      gap: 1.75rem;
+    }
+  }
+</style>

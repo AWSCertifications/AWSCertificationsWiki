@@ -1,0 +1,19 @@
+---
+title: Foundational certifications
+description: Entry-level AWS certifications in cloud and AI literacy, with verified exam details and community study notes.
+---
+
+import ExamHubGrid from '../../../../components/ExamHubGrid.astro';
+import { getExamsByTier } from '../../../../data/exams';
+import { withBase } from '../../../../lib/paths';
+
+Foundational certifications assume little or no technical background. They are a starting point for cloud vocabulary, billing and support concepts, or for AI and generative AI literacy.
+
+## Exams in this tier
+
+<ExamHubGrid exams={getExamsByTier('Foundational')} id="foundational-certs" />
+
+<p class="certs-note">
+  Back to <a href={withBase('/certs/')}>all certifications</a>. Associate-level exams assume more
+  hands-on experience.
+</p>

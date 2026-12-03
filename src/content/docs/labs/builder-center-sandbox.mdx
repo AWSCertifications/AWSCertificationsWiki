@@ -1,0 +1,93 @@
+---
+title: AWS Builder Center Sandbox
+description: The official AWS Builder Center Sandbox for temporary, hosted AWS environments, and what is confirmed versus what still needs checking.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The AWS Builder Center Sandbox is an official AWS offering that provides temporary, pre-configured AWS environments through supported Builder Center workshops. It is aimed at learning, experimentation and guided practice without setting up a personal AWS account for every exercise.
+
+The current Builder Center home is [builder.aws.com](https://builder.aws.com/). The older `aws.amazon.com/builder-center/` path returns 404 and should not be used.
+
+## What is confirmed
+
+- AWS announced the sandbox in July 2026 as a free, temporary environment delivered through supported Builder Center workshops.
+- Access is through the Builder Center, not through a Skill Builder subscription.
+- It is a real AWS environment for guided work. The legacy guide describes a real console rather than a simulated one; confirm this in the workshop you use.
+- Resources are intended to be temporary, not persistent production infrastructure.
+
+## What the legacy guide recorded
+
+The migration guide recorded additional details. They are useful orientation, but this page has not independently re-verified each one against the live announcement.
+
+| Detail | Legacy guide's record | Status |
+| --- | --- | --- |
+| Cost | Free; no AWS account or credit card required | Not re-verified here; check the announcement |
+| Session length | Up to 8 hours per session | Not re-verified; check current limits |
+| Cleanup | Automatic when the session ends | Stated in the legacy guide; confirm at launch |
+| Usage caps | Weekly limits for fair access | Not re-verified; limits may vary with demand |
+| Access | Through supported Builder Center workshops | Consistent with the official announcement |
+| Persistence | None; each session starts fresh | Treat as true unless the workshop says otherwise |
+| Environment | Pre-configured for the specific workshop | Workshop-dependent |
+| Badge | None | No credential is awarded for using the sandbox |
+
+<Aside type="caution" title="Verify before you plan around a limit">
+  Session length, weekly caps and account requirements can change. Read the current launch page for the workshop you intend to use. Do not assume an eight-hour session or unlimited launches.
+</Aside>
+
+## How to use it
+
+1. Sign in to [AWS Builder Center](https://builder.aws.com/).
+2. Open a supported workshop.
+3. Look for the sandbox launch control in the workshop instructions.
+4. Read the session limits and cleanup behaviour before creating resources.
+5. Do the lab, then export any notes or code you want to keep before the session ends.
+
+The sandbox is workshop-dependent. Not every service is available in every environment, and the pre-configuration is designed for the workshop's tasks rather than free-form exploration.
+
+## Good uses for certification preparation
+
+- **Foundational:** explore core services without account setup.
+- **Associate:** build a multi-service pattern and watch how the pieces connect.
+- **Professional:** test a complex scenario without exposing a personal account.
+- **Specialty:** practise security and networking configuration in a disposable environment.
+
+The value is repetition and safety, not breadth. A sandbox session is not a substitute for reading the exam guide or reviewing practice questions.
+
+## Sandbox versus other environments
+
+| Feature | Builder Center Sandbox | AWS Free Tier | Skill Builder labs |
+| --- | --- | --- | --- |
+| Who provides it | AWS Builder Center | AWS, on your account | AWS Skill Builder |
+| AWS account | Temporary environment per the legacy guide | Your own account | Temporary lab account for many labs |
+| Billing risk | Intended to avoid it | You pay beyond included usage | Depends on the lab |
+| Session length | Check current workshop | Ongoing, subject to offer terms | Varies by lab |
+| Cleanup | Automatic per the legacy guide | Manual | Usually automatic |
+| Best for | Guided workshops and risk-free exploration | Ongoing projects and real account practice | Structured exam-aligned labs |
+
+## Limitations
+
+- **No persistence.** Do not treat it as a development environment.
+- **Workshop scope.** Available services depend on the workshop.
+- **No production use.** It is for learning and experimentation.
+- **No credential.** Completing a sandbox session does not award a badge or certification.
+- **Possible restrictions.** Internet access and installed tools may be limited.
+
+## Safety
+
+Even in a temporary environment:
+
+- Do not paste real credentials, customer data or personal data into a lab.
+- Do not assume data is private after the session; the environment is disposable.
+- Export your notes before the session ends.
+- If a workshop asks you to use your own account instead, stop and check the billing implications first.
+
+See [Free tier](../free-tier/) for the account-based alternative and [Projects and labs](../projects/) for the wider list of hands-on options.
+
+## Sources
+
+- [AWS Builder Center Sandbox announcement](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/) — AWS, July 2026. Checked against the project's 2026-12-02 verification ledger, which records it as current.
+- [AWS Builder Center](https://builder.aws.com/) — AWS, current home. The legacy `aws.amazon.com/builder-center/` URL is a known 404.
+- `_legacy_docs/builder-center-sandbox.md` — migration input. Session length, weekly caps and account requirements are legacy claims, not independently re-verified here.
+
+This page mixes one official announcement with legacy migration notes. Where the two differ, the live AWS page controls.

@@ -1,0 +1,99 @@
+---
+title: Machine learning engineer pathway
+description: A community-recommended AWS route for ML engineering, from AI Practitioner or Solutions Architect to Machine Learning Engineer Associate and optional Generative AI Developer Professional.
+---
+
+Machine learning engineering on AWS is mostly engineering: data preparation, training and deployment pipelines, monitoring, cost control and safety. The certification route reflects that, but no exam replaces ML fundamentals or production experience.
+
+## At a glance
+
+| Stage | Exam | Why it appears here |
+| --- | --- | --- |
+| Optional foundation | [AIF-C01 AI Practitioner](../../certs/foundational/ai-practitioner/) | AI, ML and generative AI vocabulary for non-specialists |
+| Optional AWS breadth | [SAA-C03 Solutions Architect - Associate](../../certs/associate/solutions-architect-associate/) | Storage, identity, networking and cost context |
+| ML engineering | [MLA-C02 Machine Learning Engineer - Associate](../../certs/associate/machine-learning-engineer-associate/) | Data preparation, model development, deployment and operations |
+| Optional professional | [AIP-C01 Generative AI Developer - Professional](../../certs/professional/generative-ai-developer-professional/) | Production generative AI applications |
+
+MLA-C02 is in beta at the time of writing, with general availability scheduled for 2027-01-14. The previous ML Engineer - Associate version retires on the same day. Check the [certification page](../../certs/associate/machine-learning-engineer-associate/) for the current delivery status before booking.
+
+## Suggested sequence
+
+### Route A: you already work in ML or data
+
+1. [AIF-C01](../../certs/foundational/ai-practitioner/) if you need a structured pass over AI/ML and generative AI concepts. It is optional for experienced practitioners.
+2. [MLA-C02](../../certs/associate/machine-learning-engineer-associate/) for the AWS-specific engineering layer.
+3. [AIP-C01](../../certs/professional/generative-ai-developer-professional/) if your work moves toward generative AI applications.
+
+SAA-C03 is optional on this route. It becomes more useful if you are responsible for the infrastructure your models run on.
+
+### Route B: you are changing careers
+
+1. [CLF-C02](../../certs/foundational/cloud-practitioner/) or [AIF-C01](../../certs/foundational/ai-practitioner/) for a first, achievable credential.
+2. [SAA-C03](../../certs/associate/solutions-architect-associate/) for AWS breadth.
+3. [MLA-C02](../../certs/associate/machine-learning-engineer-associate/) once you have Python, ML fundamentals and some hands-on model work.
+
+This is a longer route. It is also more honest than taking a professional-level AI exam before you can train, evaluate and deploy a model.
+
+### Route C: you build generative AI applications
+
+[AIF-C01](../../certs/foundational/ai-practitioner/) gives the vocabulary, and [AIP-C01](../../certs/professional/generative-ai-developer-professional/) covers production GenAI work. MLA-C02 is useful if you also need classical ML and model operations. AIP-C01 is a professional exam, so do not treat it as an entry point.
+
+## Entry points by background
+
+| Your background | Sensible start | Reasoning |
+| --- | --- | --- |
+| ML practitioner with Python and model experience | AIF-C01 if needed, then MLA-C02 | The engineering exam is the natural fit |
+| Data engineer | MLA-C02, with AIF-C01 optional | Pipeline skills transfer; ML concepts may need study |
+| Software developer moving into AI | AIF-C01, then MLA-C02 or AIP-C01 | Choose classical ML or GenAI application depth |
+| Career changer with no ML background | CLF-C02 or AIF-C01, then fundamentals | Certification without ML skill is a weak signal |
+| AWS architect supporting ML teams | SAA-C03, then MLA-C02 | Infrastructure context plus ML lifecycle |
+
+## Hands-on versus exam-only
+
+The community guide notes that candidates without hands-on AWS experience found preparation harder. Useful practice:
+
+- prepare a dataset and justify the train/validation/test split;
+- train and evaluate a model with SageMaker;
+- deploy an endpoint and test scaling and failure behaviour;
+- build a batch inference pipeline;
+- monitor data drift and model quality;
+- call a foundation model through Bedrock;
+- build a small retrieval-augmented generation workflow;
+- estimate cost for training and inference.
+
+The exam can be passed with less. The role cannot.
+
+## Community reasoning and caveats
+
+The community ML guide by u/madrasi2021 (2024-09-22, last edited 2025-10-25) was written for the previous MLA version. Its central observation was that no single video course was comprehensive, so candidates combined a course, SkillBuilder material and practice exams. That may change as providers update for MLA-C02, but the underlying advice is sound: check coverage rather than trusting a course title.
+
+The guide's author also argued that the paid SkillBuilder tier was unusually valuable for this exam. That is an opinion, and subscription terms change. Verify what is free before paying.
+
+Commenters added three useful perspectives, none of which is consensus:
+
+- start with AIF-C01 if the AI vocabulary is new;
+- MLA overlaps with data engineering, so DEA-C01 material can help;
+- lack of hands-on AWS experience made the exam harder for at least one candidate.
+
+A separate commenter gave a negative review of one practice provider's ML question bank, which conflicts with the guide's general recommendation. Treat provider quality as something to sample, not something to assume.
+
+Two further caveats:
+
+- **MLA-C02 is new.** Its scope includes foundation models and agentic workflows. Courses written for the previous version may not cover the full current guide.
+- **GenAI material ages quickly.** The AIP guide's author cautions that GenAI changes reach the exam faster than other domains. That is an author observation, not a measured AWS policy, but it is a reason to prefer current official documentation over old course slides.
+
+## Related pathways
+
+- [Data engineer](../data-engineer/) for the data-pipeline side.
+- [Developer](../developer/) for application integration.
+- [Solutions architect](../solutions-architect/) for platform design.
+
+## Sources
+
+- [AWS Certified Machine Learning Engineer Associate (MLA) resources](https://www.reddit.com/r/AWSCertifications/comments/1fn0hrw/aws_certified_machine_learning_engineer_associate/) — u/madrasi2021, posted 2024-09-22, last edited 2025-10-25. Research note inspected 27 of 59 comments; written for the previous MLA version.
+- [AWS Certified Generative AI Developer Professional (AIP-C01) Resources](https://www.reddit.com/r/AWSCertifications/comments/1ovzn53/aws_certified_generative_ai_developer/) — u/madrasi2021, posted 2025-11-13, last edited 2026-04-20. Research note inspected 24 of 56 comments; some pricing and recertification claims are unverified.
+- [Absolute beginners guide to starting on AWS and working way up to Certification levels](https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/) — u/madrasi2021, posted 2025-02-19, last edited 2026-03-08. Research note inspected 26 of 63 comments.
+
+Community views are not official AWS guidance. Comments were sampled, so dissenting views may be missing.
+
+_Pathway review date: 2026-12-02._

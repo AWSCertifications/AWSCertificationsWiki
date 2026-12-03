@@ -1,0 +1,147 @@
+---
+interface ResourceTab {
+  id: string;
+  label: string;
+  /** Optional visible group label for the section navigation. */
+  group?: string;
+}
+
+interface Props {
+  tabs?: readonly ResourceTab[];
+  label?: string;
+  eyebrow?: string;
+}
+
+const DEFAULT_TABS: readonly ResourceTab[] = [
+  { id: 'overview', label: 'Overview & Changes', group: 'Facts' },
+  { id: 'text-documentation', label: 'Text & Documentation', group: 'Resources' },
+  { id: 'video-courses', label: 'Video Courses', group: 'Resources' },
+  { id: 'practice-tests', label: 'Practice Tests', group: 'Resources' },
+  { id: 'hands-on-labs', label: 'Hands-on Labs', group: 'Resources' },
+];
+
+const {
+  tabs = DEFAULT_TABS,
+  label = 'Certification resource sections',
+  eyebrow = 'Guide sections',
+} = Astro.props;
+
+const sections = tabs
+  .map((tab) => ({
+    id: tab.id.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-'),
+    label: tab.label.trim(),
+    group: tab.group?.trim() ?? '',
+  }))
+  .filter((tab) => tab.id.length > 0 && tab.label.length > 0);
+
+interface SectionGroup {
+  label: string;
+  tabs: { id: string; label: string }[];
+}
+
+const groups: SectionGroup[] = [];
+for (const section of sections) {
+  let group = groups.find((candidate) => candidate.label === section.group);
+  if (!group) {
+    group = { label: section.group, tabs: [] };
+    groups.push(group);
+  }
+  group.tabs.push({ id: section.id, label: section.label });
+}
+---
+
+<nav class="resource-tabs" aria-label={label}>
+  {eyebrow && <p class="resource-tabs__eyebrow">{eyebrow}</p>}
+  <div class="resource-tabs__groups">
+    {groups.map((group) => (
+      <div class="resource-tabs__group">
+        {group.label && <p class="resource-tabs__group-label">{group.label}</p>}
+        <ul class="resource-tabs__list">
+          {group.tabs.map((tab) => (
+            <li class="resource-tabs__item">
+              <a class="resource-tabs__link" href={`#${tab.id}`}>{tab.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .resource-tabs {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--atlas-border, #ddd8ce);
+    border-bottom: 1px solid var(--atlas-border, #ddd8ce);
+  }
+
+  .resource-tabs__eyebrow {
+    margin: 0 0 0.55rem;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .resource-tabs__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.65rem 1.5rem;
+  }
+
+  .resource-tabs__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .resource-tabs__group-label {
+    margin: 0;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .resource-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .resource-tabs__item {
+    min-width: 0;
+  }
+
+  .resource-tabs__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0;
+    border-bottom: 1px solid transparent;
+    color: var(--atlas-ink-secondary, #58636d);
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.45;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .resource-tabs__link:hover {
+    border-bottom-color: var(--atlas-accent, #c47724);
+    color: var(--atlas-accent-text, #8a4f12);
+  }
+
+  @media (max-width: 40rem) {
+    .resource-tabs__groups {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

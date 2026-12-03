@@ -1,0 +1,98 @@
+---
+title: Practice exams
+description: Official AWS practice questions versus third-party AWS practice exams, how to judge a question bank, and why this wiki does not use dumps.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+"Practice exam" is used loosely. It can mean an official AWS question set, a paid third-party exam simulation, a free community quiz, or a dump of recalled questions. Those are not equivalent, and the differences matter more than the brand name.
+
+## Official AWS practice
+
+AWS publishes official practice material through [AWS Skill Builder](https://skillbuilder.aws/) and the [certification preparation hub](https://aws.amazon.com/certification/certification-prep/). Depending on the exam, this can include:
+
+- An **official practice exam** with exam-style questions, often with feedback.
+- An **official question set** with a smaller sample of questions.
+- Exam-prep courses and learning plans.
+
+Availability and cost vary by exam and by Skill Builder tier. The catalogue is the authority; a blog post or Reddit comment is not. Some community threads describe official practice exams as paid and note that a formerly free trial had been removed. That was accurate when reported, but it is not a current price statement.
+
+<Aside type="note" title="How to tell official from third-party">
+  Official AWS practice material is reached through an AWS-owned property, usually Skill Builder or the certification preparation hub. A third-party course can be high quality and still not be official. The wiki labels the publisher, not just the product.
+</Aside>
+
+## Third-party question banks
+
+These are commercial products unless stated otherwise. Prices, access periods and included features change; check the current listing rather than a Reddit comment.
+
+| Provider | Cost label | Community-reported notes |
+| --- | --- | --- |
+| [Tutorials Dojo](https://tutorialsdojo.com/) (Jon Bonso) | Paid | Explanations and a question-by-question review mode are the features users in the thread value. Sold on Udemy and directly; the two channels differ. See [Tutorials Dojo](../tutorials-dojo/). |
+| [Jon Bonso courses on Udemy](https://www.udemy.com/user/jonjonbonso/) | Paid | Lifetime access and regional pricing reported by the community; updates reportedly arrive later than direct purchases. |
+| [ExamPro](https://www.exampro.co/) | Free and paid | The CLF-C02 guide author says it includes one free practice exam. Andrew Brown's courses are also published on freeCodeCamp. |
+| [Whizlabs](https://www.whizlabs.com/) | Paid | Listed in the CLF-C02 guide without a personal endorsement from the author. Other threads mention its sandbox and practice tests. |
+| Udemy courses by other instructors | Paid | The community names Stephane Maarek and Neal Davis among the alternatives. A course is not a question bank unless it explicitly includes practice exams. |
+
+The CLF-C02 resource guide recommends choosing **one** reputable practice set rather than collecting several. The practice-score guide makes the same point from the other direction: multiple banks do not necessarily produce independent evidence, because you can memorise across them.
+
+## How to judge a question bank
+
+Ask these before paying:
+
+1. **Which exam version does it cover?** A product renamed from an older code is not automatically updated. This is the specific unresolved concern on the [Tutorials Dojo page](../tutorials-dojo/#the-scs-c03-coverage-report).
+2. **Does it explain why the wrong answers are wrong?** An answer key is not a learning tool.
+3. **Does it offer a review mode separate from timed exam mode?** Both are useful; only one teaches.
+4. **How long do you keep access?** Lifetime and one-year access are different products. Community reports about access periods are not provider terms.
+5. **Is the question style scenario-based or recall-based?** The official exams lean toward applied judgement; a bank of definitions may inflate your score.
+6. **Are the questions original?** If the selling point is "real exam questions" or a claimed match rate, stop. That is a dump signal.
+
+## No dumps
+
+This wiki does not link to, host or recommend exam dumps, recalled question banks or "exact questions" offers. That is a deliberate editorial rule, not a comment on any one provider.
+
+Why the community guides reject them:
+
+- **They do not teach the reasoning** the exam is testing. Recognising a recalled question is not the same as being able to solve a variant.
+- **They can be wrong.** Recalled questions are reconstructed, often from memory, and may contain incorrect answers or outdated service behaviour.
+- **They put your eligibility at risk.** The community guides warn that dump use can lead to disqualification. The [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/) is the authority on permitted exam conduct.
+- **They distort your readiness signal.** A high score on a dump measures exposure to the dump.
+
+### Warning signs
+
+- "Exact exam questions" or "real exam dumps".
+- A claimed match rate, such as "70-80% of questions are the same".
+- Question walkthrough videos built around recalled exam content.
+- A seller who cannot explain where the questions came from.
+- A price that is suspiciously low for a full bank.
+
+<Aside type="danger" title="A community claim to ignore">
+  In the CLF-C02 thread, several commenters endorsed a practice-test seller and claimed that most of its questions closely matched the live exam. The guide's author explicitly treats exact-question overlap as a dump warning. Those comments should not be read as evidence of quality, and the product is not linked here.
+</Aside>
+
+## Question sets, practice exams and exam-prep courses
+
+| Format | What it is for | Limitation |
+| --- | --- | --- |
+| Official question set | A small sample of official-style questions | Small; not a full simulation |
+| Official practice exam | Exam-style timed practice, often with feedback | Availability and cost vary by exam |
+| Third-party practice exam | Larger bank, often with explanations and review mode | Not official; quality and currency vary |
+| Exam-prep course | Teaching the domains, sometimes with quizzes | Not a substitute for retrieval practice |
+| Dump | Recalled exam content | Prohibited, unreliable and educationally weak |
+
+## A sensible sequence
+
+1. Finish one primary course or learning plan.
+2. Take a small official question set if one is available for your exam.
+3. Take one third-party practice exam in exam mode.
+4. Review every miss, flag and lucky guess using the [review routine](../practice-exam-scores/#the-review-routine).
+5. Study the weak domains, then retest with fresh questions.
+6. Use a second full set only after the review work, not as a score-collecting exercise.
+
+## Sources and attribution
+
+- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/) — u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-11-13. 30 of 164 reported comments inspected at retrieval on 2026-12-02; not a full comment-tree audit.
+- [Mapping practice exam results to predicting real exam performance - "Am I ready?"](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/) — u/madrasi2021, r/AWSCertifications, posted 2023-08-10. 4 of 5 reported comments inspected at retrieval on 2026-12-02.
+- [Jon Bonso on Udemy vs Tutorialsdojo.com](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/) — u/madrasi2021, r/AWSCertifications, posted 2025-06-02, last edited 2026-05-21. 7 of 11 reported comments inspected at retrieval on 2026-12-02.
+- [AWS Certified Security - Specialty (SCS-C03) resources](https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/) — u/madrasi2021, r/AWSCertifications, posted 2025-11-30, last edited 2026-03-09. All 4 reported comments inspected at retrieval on 2026-12-02.
+
+Community views are not official AWS guidance. Provider coverage, access periods and prices must be checked with the provider; this page publishes no current price or pass guarantee.

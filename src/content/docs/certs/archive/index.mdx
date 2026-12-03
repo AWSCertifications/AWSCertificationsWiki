@@ -1,0 +1,19 @@
+---
+title: Certification archive
+description: Retired and transition AWS certification versions kept for historical context, with successor links where recorded.
+---
+
+import ExamHubGrid from '../../../../components/ExamHubGrid.astro';
+import { RETIRED_EXAMS } from '../../../../data/exams';
+import { withBase } from '../../../../lib/paths';
+
+These records document exam versions that are retired or closing. They are useful if you hold the certification, are reading an older study guide, or need to understand why a course still uses an old exam code. They are not preparation plans for a new candidate.
+
+## Archived exam versions
+
+<ExamHubGrid exams={RETIRED_EXAMS} id="archive-certs" />
+
+<p class="certs-note">
+  Back to <a href={withBase('/certs/')}>current certifications</a>. Successor links appear only where
+  the verified record names one.
+</p>

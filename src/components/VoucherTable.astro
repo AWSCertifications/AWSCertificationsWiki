@@ -1,0 +1,982 @@
+---
+import { publicValue } from '../data/evidence';
+import {
+  splitVouchersByExpiry,
+  VOUCHERS,
+  type VoucherAvailabilityStatus,
+  type VoucherEntry,
+} from '../data/vouchers';
+
+type VoucherSection = 'active' | 'redemption' | 'past';
+type VoucherGroupId = VoucherSection;
+type OfferTone = 'active' | 'conditional' | 'redemption' | 'closed' | 'expired' | 'historical' | 'upcoming';
+
+interface Props {
+  vouchers?: readonly VoucherEntry[];
+  referenceDate: Date;
+  heading?: string;
+  id?: string;
+  /** Which sections to render. Defaults to all; pages can keep expired offers off active pages. */
+  sections?: readonly VoucherSection[];
+}
+
+const {
+  vouchers = VOUCHERS,
+  referenceDate,
+  heading = 'Vouchers & benefits',
+  id = 'vouchers',
+  sections = ['active', 'redemption', 'past'],
+} = Astro.props;
+
+const buckets = splitVouchersByExpiry(vouchers, referenceDate);
+const past = [...buckets.expired, ...buckets.historical];
+const showActive = sections.includes('active');
+const showRedemption = sections.includes('redemption');
+const showPast = sections.includes('past');
+
+const statusLabels: Record<VoucherAvailabilityStatus, string> = {
+  active: 'Active offer',
+  upcoming: 'Upcoming',
+  'closed-to-new-purchases': 'Closed to new purchases',
+  'redemption-open': 'Redemption open',
+  expired: 'Expired',
+  historical: 'Historical',
+  unverified: 'Unverified',
+};
+
+const sourceUrl = (voucher: VoucherEntry): string | null => {
+  const url = publicValue(voucher.officialSourceUrl);
+  return url !== null && /^https?:\/\//i.test(url) ? url : null;
+};
+
+const sourceHost = (voucher: VoucherEntry): string => {
+  const url = sourceUrl(voucher);
+  if (!url) return '';
+  try {
+    return new URL(url).hostname.replace(/^www\./i, '');
+  } catch {
+    return '';
+  }
+};
+
+const sourceCheckedAt = (voucher: VoucherEntry): string | null =>
+  voucher.officialSourceUrl.evidence.find((source) => source.url && /^https?:\/\//i.test(source.url))
+    ?.accessedAt ?? null;
+
+const examLevels = (voucher: VoucherEntry): string =>
+  voucher.examLevels.length > 0 ? voucher.examLevels.join(', ') : 'Not specified in the published terms';
+
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const longDateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const formatDate = (value: string): string => {
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
+};
+
+const formatLongDate = (value: string): string => {
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isNaN(date.getTime()) ? value : longDateFormatter.format(date);
+};
+
+const referenceIso = Number.isNaN(referenceDate.getTime())
+  ? null
+  : referenceDate.toISOString().slice(0, 10);
+
+const toneFor = (voucher: VoucherEntry, bucket: VoucherGroupId): OfferTone => {
+  if (bucket === 'active') {
+    return voucher.awardBasis === 'conditional' ? 'conditional' : 'active';
+  }
+  if (bucket === 'redemption') return 'redemption';
+  if (
+    voucher.availabilityStatus === 'expired' ||
+    voucher.availabilityStatus === 'redemption-open'
+  ) {
+    return 'expired';
+  }
+  if (voucher.availabilityStatus === 'historical') return 'historical';
+  return 'closed';
+};
+
+const statusFor = (voucher: VoucherEntry, bucket: VoucherGroupId): string => {
+  if (bucket === 'active') {
+    return voucher.awardBasis === 'conditional'
+      ? 'Conditional award'
+      : statusLabels.active;
+  }
+  if (bucket === 'redemption') {
+    return voucher.availabilityStatus === 'closed-to-new-purchases'
+      ? 'Closed — existing holders only'
+      : 'Redemption — existing holders only';
+  }
+  if (voucher.availabilityStatus === 'redemption-open') {
+    return statusLabels.expired;
+  }
+  return statusLabels[voucher.availabilityStatus];
+};
+
+interface DateRow {
+  label: string;
+  date: string;
+}
+
+const dateRows = (voucher: VoucherEntry, bucket: VoucherGroupId): DateRow[] => {
+  const rows: DateRow[] = [];
+  if (voucher.purchaseDeadline) {
+    rows.push({
+      label: bucket === 'active' ? 'Purchases close' : 'Purchases closed',
+      date: voucher.purchaseDeadline,
+    });
+  } else if (bucket === 'redemption' && voucher.expiresAt) {
+    rows.push({ label: 'Purchases closed', date: voucher.expiresAt });
+  }
+  if (voucher.startsAt) {
+    rows.push({ label: 'Offer opened', date: voucher.startsAt });
+  }
+  if (voucher.initialExamDeadline) {
+    rows.push({ label: 'Initial exam by', date: voucher.initialExamDeadline });
+  }
+  if (voucher.retakeDeadline) {
+    rows.push({ label: 'Eligible retake by', date: voucher.retakeDeadline });
+  }
+  if (voucher.claimDeadline) {
+    rows.push({ label: 'Claim by', date: voucher.claimDeadline });
+  }
+  if (voucher.expiresAt && voucher.expiresAt !== voucher.purchaseDeadline) {
+    rows.push({
+      label: bucket === 'past' ? 'Offer ended' : 'Offer ends',
+      date: voucher.expiresAt,
+    });
+  }
+  return rows;
+};
+
+const eligibilityDetail = (voucher: VoucherEntry): string | null =>
+  voucher.eligibleAudience && voucher.eligibility ? voucher.eligibility : null;
+
+const regionDetail = (voucher: VoucherEntry): string | null =>
+  voucher.countryOrRegion &&
+  voucher.geographicRestrictions &&
+  voucher.countryOrRegion !== voucher.geographicRestrictions
+    ? voucher.countryOrRegion
+    : null;
+
+const redemptionNotice = (voucher: VoucherEntry): string | null => {
+  if (!voucher.initialExamDeadline && !voucher.retakeDeadline) return null;
+  const closedOn = voucher.purchaseDeadline ?? voucher.expiresAt;
+  const closedPart = closedOn
+    ? `Purchases closed ${formatLongDate(closedOn)}.`
+    : 'Purchases are closed.';
+  const examPart = voucher.initialExamDeadline
+    ? `Existing holders may complete an initial exam by ${formatLongDate(voucher.initialExamDeadline)}`
+    : 'Existing holders may still have an exam window';
+  const retakePart = voucher.retakeDeadline
+    ? ` and an eligible retake by ${formatLongDate(voucher.retakeDeadline)}.`
+    : '.';
+  return `${closedPart} ${examPart}${retakePart}`;
+};
+
+interface VoucherGroup {
+  id: VoucherGroupId;
+  title: string;
+  note: string;
+  emptyTitle: string;
+  emptyText: string;
+  entries: VoucherEntry[];
+}
+
+const groups: VoucherGroup[] = [];
+if (showActive) {
+  groups.push({
+    id: 'active',
+    title: 'Open now',
+    note: 'Only verified offers with complete terms, an official source and an open window appear here. A conditional offer makes you eligible to be considered; it does not guarantee a voucher.',
+    emptyTitle: 'No verified active voucher offers are listed.',
+    emptyText:
+      'Offers appear here only when their terms, dates and official source are verified. Expired, closed and unverified offers are never shown as active.',
+    entries: buckets.active,
+  });
+}
+if (showRedemption) {
+  groups.push({
+    id: 'redemption',
+    title: 'Existing holders: redemption windows',
+    note: 'These campaigns are closed to new purchases. They are listed only so existing voucher holders can see the remaining exam and retake deadlines.',
+    emptyTitle: 'No open redemption windows are recorded.',
+    emptyText:
+      'A closed campaign appears here only while an existing holder still has a verified exam, claim or retake window.',
+    entries: buckets.redemption,
+  });
+}
+if (showPast) {
+  groups.push({
+    id: 'past',
+    title: 'Past offers',
+    note: 'Expired, closed and historical campaigns, kept so old advice can be checked. None of these can be purchased or used as a current offer.',
+    emptyTitle: 'No past offers are recorded.',
+    emptyText: 'Expired and historical campaigns will appear here once recorded in the verified data.',
+    entries: past,
+  });
+}
+
+const headingId = `${id}-heading`;
+---
+
+<section class="voucher" aria-labelledby={headingId}>
+  <header class="voucher__masthead">
+    <h2 class="voucher__heading" id={headingId}>{heading}</h2>
+    {referenceIso && (
+      <p class="voucher__asof">
+        Availability evaluated{' '}
+        <time datetime={referenceIso}>{formatDate(referenceIso)}</time>
+      </p>
+    )}
+  </header>
+
+  {groups.map((group) => {
+    const groupHeadingId = `${id}-${group.id}-heading`;
+    return (
+      <section
+        class:list={['voucher__group', `voucher__group--${group.id}`]}
+        aria-labelledby={groupHeadingId}
+      >
+        <div class="voucher__group-head">
+          <h3 class="voucher__subheading" id={groupHeadingId}>{group.title}</h3>
+          <span class="voucher__count">
+            {group.entries.length} {group.entries.length === 1 ? 'offer' : 'offers'}
+          </span>
+        </div>
+        <p class="voucher__note">{group.note}</p>
+
+        {group.entries.length > 0 ? (
+          <div class="voucher__list">
+            {group.entries.map((voucher) => {
+              const tone = toneFor(voucher, group.id);
+              const status = statusFor(voucher, group.id);
+              const url = sourceUrl(voucher);
+              const host = sourceHost(voucher);
+              const checkedAt = sourceCheckedAt(voucher);
+              const titleId = `${id}-${voucher.id}-title`;
+              const detailsId = `${id}-${voucher.id}-details`;
+              const purchaseNote =
+                group.id === 'redemption' ? redemptionNotice(voucher) : null;
+
+              return (
+                <article
+                  class:list={['offer', `offer--${tone}`]}
+                  aria-labelledby={titleId}
+                  data-voucher-id={voucher.id}
+                >
+                  <div class="offer__main">
+                    <p class="offer__statusline">
+                      <span class="offer__status">
+                        <span class="offer__status-dot" aria-hidden="true"></span>
+                        {status}
+                      </span>
+                      {voucher.awardBasis === 'conditional' && (
+                        <span class="offer__flag">Conditional award</span>
+                      )}
+                    </p>
+
+                    <h4 class="offer__title" id={titleId}>{voucher.title}</h4>
+
+                    <p class="offer__reward">{voucher.discountLabel ?? 'Discount not recorded'}</p>
+
+                    {voucher.awardBasis === 'conditional' && (
+                      <p class="offer__warning">
+                        Meeting the eligibility steps does not guarantee a voucher. The award also depends
+                        on the published terms and availability.
+                      </p>
+                    )}
+
+                    {purchaseNote && (
+                      <p class="offer__notice">
+                        <strong>Not purchasable.</strong> {purchaseNote}
+                      </p>
+                    )}
+
+                    <dl class="offer__facts">
+                      <div class="offer__fact offer__fact--wide">
+                        <dt>Who it is for</dt>
+                        <dd>{voucher.eligibleAudience ?? voucher.eligibility ?? 'Not recorded'}</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="offer__aside">
+                    <div class="offer__dates">
+                      <p class="offer__label">Key dates</p>
+                      <dl class="offer__date-list">
+                        {dateRows(voucher, group.id).map((row) => (
+                          <div class="offer__date">
+                            <dt>{row.label}</dt>
+                            <dd>
+                              <time datetime={row.date}>{formatDate(row.date)}</time>
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+
+                    <details class="offer__details" id={detailsId}>
+                      <summary>Full eligibility and terms</summary>
+                      <div class="offer__details-body">
+                        <p>
+                          <strong>Exam levels.</strong> {examLevels(voucher)}
+                        </p>
+                        <p>
+                          <strong>Geography.</strong>{' '}
+                          {voucher.geographicRestrictions ?? voucher.countryOrRegion ?? 'Not recorded'}
+                        </p>
+                        {eligibilityDetail(voucher) && (
+                          <p>
+                            <strong>Eligibility conditions.</strong> {eligibilityDetail(voucher)}
+                          </p>
+                        )}
+                        {regionDetail(voucher) && (
+                          <p>
+                            <strong>Region detail.</strong> {regionDetail(voucher)}
+                          </p>
+                        )}
+                        {voucher.notes && (
+                          <p>
+                            <strong>Notes.</strong> {voucher.notes}
+                          </p>
+                        )}
+                      </div>
+                    </details>
+                  </div>
+
+                  <footer class="offer__footer">
+                    {url ? (
+                      <a class="offer__source" href={url}>
+                        Official source{host ? ` · ${host}` : ''}{' '}
+                        <span aria-hidden="true">↗</span>
+                        <span class="offer__source-context"> for {voucher.title}</span>
+                      </a>
+                    ) : (
+                      <span class="offer__source offer__source--missing">Official source not recorded</span>
+                    )}
+                    {checkedAt && (
+                      <span class="offer__checked">
+                        Checked <time datetime={checkedAt}>{formatDate(checkedAt)}</time>
+                      </span>
+                    )}
+                  </footer>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div class="voucher__empty">
+            <p class="voucher__empty-title">{group.emptyTitle}</p>
+            <p class="voucher__empty-text">{group.emptyText}</p>
+          </div>
+        )}
+      </section>
+    );
+  })}
+
+  {buckets.upcoming.length > 0 && (
+    <p class="voucher__footnote">
+      {buckets.upcoming.length} verified upcoming offer
+      {buckets.upcoming.length === 1 ? ' is' : 's are'} not active yet and{' '}
+      {buckets.upcoming.length === 1 ? 'is' : 'are'} not listed as current.
+    </p>
+  )}
+
+  {buckets.unverified.length > 0 && (
+    <p class="voucher__footnote">
+      {buckets.unverified.length} unverified or incomplete offer record
+      {buckets.unverified.length === 1 ? ' is' : 's are'} not shown. Unverified offers are never
+      presented as active.
+    </p>
+  )}
+</section>
+
+<style>
+  .voucher {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 1.1rem + 0.6vw, 1.85rem);
+  }
+
+  .voucher__masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.5rem;
+  }
+
+  .voucher__masthead-copy {
+    min-width: 0;
+  }
+
+  .voucher__heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .voucher__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .offer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.25rem;
+    border: 1px solid var(--atlas-border, #d4d4d4);
+    border-radius: var(--radius-lg, 12px);
+    background: var(--atlas-surface, #ffffff);
+    overflow-wrap: anywhere;
+  }
+
+  .offer__main {
+    gap: 0.45rem;
+  }
+
+  .offer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: var(--voucher-active-bg);
+    color: var(--voucher-active-fg);
+    font-family: var(--font-sans, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .offer--conditional .offer__status,
+  .offer--upcoming .offer__status {
+    background: var(--voucher-conditional-bg);
+    color: var(--voucher-conditional-fg);
+  }
+
+  .offer--redemption .offer__status {
+    background: var(--voucher-redemption-bg);
+    color: var(--voucher-redemption-fg);
+  }
+
+  .offer--closed .offer__status,
+  .offer--historical .offer__status,
+  .offer--expired .offer__status {
+    background: var(--voucher-expired-bg);
+    color: var(--voucher-expired-fg);
+  }
+
+  .offer__status-dot,
+  .offer__flag {
+    display: none;
+  }
+
+  .offer__title {
+    font-family: var(--font-sans, sans-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.4;
+  }
+
+  .offer__reward {
+    color: var(--atlas-ink-secondary, #525252);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .offer__facts {
+    gap: 0.5rem;
+  }
+
+  .offer__fact dt,
+  .offer__date dt,
+  .offer__label {
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+  }
+
+  .offer__fact dd {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .offer__aside {
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--atlas-border, #d4d4d4);
+  }
+
+  .offer__date-list {
+    gap: 0.35rem 0.75rem;
+  }
+
+  .offer__date dd {
+    font-size: 0.78rem;
+  }
+
+  .offer__details {
+    margin-top: 0.15rem;
+    border-top: 1px solid var(--atlas-border, #d4d4d4);
+  }
+
+  .offer__details summary {
+    padding: 0.55rem 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .offer__details-body {
+    padding-top: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .offer__footer {
+    grid-column: auto;
+    padding-top: 0.65rem;
+    font-family: var(--font-sans, sans-serif);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--atlas-border, #d4d4d4);
+  }
+
+  .offer__source {
+    font-weight: 500;
+  }
+
+  .voucher__group-head {
+    border-bottom: 1px solid var(--atlas-border, #d4d4d4);
+  }
+
+  .voucher__subheading {
+    font-size: 1.5rem;
+  }
+
+  .voucher__count {
+    font-size: 0.85rem;
+  }
+
+  .voucher__note {
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 44rem) {
+    .voucher__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .voucher__asof {
+    margin: 0;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .voucher__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .voucher__group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--atlas-border, #ddd8ce);
+  }
+
+  .voucher__subheading {
+    margin: 0;
+    color: var(--atlas-ink, #242b32);
+    font-family: var(--font-display, serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+  }
+
+  .voucher__count {
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  .voucher__note {
+    max-width: 74ch;
+    margin: 0;
+    color: var(--atlas-ink-secondary, #58636d);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .voucher__list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.35rem;
+  }
+
+  /* Offer record ---------------------------------------------------------- */
+
+  .offer {
+    --offer-accent: var(--voucher-expired-fg, #58636d);
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 0.9rem 2.5rem;
+    padding: 1.15rem 0 1rem;
+    border-bottom: 1px solid var(--atlas-border, #ddd8ce);
+    background: transparent;
+    overflow-wrap: anywhere;
+  }
+
+  .offer--active {
+    --offer-accent: var(--voucher-active-fg, #347456);
+  }
+
+  .offer--conditional,
+  .offer--upcoming {
+    --offer-accent: var(--voucher-conditional-fg, #8a4f12);
+  }
+
+  .offer--redemption {
+    --offer-accent: var(--voucher-redemption-fg, #496779);
+  }
+
+  .offer--closed,
+  .offer--historical,
+  .offer--expired {
+    --offer-accent: var(--voucher-expired-fg, #58636d);
+  }
+
+  .offer__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .offer__statusline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+    margin: 0;
+  }
+
+  .offer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.16rem 0.45rem;
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    color: var(--offer-accent);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .offer__status-dot {
+    width: 0.38rem;
+    height: 0.38rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .offer__flag {
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+  }
+
+  .offer__title {
+    margin: 0;
+    color: var(--atlas-ink, #242b32);
+    font-family: var(--font-display, serif);
+    font-size: 1.32rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .offer__reward {
+    margin: 0;
+    color: var(--atlas-ink-secondary, #58636d);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .offer__warning,
+  .offer__notice {
+    max-width: 60ch;
+    margin: 0;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--atlas-border, #ddd8ce);
+    border-radius: var(--radius-sm, 6px);
+    background: var(--atlas-surface-muted, #f6f6f6);
+    color: var(--atlas-ink-secondary, #58636d);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .offer__warning {
+    border-color: color-mix(in srgb, var(--voucher-conditional-border, #f59e0b) 55%, transparent);
+    background: var(--voucher-conditional-bg, #fef3c7);
+    color: var(--voucher-conditional-fg, #92400e);
+  }
+
+  .offer__notice strong {
+    color: var(--atlas-ink, #242b32);
+    font-weight: 600;
+  }
+
+  .offer__facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    margin: 0.15rem 0 0;
+  }
+
+  .offer__fact dt,
+  .offer__date dt {
+    margin: 0 0 0.08rem;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .offer__fact dd {
+    margin: 0;
+    color: var(--atlas-ink-secondary, #58636d);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .offer__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-width: 0;
+    padding-top: 0.1rem;
+  }
+
+  .offer__label {
+    margin: 0 0 0.35rem;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .offer__date-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 0.9rem;
+    margin: 0;
+  }
+
+  .offer__date dd {
+    margin: 0;
+    color: var(--atlas-ink, #242b32);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .offer__details {
+    margin-top: 0.1rem;
+    border-top: 1px solid var(--atlas-border, #ddd8ce);
+  }
+
+  .offer__details summary {
+    padding: 0.45rem 0;
+    color: var(--atlas-accent-text, #8a4f12);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .offer__details summary:hover {
+    color: var(--atlas-accent-hover, #6f3d0d);
+  }
+
+  .offer__details[open] summary {
+    border-bottom: 1px solid var(--atlas-border, #ddd8ce);
+  }
+
+  .offer__details-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.55rem 0 0.15rem;
+    color: var(--atlas-ink-secondary, #58636d);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .offer__details-body p {
+    margin: 0;
+  }
+
+  .offer__details-body strong {
+    color: var(--atlas-ink, #242b32);
+    font-weight: 600;
+  }
+
+  .offer__footer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.5rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--atlas-border, #ddd8ce);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .offer__source {
+    color: var(--atlas-accent-text, #8a4f12);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .offer__source-context {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .offer__source:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .offer__source--missing {
+    color: var(--atlas-ink-muted, #6e767e);
+    font-weight: 400;
+  }
+
+  .offer__checked {
+    color: var(--atlas-ink-muted, #6e767e);
+  }
+
+  .voucher__empty {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--atlas-border, #ddd8ce);
+  }
+
+  .voucher__empty-title {
+    margin: 0 0 0.2rem;
+    color: var(--atlas-ink, #242b32);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .voucher__empty-text {
+    max-width: 74ch;
+    margin: 0;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .voucher__footnote {
+    margin: 0;
+    color: var(--atlas-ink-muted, #6e767e);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  /* Past offers are quieter than current ones. */
+  .voucher__group--past .offer__title {
+    color: var(--atlas-ink-secondary, #58636d);
+  }
+
+  @media (max-width: 62rem) {
+    .offer {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.8rem;
+      padding-left: 0.9rem;
+    }
+
+    .offer__aside {
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--atlas-border, #ddd8ce);
+    }
+
+    .offer__footer {
+      grid-column: 1;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .offer__date-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .offer__title {
+      font-size: 1.2rem;
+    }
+  }
+
+  @media print {
+    .offer {
+      break-inside: avoid;
+    }
+  }
+</style>

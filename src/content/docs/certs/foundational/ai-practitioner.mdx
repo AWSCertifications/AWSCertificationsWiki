@@ -1,0 +1,169 @@
+---
+title: AWS Certified AI Practitioner
+description: Verified AI Practitioner exam facts with community course notes, practice resources and responsible-AI study guidance.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+<CertificationPage
+  code="AIF-C01"
+  related={['CLF-C02', 'MLA-C02', 'AIP-C01']}
+  threads={[
+    {
+      id: '1eazhs2',
+      author: 'u/madrasi2021',
+      commentsReviewed: 30,
+      commentsAvailable: 57,
+    },
+  ]}
+>
+
+## Audience and prerequisites
+
+The community guide describes AI Practitioner as a foundational exam for people who need AI, ML and
+generative AI literacy, including product and business roles. It says zero AI experience is
+acceptable. Experienced ML practitioners may find the material basic and can consider the ML
+Engineer - Associate instead.
+
+No formal prerequisite is recorded in the verified data. Use the official exam guide for the
+target-candidate description.
+
+## Community preparation
+
+The author's path is the official exam guide, then one video course, then one reputable practice
+set. Skill Builder is treated as a supplement rather than a full course. The guide also suggests
+optional gamified learning through Cloud Quest and Card Clash.
+
+The post was edited through April 2026, but it still links a 2025 voucher thread in its pathway
+while its FAQ points to a newer one. Treat every discount reference as historical and check current
+terms separately.
+
+## Video courses
+
+- [Andrew Brown's AI Practitioner course on freeCodeCamp](https://youtu.be/WZeZZ8_W-M4) — free,
+  roughly 15 hours according to the thread. **Compatibility: potentially-reusable-not-verified.**
+  This is the guide's main free recommendation.
+- [Stephane Maarek's course via DataCumulus](https://courses.datacumulus.com/) — paid.
+  **Compatibility: potentially-reusable-not-verified.** The thread says the course had been revised
+  near the time of writing.
+- [Frank Kane's course on Udemy](https://www.udemy.com/course/aws-certified-ai-practitioner-aif-c01-hands-on-in-depth) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [QA AI Practitioner learning path](https://platform.qa.com/learning-paths/aws-certified-ai-practitioner-aif-c01-certification-preparation-14841/) —
+  cost not stated. **Compatibility: unknown.**
+- [Skill Builder exam-prep plan](https://skillbuilder.aws/learning-plan/3NRN71QZR2/exam-prep-plan-aws-certified-ai-practitioner-aifc01--english/FBV4STG94B) —
+  free and paid tiers. **Compatibility: potentially-reusable-not-verified.** The author says the
+  free portion can be used without buying the paid tier, but that the plan alone is not enough.
+
+## Documentation
+
+The official exam guide is linked above. The community thread adds these official or
+vendor-written study aids:
+
+- [Cloud Quest: Generative AI Practitioner](https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83V)
+- [Card Clash architecture game](https://skillbuilder.aws/learn/7V665TRGMY/aws-card-clash--an-architecture-design-game/7RJQ9341Z8)
+- [Generative AI learning plan for developers](https://skillbuilder.aws/learning-plan/5C9XQBTXBB/generative-ai-learning-plan-for-developers-includes-labs/EGATKJP13J)
+- [Foundations of Prompt Engineering](https://skillbuilder.aws/learn/VF6H4SZ1BU/foundations-of-prompt-engineering/7U8XFUVXDT)
+- [Amazon Bedrock — Getting Started](https://skillbuilder.aws/learn/63KTRM86DQ/amazon-bedrock-getting-started/SC2Y3HMAUE) —
+  optional short course. **Compatibility: potentially-reusable-not-verified.**
+- [AI Language Service Learning Plan](https://skillbuilder.aws/learning-plan/TKSBCYM1TR/ai-language-service-learning-plan/X4RNM6NX73) —
+  optional AI language-services plan; check its current outline.
+  **Compatibility: potentially-reusable-not-verified.**
+
+The legacy guide also listed "Building Generative AI Applications using Amazon Bedrock". That deep
+link is a soft 404; search Skill Builder by course name rather than reusing it.
+
+The thread also links the [AWS Well-Architected generative AI lens](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/)
+in the migrated legacy guide. That is background reading, not an exam-version guarantee.
+
+## Practice tests
+
+- [Official 20-question practice set](https://skillbuilder.aws/learn/4URFGY63KV/official-practice-question-set-aws-certified-ai-practitioner--aifc01--english/FVG43Y1PAX) —
+  free. **Compatibility: potentially-reusable-not-verified.**
+- [Official practice exam](https://skillbuilder.aws/learn/PWGBM4E8ZM/official-practice-exam-aws-certified-ai-practitioner-aifc01--english/B1MF12M4GE) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [TutorialsDojo AI Practitioner practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-ai-practitioner-aif-c01-practice-exams/) —
+  paid. **Compatibility: potentially-reusable-not-verified.** A commenter describes a diagnostic,
+  two full sets and a bonus set with flashcards.
+- [ExamPro AI Practitioner practice exam](https://www.exampro.co/aif-c01) — free and paid.
+  **Compatibility: potentially-reusable-not-verified.**
+- [awspracticenow quiz and flashcards](https://awspracticenow.s3.us-east-1.amazonaws.com/index.html) —
+  free, independently run. **Compatibility: unknown.** The thread does not establish answer accuracy.
+
+Several commenters claimed a practice bank closely matched the live exam. The author treats that
+as a dump warning. Do not use recalled questions.
+
+## Hands-on practice
+
+Hands-on work is optional but useful for the services in the official domains. The thread points to
+Cloud Quest and Card Clash, and the legacy guide adds:
+
+- Amazon Bedrock for foundation models, agents and knowledge bases.
+- Amazon SageMaker for model training and deployment.
+- Lambda for serverless AI workflows.
+- Transcribe, Polly and Rekognition for AI service examples.
+
+These are practice suggestions from the legacy community guide, not official exam-task statements.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Use the free parts of Skill Builder, but pair them with a course and practice exams.
+- Check current voucher terms rather than reusing beta-era prices or codes.
+- Avoid random YouTube question sets and dumps; review explanations instead of memorising answers.
+- The author is sceptical of relying on someone else's notes or flashcards. Making your own is the
+  useful part.
+
+## Strategy
+
+Read the official guide first, then use the domain list above to order the course. The community
+thread treats the exam as mostly conceptual, but another experienced commenter found it unusually
+hard for a foundational exam. Both are personal accounts, so plan for the official scope rather
+than a difficulty label.
+
+Before booking, run one full practice set and review every wrong or guessed answer. Do not treat a
+practice percentage as a pass guarantee.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic and are not reproduced as certification-specific
+advice. The verified format is 90 minutes for 65 questions; the legacy page's 120-minute figure is
+outdated. Practise the pace once, and check the official guide for the current question formats.
+
+## FAQ
+
+**Do I need AI experience?**
+
+The community guide says no; it presents the exam as foundational. The official guide remains the
+authority on recommended knowledge.
+
+**Should I take Cloud Practitioner first?**
+
+The thread says it is not required, and the author answered that AI Practitioner does not renew
+Cloud Practitioner. Confirm current recertification rules with AWS.
+
+**How long do results take?**
+
+The legacy guide says results are typically available within five business days, but this wiki has
+not verified that against a current AWS or Pearson VUE statement. Check the provider's current
+process.
+
+**Are the 2024 beta prices and voucher codes still valid?**
+
+No. The thread itself flags them as historical. Use a current AWS or Pearson VUE offer.
+
+**How many questions and how long is the exam?**
+
+The verified format is 65 questions in 90 minutes. The legacy guide's 120-minute figure is
+outdated. Confirm the current delivery details on the official page before booking.
+
+**What question formats are used?**
+
+The legacy guide warns that the exam includes formats beyond standard multiple choice. This wiki has
+not verified the current mix; use the official exam guide rather than a community description.
+
+</CertificationPage>

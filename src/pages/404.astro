@@ -1,0 +1,22 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { withBase } from '../lib/paths';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Page not found',
+    description: 'The requested page could not be found.',
+    template: 'splash',
+    pagefind: false,
+    // GitHub Pages serves this document with a 404 status; keep it out of
+    // search indexes even if a crawler requests the file directly.
+    head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
+  }}
+>
+  <p>The page you requested does not exist or has moved.</p>
+  <p>
+    Try the search above, or return to the
+    <a href={withBase('/')}>AWS Certifications Wiki home page</a>.
+  </p>
+</StarlightPage>

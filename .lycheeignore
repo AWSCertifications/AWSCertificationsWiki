@@ -1,0 +1,13 @@
+^https?://([a-z0-9-]+\.)?reddit\.com/
+^https?://(www\.)?udemy\.com/
+^https?://(www\.)?credly\.com/
+^https?://(www\.)?morethancertified\.com/
+# O'Reilly serves an Akamai "Access Denied" page to automated clients and some
+# networks. The book page exists, but it cannot be checked reliably from CI.
+^https?://(www\.)?oreilly\.com/
+
+# AWS Certification documentation root returns 403 to automated clients
+# (Lychee, curl and Playwright in both headless and headed modes) while serving
+# the official page to normal browsers. Scope this exemption to that exact root
+# URL only; every other AWS documentation link stays checked.
+^https?://docs[.]aws[.]amazon[.]com/aws-certification/?$

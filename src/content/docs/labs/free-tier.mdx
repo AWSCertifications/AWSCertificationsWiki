@@ -1,0 +1,78 @@
+---
+title: Free tier
+description: Using the AWS Free Tier for hands-on practice without confusing included usage with a no-billing sandbox.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The AWS Free Tier is an offer on your own AWS account. Some usage is included at no charge, and usage beyond the included amount is billed. It is **not** a disposable sandbox, and it is not a guarantee that a lab will cost nothing.
+
+<Aside type="danger" title="The bill is yours">
+  A workshop, tutorial or course can be free while the AWS resources it asks you to create are chargeable. Free Tier eligibility varies by service, region and account. Check the current offer and your billing dashboard before launching anything.
+</Aside>
+
+## Free Tier is not one thing
+
+AWS has changed the Free Tier over time. Depending on the service and the account, you may encounter always-free allowances, time-limited allowances and trial offers. Do not rely on a blog post, a course or a Reddit comment for the current duration or included amount. The [AWS Free Tier page](https://aws.amazon.com/free/) and your own Billing console are the authority. The legacy wiki's "12 months" summary is too simple to use as a planning assumption.
+
+## Set up guardrails before the lab
+
+1. **Secure the account.** Use MFA on the root user, create an administrative user for daily work, and do not use root for labs.
+2. **Create a budget.** Use [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) to alert you at a low threshold, not only at a large one.
+3. **Turn on billing alerts** and check the Billing console before and after each session.
+4. **Pick one region** and stay there, so you do not leave resources in a region you forgot.
+5. **Read the cleanup section first.** If the lab has no cleanup instructions, treat that as a warning.
+6. **Prefer infrastructure as code.** A CloudFormation stack or Terraform configuration is easier to delete than manually created resources.
+
+## Common ways lab bills grow
+
+- An EC2 instance left running after the exercise.
+- A NAT gateway or load balancer left behind.
+- EBS volumes or snapshots that outlive the instance.
+- A database left running with storage attached.
+- An Elastic IP not associated with a running instance.
+- Cross-region data transfer or excessive logging.
+- Resources created in a second region during troubleshooting.
+
+None of these are exotic. They are the ordinary residue of a lab that was not torn down.
+
+## Cleanup checklist
+
+- Delete the workload (stack, cluster, instance, database).
+- Delete attached storage and snapshots you created.
+- Release Elastic IPs.
+- Delete load balancers, NAT gateways and unused VPC endpoints.
+- Check the Billing console for the services you used.
+- Check the following day, because some charges appear later.
+- Keep a note of what you created so the next session can find it.
+
+## Free Tier versus a sandbox
+
+| Feature | AWS Free Tier | Builder Center Sandbox | Skill Builder lab |
+| --- | --- | --- | --- |
+| Account | Your own | Temporary environment per the legacy guide | Temporary lab account for many labs |
+| Billing | You pay beyond included usage | Designed to avoid charges | Depends on the lab |
+| Cleanup | Manual | Automatic per the legacy guide | Usually automatic |
+| Persistence | Your account persists | Session-scoped | Lab-scoped |
+| Best for | Real account practice and projects | Guided workshops | Structured exercises |
+
+If your goal is to experiment without billing anxiety, use [AWS Builder Center Sandbox](../builder-center-sandbox/) or a Skill Builder lab first. Use Free Tier when you specifically need to practise account-level operations, IAM, billing or a project you want to keep.
+
+## If you are charged unexpectedly
+
+- Check the Billing console for the service and region.
+- Confirm whether the usage exceeded an included allowance or came from a service with no free allowance.
+- Delete the resource first; disputing a charge while it keeps running only increases it.
+- Contact AWS Support through the relevant plan. The wiki cannot promise a refund or waive a charge.
+
+## Exam relevance
+
+Free Tier is a safety topic, not an exam domain. Do not spend study time memorising offer durations. Do spend five minutes learning how to set a budget and delete a stack; that protects the time you have already invested.
+
+## Sources
+
+- [AWS Free Tier](https://aws.amazon.com/free/) — AWS. Current offer terms; check this page rather than a secondary summary.
+- [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) — AWS. Budget and alert setup.
+- `_legacy_docs/free-learning.md` — migration input. Its "12 months plus always-free and trial offers" summary is historical and should not be treated as current terms.
+
+No community recommendation on this page overrides AWS's current Free Tier terms or your account's billing statement.

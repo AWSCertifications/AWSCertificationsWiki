@@ -1,0 +1,145 @@
+---
+title: Contributing to the wiki
+description: How to propose, write, verify and review a change to the community AWS certification wiki.
+---
+
+import { withBase } from '../../../lib/paths';
+
+This wiki is community-maintained. Anyone can propose a fix, a new resource or a correction. The maintainer owns merge and publication decisions, and every material fact needs a source before it goes live.
+
+This page describes the current Astro and Starlight workflow. It replaces the old MkDocs instructions in the legacy contributor guide.
+
+## Before you start
+
+- **Small fixes** such as typos, broken links or a stale date can go straight to a pull request.
+- **New pages, rewrites, or changes to exam or voucher facts** should start with an issue or discussion so the scope and sources are agreed first.
+- **Do not edit Reddit posts or comments.** The wiki paraphrases and links them; it never changes the source.
+- **Do not delete legacy or source material.** Files under `_legacy_docs/` and `sources/` are the audit trail.
+
+## Workflow
+
+1. **Open an issue or comment on an existing one.** Say what is wrong, which page or route is affected, and what evidence you have.
+2. **Fork the repository and create a descriptive branch.** Work from the active branch (currently `v2-astro-starlight`) or a child branch. Do not commit directly to the branch the maintainer publishes from.
+3. **Install dependencies.** The project targets Node 24, as recorded in `.node-version`, and uses pnpm.
+
+   ```bash
+   pnpm install --frozen-lockfile
+   ```
+
+4. **Run the local site.**
+
+   ```bash
+   pnpm dev
+   ```
+
+5. **Edit the relevant file.** Public pages live under `src/content/docs/`. Typed exam and voucher metadata lives under `src/data/`. Shared components live under `src/components/`.
+6. **Verify your change.** Run the checks before opening the pull request.
+
+   ```bash
+   pnpm check
+   pnpm validate
+   pnpm build
+   ```
+
+7. **Open a pull request.** Describe what changed, why, which sources you used, and what you could not verify. Link the issue. If you changed a page layout, include a screenshot.
+
+## Evidence requirements
+
+Every material claim needs one of the following. If you cannot supply it, write "unverified" or leave the claim out.
+
+| Claim type | Minimum evidence | Where it belongs |
+| --- | --- | --- |
+| Exam code, title, lifecycle, fee, duration, question count, passing score, domains | Official AWS certification page or exam guide, with the access date | `src/data/exams.ts` and the exam page |
+| Exam retirement or launch | Official AWS announcement or certification page | `src/data/exams.ts`; archive page for retired exams |
+| Voucher or discount | Official AWS, Pearson VUE or issuing-provider terms, including eligibility, region, start and end dates | `src/data/vouchers.ts`; active or archive page as appropriate |
+| Program status or eligibility | Official Program page, dated | The relevant Program page; archive it if concluded |
+| Community recommendation or experience | Direct Reddit permalink, author, post date and retrieval date | Prose, with attribution; never presented as official |
+| Historical claim | A dated source, clearly labelled as historical | Archive section, with the date and uncertainty stated |
+
+Rules for evidence:
+
+- **Link the primary source.** A blog quoting AWS is weaker than the AWS page itself.
+- **Record the date.** "Verified on 2026-12-02" is useful; an undated "currently" is not.
+- **Keep conflicts visible.** If two sources disagree, record both and say which one is official, rather than silently picking one.
+- **Do not launder a community claim into an official fact.** A comment saying "the voucher was extended" is not evidence that it was.
+- **Do not publish a code, price, date, author or URL you cannot source.** Do not fill gaps with plausible guesses.
+- **Expired is not active.** Move closed offers to the archive and label them.
+- **Retired is not current.** Do not present a retired exam as a study recommendation.
+
+## Writing standards
+
+- **Paraphrase Reddit material.** Short quotes are acceptable when the exact wording matters. Do not mirror a whole post or comment tree.
+- **Attribute inline.** Name the author and link the thread the first time you use a community claim.
+- **Separate official facts from community advice.** Use different sections or an explicit sentence; do not blend them into one confident paragraph.
+- **Date historical content.** Say when a Program closed, when an offer expired, or when a snapshot was taken.
+- **Do not add generic study advice.** If the sources do not support a recommendation, leave it out.
+- **Keep core content crawlable.** Do not hide the only copy of important information behind JavaScript tabs or client-side rendering.
+- **No exam dumps.** Do not link, describe or endorse resources that claim to reproduce live exam questions.
+- **No fake social proof.** No invented pass rates, review counts, student numbers or testimonials.
+- **Respect licensing and affiliate disclosure.** Do not add affiliate links or paid placement.
+
+## Page structure
+
+Most pages use Starlight frontmatter with at least a title and description:
+
+```mdx
+---
+title: A clear page title
+description: One or two sentences explaining what the page covers.
+---
+```
+
+Then:
+
+- an introduction that states the page's scope and status;
+- the main content, with official facts and community context clearly separated;
+- a "Related pages" section with internal links;
+- a "Sources and verification" section with a last-reviewed date.
+
+Use `withBase()` for internal links in MDX and Astro components so the GitHub Pages base path is preserved:
+
+```mdx
+import { withBase } from '../../../lib/paths';
+
+<a href={withBase('/vouchers/')}>Vouchers and benefits</a>
+```
+
+Do not hardcode `/AWSCertificationsWiki/` into a link. Do not use root-relative links that bypass the base path in components.
+
+## Review checklist
+
+Before requesting review, confirm:
+
+- [ ] The page builds with `pnpm check` and `pnpm build`.
+- [ ] Internal links resolve under the site base path.
+- [ ] Every material fact has a source and a date.
+- [ ] Community claims are paraphrased and attributed.
+- [ ] No dump links, voucher resale offers or expired offers presented as active.
+- [ ] Retired exams and concluded Programs are labelled, not recommended.
+- [ ] No placeholder text, invented statistics or unfinished sections presented as complete.
+- [ ] The page is useful without JavaScript.
+
+## Review and publication
+
+The maintainer reviews for accuracy, sourcing, tone and duplication. Review may ask for a narrower claim, a newer source, or a rewrite that separates fact from community opinion. Merge does not guarantee that a claim is permanently correct; pages are rechecked when sources change.
+
+The wiki does not publish on a schedule. A page can remain marked "unverified" until someone supplies a current source. That is better than publishing a confident guess.
+
+## Community conduct
+
+Contributors are expected to follow the same standards as the subreddit: be civil, argue with evidence, do not spam, and do not use the wiki to settle a personal dispute. See the <a href={withBase('/community/rules/')}>community rules</a>, especially the exam-dump and voucher-transfer policies.
+
+## Need help?
+
+- Open an issue in the [GitHub repository](https://github.com/AWSCertifications/AWSCertificationsWiki/issues).
+- Ask in [r/AWSCertifications](https://reddit.com/r/AWSCertifications) if the question is about community practice rather than a specific page.
+- Read the project's `AGENTS.md` and `CONTRIBUTING.md` for repository-specific rules. This page does not override them.
+
+## Sources
+
+- Legacy wiki page: `_legacy_docs/contributor-guide.md`, reviewed on 2026-12-02, for the original community-contribution framing.
+- `AGENTS.md` and `CONTRIBUTING.md` for the project's factual-integrity, safety and review rules.
+- `package.json` and `.node-version` for the current Node and pnpm commands.
+- Reddit policy thread cited on the <a href={withBase('/community/rules/')}>community rules page</a> for the dump and voucher rules summarized here.
+
+Last reviewed: 2026-12-02.

@@ -1,0 +1,376 @@
+---
+import { publicValue } from '../data/evidence';
+import { getPublicLifecycle, type ExamMeta } from '../data/exams';
+import { getExamRoute } from '../lib/exam-links';
+import { withBase } from '../lib/paths';
+import BookmarkButton from './BookmarkButton.astro';
+import ExamBadge from './ExamBadge.astro';
+
+interface Props {
+  exam: ExamMeta;
+}
+
+const { exam } = Astro.props;
+
+const internalHref = withBase(getExamRoute(exam));
+const lifecycle = getPublicLifecycle(exam);
+const feeUsd = publicValue(exam.feeUsd);
+const durationMinutes = publicValue(exam.durationMinutes);
+
+const lifecycleLabels = {
+  current: 'Current',
+  new: 'New',
+  beta: 'Beta',
+  retiring: 'Retiring',
+  retired: 'Retired',
+  unknown: 'Unverified',
+} as const;
+
+const lifecycleTone = {
+  current: 'live',
+  new: 'new',
+  beta: 'beta',
+  retiring: 'warning',
+  retired: 'neutral',
+  unknown: 'neutral',
+} as const;
+
+const feeLabel =
+  feeUsd === null
+    ? null
+    : new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      }).format(feeUsd);
+
+const displayTitle = exam.shortTitle ?? exam.title.replace(/^AWS Certified /, '');
+const titleId = `${exam.id}-title`;
+---
+
+<article
+  class="exam-card not-content"
+  data-exam-code={exam.code}
+  data-exam-tier={exam.tier}
+  data-exam-lifecycle={lifecycle ?? 'unverified'}
+  aria-labelledby={titleId}
+>
+  <a
+    class="exam-card__link"
+    href={internalHref}
+    aria-label={`Read the guide and resources for ${exam.title} (${exam.code})`}
+  ></a>
+
+  <div class="exam-card__badge">
+    <ExamBadge code={exam.code} tier={exam.tier} label={`${exam.title} (${exam.code})`} />
+  </div>
+
+  <div class="exam-card__content">
+    <div class="exam-card__title-row">
+      <h3 class="exam-card__title" id={titleId} translate="no">{exam.code}</h3>
+      {lifecycle && lifecycle !== 'current' && lifecycle !== 'unknown' && (
+        <span class:list={['exam-card__chip', `exam-card__chip--${lifecycleTone[lifecycle]}`]}>
+          {lifecycleLabels[lifecycle]}
+        </span>
+      )}
+    </div>
+
+    <p class="exam-card__name">
+      {displayTitle}
+      {lifecycle === 'current' && (
+        <span class="exam-card__current">
+          <span class="exam-card__current-dot" aria-hidden="true"></span>
+          Current
+        </span>
+      )}
+    </p>
+
+    <p class="exam-card__description">{exam.description}</p>
+
+    <div class="exam-card__tags">
+      <span class="exam-card__tag">{exam.tier}</span>
+      {feeLabel && (
+        <span class="exam-card__tag">
+          Fee <strong>{feeLabel} USD</strong>
+        </span>
+      )}
+      {durationMinutes !== null && (
+        <span class="exam-card__tag">
+          <strong>{durationMinutes} min</strong>
+        </span>
+      )}
+      {!feeLabel && durationMinutes === null && (
+        <span class="exam-card__tag exam-card__tag--muted">Official figures pending</span>
+      )}
+    </div>
+  </div>
+
+  <div class="exam-card__actions">
+    <BookmarkButton title={exam.title} url={internalHref} />
+  </div>
+</article>
+
+<style>
+  .exam-card {
+    position: relative;
+    display: flex;
+    gap: 0.9rem;
+    width: 100%;
+    min-height: 10.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--atlas-border, #d4d4d4);
+    border-radius: var(--radius-lg, 12px);
+    background: var(--atlas-surface, #ffffff);
+    cursor: pointer;
+    transition:
+      border-color var(--transition-fast, 140ms ease),
+      box-shadow var(--transition-fast, 140ms ease);
+  }
+
+  .exam-card:hover {
+    border-color: var(--atlas-border-strong, #a3a3a3);
+  }
+
+  .exam-card:focus-within {
+    outline: 2px solid var(--atlas-focus, #1d4ed8);
+    outline-offset: 2px;
+  }
+
+  .exam-card__badge {
+    flex: none;
+    width: 3rem;
+  }
+
+  .exam-card__badge :global(.exam-badge) {
+    --exam-badge-size: 2.15rem;
+  }
+
+  .exam-card__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding-right: 1.5rem;
+  }
+
+  .exam-card__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.5rem;
+    padding-right: 1rem;
+  }
+
+  .exam-card__title {
+    margin: 0;
+    color: var(--atlas-ink, #171717);
+    font-family: var(--font-sans, sans-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .exam-card__name {
+    margin: 0.2rem 0 0;
+    color: var(--atlas-ink-secondary, #525252);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .exam-card__current {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    margin-inline-start: 0.4rem;
+    color: var(--status-current-fg, #166534);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .exam-card__current-dot {
+    width: 0.32rem;
+    height: 0.32rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .exam-card__chip {
+    display: inline-flex;
+    padding: 0.12rem 0.4rem;
+    border-radius: 999px;
+    background: var(--chip-neutral-bg, #e5e5e5);
+    color: var(--chip-neutral-fg, #525252);
+    font-family: var(--font-sans, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .exam-card__chip--live {
+    background: var(--chip-live-bg, #dcfce7);
+    color: var(--chip-live-fg, #166534);
+  }
+
+  .exam-card__chip--new {
+    background: var(--chip-new-bg, #dbeafe);
+    color: var(--chip-new-fg, #1e40af);
+  }
+
+  .exam-card__chip--beta {
+    background: var(--chip-beta-bg, #fce7f3);
+    color: var(--chip-beta-fg, #9d174d);
+  }
+
+  .exam-card__chip--warning {
+    background: var(--chip-warning-bg, #fee2e2);
+    color: var(--chip-warning-fg, #b91c1c);
+  }
+
+  .exam-card__chip--neutral {
+    background: var(--chip-neutral-bg, #e5e5e5);
+    color: var(--chip-neutral-fg, #525252);
+  }
+
+  .exam-card__code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin: 0.3rem 0 0;
+    color: var(--atlas-ink-muted, #737373);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .exam-card__description {
+    display: -webkit-box;
+    margin: 0.5rem 0 0;
+    overflow: hidden;
+    color: var(--atlas-ink-secondary, #525252);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .exam-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.8rem;
+  }
+
+  .exam-card__tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--atlas-surface-muted, #f6f6f6);
+    color: var(--atlas-ink-muted, #737373);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .exam-card__tag strong {
+    color: var(--atlas-ink-secondary, #525252);
+    font-weight: 500;
+  }
+
+  .exam-card__tag--muted {
+    color: var(--atlas-ink-muted, #737373);
+  }
+
+  .exam-card:hover .exam-card__title {
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+  }
+
+  .exam-card__actions {
+    position: absolute;
+    z-index: 2;
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .exam-card__actions :global(.bookmark-control) {
+    margin: 0;
+  }
+
+  .exam-card__actions :global(.bookmark-toggle) {
+    padding: 0.3rem;
+    border-color: transparent;
+    background: transparent;
+    color: var(--atlas-ink-muted, #737373);
+  }
+
+  .exam-card__actions :global(.bookmark-toggle:hover) {
+    border-color: var(--atlas-border, #d4d4d4);
+    background: var(--atlas-row-hover, #f5f5f5);
+    color: var(--atlas-ink, #171717);
+  }
+
+  .exam-card__actions :global(.bookmark-toggle[aria-pressed='true']) {
+    border-color: transparent;
+    background: transparent;
+    color: var(--atlas-accent-text, #1d4ed8);
+  }
+
+  .exam-card__actions :global([data-bookmark-label]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .exam-card__link {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .exam-card__link:focus-visible {
+    outline: none;
+  }
+
+  @media (max-width: 30rem) {
+    .exam-card {
+      padding: 1rem;
+      min-height: 0;
+    }
+
+    .exam-card__badge {
+      width: 2.5rem;
+    }
+
+    .exam-card__badge :global(.exam-badge) {
+      --exam-badge-size: 2.35rem;
+    }
+
+    .exam-card__description {
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .exam-card {
+      transition: none;
+    }
+  }
+</style>

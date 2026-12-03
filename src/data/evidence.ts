@@ -1,0 +1,637 @@
+/**
+ * Field-level evidence model.
+ *
+ * No value is public unless its fact is `verified` and backed by at least one
+ * source with a real URL. Candidate and previously reported values stay null.
+ *
+ * Phase 2C verified the 13 candidate records and six retired/transition records
+ * against AWS certification pages, official exam guides, AWS Training and
+ * Certification announcements, Pearson VUE and AWS policy pages on 2026-12-02.
+ */
+
+export type VerificationStatus = 'verified' | 'pending' | 'conflicted' | 'historical';
+
+export type EvidenceSourceType =
+  | 'aws-official'
+  | 'exam-provider'
+  | 'reddit-community'
+  | 'legacy-wiki'
+  | 'other';
+
+export interface EvidenceSource {
+  id: string;
+  type: EvidenceSourceType;
+  /** Real source URL, or null when the ledger captured no URL. */
+  url: string | null;
+  title: string;
+  /** ISO date the source was retrieved, or null when not checked. */
+  accessedAt: string | null;
+  publishedAt?: string | null;
+  notes?: string;
+}
+
+export interface VerifiedFact<T> {
+  value: T | null;
+  status: VerificationStatus;
+  evidence: EvidenceSource[];
+  notes?: string;
+}
+
+const withNotes = (notes?: string): { notes?: string } => (notes ? { notes } : {});
+
+export const pendingFact = <T>(notes?: string): VerifiedFact<T> => ({
+  value: null,
+  status: 'pending',
+  evidence: [],
+  ...withNotes(notes),
+});
+
+export const historicalFact = <T>(notes?: string): VerifiedFact<T> => ({
+  value: null,
+  status: 'historical',
+  evidence: [],
+  ...withNotes(notes),
+});
+
+export const conflictedFact = <T>(
+  evidence: readonly EvidenceSource[],
+  notes?: string
+): VerifiedFact<T> => ({
+  value: null,
+  status: 'conflicted',
+  evidence: [...evidence],
+  ...withNotes(notes),
+});
+
+export const verifiedFact = <T>(
+  value: T,
+  evidence: readonly EvidenceSource[],
+  notes?: string
+): VerifiedFact<T> => ({
+  value,
+  status: 'verified',
+  evidence: [...evidence],
+  ...withNotes(notes),
+});
+
+export const isVerified = <T>(
+  fact: VerifiedFact<T>
+): fact is VerifiedFact<T> & { value: T } =>
+  fact.status === 'verified' && fact.value !== null;
+
+/** Public output: only a verified fact exposes a value. */
+export const publicValue = <T>(fact: VerifiedFact<T>): T | null =>
+  fact.status === 'verified' ? fact.value : null;
+
+/**
+ * Sources checked for Phase 2C. Every accessedAt below is the retrieval date
+ * recorded in sources/exam-verification-report.md.
+ */
+export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
+  {
+    id: 'aws-exam-guide-index',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/examguides/',
+    title: 'AWS Certification exam guides index',
+    accessedAt: '2026-12-02',
+    notes:
+      'Live index listing the current exam guides, including the AIB-C01 Business guide and the DVA-C03, SAP-C03 and MLA-C02 guides.',
+  },
+  {
+    id: 'aws-certification-faqs',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/faqs/',
+    title: 'AWS Certification FAQs',
+    accessedAt: '2026-12-02',
+    notes:
+      'States the 14-calendar-day retake wait, the two-year wait after passing, and results within five business days.',
+  },
+  {
+    id: 'aws-before-testing',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/policies/before-testing/',
+    title: 'AWS Certification: Before Testing policies',
+    accessedAt: '2026-12-02',
+    notes:
+      'Current exam price table by tier, beta-exam policy, rescheduling limits and voucher expiry rules.',
+  },
+  {
+    id: 'aws-certification-benefits',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/benefits/',
+    title: 'Benefits for AWS Certified Individuals',
+    accessedAt: '2026-12-02',
+    notes: 'Standing 50% exam discount voucher for certified individuals; not a dated public offer.',
+  },
+  {
+    id: 'aws-bulk-voucher',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/bulk-voucher/',
+    title: 'AWS Certification exam vouchers',
+    accessedAt: '2026-12-02',
+    notes: 'Names Pearson VUE as the AWS-authorized voucher seller; no public discount is stated.',
+  },
+  {
+    id: 'aws-voucher-campaign-terms',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/',
+    title: 'Voucher Campaigns Terms and Conditions',
+    accessedAt: '2026-12-02',
+    notes:
+      'Publishes the Q2 2026 Professional/Specialty voucher-with-free-retake terms and the AIF2CLOUD terms.',
+  },
+  {
+    id: 'pearsonvue-aif2cloud',
+    type: 'exam-provider',
+    url: 'https://www.pearsonvue.com/us/en/aws/aif2cloud.html',
+    title: 'AWS AI & Cloud Foundational Certifications: 50% off AIF-C01 and free CLF-C02',
+    accessedAt: '2026-12-02',
+    notes:
+      'Promo code AIF2CLOUD; AIF-C01 must be passed by 2026-09-30 and CLF-C02 by 2026-11-30.',
+  },
+  {
+    id: 'aws-apcr-terms',
+    type: 'aws-official',
+    url: 'https://pages.awscloud.com/GLOBAL_TRAINCERT_LN_Terms-and-conditions-APCR.html',
+    title: 'AWS Partner Certification Readiness (APCR) 2026 terms and conditions',
+    accessedAt: '2026-12-02',
+    notes:
+      '2026 partner-employee programme; one voucher per participant while supplies last; voucher must be used within 30 days.',
+  },
+  {
+    id: 'aws-reinvent-2026-faq',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/events/reinvent/faqs/',
+    title: 'AWS re:Invent 2026 FAQ: AWS Certification',
+    accessedAt: '2026-12-02',
+    notes:
+      'In-person registrants receive one 50% discount voucher; exam appointment before 2027-01-31; voucher expires 2027-01-31 11:59 PM PDT.',
+  },
+  {
+    id: 'builder-aws-get-certified-cee',
+    type: 'aws-official',
+    url: 'https://builder.aws.com/content/3Er1Y5Olh0D4EuNKiyDAQbpyzQk/join-the-aws-ai-and-ml-get-certified-challenge-for-central-and-eastern-europe',
+    title: 'AWS AI Get Certified Challenge for Central and Eastern Europe',
+    accessedAt: '2026-12-02',
+    publishedAt: '2026-06-15',
+    notes:
+      'Applications closed; registration deadline recorded as 2026-08-25. Programme offered a 50% voucher to eligible participants.',
+  },
+  {
+    id: 'aws-september-2026-offerings',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/',
+    title: 'Certification updates from AWS Training and Certification: September 2026',
+    accessedAt: '2026-12-02',
+    publishedAt: '2026-09-01',
+    notes:
+      'MLA-C02 beta dates and format; SAP-C03 and DVA-C03 GA dates; last days for MLA-C01, SAP-C02 and DVA-C02.',
+  },
+  {
+    id: 'aws-dva-c03-sap-c03-announcement',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/',
+    title: 'Register now: Updated Developer Associate and Solutions Architect Professional exams',
+    accessedAt: '2026-12-02',
+    publishedAt: '2026-10-27',
+    notes:
+      'Repeats the SAP-C02 last day (2026-11-16) and DVA-C02 last day (2026-11-30); registration already open.',
+  },
+  {
+    id: 'aws-operations-rename-2025',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/exam-update-and-new-name-for-operations-certification/',
+    title: 'Register now: Exam update and new name for cloud operations certification',
+    accessedAt: '2026-12-02',
+    publishedAt: '2025-07-15',
+    notes:
+      'SOA-C03 replaces SOA-C02; last day to take SOA-C02 was 2025-09-29; CloudOps Engineer is the new name.',
+  },
+  {
+    id: 'aws-ai-security-expansion-2025',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification',
+    title: 'AWS expands AI certification portfolio and updates security certification',
+    accessedAt: '2026-12-02',
+    publishedAt: '2025-10-14',
+    notes:
+      'SCS-C02 last day 2025-12-01; SCS-C03 registration open. MLS-C01 last day 2026-03-31. AIP-C01 beta last day 2026-03-31.',
+  },
+  {
+    id: 'aws-aib-c01-beta-announcement',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/introducing-aws-certified-ai-business-strategist-built-for-the-people-who-scale-ai',
+    title: 'Introducing AWS Certified AI Business Strategist',
+    accessedAt: '2026-12-02',
+    publishedAt: '2026-09-01',
+    notes:
+      'Beta registration opened 2026-09-01; delivery began 2026-09-29; early-adopter badge for certifications earned by 2027-02-15.',
+  },
+  {
+    id: 'aws-clf-c02-announcement',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/coming-soon-updates-to-aws-certified-cloud-practitioner-exam',
+    title: 'Coming soon: updates to AWS Certified Cloud Practitioner exam',
+    accessedAt: '2026-12-02',
+    publishedAt: '2023-06-20',
+    notes: 'CLF-C02 available starting 2023-09-19; CLF-C01 available through 2023-09-18.',
+  },
+  {
+    id: 'aib-c01-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-ai-business-strategist/',
+    title: 'AWS Certified AI Business Strategist (beta exam)',
+    accessedAt: '2026-12-02',
+    notes:
+      'Beta exam: 170 minutes, 85 questions, USD 50 beta price, standard price USD 100; English and Japanese.',
+  },
+  {
+    id: 'aib-c01-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html',
+    title: 'AWS Certified AI Business Strategist (AIB-C01) exam guide',
+    accessedAt: '2026-12-02',
+    notes:
+      'Standard-format guide: 130 minutes, minimum passing score 700, four domains weighted 24/28/24/24.',
+  },
+  {
+    id: 'clf-c02-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-cloud-practitioner/',
+    title: 'AWS Certified Cloud Practitioner official page',
+    accessedAt: '2026-12-02',
+    notes: '90 minutes, 65 questions, USD 100, Foundational. Italian and German exam versions retire after 2026-12-31.',
+  },
+  {
+    id: 'clf-c02-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html',
+    title: 'AWS Certified Cloud Practitioner (CLF-C02) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 700, domains 24/30/34/12.',
+  },
+  {
+    id: 'aif-c01-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-ai-practitioner/',
+    title: 'AWS Certified AI Practitioner official page',
+    accessedAt: '2026-12-02',
+    notes: '90 minutes, 65 questions, USD 100, Foundational. Italian and German exam versions retire after 2026-10-15.',
+  },
+  {
+    id: 'aif-c01-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html',
+    title: 'AWS Certified AI Practitioner (AIF-C01) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 700, domains 20/24/28/14/14.',
+  },
+  {
+    id: 'saa-c03-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
+    title: 'AWS Certified Solutions Architect - Associate official page',
+    accessedAt: '2026-12-02',
+    notes: '130 minutes, 65 questions, USD 150, Associate.',
+  },
+  {
+    id: 'saa-c03-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html',
+    title: 'AWS Certified Solutions Architect - Associate (SAA-C03) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 720, domains 30/26/24/20.',
+  },
+  {
+    id: 'dva-c03-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-developer-associate/',
+    title: 'AWS Certified Developer - Associate official page',
+    accessedAt: '2026-12-02',
+    notes: 'DVA-C03 current version: 130 minutes, 65 questions, USD 150, Associate.',
+  },
+  {
+    id: 'dva-c03-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html',
+    title: 'AWS Certified Developer - Associate (DVA-C03) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 720, domains 30/26/22/22.',
+  },
+  {
+    id: 'soa-c03-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-cloudops-engineer-associate/',
+    title: 'AWS Certified CloudOps Engineer - Associate official page',
+    accessedAt: '2026-12-02',
+    notes: '130 minutes, 65 questions, USD 150, Associate; formerly SysOps Administrator - Associate.',
+  },
+  {
+    id: 'soa-c03-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html',
+    title: 'AWS Certified CloudOps Engineer - Associate (SOA-C03) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 720, domains 22/22/22/16/18.',
+  },
+  {
+    id: 'soa-c03-comparison',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-comparison.html',
+    title: 'Comparison of SOA-C02 and SOA-C03',
+    accessedAt: '2026-12-02',
+    notes:
+      'States SOA-C02 was in use until 2025-09-29 and SOA-C03 was in use beginning 2025-09-30.',
+  },
+  {
+    id: 'dea-c01-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-data-engineer-associate/',
+    title: 'AWS Certified Data Engineer - Associate official page',
+    accessedAt: '2026-12-02',
+    notes: '130 minutes, 65 questions, USD 150, Associate.',
+  },
+  {
+    id: 'dea-c01-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html',
+    title: 'AWS Certified Data Engineer - Associate (DEA-C01) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 720, domains 34/26/22/18.',
+  },
+  {
+    id: 'mla-c02-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/',
+    title: 'AWS Certified Machine Learning Engineer - Associate official page',
+    accessedAt: '2026-12-02',
+    notes:
+      'Comparison table: MLA-C02 beta is 170 minutes, 85 questions, USD 75; MLA-C01 current is 130 minutes, 65 questions, USD 150.',
+  },
+  {
+    id: 'mla-c02-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html',
+    title: 'AWS Certified Machine Learning Engineer - Associate (MLA-C02) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 720, domains 28/24/24/24.',
+  },
+  {
+    id: 'sap-c03-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-solutions-architect-professional/',
+    title: 'AWS Certified Solutions Architect - Professional official page',
+    accessedAt: '2026-12-02',
+    notes: 'SAP-C03 current version: 180 minutes, 75 questions, USD 300, Professional.',
+  },
+  {
+    id: 'sap-c03-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html',
+    title: 'AWS Certified Solutions Architect - Professional (SAP-C03) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '65 scored questions, minimum passing score 750, domains 25/25/15/15/20.',
+  },
+  {
+    id: 'dop-c02-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-devops-engineer-professional/',
+    title: 'AWS Certified DevOps Engineer - Professional official page',
+    accessedAt: '2026-12-02',
+    notes: '180 minutes, 75 questions, USD 300, Professional.',
+  },
+  {
+    id: 'dop-c02-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html',
+    title: 'AWS Certified DevOps Engineer - Professional (DOP-C02) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '65 scored questions, minimum passing score 750, domains 22/17/15/15/14/17.',
+  },
+  {
+    id: 'aip-c01-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-generative-ai-developer-professional/',
+    title: 'AWS Certified Generative AI Developer - Professional official page',
+    accessedAt: '2026-12-02',
+    notes: '180 minutes, 75 questions, USD 300, Professional.',
+  },
+  {
+    id: 'aip-c01-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html',
+    title: 'AWS Certified Generative AI Developer - Professional (AIP-C01) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '65 scored questions, minimum passing score 750, domains 31/26/20/12/11.',
+  },
+  {
+    id: 'scs-c03-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-security-specialty/',
+    title: 'AWS Certified Security - Specialty official page',
+    accessedAt: '2026-12-02',
+    notes: '170 minutes, 65 questions, USD 300, Specialty.',
+  },
+  {
+    id: 'scs-c03-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html',
+    title: 'AWS Certified Security - Specialty (SCS-C03) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 750, domains 16/14/18/20/18/14.',
+  },
+  {
+    id: 'ans-c01-exam-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-advanced-networking-specialty/',
+    title: 'AWS Certified Advanced Networking - Specialty page',
+    accessedAt: '2026-12-02',
+    notes:
+      'Retiring: last day to take the exam is 2026-12-31. AWS names no replacement certification and points to Skill Builder training.',
+  },
+  {
+    id: 'ans-c01-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/advanced-networking-specialty-01.html',
+    title: 'AWS Certified Advanced Networking - Specialty (ANS-C01) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 750, domains 30/26/20/24.',
+  },
+  {
+    id: 'mls-c01-official-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/certified-machine-learning-specialty/',
+    title: 'AWS Certified Machine Learning - Specialty page',
+    accessedAt: '2026-12-02',
+    notes: 'Retired after 2026-03-31; certifications earned remain active for three years.',
+  },
+  {
+    id: 'mls-c01-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/machine-learning-specialty-01/machine-learning-specialty-01.html',
+    title: 'AWS Certified Machine Learning - Specialty (MLS-C01) exam guide',
+    accessedAt: '2026-12-02',
+    notes: '50 scored questions, minimum passing score 750, four domains.',
+  },
+  {
+    id: 'dva-c02-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html',
+    title: 'AWS Certified Developer - Associate (DVA-C02) exam guide',
+    accessedAt: '2026-12-02',
+    notes: 'Historical guide still live: 130 minutes, 50 scored questions, passing score 720.',
+  },
+  {
+    id: 'sap-c02-exam-guide',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.html',
+    title: 'AWS Certified Solutions Architect - Professional (SAP-C02) exam guide',
+    accessedAt: '2026-12-02',
+    notes: 'Historical guide still live: 65 scored questions, passing score 750.',
+  },
+  {
+    id: '1d1xg1p',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/',
+    title: 'AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2024-05-27',
+    notes: 'Community thread. Not official verification.',
+  },
+  {
+    id: '1eazhs2',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1eazhs2/aws_certified_ai_practitioner_aif_resources/',
+    title: 'AWS Certified AI Practitioner (AIF) resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2024-07-24',
+    notes: 'Community thread. Not official verification.',
+  },
+  {
+    id: '1d5kkuw',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/',
+    title: 'AWS Certified Solutions Architect Associate (SAA-C03) Resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2024-06-01',
+    notes: 'Community thread. Not official verification.',
+  },
+  {
+    id: '1db1vhf',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1db1vhf/aws_certified_developer_associate_dvac02_resources/',
+    title: 'AWS Certified Developer Associate (DVA-C02) Resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2024-06-08',
+    notes: 'Community thread for the retired DVA-C02 version. Not official verification.',
+  },
+  {
+    id: '195sbcj',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/195sbcj/aws_certified_data_engineer_associate_dea_deac01/',
+    title: 'AWS Certified Data Engineer - Associate / DEA / DEA-C01 new certification exam',
+    accessedAt: '2026-12-02',
+    publishedAt: '2024-01-13',
+    notes: 'Community thread. Not official verification.',
+  },
+  {
+    id: '1fn0hrw',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1fn0hrw/aws_certified_machine_learning_engineer_associate/',
+    title: 'AWS Certified Machine Learning Engineer Associate (MLA) resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2024-09-22',
+    notes: 'Community thread covering the MLA transition. Not official verification.',
+  },
+  {
+    id: '1ncudf1',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1ncudf1/aws_certified_cloudops_engineer_associate_soac03/',
+    title: 'AWS Certified CloudOps Engineer - Associate (SOA-C03) - Resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2025-09-09',
+    notes: 'Community thread covering the SOA transition. Not official verification.',
+  },
+  {
+    id: '1go5tv9',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1go5tv9/aws_certified_solutions_architect_professional/',
+    title: 'AWS Certified Solutions Architect Professional (SAP-C02) resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2024-11-10',
+    notes: 'Community thread for the retired SAP-C02 version. Not official verification.',
+  },
+  {
+    id: '1hpk48l',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1hpk48l/aws_certified_devops_engineer_professional_dopc02/',
+    title: 'AWS Certified DevOps Engineer Professional (DOP-C02) resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2024-12-30',
+    notes: 'Community thread. Not official verification.',
+  },
+  {
+    id: '1ovzn53',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1ovzn53/aws_certified_generative_ai_developer/',
+    title: 'AWS Certified Generative AI Developer Professional (AIP-C01) Resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2025-11-13',
+    notes: 'Community thread. Not official verification.',
+  },
+  {
+    id: '1pahzk0',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/',
+    title: 'AWS Certified Security - Specialty (SCS-C03) resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2025-11-30',
+    notes: 'Community thread covering the SCS transition. Not official verification.',
+  },
+  {
+    id: '1iqaqck',
+    type: 'reddit-community',
+    url: 'https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/',
+    title: 'AWS Certified Advanced Networking - Specialty (ANS-C01) resources',
+    accessedAt: '2026-12-02',
+    publishedAt: '2025-02-15',
+    notes: 'Community thread. The retirement claim is now confirmed by the AWS exam page.',
+  },
+];
+
+const sourceIndex = new Map(EVIDENCE_SOURCES.map((source) => [source.id, source]));
+
+export const getEvidence = (id: string): EvidenceSource | undefined => sourceIndex.get(id);
+
+const isHttpUrl = (value: string | null): boolean => {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * A verified fact needs a resolved AWS-owned or exam-provider source with a
+ * real URL. Community, legacy and other sources cannot verify official facts.
+ */
+export const hasOfficialVerification = <T>(fact: VerifiedFact<T>): boolean =>
+  isVerified(fact) &&
+  fact.evidence.some((source) => {
+    const resolved = getEvidence(source.id);
+    return (
+      resolved !== undefined &&
+      (resolved.type === 'aws-official' || resolved.type === 'exam-provider') &&
+      isHttpUrl(source.url) &&
+      resolved.url === source.url
+    );
+  });
+
+export const evidenceByIds = (ids: readonly string[]): EvidenceSource[] =>
+  ids.map((id) => {
+    const source = getEvidence(id);
+    if (!source) throw new Error(`Unknown evidence source: ${id}`);
+    return source;
+  });

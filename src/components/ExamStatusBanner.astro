@@ -1,0 +1,176 @@
+---
+import { getPublicLifecycle, type ExamLifecycle, type ExamMeta } from '../data/exams';
+import { publicValue } from '../data/evidence';
+
+interface Props {
+  exam: ExamMeta;
+}
+
+const { exam } = Astro.props;
+
+type BannerStatus = 'new' | 'beta' | 'retiring';
+
+const isBannerStatus = (value: ExamLifecycle | null): value is BannerStatus =>
+  value === 'new' || value === 'beta' || value === 'retiring';
+
+const lifecycle = getPublicLifecycle(exam);
+const status = isBannerStatus(lifecycle) ? lifecycle : null;
+
+const labels: Record<BannerStatus, string> = {
+  new: 'New exam',
+  beta: 'Beta exam',
+  retiring: 'Retiring exam',
+};
+
+const dateFact =
+  status === 'retiring'
+    ? exam.retirementDate
+    : status === 'new' || status === 'beta'
+      ? exam.releaseDate
+      : null;
+
+const dateValue = dateFact ? publicValue(dateFact) : null;
+const dateLabel = status === 'retiring' ? 'Official retirement date' : 'Official release date';
+
+const formatDate = (value: string): string => {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime())
+    ? value
+    : new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(date);
+};
+
+const evidenceSource = status
+  ? exam.lifecycle.evidence.find(
+      (source) =>
+        (source.type === 'aws-official' || source.type === 'exam-provider') &&
+        source.url !== null &&
+        /^https?:\/\//i.test(source.url),
+    )
+  : undefined;
+const evidenceUrl = evidenceSource?.url ?? null;
+
+const bannerLabel = status ? labels[status] : null;
+---
+
+{status && bannerLabel && (
+  <aside
+    class:list={['exam-status', `exam-status--${status}`]}
+    aria-label={`Exam lifecycle status: ${bannerLabel}`}
+  >
+    <span class="exam-status__dot" aria-hidden="true"></span>
+    <div class="exam-status__copy">
+      <p class="exam-status__eyebrow">Lifecycle notice</p>
+      <p class="exam-status__headline">{bannerLabel}</p>
+      {dateValue && (
+        <p class="exam-status__date">
+          {dateLabel}:{' '}
+          <strong>
+            <time datetime={dateValue}>{formatDate(dateValue)}</time>
+          </strong>
+        </p>
+      )}
+    </div>
+    {evidenceUrl && (
+      <a class="exam-status__link" href={evidenceUrl}>
+        Official source <span aria-hidden="true">↗</span>
+      </a>
+    )}
+  </aside>
+)}
+
+<style>
+  .exam-status {
+    --exam-status-fg: var(--status-warning-fg, #8a4f12);
+    --exam-status-bg: color-mix(in srgb, var(--exam-status-fg) 10%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.55rem 0.65rem;
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--exam-status-fg) 32%, transparent);
+    border-radius: var(--radius-md, 8px);
+    background: var(--exam-status-bg);
+    color: var(--exam-status-fg);
+  }
+
+  .exam-status--new {
+    --exam-status-fg: var(--status-current-fg, #347456);
+  }
+
+  .exam-status--beta {
+    --exam-status-fg: var(--status-beta-fg, #9d174d);
+  }
+
+  .exam-status__dot {
+    flex: none;
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-top: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .exam-status__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    min-width: 0;
+  }
+
+  .exam-status__eyebrow {
+    margin: 0;
+    color: var(--atlas-ink-secondary);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .exam-status__headline {
+    margin: 0;
+    color: var(--atlas-ink, #242b32);
+    font-family: var(--font-display, serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .exam-status__date {
+    margin: 0;
+    color: var(--atlas-ink-secondary, #58636d);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .exam-status__date strong {
+    color: var(--atlas-ink, #242b32);
+    font-weight: 500;
+  }
+
+  .exam-status__link {
+    margin-left: auto;
+    padding-top: 0.15rem;
+    color: var(--atlas-accent-text, #8a4f12);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .exam-status__link:hover {
+    color: var(--atlas-accent-hover, #6f3d0d);
+  }
+
+  @media (max-width: 30rem) {
+    .exam-status__link {
+      margin-left: 1.1rem;
+    }
+  }
+</style>

@@ -1,0 +1,95 @@
+name: Voucher or promotion
+description: Submit a new voucher, discount or benefit, or report changed terms and expiry.
+title: "[Voucher]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never post an unredacted voucher code, redemption link, account detail or other personal information.
+        Offers are published only with official terms and exact dates.
+
+  - type: input
+    id: offer
+    attributes:
+      label: Offer name
+      placeholder: AWS re:Invent 2026 attendee voucher
+    validations:
+      required: true
+
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or programme
+      placeholder: AWS, Pearson VUE, AWS Partner Network, ...
+    validations:
+      required: true
+
+  - type: input
+    id: terms
+    attributes:
+      label: Official terms URL
+      description: The page that states eligibility, discount, dates and restrictions.
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Discount and eligibility
+      description: State the exact discount or benefit, who qualifies and any exclusions.
+    validations:
+      required: true
+
+  - type: input
+    id: window
+    attributes:
+      label: Start and expiry dates
+      description: Use ISO dates. Note any separate purchase, claim, exam or retake deadlines.
+      placeholder: Starts 2026-11-30; expires 2027-01-31
+    validations:
+      required: true
+
+  - type: input
+    id: region
+    attributes:
+      label: Countries or regions
+      description: State the eligible region and any exclusions, or say that the terms do not restrict it.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Current status
+      options:
+        - Active and open to new claimants
+        - Upcoming
+        - Closed to new purchases, redemption still open
+        - Expired
+        - Terms changed
+        - Unverified
+    validations:
+      required: true
+
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the official terms
+      placeholder: "2026-12-02"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The official terms URL is public and confirms the offer.
+          required: true
+        - label: I included the exact expiry and any separate deadlines.
+          required: true
+        - label: I did not include a voucher code, personal data or a private redemption link.
+          required: true
+        - label: I understand an expired or unverified offer will not be shown as active.
+          required: true

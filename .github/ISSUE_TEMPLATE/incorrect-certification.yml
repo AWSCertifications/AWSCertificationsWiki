@@ -1,0 +1,71 @@
+name: Incorrect certification information
+description: Report an exam code, lifecycle state, fee, date or other certification fact that is wrong or out of date.
+title: "[Certification]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking the catalogue. Official AWS or exam-provider sources only for factual corrections.
+        Do not include personal data, account details, voucher codes or exam content.
+
+  - type: input
+    id: certification
+    attributes:
+      label: Certification and exam code
+      placeholder: AWS Certified Cloud Practitioner (CLF-C02)
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or repository path
+      description: Link to the affected page, or the file under src/content/docs.
+      placeholder: https://awscertifications.github.io/AWSCertificationsWiki/certs/foundational/cloud-practitioner/
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: What the site currently says
+      description: Quote the incorrect field or sentence.
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: What it should say
+      description: Give the correct value and explain the change.
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      description: AWS certification page, official exam guide, Pearson VUE page or issuer page confirming the correction.
+      placeholder: https://aws.amazon.com/certification/...
+    validations:
+      required: true
+
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the source
+      placeholder: "2026-12-02"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The source is official AWS, Pearson VUE or the named issuing provider.
+          required: true
+        - label: I checked the live source today, not a cached copy or an older wiki page.
+          required: true
+        - label: This report does not contain voucher codes, account details or confidential exam content.
+          required: true

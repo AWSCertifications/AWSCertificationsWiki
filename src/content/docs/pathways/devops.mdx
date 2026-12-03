@@ -1,0 +1,93 @@
+---
+title: DevOps engineer pathway
+description: A community-recommended AWS route for DevOps and platform work, combining Solutions Architect, CloudOps or Developer Associate, and DevOps Engineer Professional.
+---
+
+DevOps work sits between development and operations: delivery pipelines, infrastructure as code, observability, incident response and the guardrails that let teams move quickly without breaking things. The certification route has two common feeders, and neither is mandatory.
+
+## At a glance
+
+| Stage | Exam | Why it appears here |
+| --- | --- | --- |
+| Core breadth | [SAA-C03 Solutions Architect - Associate](../../certs/associate/solutions-architect-associate/) | Shared AWS service and architecture context |
+| Operations feeder | [SOA-C03 CloudOps Engineer - Associate](../../certs/associate/cloudops-engineer-associate/) | Monitoring, reliability, deployment and operations |
+| Development feeder | [DVA-C03 Developer - Associate](../../certs/associate/developer-associate/) | Application delivery, tooling and CI/CD context |
+| Professional | [DOP-C02 DevOps Engineer - Professional](../../certs/professional/devops-engineer-professional/) | Automation, resilience, monitoring, incident response and security at scale |
+
+The professional exam assumes both development and operations familiarity. You do not need both associate certificates, but you do need the underlying knowledge.
+
+## Suggested sequence
+
+### 1. Start with SAA-C03
+
+[SAA-C03](../../certs/associate/solutions-architect-associate/) is the common foundation. It gives you the service map that DevOps work depends on: identity, networking, storage, compute, resilience and cost.
+
+The community SAA guide recommends one course, one practice-exam set and hands-on work in a sandbox or a hardened personal account. It also warns that no exam is a substitute for operating something.
+
+### 2. Pick the feeder that matches your gap
+
+**If you come from operations**, take [SOA-C03](../../certs/associate/cloudops-engineer-associate/). It covers monitoring, logging, remediation, reliability, deployment, security and networking from an operator's perspective. The community CloudOps guide describes the current version as a rename plus revision of the older SysOps exam, and warns that some courses changed only their title. Check the outline against the current exam guide.
+
+**If you come from development**, take [DVA-C03](../../certs/associate/developer-associate/). It covers AWS developer tooling, service integration, testing and deployment. The community developer guide argues that the exam tests tooling and integration rather than programming-language syntax, which is a useful expectation to hold.
+
+**If both areas are new**, SAA-C03 followed by one feeder is usually enough to start. Taking both associate exams is a legitimate choice, but it delays the professional step and adds cost. There is no rule that says you must collect both.
+
+### 3. Take DOP-C02 after real delivery experience
+
+[DOP-C02](../../certs/professional/devops-engineer-professional/) is the professional-level exam. The community DevOps guide is explicit that professional courses assume associate-level knowledge and skip fundamentals, and that hands-on practice matters more at this level.
+
+It also notes a practical limitation: cross-account and AWS Organizations patterns are difficult to reproduce in a small sandbox. If your only experience is a personal account with one application, the professional exam will expose that gap.
+
+## Entry points by background
+
+| Your background | Sensible start | Reasoning |
+| --- | --- | --- |
+| No IT experience | CLF-C02, then SAA-C03, then one feeder | Too much assumed knowledge otherwise |
+| Sysadmin or support engineer | SAA-C03, then SOA-C03 | Operations experience maps directly |
+| Software developer | SAA-C03, then DVA-C03 | Delivery and tooling experience maps directly |
+| Career changer with cloud labs | SAA-C03, then the feeder that matches your projects | Projects matter more than the label |
+| Experienced DevOps engineer | DOP-C02 after checking scope | Avoid re-taking material you already know |
+
+## Hands-on versus exam-only
+
+A DevOps certificate without delivery experience is a weak signal. Useful practice:
+
+- build a pipeline that tests and deploys an application;
+- define infrastructure in CloudFormation, CDK or Terraform;
+- containerise a workload and run it on ECS or EKS;
+- add metrics, logs, traces and actionable alarms;
+- write a runbook for a failure you have actually caused;
+- practise a rollback and a blue/green or canary release;
+- automate a guardrail, such as a policy check or a budget alarm.
+
+The exam can be passed with less than this. The role cannot.
+
+## Community reasoning and caveats
+
+The community DevOps guide by u/madrasi2021 (2024-12-30, last edited 2025-03-20) is the main source for this pathway. Its durable arguments are:
+
+- reach associate level first, because professional material skips fundamentals;
+- pick one course and one practice-exam set;
+- review wrong answers rather than chasing a magic practice score;
+- use a test centre for a long exam if home testing is uncomfortable;
+- request any English-language accommodation before booking.
+
+Its weaknesses are equally important. It was last edited in March 2025, its additional-material section is unfinished, and its resource links include at least one mislabelled official practice exam. DOP-C02 is still the current exam, but the guide's provider and pricing details should not be treated as current.
+
+The CloudOps guide adds a version-specific caution: when an exam is renamed or revised, some providers rename a course without updating the content. The same risk applies to DevOps material after any exam change. Always diff a course outline against the official exam guide.
+
+## Related pathways
+
+- [Cloud engineer](../cloud-engineer/) for an operations-generalist route.
+- [Developer](../developer/) for an application-building emphasis.
+- [Security engineer](../security/) if you move toward DevSecOps and governance.
+
+## Sources
+
+- [AWS Certified DevOps Engineer Professional (DOP-C02) resources](https://www.reddit.com/r/AWSCertifications/comments/1hpk48l/aws_certified_devops_engineer_professional_dopc02/) — u/madrasi2021, posted 2024-12-30, last edited 2025-03-20. Research note inspected 6 of 10 comments; the source has an unfinished additional-material section and a mislabelled practice-exam link.
+- [AWS Certified CloudOps Engineer - Associate (SOA-C03) - Resources](https://www.reddit.com/r/AWSCertifications/comments/1ncudf1/aws_certified_cloudops_engineer_associate_soac03/) — u/madrasi2021, posted 2025-09-09, last edited 2025-10-01. Research note inspected 12 of 18 comments.
+- [AWS Certified Developer Associate (DVA-C02) Resources](https://www.reddit.com/r/AWSCertifications/comments/1db1vhf/aws_certified_developer_associate_dvac02_resources/) — u/madrasi2021, posted 2024-06-08, last edited 2025-07-24. Research note inspected 23 of 55 comments; written for the previous DVA version.
+
+Community views are not official AWS guidance. Comments were sampled, so dissenting views may be missing.
+
+_Pathway review date: 2026-12-02._

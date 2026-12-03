@@ -1,0 +1,23 @@
+# Lychee configuration for the scheduled external link check.
+# Only HTTP(S) links are checked; relative site links are covered by the
+# Astro build and route tests instead of being resolved against source paths.
+scheme = ["https", "http"]
+
+# Retry transient failures and rate limits before reporting a link as broken.
+max_retries = 2
+retry_wait_time = 3
+timeout = 30
+
+# Be polite to documentation hosts that throttle automated requests.
+max_concurrency = 16
+host_concurrency = 4
+host_request_interval = "200ms"
+
+# 2xx is healthy. 429 is still reported so throttling is visible, not hidden.
+accept = ["200..=204"]
+
+# .lycheeignore excludes hosts that block automated clients (Reddit, O'Reilly
+# and a few bot-protected course/badge sites) plus one exact AWS Certification
+# documentation root URL that returns 403 to automated clients. It is
+# deliberately not used to hide AWS-owned domains broadly: official AWS links
+# stay checkable.

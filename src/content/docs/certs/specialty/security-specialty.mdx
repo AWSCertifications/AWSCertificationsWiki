@@ -1,0 +1,177 @@
+---
+title: AWS Certified Security - Specialty
+description: Verified Security Specialty exam facts with community notes on SCS-C03 course coverage, practice tests and GenAI security scope.
+---
+
+import CertificationPage from '../../../../components/CertificationPage.astro';
+import { withBase } from '../../../../lib/paths';
+
+<CertificationPage
+  code="SCS-C03"
+  related={['SAA-C03', 'ANS-C01', 'AIP-C01']}
+  threads={[
+    {
+      id: '1pahzk0',
+      author: 'u/madrasi2021',
+      commentsReviewed: 4,
+      commentsAvailable: 4,
+    },
+  ]}
+>
+
+## Audience and prerequisites
+
+The community guide is written for candidates who already have associate-level AWS knowledge or
+deep hands-on experience. It recommends Solutions Architect - Associate level familiarity before
+attempting this specialty exam.
+
+No formal prerequisite is recorded in the verified data. Use the official guide for the current
+target-candidate statement.
+
+## Community preparation
+
+The author's core warning is that the version change is not just a rename. Some providers changed a
+title from the previous code without re-recording the new domains. He recommends reading the current
+guide before buying anything, then choosing one video course and one practice bank.
+
+The thread is small: four comments at retrieval. One commenter who passed argues the change
+restructured domains and added generative AI security topics, so older material is not useless but
+study focus should shift.
+
+## Video courses
+
+- [Skill Builder SCS-C03 exam-prep category](https://skillbuilder.aws/category/exam-prep/security-specialty-SCS-C03) —
+  free and subscription items. **Compatibility: potentially-reusable-not-verified.** The legacy guide
+  describes the free exam-prep material as a high-level domain review, not a full course.
+- [Stephane Maarek's Security Specialty course via DataCumulus](https://courses.datacumulus.com/) —
+  paid. **Compatibility: unknown.** The thread says the title referenced the current code, but
+  coverage of newer domains such as AI guardrails was not confirmed.
+- [Neal Davis's Security Specialty course on Udemy](https://www.udemy.com/course/aws-certified-security-specialty-course/) —
+  paid. **Compatibility: outdated.** The author's spot check found no Bedrock or generative AI
+  coverage and a practice exam still labelled with an older code.
+- [Adrian Cantrill's courses](https://learn.cantrill.io/) — paid.
+  **Compatibility: unknown.** The thread says the security course did not appear to cover the current
+  domains as of late 2025. Provider coverage may have changed.
+- [QA Security Specialty learning path](https://platform.qa.com/learning-paths/aws-certified-security-specialty-scs-c03-certification-preparation-1-17323/) —
+  paid. **Compatibility: potentially-reusable-not-verified.** The author treats the presence of a
+  Bedrock Guardrails lab as evidence that newer domains were added; the path includes practice
+  material.
+- [Cybr Security Specialty playlist on YouTube](https://youtu.be/b6UiR1qx8Po?list=PL23mME9Pa0zXbHXIeT-p5GBbbelDW6A-a) —
+  free. **Compatibility: potentially-reusable-not-verified.** Recommended by one commenter who
+  passed and called it current; that is a single report.
+- ExamPro's Security course — the author does not recommend it because it is self-labelled partially
+  complete. **Compatibility: unknown.**
+
+## Documentation
+
+- [AWS Security Fundamentals, Second Edition](https://skillbuilder.aws/learn/S2N5PM41ZK/aws-security-fundamentals-second-edition/E71QQGTCRZ)
+- [AWS Security blog](https://aws.amazon.com/blogs/security/)
+- [AWS Ramp-Up Guide: Security, Identity, and Compliance](https://d1.awsstatic.com/training-and-certification/ramp-up_guides/Ramp-Up_Guide_Security.pdf)
+- [IAM Deep Dive from re:Inforce 2022](https://aws.amazon.com/video/watch/ddf9d60cbf2/)
+- [IAM Policy Ninja](https://www.youtube.com/watch?v=YQsK4MtsELU)
+
+The author calls the IAM talks strong primers despite their age. They are background, not current
+exam-version guarantees.
+
+## Practice tests
+
+- [TutorialsDojo Security Specialty practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-security-specialty-practice-exams-scs-c03/) —
+  paid. **Compatibility: potentially-reusable-not-verified.** The thread says the reviewer was still
+  being migrated from the previous version at publication; confirm current coverage.
+- [Neal Davis Security Specialty practice exams on Udemy](https://www.udemy.com/course/aws-certified-security-specialty-practice-exams-course/) —
+  paid. **Compatibility: potentially-reusable-not-verified.**
+- [Whizlabs](https://www.whizlabs.com) — paid. **Compatibility: unknown.** The author had not used it
+  personally.
+
+The SCS-C03 Skill Builder category listed under video courses is also the place to look for an
+official question set or practice exam. The thread captured no stable question-set URL, so verify
+what is currently listed and its access tier. **Compatibility: potentially-reusable-not-verified.**
+
+The legacy guide also listed a separate Maarek practice set; it is sold through the same DataCumulus
+portal listed under video courses, and its current edition was not verified.
+
+Ignore comments promoting question banks with similarity percentages. The guide's dump warning
+applies.
+
+## Hands-on practice
+
+The community guide expects hands-on work at specialty level and recommends a hosted sandbox over an
+unprotected personal account. Practice areas from the legacy guide:
+
+- IAM policies, permission boundaries and least privilege.
+- KMS keys, envelope encryption and rotation.
+- GuardDuty, Security Hub and Inspector.
+- AWS Config rules and remediation.
+- WAF web ACLs and rate-based rules.
+- CloudTrail and detective controls.
+
+Newer generative AI security topics such as guardrails are part of the current scope discussion, but
+the exact treatment belongs to the official guide.
+
+Shared hands-on pages: <a href={withBase('/labs/free-tier/')}>Free Tier</a>,
+<a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>,
+<a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> and
+<a href={withBase('/labs/projects/')}>project ideas</a>.
+
+## Community advice
+
+- Renaming a course is not re-recording it. Check the outline for the current domains.
+- Old material is not useless; the domain restructuring means study focus should shift.
+- One course and one practice bank are enough; review wrong answers against AWS documentation.
+- Read recent AWS security announcements and services launched in the preceding months.
+- Request language accommodations before booking if eligible.
+
+## Strategy
+
+Use the official domain list above as the audit checklist. If you already studied the previous
+version, keep the identity, infrastructure and data-protection fundamentals and add the current
+detection, incident-response and generative AI security material.
+
+Build a small security lab: an IAM boundary, a KMS-encrypted store, GuardDuty findings routed to
+EventBridge, and a Config rule with remediation. Then use one practice bank to find gaps.
+
+## Exam-day notes
+
+The legacy guide's exam-day tips were generic and are not reproduced. The verified format is 170
+minutes for 65 questions. The thread's useful logistics are to request language accommodations before
+booking; treat that as community advice and confirm current rules.
+
+## FAQ
+
+**Can I take this as my first AWS certification?**
+
+The community guide recommends associate-level knowledge or deep hands-on experience first.
+
+**Can I reuse the previous version's course?**
+
+Partly, but treat it as **outdated** for exam-specific coverage. Compare the outline with the current
+guide.
+
+**Is TutorialsDojo current for this version?**
+
+The thread says it was being migrated at publication. Check the listing's current coverage before
+buying. **Compatibility: potentially-reusable-not-verified.**
+
+**Does an associate-level pass give a discount on this exam?**
+
+The thread mentions a 50% discount claim but does not verify it. Check current AWS or Pearson VUE
+terms rather than assuming it.
+
+**Are books recommended?**
+
+The legacy guide says a Sybex book exists but books go out of date quickly; video and current AWS
+documentation are preferred.
+
+**Are practice dumps worth using?**
+
+No. The thread warns that exact-question claims are dump-adjacent and carry account risk.
+
+**What practice score should I aim for?**
+
+There is no magic number. Reviewing incorrect answers matters more than the score.
+
+**Can I skip a topic because someone said it was not on their exam?**
+
+No. Each candidate receives a different set from a large pool; study the whole exam guide.
+
+</CertificationPage>

@@ -1,0 +1,98 @@
+---
+title: Developer pathway
+description: A community-recommended AWS route for software developers, from Solutions Architect Associate to Developer Associate and optional professional specialisations.
+---
+
+This pathway is for people who build and ship applications. It treats AWS as an application platform: managed services, event-driven integration, deployment pipelines and debugging in a cloud environment.
+
+## At a glance
+
+| Stage | Exam | Why it appears here |
+| --- | --- | --- |
+| Optional foundation | [CLF-C02 Cloud Practitioner](../../certs/foundational/cloud-practitioner/) | Cloud vocabulary for career changers |
+| Core breadth | [SAA-C03 Solutions Architect - Associate](../../certs/associate/solutions-architect-associate/) | Infrastructure context the developer material assumes |
+| Developer depth | [DVA-C03 Developer - Associate](../../certs/associate/developer-associate/) | Building, testing, deploying and debugging on AWS |
+| Optional specialisation | [DOP-C02 DevOps Engineer - Professional](../../certs/professional/devops-engineer-professional/) or [AIP-C01 Generative AI Developer - Professional](../../certs/professional/generative-ai-developer-professional/) | Delivery automation or GenAI application depth |
+
+DVA-C03 does not require SAA-C03 as a formal prerequisite. The community argument for SAA first is about context, not eligibility.
+
+## Suggested sequence
+
+### 1. Choose your entry point
+
+If you already write software, start at [SAA-C03](../../certs/associate/solutions-architect-associate/). It gives you the service map you will use later: networking, storage, identity, resilience and cost. The community SAA guide notes that no coding is required for that exam, but it is still the broadest foundation for a developer.
+
+If you are changing careers and have not worked professionally in software, add [CLF-C02](../../certs/foundational/cloud-practitioner/) first or build equivalent hands-on familiarity. A cloud developer certification without programming practice is a weak signal.
+
+### 2. Take DVA-C03 for AWS development
+
+[DVA-C03](../../certs/associate/developer-associate/) is the current Developer - Associate exam. It replaced the previous version on 2026-12-01, so a lot of community material still describes the older scope.
+
+The community developer guide by u/madrasi2021 makes a point that survives the version change: the exam tests AWS developer tooling and service integration, not fluency in a particular programming language. The author emphasises CloudFormation, the AWS CLI and CDK familiarity, and describes the exam as scenario-heavy rather than a syntax test.
+
+That does not mean coding is irrelevant to the job. It means the certification is not a coding interview. Build something real with the services you are studying.
+
+### 3. Choose a direction after DVA-C03
+
+Two common directions:
+
+- **Delivery and operations:** [DOP-C02](../../certs/professional/devops-engineer-professional/) if you want CI/CD, infrastructure as code, monitoring and incident response at professional depth. The community DevOps guide assumes developer and operations knowledge, so DVA-C03 is a sensible feeder.
+- **Generative AI applications:** [AIP-C01](../../certs/professional/generative-ai-developer-professional/) if you are building with foundation models, retrieval, vector stores and AI safety controls. It is a professional exam, not a beginner AI course.
+
+Neither is mandatory. A developer can have a long career with one associate certification and a portfolio.
+
+## Entry points by background
+
+| Your background | Sensible start | Reasoning |
+| --- | --- | --- |
+| Professional software developer | SAA-C03, then DVA-C03 | Service breadth before AWS-specific tooling |
+| Career changer with coding bootcamp or CS study | CLF-C02, then SAA-C03, then DVA-C03 | Adds cloud vocabulary and architecture |
+| Sysadmin moving into application delivery | SAA-C03, then DVA-C03 | Operations experience helps with deployment topics |
+| Data or ML engineer | SAA-C03, then DEA-C01 or MLA-C02 | DVA-C03 is optional unless you build apps |
+| Non-coder attracted by the title | Start with hands-on programming first | The exam is not a substitute for development skill |
+
+## Hands-on versus exam-only
+
+The developer guide recommends hands-on practice at associate level. A useful portfolio for this pathway includes:
+
+- a Lambda function behind API Gateway with authentication;
+- a DynamoDB table with access patterns and secondary indexes;
+- an S3 event notification that triggers processing;
+- SQS or EventBridge for asynchronous integration;
+- a CI/CD pipeline that builds, tests and deploys;
+- infrastructure defined in CloudFormation, SAM or CDK;
+- structured logs and a basic alarm.
+
+You do not need all of these before the exam. You do need enough of them to recognise a realistic scenario when the exam describes one.
+
+## Community reasoning and caveats
+
+The developer guide is the weakest fit to the current exam of any source used on this page. It was written for the previous DVA version and last edited in July 2025. The author explicitly left an additional-material section unfinished, and commenters in 2026 reported AI and Bedrock topics that the body does not cover. Those reports are unconfirmed and come from a small sample, so they should not be treated as a scope announcement.
+
+The guide's durable advice is still useful:
+
+- pick one course and one practice-exam set rather than collecting providers;
+- avoid dumps and "exact question" claims;
+- use hands-on work to make the service integrations concrete;
+- check generative-AI study answers against AWS documentation, because they can be wrong.
+
+Two further caveats:
+
+- **DVA-C03 is new.** Courses and practice banks may lag. Check the current exam guide for AI-assisted development and modern delivery topics rather than assuming an older course is complete.
+- **The exam is not a language test.** If you want a development job, the certification does not replace a portfolio, coding practice or code review experience.
+
+## Related pathways
+
+- [DevOps engineer](../devops/) for delivery and reliability depth.
+- [Machine learning engineer](../machine-learning/) if you move toward ML platforms.
+- [Solutions architect](../solutions-architect/) if you move toward design and consulting.
+
+## Sources
+
+- [AWS Certified Developer Associate (DVA-C02) Resources](https://www.reddit.com/r/AWSCertifications/comments/1db1vhf/aws_certified_developer_associate_dvac02_resources/) — u/madrasi2021, posted 2024-06-08, last edited 2025-07-24. Research note inspected 23 of 55 comments; written for the previous DVA version and left partially incomplete.
+- [AWS Certified Solutions Architect Associate (SAA-C03) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/) — u/madrasi2021, posted 2024-06-01, last edited 2025-06-07. Research note inspected 30 of 161 comments.
+- [AWS Certified DevOps Engineer Professional (DOP-C02) resources](https://www.reddit.com/r/AWSCertifications/comments/1hpk48l/aws_certified_devops_engineer_professional_dopc02/) — u/madrasi2021, posted 2024-12-30, last edited 2025-03-20. Research note inspected 6 of 10 comments.
+
+Community views are not official AWS guidance. Comments were sampled, so dissenting views may be missing.
+
+_Pathway review date: 2026-12-02._
