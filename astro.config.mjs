@@ -116,6 +116,9 @@ export default defineConfig({
           label: 'Programs',
           items: [
             { label: 'Program directory', link: '/programs/' },
+            { label: 'Students', link: '/programs/students/' },
+            { label: 'Women and inclusion', link: '/programs/women/' },
+            { label: 'Military and veterans', link: '/programs/military/' },
             { label: 'Community Builders', link: '/programs/community-builder/' },
             { label: 'Cloud Institute', link: '/programs/cloud-institute/' },
             { label: 'Rewards and credits', link: '/programs/rewards/' },
@@ -135,6 +138,8 @@ export default defineConfig({
             { label: 'Archive overview', link: '/archive/' },
             { label: 'Retired certifications', link: '/archive/retired-certifications/' },
             { label: 'Expired vouchers', link: '/archive/expired-vouchers/' },
+            { label: 'Discontinued programs', link: '/archive/discontinued-programs/' },
+            { label: 'ETC rewards archive', link: '/archive/etc-rewards/' },
           ],
         },
       ],
