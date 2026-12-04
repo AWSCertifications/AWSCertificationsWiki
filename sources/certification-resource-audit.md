@@ -5,6 +5,10 @@ Reference date: **2026-12-03**. Branch: `v2-astro-starlight`. Scope: every exter
 > **Phase 3 update (2026-12-03):** this file began as a read-only audit. See
 > [Post-migration link changes](#post-migration-link-changes-2026-12-03) at the end for the links
 > that were actually added, replaced or removed. The tables above remain the baseline inventory.
+>
+> **Maintenance review (2026-12-04):** the final section records the new official recertification,
+> microcredential, exam-prep and ANS-C01 destinations checked in a browser. The legacy inventory is
+> unchanged.
 
 This started as a read-only audit. The original run did not edit any certification page, exam record, legacy file, extraction file or manifest.
 
@@ -439,3 +443,46 @@ fresh browser check.
   captured stable URLs.
 - The AIF "Building Generative AI Applications using Amazon Bedrock" soft-404 was not restored.
 - The ANS High Performance Computing whitepaper 404 was removed, not replaced.
+
+---
+
+## Maintenance review (2026-12-04)
+
+This section records only the official destinations added or rechecked by the post-launch content
+maintenance review. The legacy inventory above is unchanged. Every URL below was opened in the
+project browser session on **2026-12-04**; each returned HTTP 200 and rendered the expected AWS or
+Skill Builder title rather than a not-found view.
+
+| Destination | Observed 2026-12-04 | Notes |
+| --- | --- | --- |
+| `aws.amazon.com/certification/recertification/` | 200; AWS Recertification | Three-year renewal, one-year Skill Builder maintenance, 90-day window, paid subscription, per-certification options |
+| `skillbuilder.aws/certification/recertification` | 200; Maintenance of Certification | Maintenance entry point |
+| `skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW` | 200; AWS Cloud Quest: Recertify Cloud Practitioner | Free CLF activity; six-month window; three-year extension |
+| `aws.amazon.com/training/digital/immersive-learning/` | 200; AWS immersive learning | Free account limited access; subscription unlocks full suite |
+| `aws.amazon.com/blogs/training-and-certification/introducing-the-new-aws-cloud-quest-ai-powered-practice-hands-on-building-and-a-path-to-official-aws-badges/` | 200; 2026-08-11 Cloud Quest refresh | AI dialogue, live builds, diagrams, DIY challenges, badges, replay |
+| `skillbuilder.aws/certification/microcredentials` | 200; Microcredentials catalogue | Live catalogue is authoritative for the count |
+| `skillbuilder.aws/learn/XV3B4RGA8Q/aws-serverless-demonstrated/BYD5SH8R5C` | 200; AWS Serverless Demonstrated | Direct credential page |
+| `skillbuilder.aws/learn/GTGKXBWUGU/aws-agentic-ai-demonstrated/SJK9ZKVCYU` | 200; AWS Agentic AI Demonstrated | May 2026 updated assessment |
+| `skillbuilder.aws/learn/EM5GTXEQB6/aws-application-networking-demonstrated/GS9ZN623HY` | 200; AWS Application Networking Demonstrated | Direct credential page |
+| `skillbuilder.aws/learn/UQWKF19DT7/aws-incident-response-demonstrated/VH96JY5RJZ` | 200; AWS Incident Response Demonstrated | Direct credential page |
+| `skillbuilder.aws/learn/JWNE2TPE6J/aws-mlops-demonstrated/FV55WQPV8G` | 200; AWS MLOps Demonstrated | Direct credential page |
+| `skillbuilder.aws/learn/D5KCRHGVJ3/aws-data-streaming-demonstrated/8J9N6ZT5R4` | 200; AWS Data Streaming Demonstrated | Direct credential page |
+| `skillbuilder.aws/learn/CXQUD7AC5F/aws-data-lakehouse-demonstrated/2FNRMHXE62` | 200; AWS Data Lakehouse Demonstrated | Direct credential page |
+| `skillbuilder.aws/learn/Y2PFJC725K/aws-data-visualization-demonstrated/K817X4D424` | 200; AWS Data Visualization Demonstrated | Direct credential page |
+| `skillbuilder.aws/learn/Z8M87YZWXB/aws-securing-agent-identities-demonstrated/9ZRC3U51YT` | 200; AWS Securing Agent Identities Demonstrated | Direct credential page |
+| `skillbuilder.aws/learn/2MHE4K7STM/aws-databases-for-agentic-ai-demonstrated/NYCNC3CU6X` | 200; AWS Databases for Agentic AI Demonstrated | Direct credential page |
+| `skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN` | 200; AWS AI Business Strategist Learning Plan | 13 modules; free account sign-in |
+| `skillbuilder.aws/learning-plan/B8J6KKJ45C/exam-prep-plan--aws-certified-ai-business-strategist-aibc01--english/KQ8WMK8CTE` | 200; AIB-C01 Exam Prep Plan | Some trainings subscription-gated |
+| `skillbuilder.aws/learn/NN5MQE4G3M/official-practice-question-set-aws-certified-ai-business-strategist-aibc01--english/9TUSJ7NJ7N` | 200; AIB-C01 Practice Question Set | 20 questions |
+| `skillbuilder.aws/learning-plan/BWGJFP1FQQ/exam-prep-plan-aws-certified-developer--associate-dvac03--english/RU4YN92QSK` | 200; DVA-C03 Exam Prep Plan | 16h 30m; some trainings subscription-gated |
+| `skillbuilder.aws/learning-plan/M4WVZHZ8SK/exam-prep-plan-aws-certified-solutions-architect--professional-sapc03--english/43P6VNDHGM` | 200; SAP-C03 Exam Prep Plan | 16h; some trainings subscription-gated |
+| `docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-revisions.html` | 200; ANS-C01 Revisions | Version 1.1, 2026-11-26; five services removed from out-of-scope list |
+| `docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-out-of-scope-services.html` | 200; Out-of-Scope AWS Services | Current list |
+| `docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-in-scope-services.html` | 200; In-Scope AWS Services | Five removed services are not added here |
+
+Access limits:
+
+- Skill Builder shows course and plan content to signed-out visitors but requires a free account to
+  enrol. The AIB-C01 learning plan has no subscription warning; the AIB-C01, DVA-C03 and SAP-C03
+  Exam Prep Plans explicitly say some trainings require a subscription.
+- No third-party course, question bank or community link was added by this review.

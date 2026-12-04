@@ -2,6 +2,12 @@
 
 Reference date: 2026-12-02
 
+> **Maintenance review (2026-12-04):** the AIF-C01 Italian/German language note and the
+> ANS-C01 2026-11-26 exam-guide revision were rechecked. Official recertification,
+> microcredential, AIB-C01 preparation-resource, DVA-C03/SAP-C03 exam-prep and Cloud Quest
+> sources were added. Facts not listed in the maintenance review keep the 2026-12-02
+> verification state.
+
 Scope: the 13 candidate records in `src/data/exams.ts` and the six retired or transition records tracked separately. Verification used AWS certification pages, official AWS exam guides in AWS Documentation, AWS Training and Certification announcements, AWS policy pages and Pearson VUE. No fact was inferred from the legacy MkDocs pages, the Reddit threads or the previous candidate catalogue.
 
 ## Method and evidence rules
@@ -11,7 +17,7 @@ Scope: the 13 candidate records in `src/data/exams.ts` and the six retired or tr
 - Community threads are linked as context only. They never verify an official fact.
 - If a field had no primary evidence, it remains `pending` with a null public value.
 - If a value conflicted and the conflict could not be explained, it would remain `conflicted` with a null public value. No candidate field is currently `conflicted`.
-- All retrieval dates below are 2026-12-02 unless the source records an earlier publication date.
+- Retrieval dates below are 2026-12-02 unless a maintenance-review entry states 2026-12-04 or the source records an earlier publication date.
 
 ## Coverage summary
 
@@ -50,6 +56,15 @@ Evidence:
 - AIB-C01 exam guide: https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html (accessed 2026-12-02). States 130 minutes, minimum passing score 700, and domains 24/28/24/24.
 - AWS blog: https://aws.amazon.com/blogs/training-and-certification/introducing-aws-certified-ai-business-strategist-built-for-the-people-who-scale-ai (published 2026-09-01; accessed 2026-12-02). States beta registration opened 2026-09-01, delivery began 2026-09-29, English and Japanese for beta, additional languages at GA, and an early-adopter badge for certifications earned by 2027-02-15.
 
+**Official preparation resources (rechecked 2026-12-04):** the 2026-09-01 AWS blog also describes 13 digital modules mapped to the four exam domains, an official exam-prep plan, an Official Practice Question Set and walk-through questions. The live Skill Builder pages checked on 2026-12-04 are:
+
+- Learning plan (13 modules): https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN
+- Exam Prep Plan: https://skillbuilder.aws/learning-plan/B8J6KKJ45C/exam-prep-plan--aws-certified-ai-business-strategist-aibc01--english/KQ8WMK8CTE
+- 20-question Practice Question Set: https://skillbuilder.aws/learn/NN5MQE4G3M/official-practice-question-set-aws-certified-ai-business-strategist-aibc01--english/9TUSJ7NJ7N
+- Exam-prep category: https://skillbuilder.aws/category/exam-prep/ai-business-strategist-business-AIB-C01
+
+The Exam Prep Plan labels some trainings as subscription content. The full Official Practice Exam is not available during beta. The Early Adopter badge deadline remains 2027-02-15; no GA date is inferred.
+
 ### CLF-C02 — AWS Certified Cloud Practitioner
 
 | Field | Verified value | Evidence |
@@ -82,7 +97,7 @@ Notes: the AWS page says the Italian and German exam versions retire after 2026-
 | Release date | Pending | No primary first-delivery statement retrieved |
 | Domains | 20 / 24 / 28 / 14 / 14 | AIF-C01 guide |
 
-Notes: the page says the Italian and German versions retire after 2026-10-15. The exam remains current in the other languages. The Reddit thread's beta-era price and voucher discussion is historical and is not used.
+Notes: the page says the Italian and German versions retire after 2026-10-15. That date passed before the 2026-12-04 maintenance review; the language versions are now retired, while the exam remains current in the other listed languages. The Reddit thread's beta-era price and voucher discussion is historical and is not used.
 
 ### SAA-C03 — AWS Certified Solutions Architect - Associate
 
@@ -262,6 +277,12 @@ Notes: the page says the Simplified Chinese, Spanish (Latin America) and Portugu
 
 Notes: the AWS page states the exam is being retired, the last day to take it is 2026-12-31, existing certifications remain active for the standard three-year period, and no new certifications will be issued after retirement. The page names no replacement certification and points learners to AWS Skill Builder networking training. The Reddit claim of "2026-08-25" as the last test day is wrong; the official last day is 2026-12-31.
 
+**2026-11-26 guide revision (rechecked 2026-12-04):** exam guide version 1.1 was published on 2026-11-26. The revision removes Amazon CloudSearch, AWS Data Pipeline, Amazon QLDB, AWS RoboMaker and Amazon Sumerian from the out-of-scope list. Those services do not appear in the current in-scope list, and AWS published no replacement domain weights. The revision is a service-list change, not a domain-weight change, and it does not make the five services guaranteed exam topics.
+
+- Revisions: https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-revisions.html
+- Out-of-scope services: https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-out-of-scope-services.html
+- In-scope services: https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-in-scope-services.html
+
 ## Retired and transition records
 
 | Code | Title | Lifecycle | Retirement date | Replacement evidence |
@@ -383,7 +404,7 @@ No unresolved field is public. The data model returns null for every pending fac
 
 ## Source list
 
-All accessed 2026-12-02.
+All accessed 2026-12-02 except the maintenance-review sources below, which were accessed 2026-12-04.
 
 - AWS Certification exam guides index: https://docs.aws.amazon.com/aws-certification/latest/examguides/
 - AWS Certified AI Business Strategist: https://aws.amazon.com/certification/certified-ai-business-strategist/
@@ -425,3 +446,24 @@ All accessed 2026-12-02.
 - AWS AI/security portfolio announcement: https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification
 - AWS AI Business Strategist announcement: https://aws.amazon.com/blogs/training-and-certification/introducing-aws-certified-ai-business-strategist-built-for-the-people-who-scale-ai
 - AWS CLF-C02 announcement: https://aws.amazon.com/blogs/training-and-certification/coming-soon-updates-to-aws-certified-cloud-practitioner-exam
+
+Maintenance review, accessed 2026-12-04:
+
+- AWS Recertification: https://aws.amazon.com/certification/recertification/
+- Skill Builder maintenance: https://skillbuilder.aws/certification/recertification
+- Cloud Quest recertification: https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW
+- Cloud Quest refresh blog, 2026-08-11: https://aws.amazon.com/blogs/training-and-certification/introducing-the-new-aws-cloud-quest-ai-powered-practice-hands-on-building-and-a-path-to-official-aws-badges/
+- AWS immersive learning: https://aws.amazon.com/training/digital/immersive-learning/
+- Microcredentials catalogue: https://skillbuilder.aws/certification/microcredentials
+- Microcredentials free announcement, 2026-04-23: https://aws.amazon.com/blogs/training-and-certification/microcredentials-from-aws-are-now-free-heres-why-that-matters/
+- May 2026 training update, 2026-05-28: https://aws.amazon.com/blogs/training-and-certification/may-2026-new-offerings
+- Data analytics microcredentials, 2026-07-30: https://aws.amazon.com/blogs/training-and-certification/prove-your-data-analytics-skills-three-new-microcredentials-now-available/
+- Agentic AI microcredentials, 2026-09-29: https://aws.amazon.com/blogs/training-and-certification/prove-your-agentic-ai-skills-two-new-microcredentials-now-available/
+- AIB-C01 learning plan: https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN
+- AIB-C01 exam-prep plan: https://skillbuilder.aws/learning-plan/B8J6KKJ45C/exam-prep-plan--aws-certified-ai-business-strategist-aibc01--english/KQ8WMK8CTE
+- AIB-C01 practice question set: https://skillbuilder.aws/learn/NN5MQE4G3M/official-practice-question-set-aws-certified-ai-business-strategist-aibc01--english/9TUSJ7NJ7N
+- DVA-C03 exam-prep plan: https://skillbuilder.aws/learning-plan/BWGJFP1FQQ/exam-prep-plan-aws-certified-developer--associate-dvac03--english/RU4YN92QSK
+- SAP-C03 exam-prep plan: https://skillbuilder.aws/learning-plan/M4WVZHZ8SK/exam-prep-plan-aws-certified-solutions-architect--professional-sapc03--english/43P6VNDHGM
+- ANS-C01 revisions: https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-revisions.html
+- ANS-C01 out-of-scope services: https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-out-of-scope-services.html
+- ANS-C01 in-scope services: https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-in-scope-services.html

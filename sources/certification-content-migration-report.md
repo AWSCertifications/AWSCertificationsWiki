@@ -4,9 +4,15 @@ Reference date: **2026-12-03**. Branch: `v2-astro-starlight`. This report now co
 Phase 3 migration**, not only the read-only parity audit. The baseline audit remains in
 `sources/certification-content-parity.md` and `sources/certification-resource-audit.md`.
 
-**No commit, push, merge, publish or deploy was performed.** No exam record, evidence record,
-voucher record, route, base path, legacy document, Reddit extraction or manifest was edited. Exam
-metadata was not changed. Uncommitted work in the repository was left in place.
+**Historical note (updated 2026-12-04):** the statement below describes the original Phase 3 audit
+state on 2026-12-03, before the release. The v2 work was later committed on the release branch,
+merged via **PR #1**, and deployed. No commit, push, merge, publish or deploy occurred *during that
+audit itself*. This report is preserved as the migration record, not as a statement about the
+current repository state.
+
+No exam record, evidence record, voucher record, route, base path, legacy document, Reddit
+extraction or manifest was edited during the audit. Exam metadata was not changed at that time.
+Uncommitted work in the repository was left in place.
 
 ## Before and after
 
@@ -175,8 +181,9 @@ All commands were run from the repository root under **Node v24.23.0** and pnpm 
    book's current access terms.
 7. Archive historical fees, durations and question counts remain pending where no verified statement
    was captured.
-8. AIB-C01 still has no verified course, practice test, community thread or GA date; that absence is
-   deliberate and should remain explicit.
+8. At migration time, AIB-C01 had no verified third-party course, practice test, community thread or
+   GA date. The 2026-12-04 maintenance review added AWS's official learning plan, Exam Prep Plan and
+   Practice Question Set; third-party coverage and a GA date remain unverified.
 9. The AIF-specific Maarek practice product was not verified and was not added.
 10. The migration did not add a new link-check gate for `showRedirectNotFoundBanner=true`; that
     tooling improvement remains recommended.
@@ -188,4 +195,5 @@ All commands were run from the repository root under **Node v24.23.0** and pnpm 
 - `sources/certification-content-parity.md`, `sources/certification-resource-audit.md` and this
   report, updated with the executed outcome and before/after evidence.
 
-No commit, push, merge or deploy was performed.
+No commit, push, merge or deploy was performed during the Phase 3 audit. The release was later
+merged via PR #1 and deployed; see the historical note at the top of this report.

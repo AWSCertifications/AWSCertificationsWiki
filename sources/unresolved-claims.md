@@ -41,7 +41,7 @@ Phase 2C checked the 13 candidate exams and six retired/transition records again
 | Pearson VUE 20% voucher offer (2025) | No official terms or URL | No primary page captured. It remains expired and unverified. |
 | Udemy 10% voucher and retake terms | No official AWS terms | Udemy is a third party; AWS names Pearson VUE as its authorized voucher seller. Prices and regional terms were not verified. |
 | Community-reported Professional/Specialty 50% voucher | No seller, eligibility or end date | The official Q2 2026 terms describe a different offer. The community report remains unverified. |
-| Microcredential count (4 vs 5) | Exact current count | The AWS blog of 2026-04-23 listed four microcredentials. The June 2026 Reddit post says five. AWS may have added one, but no primary page enumerating five was retrieved. |
+| Microcredential count (4 vs 5) | **Resolved on 2026-12-04** | AWS announcements through 2026-09-29 name ten microcredentials: four in April, MLOps in May, three data-analytics credentials in July, and two agentic-AI credentials in September. The old four-versus-five comparison was a dated snapshot, not a conflict. The live catalogue remains authoritative and may list more. |
 | Per-thread Reddit claims listed below | Varies | The original per-thread conflicts and stale claims remain as recorded. They are community context, not official facts. |
 
 ### Required verification before publication (updated)
@@ -309,3 +309,29 @@ Phase 2C checked the 13 candidate exams and six retired/transition records again
 - Voucher codes, eligibility, expiry and transfer terms: verify against AWS/Pearson VUE or the issuing provider.
 - Course versions and exam-code coverage: verify the provider's current syllabus.
 - Reddit comment claims (discount codes, pass scores, exam-question overlap): keep as community-reported, not fact.
+
+## Maintenance review (2026-12-04)
+
+The post-launch review rechecked the following claims and added official sources. It did not resolve unrelated Reddit claims or invent replacement programmes.
+
+### Resolved or clarified
+
+| Claim | Result | Evidence |
+| --- | --- | --- |
+| Recertification is only an exam retake | Clarified: AWS lists a three-year exam-based renewal and a one-year Skill Builder maintenance route for eligible certifications. Maintenance needs an active certification within 90 days of expiration and a paid Skill Builder subscription. | AWS Recertification, accessed 2026-12-04 |
+| Cloud Practitioner has no non-exam recertification | Corrected: AWS lists the free Cloud Quest: Recertify Cloud Practitioner activity, with a six-month eligibility window and a three-year extension. | AWS Recertification and Skill Builder activity, accessed 2026-12-04 |
+| The 50% Exam Pass Benefit is part of Skill Builder maintenance | Not supported. The 50% benefit is an exam discount; Skill Builder maintenance is a separate paid-subscription route. | AWS Recertification and Benefits pages, accessed 2026-12-04 |
+| Microcredential count is four or five | Resolved as a dated list: AWS announcements through 2026-09-29 name ten credentials. The live catalogue is authoritative and may list more. | AWS April, May, July and September 2026 announcements; catalogue checked 2026-12-04 |
+| AIB-C01 has no official preparation resources | Corrected: AWS published 13 digital modules across four domains, an Exam Prep Plan, a 20-question Practice Question Set and walk-through questions. The Early Adopter badge deadline is 2027-02-15. | AWS 2026-09-01 announcement and Skill Builder pages, checked 2026-12-04 |
+| DVA-C03 and SAP-C03 have no current exam-prep plans | Corrected: AWS announced both Exam Prep Plans on 2026-10-27. Some plan content requires a subscription. | AWS 2026-10-27 announcement and Skill Builder plans, checked 2026-12-04 |
+| All Cloud Quest content is free | Not supported. Free accounts get limited access to most immersive learning; a subscription unlocks the full suite. | AWS immersive-learning page, checked 2026-12-04 |
+| AIF-C01 Italian and German retire in the future | Corrected: the 2026-10-15 language-retirement date has passed. The overall AIF-C01 exam remains current in the other languages. | AWS AI Practitioner page, checked 2026-12-04 |
+| ANS-C01 guide has not changed | Corrected: version 1.1 was published 2026-11-26 and removed five services from the out-of-scope list. No replacement domain weights were published, and the services are not added to the in-scope list. | ANS-C01 revisions, in-scope and out-of-scope pages, checked 2026-12-04 |
+
+### Still unresolved
+
+- AIB-C01 general-availability date: AWS has still not announced one. The record remains beta.
+- Microcredential expiry, renewal, attempt limits and retake rules: the announcements do not state a universal policy. Check the individual assessment page.
+- Whether the current live Skill Builder catalogue contains more than the ten named credentials: the catalogue is dynamic; this review does not freeze a total.
+- ANS-C01 replacement certification: AWS still names none. Do not present another exam as a direct replacement.
+- Any claim about third-party AIB-C01, DVA-C03 or SAP-C03 course coverage: no third-party resource was verified by this review.

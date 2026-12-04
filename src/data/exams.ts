@@ -118,7 +118,7 @@ export const EXAMS: readonly ExamMeta[] = [
       'aib-c01-exam-guide',
       'aws-aib-c01-beta-announcement',
     ]),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-04',
   },
   {
     id: 'exam-clf-c02',
@@ -181,7 +181,7 @@ export const EXAMS: readonly ExamMeta[] = [
     lifecycle: verified(
       'current',
       ['aif-c01-official-page'],
-      'The exam remains current. The Italian and German language versions retire after 2026-10-15; the exam itself is not retiring.'
+      'The exam remains current. The Italian and German language versions retired after 2026-10-15; the exam itself is not retiring.'
     ),
     durationMinutes: verified(90, ['aif-c01-official-page']),
     questionCount: verified(
@@ -210,7 +210,7 @@ export const EXAMS: readonly ExamMeta[] = [
     ]),
     redditSourceIds: ['1eazhs2'],
     evidence: evidenceByIds(['aif-c01-official-page', 'aif-c01-exam-guide', '1eazhs2']),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-04',
   },
   {
     id: 'exam-saa-c03',
@@ -668,8 +668,13 @@ export const EXAMS: readonly ExamMeta[] = [
       ['Network Security, Compliance, and Governance', 24],
     ]),
     redditSourceIds: ['1iqaqck'],
-    evidence: evidenceByIds(['ans-c01-exam-page', 'ans-c01-exam-guide', '1iqaqck']),
-    lastVerified: LAST_VERIFIED,
+    evidence: evidenceByIds([
+      'ans-c01-exam-page',
+      'ans-c01-exam-guide',
+      'ans-c01-guide-revisions',
+      '1iqaqck',
+    ]),
+    lastVerified: '2026-12-04',
   },
 ];
 
