@@ -577,3 +577,26 @@ extraction or manifest was changed.
   deliberate omission.
 - **Still no consensus inflation:** new FAQ answers that come from the legacy community guide say so;
   unverified renewal, voucher, retake and beta claims remain labelled as community claims.
+
+
+## AIB-C01 resource update — 2026-12-04
+
+This dated supplement supersedes the AIB-C01 resource absence statements in the 2026-12-03 Phase 3 migration outcome above. The earlier audit was accurate for its retrieval date; new AIB-C01-specific courses, tests and Reddit pass reports were found and checked on 2026-12-04.
+
+| Content area | New AIB-C01 content | Status |
+| --- | --- | --- |
+| Free video preparation | AWS Skill Builder Learning Plan and Exam Prep Plan; Core Concept Learning free video course; Maruchin Tech free YouTube video | Added |
+| Paid video preparation | Vladimir Raykov, Stéphane Maarek and Maruchin Tech AIB-C01 Udemy courses | Added; beta-edition warning |
+| Free official question set | AWS 20-question Official Practice Question Set | Added; not a full practice exam |
+| Paid official preparation | AWS subscription content / Official Pretest guidance; AWS Builder Center and the AWS certification page say the full official AIB-C01 Practice Exam is unavailable during beta | Added with product distinctions |
+| Free third-party questions | Tutorials Dojo sampler, Whizlabs free quiz, independent GitHub set, Effortless Math center, Core Concept Learning's ten free sets, disclosed Exam Ascent offer | Added; all explicitly unofficial |
+| Paid third-party questions | Tutorials Dojo, Abhishek Singh + Stéphane Maarek, Whizlabs | Added |
+| Hands-on practice | Optional AWS Skill Builder activities/Meeting Simulator; console demos in Maruchin and Raykov courses; business-case exercises | Added; page states labs are not an exam requirement |
+| Community experiences | Eight attributed first-hand pass reports from Sep–Dec 2026; one separate practice-resource promotional post | Added; no claim of representative consensus |
+| Beta rules and accommodation | 170 minutes / 85 questions / USD 50 beta; one attempt; five-business-day results; three-year validity; English/Japanese; ESL +30; Early Adopter badge by 2027-02-15 | Added with official policy links |
+
+The page keeps official exam facts distinct from provider claims. Prices remain dynamic and are not hard-coded. The Exam Ascent offer is time-limited (advertised through 2026-12-31) and self-published by its author; it is labelled as such. The AIB-specific full Official Practice Exam is not described as available during beta. No question dumps or recalled live questions are linked.
+
+Research dossier: `sources/aib-c01-resource-research-2026-12-04.md`. Verification log: `sources/aib-c01-resource-audit.md`.
+
+The initial baseline above remains preserved for historical traceability; this addendum is the current resource status as of 2026-12-04.

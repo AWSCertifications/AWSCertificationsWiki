@@ -2420,6 +2420,14 @@ main:has(.voucher) footer.sl-flex {
   }
 }
 
+/* Certification guide headings at the narrowest phone width. "Documentation"
+   otherwise breaks mid-word at 320px because the display face is 30px. */
+@media (max-width: 22.5rem) {
+  main:has(.cert-page) .cert-prose h2 {
+    font-size: 1.35rem;
+  }
+}
+
 /* Print ------------------------------------------------------------------ */
 
 @media print {
