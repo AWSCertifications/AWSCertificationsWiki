@@ -7,6 +7,10 @@
  * Phase 2C verified the 13 candidate records and six retired/transition records
  * against AWS certification pages, official exam guides, AWS Training and
  * Certification announcements, Pearson VUE and AWS policy pages on 2026-12-02.
+ *
+ * The 2026-12-04 maintenance review rechecked the AIF-C01 language note and the
+ * ANS-C01 guide revision, and added official recertification, microcredential,
+ * AIB-C01, DVA-C03/SAP-C03 exam-prep and Cloud Quest sources.
  */
 
 export type VerificationStatus = 'verified' | 'pending' | 'conflicted' | 'historical';
@@ -192,10 +196,139 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/',
     title: 'Register now: Updated Developer Associate and Solutions Architect Professional exams',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-04',
     publishedAt: '2026-10-27',
     notes:
-      'Repeats the SAP-C02 last day (2026-11-16) and DVA-C02 last day (2026-11-30); registration already open.',
+      'Announces the DVA-C03 and SAP-C03 Exam Prep Plans and links the official exam guides; repeats the SAP-C02 last day (2026-11-16) and DVA-C02 last day (2026-11-30).',
+  },
+  {
+    id: 'aws-recertification-page',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/recertification/',
+    title: 'AWS Recertification',
+    accessedAt: '2026-12-04',
+    notes:
+      'Three-year exam renewal; one-year Skill Builder maintenance for eligible certifications; active certification and 90-day window; paid subscription requirement; per-certification options; free Cloud Quest CLF recertification with a six-month window and three-year extension.',
+  },
+  {
+    id: 'skillbuilder-recertification',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/certification/recertification',
+    title: 'AWS Skill Builder: Maintenance of Certification',
+    accessedAt: '2026-12-04',
+    notes: 'Skill Builder maintenance entry point linked from the AWS Recertification page.',
+  },
+  {
+    id: 'skillbuilder-cloud-quest-recertify-clf',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW',
+    title: 'AWS Cloud Quest: Recertify Cloud Practitioner',
+    accessedAt: '2026-12-04',
+    notes: 'Free Cloud Quest activity referenced by the AWS Recertification page for CLF-C02.',
+  },
+  {
+    id: 'aws-cloud-quest-refresh-2026',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/introducing-the-new-aws-cloud-quest-ai-powered-practice-hands-on-building-and-a-path-to-official-aws-badges/',
+    title: 'Introducing the new AWS Cloud Quest: AI-powered practice, hands-on building, and a path to official AWS badges',
+    accessedAt: '2026-12-04',
+    publishedAt: '2026-08-11',
+    notes:
+      'Refresh: AI customer dialogue, live AWS solution building, solution diagrams and DIY challenges, certification-aligned assignments, replayable completed labs for free-tier learners, Cloud Practitioner and Generative AI Practitioner badges.',
+  },
+  {
+    id: 'aws-immersive-learning',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/training/digital/immersive-learning/',
+    title: 'AWS immersive learning',
+    accessedAt: '2026-12-04',
+    notes:
+      'Free-account learners get limited access to most immersive learning experiences; a Skill Builder Individual or Team subscription unlocks the full suite. Describes Cloud Quest and the separate Recertify activity.',
+  },
+  {
+    id: 'skillbuilder-microcredentials-catalogue',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/certification/microcredentials',
+    title: 'AWS Skill Builder microcredentials catalogue',
+    accessedAt: '2026-12-04',
+    notes: 'Current catalogue entry point; the live catalogue is authoritative for the number of credentials.',
+  },
+  {
+    id: 'aws-microcredentials-free-2026-04-23',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/microcredentials-from-aws-are-now-free-heres-why-that-matters/',
+    title: 'Microcredentials from AWS are now free',
+    accessedAt: '2026-12-04',
+    publishedAt: '2026-04-23',
+    notes: 'Names the first four microcredentials and states free access with no Skill Builder subscription.',
+  },
+  {
+    id: 'aws-microcredentials-mlops-2026-05-28',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/may-2026-new-offerings',
+    title: 'New courses and certification updates from AWS Training and Certification in May 2026',
+    accessedAt: '2026-12-04',
+    publishedAt: '2026-05-28',
+    notes: 'Adds AWS MLOps Demonstrated and updates AWS Agentic AI Demonstrated.',
+  },
+  {
+    id: 'aws-microcredentials-data-2026-07-30',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/prove-your-data-analytics-skills-three-new-microcredentials-now-available/',
+    title: 'Prove your data analytics skills: Three new microcredentials now available',
+    accessedAt: '2026-12-04',
+    publishedAt: '2026-07-30',
+    notes: 'Adds Data Streaming, Data Lakehouse and Data Visualization microcredentials.',
+  },
+  {
+    id: 'aws-microcredentials-agentic-2026-09-29',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/training-and-certification/prove-your-agentic-ai-skills-two-new-microcredentials-now-available/',
+    title: 'Prove your agentic AI skills: Two new microcredentials now available',
+    accessedAt: '2026-12-04',
+    publishedAt: '2026-09-29',
+    notes: 'Adds Securing Agent Identities and Databases for Agentic AI; lists the existing portfolio.',
+  },
+  {
+    id: 'skillbuilder-dva-c03-exam-prep-plan',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learning-plan/BWGJFP1FQQ/exam-prep-plan-aws-certified-developer--associate-dvac03--english/RU4YN92QSK',
+    title: 'Exam Prep Plan: AWS Certified Developer - Associate (DVA-C03 - English)',
+    accessedAt: '2026-12-04',
+    notes: '16 hours 30 minutes; some trainings require a paid Skill Builder subscription.',
+  },
+  {
+    id: 'skillbuilder-sap-c03-exam-prep-plan',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learning-plan/M4WVZHZ8SK/exam-prep-plan-aws-certified-solutions-architect--professional-sapc03--english/43P6VNDHGM',
+    title: 'Exam Prep Plan: AWS Certified Solutions Architect - Professional (SAP-C03 - English)',
+    accessedAt: '2026-12-04',
+    notes: '16 hours; some trainings require a paid Skill Builder subscription.',
+  },
+  {
+    id: 'ans-c01-guide-revisions',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-revisions.html',
+    title: 'ANS-C01 exam guide revisions',
+    accessedAt: '2026-12-04',
+    notes:
+      'Version 1.1 published 2026-11-26; removes CloudSearch, Data Pipeline, QLDB, RoboMaker and Sumerian from the out-of-scope list. No replacement domain weights.',
+  },
+  {
+    id: 'ans-c01-out-of-scope-services',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-out-of-scope-services.html',
+    title: 'ANS-C01 out-of-scope AWS services',
+    accessedAt: '2026-12-04',
+    notes: 'Current out-of-scope list after the 2026-11-26 revision.',
+  },
+  {
+    id: 'ans-c01-in-scope-services',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/ans-01-in-scope-services.html',
+    title: 'ANS-C01 in-scope AWS services',
+    accessedAt: '2026-12-04',
+    notes: 'Current in-scope list; does not add the five services removed from the out-of-scope list.',
   },
   {
     id: 'aws-operations-rename-2025',
@@ -275,8 +408,8 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/certified-ai-practitioner/',
     title: 'AWS Certified AI Practitioner official page',
-    accessedAt: '2026-12-02',
-    notes: '90 minutes, 65 questions, USD 100, Foundational. Italian and German exam versions retire after 2026-10-15.',
+    accessedAt: '2026-12-04',
+    notes: '90 minutes, 65 questions, USD 100, Foundational. Italian and German exam versions retired after 2026-10-15; the exam itself remains current.',
   },
   {
     id: 'aif-c01-exam-guide',
@@ -445,7 +578,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/certified-advanced-networking-specialty/',
     title: 'AWS Certified Advanced Networking - Specialty page',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-04',
     notes:
       'Retiring: last day to take the exam is 2026-12-31. AWS names no replacement certification and points to Skill Builder training.',
   },
@@ -454,8 +587,9 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/advanced-networking-specialty-01.html',
     title: 'AWS Certified Advanced Networking - Specialty (ANS-C01) exam guide',
-    accessedAt: '2026-12-02',
-    notes: '50 scored questions, minimum passing score 750, domains 30/26/20/24.',
+    accessedAt: '2026-12-04',
+    notes:
+      '50 scored questions, minimum passing score 750, domains 30/26/20/24. Guide version 1.1 published 2026-11-26; the out-of-scope service list changed but the domain weights did not.',
   },
   {
     id: 'mls-c01-official-page',
