@@ -124,6 +124,10 @@ const threadSources = threads
     } => thread !== null && isHttpUrl(thread.source.url)
   );
 
+const hasCommentCoverage = threadSources.some(
+  (thread) => thread.commentsReviewed !== undefined
+);
+
 const durationMinutes = publicValue(exam.durationMinutes);
 const questionCount = publicValue(exam.questionCount);
 const feeUsd = publicValue(exam.feeUsd);
@@ -406,9 +410,11 @@ const statusFacts: { label: string; value: string; datetime?: string }[] = [
           ))}
         </ul>
         <p class="cert-section__note">
-          Community views are not official AWS guidance. Threads were sampled, not read in full;
-          comment coverage is stated above. Verify any recommendation against the current official
-          guide before acting on it.
+          Community views are not official AWS guidance.{' '}
+          {hasCommentCoverage
+            ? 'Threads were sampled, not read in full; comment coverage is stated above.'
+            : 'Comment counts were not tallied for these threads; read the linked posts for context, not as a representative sample.'}{' '}
+          Verify any recommendation against the current official guide before acting on it.
         </p>
       </>
     ) : (
