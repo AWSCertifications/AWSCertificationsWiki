@@ -1,74 +1,130 @@
 ---
 title: Projects and labs
-description: Free AWS labs, workshops and project-based learning, plus selected paid programmes, with the billing caveats that matter.
+description: AWS-owned workshops, hosted sandboxes, personal-account tutorials, portfolio projects, third-party courses and AWS-adjacent tools, with honest cost labels.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 The community hands-on guide was written to stop the same question repeating: "I finished a course, what do I actually build?" Its answer is to start with AWS-owned free material, add one or two career-oriented paid programmes only after that, and prefer project work that produces transferable skills over material aimed only at passing an exam.
 
-## Free AWS-owned options first
+The list below is organised by **who pays for the AWS environment**, not by marketing category. A free tutorial that runs in your account is a different product from a free lab that runs in an AWS-managed account.
 
-| Resource | Cost label | Account needed | What it is |
-| --- | --- | --- | --- |
-| [AWS Skill Builder labs catalogue](https://skillbuilder.aws/labs) | Varies | Skill Builder account | Entry point for guided labs. Free/paid access varies by lab and subscription. |
-| [AWS Builder Labs](https://aws.amazon.com/training/digital/immersive-learning/) | Varies | Temporary lab account where offered | Guided builds with a sandbox. The old Builder Labs URLs redirect to the immersive-learning page. |
-| [AWS Workshops](https://builder.aws.com/build/workshops) | Free to access; AWS account required | Yes | Broad, self-paced workshops across services and architectures. |
-| [General Immersion Day](https://catalog.workshops.aws/general-immersionday/en-US) | Free to access; AWS account required | Yes | A structured tour of core AWS services. |
-| [Well-Architected Labs](https://wellarchitectedlabs.com/) | Free to access; AWS account required | Yes | Labs aligned to the Well-Architected Framework. Some labs are periodically unavailable for revision. |
-| [AWS documentation](https://docs.aws.amazon.com/) | Free | Depends on the tutorial | Service guides and tutorials. Search a service's docs for "tutorial" for a task-level walkthrough. |
-| [AWS certification preparation](https://aws.amazon.com/certification/certification-prep/) | Free and paid | Varies | Official hub for exam prep, practice labs and Cloud Quest. |
+## Start with the account question
+
+| Environment | Who pays for AWS usage | Start here |
+| --- | --- | --- |
+| AWS-managed sandbox or lab | AWS, within the lab's limits | [Builder Center Sandbox](../builder-center-sandbox/), [AWS Skill Builder](../aws-skill-builder/) or [AWS Educate](https://aws.amazon.com/education/awseducate/) |
+| Your personal Free Plan | Your credits and Always Free allowances, then the plan ends | [Free tier](../free-tier/) |
+| Your personal Paid Plan | You, at pay-as-you-go rates beyond credits | [Free tier](../free-tier/) |
+| A workshop, tutorial or course that does not supply an environment | You, in whichever account you use | Read the cleanup and billing section before you start |
+
+## AWS-owned guided learning
+
+| Resource | Access | AWS environment | Cost label | What it is |
+| --- | --- | --- | --- | --- |
+| [Builder Center Workshops](https://builder.aws.com/workshops) | Free to browse and register; Builder ID required | Some workshops supply a sandbox; others use your account or an AWS event | Free access; AWS usage depends on the lab | Searchable catalogue of 209 workshops at review, with level, duration, language and service filters. See [Builder Center Sandbox](../builder-center-sandbox/). |
+| [AWS Workshops catalogue](https://workshops.aws/) | Free to access | Personal account unless the workshop supplies a sandbox | Free instructions; AWS usage may be charged | The old `workshops.aws` entry point now resolves to Builder Center Workshops. Individual `catalog.*.workshops.aws` workshop pages still host content. |
+| [Well-Architected Labs](https://wellarchitectedlabs.com/) | Free to access | Personal account | Free instructions; AWS usage may be charged | Labs structured around the six Well-Architected pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability. |
+| [AWS Hands-On Tutorials](https://aws.amazon.com/getting-started/hands-on/) | Free to access | Personal account | Free instructions; AWS usage may be charged | Step-by-step tutorials across compute, storage, databases, AI and more. Each tutorial has its own prerequisites and cleanup. |
+| [AWS Skill Builder labs](https://skillbuilder.aws/labs) | Free account or subscription | Managed lab environment for many labs | Free or subscription; check the item | Guided labs and exam-aligned practice. See [AWS Skill Builder](../aws-skill-builder/). |
 
 <Aside type="caution" title="Free instructions, chargeable resources">
-  Workshops, Immersion Day and Well-Architected Labs assume you have an AWS account. The guide explicitly did not address AWS usage charges, so verify before running anything that creates billable resources. Prefer the [Builder Center Sandbox](../builder-center-sandbox/) or a Skill Builder lab account when you can.
+  Workshops, Well-Architected Labs and Hands-On Tutorials assume you have an AWS account unless they explicitly provide a sandbox. The instructions can be free while the resources they create are billed to you. Prefer the [Builder Center Sandbox](../builder-center-sandbox/) or a managed Skill Builder lab when you can, and follow the [Free tier safety checklist](../free-tier/) before using your own account.
 </Aside>
 
-### AWS Builder Labs
+### Builder Center Workshops and the old workshops.aws catalogue
 
-The community guide describes Builder Labs as a mix of free and paid labs, with larger architecture builds more likely to be paid. That split is variable, not a fixed catalogue. Start from the current [immersive learning page](https://aws.amazon.com/training/digital/immersive-learning/) or the Skill Builder labs catalogue and check the price label on the specific lab.
+Builder Center now hosts both self-paced workshops and scheduled workshops. The catalogue shows which workshops have a free AWS environment. If the free-environment label is missing, the workshop expects your own account, an AWS event, or another supplied environment. Read the access line before you register.
 
-### Workshops and Well-Architected Labs
+The old `workshops.aws` URL resolves to the Builder Center catalogue. Deep links to `catalog.*.workshops.aws` still open individual workshop pages, but they do not imply a sandbox. A workshop page that says "use your own AWS account" is a personal-account lab even if the instructions are free.
 
-These are the best free way to see multiple services working together. They are also the easiest way to leave a NAT gateway or a database running. Before starting:
+Before starting a personal-account workshop:
 
 - Read the cleanup section first.
 - Prefer workshops that create resources through a CloudFormation stack you can delete in one action.
-- Set a budget alarm.
-- Check the billing dashboard after the session.
+- Set a small AWS Budget and enable Cost Anomaly Detection.
+- Check the billing dashboard after the session and again the next day.
+- Check every region you used for leftover resources.
 
-## Project-based learning
+### Well-Architected Labs
 
-| Resource | Cost label | Community note |
-| --- | --- | --- |
-| [Cloud Resume Challenge](https://cloudresumechallenge.dev/) | Paid, nominal fee per the guide author | A project challenge the guide author calls popular. The AWS version is a separate path. The author recommends it after free options. |
-| [AWS Project Bootcamp (CPB-001)](https://www.exampro.co/aws-cpb-001) | Free per the guide author | A project-based bootcamp from ExamPro. Confirm the current availability and access terms. |
-| [ExamPro](https://www.exampro.co/) | Free courses plus paid offerings | Andrew Brown's hands-on "build with me" style courses. Some are free on YouTube or ExamPro. |
-| [More Than Certified in Terraform](https://www.morethancertified.com/course/mtc-terraform) | Paid | The guide author's pick for seeing how services are deployed with Terraform, which he describes as widely used in industry. |
-| [KodeKloud Engineer](https://engineer.kodekloud.com/) | Paid | A simulated junior Linux sysadmin progression with selectable paths. The author calls it useful for operational skills. |
+The Well-Architected Labs are the best free way to see multiple services working together across the six pillars. They are also an easy way to leave a NAT gateway, a database or a load balancer running. Many labs include a cleanup or teardown step; use it, then verify the resources are gone. Some labs are periodically unavailable while AWS revises them.
 
-<Aside type="note" title="Paid does not automatically mean better">
-  The guide author observed that many paid labs appear to be lightly modified copies of AWS workshops. Exhaust the free official material first, then pay for a programme that adds structure, feedback or a scenario you cannot easily reproduce yourself.
+### AWS Hands-On Tutorials
+
+The Hands-On Tutorials are task-level walkthroughs, not a course. They are useful when you want to build one thing and understand the services around it. They assume a personal AWS account unless the tutorial says otherwise. Check the tutorial date, prerequisites and cleanup. A tutorial published for an older console layout may still teach the service concept, but the exact clicks can differ.
+
+## Hosted sandboxes and managed labs
+
+| Option | Account needed | Cost boundary | Best for |
+| --- | --- | --- | --- |
+| [Builder Center Sandbox](../builder-center-sandbox/) | AWS Builder ID | AWS funds the temporary sandbox within the workshop | Guided workshop practice with no personal account or card |
+| [AWS Skill Builder labs](../aws-skill-builder/) | Free Skill Builder account or subscription | Free or subscription item; managed labs usually supply the environment | Structured exam-aligned labs and courses |
+| [AWS Educate](https://aws.amazon.com/education/awseducate/) | Email address, age 13+ | Free | Beginner self-paced courses and hands-on labs |
+| AWS event labs | Event registration | AWS or the event supplies the environment | Instructor-led or cohort-based practice |
+
+A managed lab is still a lab. Check whether it supplies the AWS environment or asks you to connect your own account. The item page is the authority.
+
+## Personal-account tutorials and projects
+
+These are the options that create resources in your account. They are worth doing when you need account-level practice, a persistent project or a workshop that has no sandbox. They are not cost-free by default.
+
+### Cloud Resume Challenge
+
+[The Cloud Resume Challenge](https://cloudresumechallenge.dev/) is a 16-step portfolio project. The 16 steps are free to follow. The paid guidebook is a separate product. The guidebook page reviewed on 2026-12-05 describes the edition as fully updated for **2025**; this page does not describe it as a 2026 edition.
+
+The AWS path covers certification, HTML, CSS, a static website, HTTPS, DNS, JavaScript, a database, an API, Python, tests, infrastructure as code, source control, CI/CD and a blog post. It creates billable resources, including hosting, a database and possibly a domain. The project is valuable because it forces you to connect services and explain trade-offs, not because the steps are free.
+
+- Read the cleanup and cost notes for each service you add.
+- A domain and hosted zone can cost money even when the compute is small.
+- Do not leave the API, database or storage running after the project is complete unless you intend to keep the site live.
+
+### Adrian Cantrill free mini-projects
+
+[The learn-cantrill-io-labs repository](https://github.com/acantril/learn-cantrill-io-labs) is a free, MIT-licensed collection of AWS demos and mini-projects. Most use a one-click CloudFormation deployment and include architecture diagrams and text instructions. The free versions are complete enough to follow without buying a course.
+
+The repository also has a section the author labels **"UNDER CONSTRUCTION OR BROKEN PROJECTS (DON'T USE)"**. This page does not link or recommend anything from that section. The rest of the repo is still a personal-account lab: the CloudFormation stacks create real, billable resources. Delete each stack when you finish.
+
+### ExamPro AWS Cloud Project Bootcamp
+
+The [ExamPro AWS Cloud Project Bootcamp](https://www.exampro.co/aws-cpb-001) is a project-based course from Andrew Brown. A 107-hour version is published free on freeCodeCamp and YouTube. ExamPro also sells other courses and support. The free course still creates resources in your own AWS account, so the AWS bill is separate from the course price.
+
+<Aside type="note" title="A free course is not a free AWS project">
+  ExamPro, Cloud Resume Challenge and the Cantrill labs all produce real architectures. The course or repository can be free while the AWS resources are not. Budget for the project, not only for the course.
+</Aside>
+
+## Third-party learning
+
+These providers are not AWS. Their prices, access terms and catalogue can change independently of AWS. Labels below reflect what could be verified on 2026-12-05.
+
+| Resource | Access | Cost | Checked | Note |
+| --- | --- | --- | --- | --- |
+| [ExamPro](https://www.exampro.co/) | Free and paid courses; account for some content | Free courses plus paid offerings; AWS usage separate | 2026-12-05 | Andrew Brown's hands-on "build with me" style. The free bootcamp is a full project, not a short demo. |
+| [More Than Certified in Terraform](https://www.morethancertified.com/course/mtc-terraform) | Paid course | Paid; price not verified | 2026-12-05 | The official course page returned HTTP 403 to an automated check, so this page does not quote a price or promise current availability. |
+| [KodeKloud Engineer](https://engineer.kodekloud.com/) | Paid platform subscription; browser-based labs | Subscription; price varies by plan | 2026-12-05 | A simulated operations progression with selectable paths. It is not an AWS certification course and not an AWS-managed sandbox. |
+| [Cloud Resume Challenge guidebook](https://cloudresumechallenge.dev/book/) | Paid guidebook; free 16-step challenge | Paid guidebook; AWS usage separate | 2026-12-05 | The free challenge and the paid guidebook are separate. The guidebook page says fully updated for 2025. |
+
+<Aside type="caution" title="Paid does not automatically mean better">
+  The community guide author observed that many paid labs appear to be lightly modified copies of AWS workshops. Exhaust the free official material first, then pay for a programme that adds structure, feedback or a scenario you cannot easily reproduce yourself.
 </Aside>
 
 ## AWS-adjacent practice
 
 These are not AWS services. They are useful when the gap is a supporting skill rather than an AWS service.
 
-| Resource | Cost label | Note |
-| --- | --- | --- |
-| [Introduction to Linux](https://training.linuxfoundation.org/training/introduction-to-linux/) | Free per the community comment; verify enrollment terms | Foundational Linux for AWS operations. |
-| [Google Cloud Shell](https://shell.cloud.google.com/) | Free tier | A browser shell for practising command-line work. |
-| [Play with Docker](https://www.docker.com/play-with-docker/) | Free | A browser-based container playground. |
-| [Pyodide console](https://pyodide.org/en/stable/console.html) | Free | A browser-based Python console. AWS-adjacent, not AWS-specific. |
-
-Two resources mentioned in a low-confidence comment are deliberately excluded: an unverified domain called Skilr and a playground link whose provenance and cost could not be checked. They should not be treated as recommendations.
+| Resource | Access | Cost | Checked | Note |
+| --- | --- | --- | --- | --- |
+| [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/training/introduction-to-linux/) | Free; login required | $0; 90 days of access | 2026-12-05 | Foundational Linux with hands-on labs and a digital badge. Not AWS-specific. |
+| [Google Cloud Shell](https://cloud.google.com/shell) | Google account; free tier with usage limits | No charge within the free quota | 2026-12-05 | A browser shell for command-line practice. It is Google Cloud, not AWS, and quota limits apply. |
+| Play with Docker | Unavailable | Not applicable | 2026-12-05 | The playground displays a deprecation notice and says it is unavailable starting 1 March 2026. Use the [Docker labs and guides](https://docs.docker.com/guides/?tags=labs) instead. |
+| [Pyodide console](https://pyodide.org/en/stable/console.html) | Browser only | Free | 2026-12-05 | A browser-based Python console. Useful for scripting practice, not for AWS API calls. |
 
 ## Choosing a project
 
 A good certification project:
 
 - Uses at least two services from your exam guide.
-- Forces a decision with a trade-off (cost, resilience, security or performance).
+- Forces a decision with a trade-off: cost, resilience, security or performance.
 - Can be torn down and rebuilt.
 - Produces something you can explain in an interview: what you built, why, what broke, what you changed.
 
@@ -76,17 +132,41 @@ A weaker project is a step-by-step tutorial you completed without understanding 
 
 ## Billing safety
 
-- Set an AWS Budget with an alert before you start.
-- Prefer a temporary sandbox for experiments.
+- Set a small AWS Budget with alerts before you start. See [Free tier](../free-tier/).
+- Prefer a temporary sandbox or managed lab for experiments.
 - Delete resources at the end of every session.
-- Check for unattached storage, idle instances, elastic IPs and running databases.
+- Check for unattached storage, idle instances, Elastic IPs, load balancers, NAT gateways and running databases.
+- Check every region, not only the default.
 - Do not use your root account for daily lab work.
+- Check the bill the next day, because charges can appear after the session.
 
-See [Free tier](../free-tier/) for the account-level details.
+The full account-safety checklist, Free Plan rules and teardown guidance are on [Free tier](../free-tier/). For the paid learning catalogue, see [AWS Skill Builder](../aws-skill-builder/).
 
 ## Sources and attribution
 
-- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) — u/zojjaz, r/AWSCertifications, posted 2025-10-26, last edited 2025-11-23. All 4 reported comments inspected at retrieval on 2026-12-02; not a full comment-tree audit.
-- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) — u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02.
+Official and provider sources:
 
-Community views are not official AWS guidance. Free/paid status and pricing change; verify each provider and monitor your own AWS bill.
+- [AWS Builder Center Workshops](https://builder.aws.com/workshops): checked 2026-12-05. The catalogue showed 209 workshops, a free-environment filter and workshop-level access labels.
+- [Introducing Workshops on AWS Builder Center](https://builder.aws.com/content/3JrRmwysOnPxASoqNsy3xbWC665/introducing-workshops-on-aws-builder-center): Builder Center article, 26 September 2026; checked 2026-12-05 for scheduled labs, registration, Lab Lead and collaboration.
+- [Builder Center workshops FAQ](https://builder.aws.com/faq#workshops): checked 2026-12-05 for free access, sandbox limits and the personal-account alternative.
+- [Well-Architected Labs](https://wellarchitectedlabs.com/): checked 2026-12-05 for the six-pillar structure and lab categories.
+- [AWS Hands-On Tutorials](https://aws.amazon.com/getting-started/hands-on/): checked 2026-12-05 for the current tutorial list and dates.
+- [AWS Skill Builder](https://aws.amazon.com/training/digital/) and [immersive learning](https://aws.amazon.com/training/digital/immersive-learning/): checked 2026-12-05 for the free and paid lab split, 200+ Builder Labs and Cloud Quest.
+- [Cloud Resume Challenge](https://cloudresumechallenge.dev/) and [the challenge steps](https://cloudresumechallenge.dev/docs/the-challenge/): checked 2026-12-05 for the free 16 steps. The [guidebook page](https://cloudresumechallenge.dev/book/) says the edition is fully updated for 2025.
+- [Adrian Cantrill learn-cantrill-io-labs](https://github.com/acantril/learn-cantrill-io-labs): checked 2026-12-05 for the free MIT-licensed projects, one-click CloudFormation pattern and the author's under-construction/broken section.
+- [ExamPro AWS Cloud Project Bootcamp](https://www.exampro.co/aws-cpb-001) and [freeCodeCamp's 107-hour bootcamp](https://www.freecodecamp.org/news/free-107-hour-aws-cloud-project-bootcamp/): checked 2026-12-05.
+- [More Than Certified in Terraform](https://www.morethancertified.com/course/mtc-terraform): official page returned HTTP 403 on 2026-12-05, so price and current access were not verified.
+- [KodeKloud Engineer](https://engineer.kodekloud.com/): checked 2026-12-05 for the paid, browser-based operations platform.
+- [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/training/introduction-to-linux/): checked 2026-12-05 for the $0 price, 90 days of access, labs and badge.
+- [Google Cloud Shell](https://cloud.google.com/shell): checked 2026-12-05 for the free-tier browser shell and quota caveat.
+- [Play with Docker](https://labs.play-with-docker.com/): checked 2026-12-05; the site says it is unavailable starting 1 March 2026.
+- [Pyodide console](https://pyodide.org/en/stable/console.html): checked 2026-12-05.
+
+Community:
+
+- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) by u/zojjaz, r/AWSCertifications, posted 2025-10-26, last edited 2025-11-23. All 4 reported comments inspected at retrieval on 2026-12-02; not a full comment-tree audit.
+- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) by u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02.
+
+Community views are not official AWS guidance. Free and paid status, pricing and AWS usage charges change; verify each provider and monitor your own AWS bill.
+
+Last verified: 5 December 2026.

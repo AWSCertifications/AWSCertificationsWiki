@@ -4,14 +4,46 @@ description: How to interpret AWS practice exam scores as diagnostic signals, no
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import { withBase } from '../../../lib/paths';
 
 Practice exam scores are diagnostic. They tell you where your knowledge or technique broke down. They do not tell you whether you will pass the real exam.
 
 That is not a slogan. The real exam draws from a large question bank, and the questions you receive vary. A practice set is a sample of one provider's idea of the exam, not a parallel form of it.
 
+## Official scoring is not a percentage
+
+AWS reports certification results as a **scaled score from 100 to 1,000**. The minimum passing score is set per exam. It is not the percentage of questions you answered correctly, and it is not comparable to a third-party practice percentage.
+
+Scaled scoring models help equate scores across multiple exam forms that might have slightly different difficulty levels. This is statistical equating, not a simple percentage conversion. AWS also uses a **compensatory** model: you do not need to pass every section. You need to pass the overall exam. Section-level feedback highlights strengths and weaknesses, but it is not a set of separate pass gates.
+
+| Tier | Reference minimum | Current examples |
+| --- | --- | --- |
+| **Business** | 700 | AIB-C01 |
+| **Foundational** | 700 | CLF-C02, AIF-C01 |
+| **Associate** | 720 | SAA-C03, DVA-C03, SOA-C03, DEA-C01, MLA-C02 |
+| **Professional** | 750 | SAP-C03, DOP-C02, AIP-C01 |
+| **Specialty** | 750 | SCS-C03, ANS-C01 |
+
+These values were checked in the current exam guides on 2026-12-05. The guide for your exam controls. A beta exam can have a different question count and duration; the pass standard is still set by AWS and is not a raw percentage.
+
+## Unscored pretest questions
+
+AWS exams can include unscored questions that do not affect your result. AWS uses them to evaluate questions for future use as scored items. They are not identified during the exam.
+
+The count is not universal:
+
+- CLF-C02 and AIF-C01 state 15 unscored questions.
+- SAP-C03 states 10 unscored questions.
+- SCS-C03 and other 65-question exams commonly present 50 scored questions, but use the current guide rather than a remembered number.
+- Some guides do not state an unscored count. Do not infer one.
+
+Beta exams are a separate case. AWS states that a beta exam contains more total questions and more scored questions than the standard version of the same exam. Beta candidates can take the beta only once. Do not apply the standard exam's question count to a beta appointment.
+
+None of this changes the basic rule: unanswered questions are scored as incorrect, and there is no penalty for guessing. Answer every question, even when you are unsure.
+
 ## The community score bands
 
-One community post on this topic offers rough bands from the author's observations in r/AWSCertifications. The author explicitly calls them non-scientific and says no one can guarantee a threshold.
+One community post on this topic offers rough bands from the author's observations in r/AWSCertifications. The author explicitly calls them non-scientific and says no one can guarantee a threshold. They are 2023 informal observations, not AWS data.
 
 | Practice score | The author's informal reading |
 | --- | --- |
@@ -20,7 +52,7 @@ One community post on this topic offers rough bands from the author's observatio
 | **80%+** | May indicate strong knowledge, or may indicate answer memorisation. Focus on the missed 20%. |
 
 <Aside type="caution" title="These bands are not AWS guidance">
-  They come from a 2023 community post, not from AWS, and they are not measured correlations. Do not treat 80% as a guarantee or 60% as an automatic failure. The official exam uses a scaled passing score, not the raw percentage a practice test reports.
+  They come from a 2023 community post, not from AWS, and they are not measured correlations. Do not treat 80% as a guarantee or 60% as an automatic failure. The official exam uses a scaled passing score, not the raw percentage a practice test reports. This page does not publish an authoritative 75-85% rule; any such range is a heuristic, not a threshold.
 </Aside>
 
 ## Why a practice score is a weak prediction
@@ -30,17 +62,18 @@ One community post on this topic offers rough bands from the author's observatio
 - **Different scoring.** Official results are scaled. A raw practice percentage is not the same scale.
 - **Memory contamination.** On a second pass, you may recognise the question rather than reason to the answer.
 - **Provider bias.** A bank written by one author reflects that author's view of what matters.
+- **Different format coverage.** A bank may omit ordering, matching or case-study questions that appear on your exam.
 
 The practical consequence: use the score to decide what to study next, not to decide whether to book.
 
-## The review routine
+## The six-step review routine
 
 The review is the part that changes your result. After each attempt:
 
 1. **Review every incorrect answer.** Read the explanation, then check the underlying AWS documentation for the service or feature.
 2. **Review every flagged answer**, including the ones you got right. A flag means you were not sure.
 3. **Review lucky guesses.** A correct answer reached by elimination is still a gap.
-4. **Separate careless from conceptual misses.** Misreading "least", "most", "not", or a multi-response question is a technique problem, not a knowledge problem.
+4. **Separate careless from conceptual misses.** Misreading "least", "most", "not" or a multi-response instruction is a technique problem, not a knowledge problem.
 5. **Write the distinction in your own words.** "Service A does X; Service B does Y; the question asked for Y" is useful. "Answer is B" is not.
 6. **Retest the weak domain with fresh questions** before returning to a full set.
 
@@ -81,11 +114,24 @@ If you are scoring well only on a bank you have already seen, you have a familia
 
 ## Official scoring, briefly
 
-AWS exam guides publish a minimum scaled passing score for each exam. That is not a percentage of questions correct, and it is not comparable to a third-party practice percentage. Use the official guide linked from your [certification page](../../certs/) for the only score that matters, and do not convert between the two scales.
+AWS exam guides publish a minimum scaled passing score for each exam. That is not a percentage of questions correct, and it is not comparable to a third-party practice percentage. Use the official guide linked from your <a href={withBase('/certs/')}>certification page</a> for the only score that matters, and do not convert between the two scales.
 
 ## Sources and attribution
 
-- [Mapping practice exam results to predicting real exam performance - "Am I ready?"](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/) — u/madrasi2021, r/AWSCertifications, posted 2023-08-10. The thread reported 5 comments; 4 were inspected at retrieval on 2026-12-02. Specific commenters cited above: u/Sirwired, u/360mm and u/capitibuscontribus.
-- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/) — u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-11-13. 30 of 164 reported comments inspected at retrieval on 2026-12-02.
+Official:
+
+- [CLF-C02 exam guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html): 50 scored and 15 unscored questions, scaled score 100-1,000, minimum 700, compensatory model. Checked 2026-12-05.
+- [AIF-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html): 50 scored and 15 unscored questions, minimum 700. Checked 2026-12-05.
+- [AIB-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html): scaled score and minimum 700, plus question types and guessing rule. Checked 2026-12-05.
+- [SAP-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html): 65 scored and 10 unscored questions, minimum 750. Checked 2026-12-05.
+- [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html): 50 scored questions, minimum 750. Checked 2026-12-05.
+- [AWS Certification Before Testing policies](https://aws.amazon.com/certification/policies/before-testing/): beta exams contain more total and scored questions and can be taken once. Checked 2026-12-05.
+
+Community:
+
+- [Mapping practice exam results to predicting real exam performance - "Am I ready?"](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/): u/madrasi2021, r/AWSCertifications, posted 2023-08-10. The thread reported 5 comments; 4 were inspected at retrieval on 2026-12-02. Specific commenters cited above: u/Sirwired, u/360mm and u/capitibuscontribus.
+- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/): u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-11-13. 30 of 164 reported comments inspected at retrieval on 2026-12-02.
 
 Community views are not official AWS guidance. The score bands are informal observations, not data, policy or a pass guarantee. This page does not reproduce question-bank content and does not recommend dumps.
+
+Last reviewed: 5 December 2026.

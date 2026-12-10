@@ -1,32 +1,53 @@
 ---
 title: Community rules and academic integrity
-description: The r/AWSCertifications posting rules, the exam-dump prohibition, and the voucher resale and transfer policy, with sources.
+description: The r/AWSCertifications posting rules, the exam-dump prohibition, voucher policy, promotion limits and ModMail guidance, with sources.
 ---
 
 import { withBase } from '../../../lib/paths';
 
-This page summarizes the rules recorded for r/AWSCertifications and the standards this wiki applies to certification content. The live subreddit rules and moderator decisions take precedence over this summary. Rules can change; check the subreddit before posting.
+This page summarizes the rules that apply in [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/) and the separate standards this wiki applies to certification content. The [live subreddit rules](https://www.reddit.com/r/AWSCertifications/about/rules/) and moderator decisions take precedence over this summary. Reddit's site-wide rules apply as well. Rules can change, so check the subreddit before posting.
 
-The two rules that matter most for certification integrity are simple: **do not share or request real exam content**, and **do not buy, sell or transfer exam benefits**.
+## Four different rule sets
 
-## General subreddit rules
+These are related but not interchangeable. Do not cite one as if it were another.
 
-The legacy rules page listed:
+| Source | What it governs | Who controls it |
+| --- | --- | --- |
+| [Reddit site-wide rules](https://www.redditinc.com/policies/reddit-rules) | Platform-wide content and conduct | Reddit |
+| [r/AWSCertifications rules](https://www.reddit.com/r/AWSCertifications/about/rules/) | Subreddit scope, promotion, conduct and exam-content posts | The subreddit moderators |
+| [AWS Certification Program Agreement](https://aws.amazon.com/certification/certification-agreement/) | Exam confidentiality, testing conduct and benefit use | AWS |
+| <a href={withBase('/community/contributing/')}>Wiki editorial standards</a> | Sourcing, attribution, dump and resale limits, and disclosure on this site | This wiki, not Reddit or AWS |
 
-1. **Do not post general AWS news or questions.** Use [r/AWS](https://reddit.com/r/AWS) instead. This subreddit is for AWS certification discussion.
+A moderator removal is not an AWS sanction. An AWS action is not a Reddit ban. The wiki cannot apply either one.
+
+## The eight general rules
+
+The archived legacy rules page recorded these general rules. The live rules page reviewed on 2026-12-04 still listed the same eight topics:
+
+1. **Stay on topic.** Do not post general AWS news or questions. Use [r/AWS](https://www.reddit.com/r/AWS/) instead. This subreddit is for AWS certification discussion.
 2. **No spam.** No clickbait and no low-effort AI-generated content.
-3. **Promotion is limited to Mondays**, US hours only.
+3. **Promotion is limited to Mondays**, using US Eastern Time (America/New_York), referenced to AWS US East (N. Virginia, us-east-1).
 4. **Encourage high-effort text-based dialogue.** Put effort into questions and answers.
 5. **Be civil and constructive.** No personal attacks.
 6. **Follow standard reddiquette.**
 7. **Report inappropriate posts and comments.**
 8. **Do not post illegal content.**
 
-These are the rules as recorded by the legacy wiki. They are not a complete statement of Reddit's site-wide rules or of every moderator action.
+These are the rules as recorded by the archived page and confirmed against the live rules page at review time. They are not a complete statement of Reddit's site-wide rules or of every moderator action. The sections below explain the parts that cause the most confusion. Where a section adds wiki guidance, it says so.
 
-## No exam dumps or exam-content sharing
+## Stay on topic
 
-Posting or requesting exam dumps is prohibited. The legacy rules page described this as a violation of the AWS Certification Agreement and said it can result in an immediate permanent ban. That enforcement statement comes from the community rules, not from AWS.
+The subreddit is for AWS certification discussion. General AWS news, service questions, architecture help and troubleshooting belong in [r/AWS](https://www.reddit.com/r/AWS/). AWS job posts and personal project showcases belong in the monthly Jobs & Projects megathread in [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/).
+
+A certification angle is not a loophole. If a post would make sense in a general AWS forum and the certification connection is only a sentence at the end, it probably belongs there. Broken links and documentation problems with this wiki belong in [GitHub Issues](https://github.com/AWSCertifications/AWSCertificationsWiki/issues), not in the subreddit.
+
+## No dumps
+
+Posting or requesting exam dumps is prohibited. The live subreddit rule calls this an "unauthorized content disclosure" and warns of an immediate permanent ban. That ban is a moderator rule, not an AWS penalty.
+
+AWS's current [Certification Program Agreement](https://aws.amazon.com/certification/certification-agreement/) (last updated 2026-07-17) treats credential assessment materials as confidential in section 1.6, prohibits disclosing exam content in section 2.2(g), and lists possible noncompliance actions in section 2.4. Section 2.2 also prohibits unauthorized materials, impersonation and proxy testing. The [AWS exam-security blog](https://aws.amazon.com/blogs/training-and-certification/protecting-aws-certification-value-through-security-measures/) explains the same prohibition in plain language.
+
+The archived legacy rules page cited "Section 2.1b" for this prohibition. That numbering is not current. Section 2.1 of the present agreement covers certification validity, not exam confidentiality. This page therefore cites the current sections rather than repeating the old reference.
 
 ### What counts as a dump
 
@@ -37,15 +58,17 @@ Treat the following as prohibited exam content:
 - screenshots, recordings, photographs or transcripts of exam content;
 - "brain dumps", "exam collections", "real exam questions" or "latest dumps", whether free or paid;
 - requests for any of the above, including requests phrased as "what came up on your exam?";
-- links, mirrors or invitations to dump sites and dump chat groups.
+- links, mirrors or invitations to dump sites and dump chat groups;
+- hiring or arranging for another person to sit an exam for you, or sitting one for someone else;
+- sharing content in breach of an NDA or confidentiality agreement shown at exam start.
 
-Discussing a topic that appeared on an exam is different from reproducing a question. "I had to troubleshoot a VPC peering issue" is experience. "Here is the exact question and the four options" is a dump.
+Discussing difficulty, topic areas, study approach, timing, test-centre experience or which resources helped is different from reproducing a question. "I had to troubleshoot a VPC peering issue" is experience. "Here is the exact question and the four options" is a dump. A vague claim that a topic "definitely appears" is not useful evidence and can drift into a request for leaked content.
 
 ### Why it matters
 
-AWS certification exams are governed by the AWS Certification Agreement. Sharing exam content can breach that agreement, and AWS may invalidate an exam result or take other action. A certification earned with dump-derived answers also misrepresents what the holder can do, which damages the credential for everyone who earned it legitimately.
+AWS certification exams are governed by the AWS Certification Program Agreement. Sharing exam content can breach that agreement, and AWS may invalidate an exam result or take other action under sections 2.4 and 2.5. A certification earned with dump-derived answers also misrepresents what the holder can do, which damages the credential for everyone who earned it legitimately.
 
-This wiki does not provide legal advice. Read the [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/) for the governing terms.
+This wiki does not provide legal advice. Read the [AWS Certification Program Agreement](https://aws.amazon.com/certification/certification-agreement/) for the governing terms.
 
 ### Legitimate practice instead
 
@@ -61,11 +84,57 @@ Be cautious when a resource promises "real exam questions", "same questions as t
 
 Report it to the moderators and do not repost the content. If a wiki page links to a resource that turns out to be a dump, report it through the <a href={withBase('/community/contributing/')}>contribution process</a> so the link can be removed.
 
-## No voucher resale or transfer
+## Mondays only
 
-The subreddit prohibits posts and comments that offer the 50% exam benefit for sale, transfer, swap or exchange. The policy notice says such posts will be removed and repeated attempts may lead to a ban.
+Promotional posts are limited to Mondays using US Eastern Time (America/New_York), referenced to AWS US East (N. Virginia, us-east-1), per the live subreddit rules. Monday is a window, not a guarantee that a post will stay up.
 
-The stated reason is not only subreddit convention. The AWS Certification Agreement treats certification benefits, including discounted exam vouchers, as non-transferable and intended for the individual who earned them and the AWS Certification account to which they were assigned. The agreement also warns that misuse, transfer or improper access can lead to invalidation of the related exam result, with no reinstatement, refund or compensation.
+The limit covers blogs, videos, courses, practice-test products, commercial offers and referral links. It applies whether the promotion is a link post, a text post with a link, or a comment that drops the same link into someone else's thread. If you would earn money, traffic, leads or attention from the post, treat it as promotion.
+
+The wiki does not accept paid placement. Resource pages distinguish official AWS material, community recommendations and commercial providers, and do not present affiliate links as neutral advice. This is a wiki editorial standard, separate from the subreddit's promotion rule.
+
+### Creator guidance
+
+This is wiki guidance for anyone promoting a course, video, blog, practice product or other resource. It does not replace the subreddit rules.
+
+- Participate genuinely outside your own promotion. Do not create accounts, ask friends to post for you, or astroturf the comments.
+- Disclose your affiliation and whether the resource is free or paid.
+- State the audience, the exam code and version, and the date the resource was last updated.
+- Write original practice questions and explanations. Do not copy another creator's question bank or claim your questions are real exam content.
+- Update the listing when the exam version, price or access terms change, and say what changed.
+- Do not use fake testimonials, undisclosed referrals or repeated ads.
+- Do not claim leaked exam content, insider access or a guaranteed pass.
+
+## No link spam
+
+The subreddit's no-spam rule covers more than obvious bot posts. Do not:
+
+- drop the same link across unrelated threads;
+- hide the destination behind vague text or a URL shortener;
+- post an affiliate, referral or sponsored link without clear disclosure;
+- use a comment to get around the Monday promotion window;
+- post a low-effort summary whose only purpose is to send traffic elsewhere.
+
+One useful link in a relevant answer is fine. A pattern of link-dropping is spam, even if each individual post looks harmless.
+
+For this wiki, use the destination URL, not a shortener. Do not add affiliate or referral links, and disclose any commercial relationship when suggesting a resource.
+
+## No voucher trading
+
+Voucher policy has three layers. Keep them separate.
+
+### Subreddit policy
+
+The subreddit's moderator notice prohibits resale and transfer of exam vouchers, including offers of the 50% exam benefit. The notice says such posts will be removed, and repeated attempts may lead to a ban.
+
+An AutoModerator notice in the 2026 voucher thread is more specific. It says the subreddit does not allow voucher marketplace posts, including requesting, offering, selling, buying, trading, sharing or transferring exam vouchers, coupons, discount codes or promotional codes. A moderator team comment in the same thread says selling, trading or transferring AWS certification vouchers is against AWS Certification policy, and posts related to voucher sales will be removed.
+
+In practice, do not buy, sell, offer, request, trade, swap, transfer or share a voucher or code in the subreddit. If you are unsure whether a post is a marketplace post, ask the moderators through ModMail before posting.
+
+### AWS terms
+
+Section 1.7 of the [AWS Certification Program Agreement](https://aws.amazon.com/certification/certification-agreement/) makes certification benefits, including discounted exam vouchers, non-transferable and intended for the individual who earned them and the AWS Certification or Skill Builder account to which they were assigned. Section 1.4 also requires you to keep your accounts and benefits secure and not let anyone else access them. Section 2.2 prohibits unauthorized materials and content disclosure.
+
+A voucher code is not a neutral gift. If its terms restrict transfer, sharing it can breach the terms and risk the result. Do not ask for or share codes obtained through unauthorized resale, account access or terms that prohibit transfer.
 
 The practical consequence is that both sides of a resale risk the certification outcome, not just the discount:
 
@@ -73,24 +142,75 @@ The practical consequence is that both sides of a resale risk the certification 
 - the buyer may pay for a voucher that cannot legitimately be used;
 - either account may face further action under AWS terms.
 
-There is no legitimate secondary market for these benefits. If you need help paying for an exam, use the <a href={withBase('/vouchers/eligibility/')}>eligibility page</a> to find legitimate routes, and check the <a href={withBase('/vouchers/archive/')}>voucher archive</a> before acting on an old thread.
+### Wiki policy
 
-## Promotion and self-promotion
+The wiki publishes a voucher or discount only with public official terms, eligibility, dates and evidence. It does not publish voucher codes, private redemption links, account details or marketplace listings. Expired offers are archived, never shown as active. Read the <a href={withBase('/vouchers/eligibility/')}>eligibility page</a> for legitimate routes and the <a href={withBase('/vouchers/archive/')}>voucher archive</a> before acting on an old thread.
 
-Promotional posts are limited to Mondays in US hours. This applies to course launches, YouTube channels, blogs, practice-test products and referral links. A useful rule of thumb: if you would earn money or attention from the post, it is promotion.
+### What is still allowed
 
-The wiki does not accept paid placement. Resource pages distinguish official AWS material, community recommendations and commercial providers, and do not present affiliate links as neutral advice.
+The AutoModerator notice says discussion of official AWS discounts, certification benefits and promotions is allowed. That covers a public AWS discount, a free-learning route, student or employer eligibility, or how to find a benefit in your own account. Ask about eligibility, not for someone else's voucher. Do not post a code, ask for a code, or offer to redeem, transfer or share one.
+
+This section describes the wiki's reading of the current notices and AWS terms. The live subreddit rules and AWS agreement control if they differ.
+
+## Giveaways
+
+The public rules and notices reviewed for this page do not publish giveaway approval steps, eligibility rules, prize limits or sanctions. The wiki could not verify a published approval policy. That is a gap for the moderators to confirm, not a rule this page can fill. Ask the moderators through ModMail before posting a giveaway. A Monday promotion slot is not approval, and this page does not grant permission or verify a prize.
+
+Voucher giveaways still fall under the no-trading section. Do not collect voucher codes, redemption links, account details or personal data from entrants. If a giveaway needs a rule that is not published, ask the moderators rather than inventing one.
+
+## Be civil
+
+Rules 4 to 6 ask for high-effort text dialogue, civil and constructive disagreement, and standard reddiquette. In practice:
+
+- criticise the argument, not the person;
+- do not harass, dogpile or follow someone into other threads;
+- do not post personal or confidential information about yourself or anyone else;
+- report a rule violation instead of escalating it in the comments;
+- do not use the wiki to settle a personal dispute.
+
+Disagreement about exam difficulty, study methods or provider quality is allowed. Personal attacks, threats and disclosure of private information are not.
+
+## ModMail and filters
+
+### Report or ModMail?
+
+Use the report button for content that breaks Reddit's rules or the subreddit rules. Reports go to the moderators, and some categories also go to Reddit. Use [ModMail](https://www.reddit.com/message/compose?to=r/AWSCertifications) when you need the moderator team to review context, a removal, a posting question, a giveaway request or something that does not fit a report category.
+
+Include the permalink, the exam or page involved, what happened, and what you want reviewed. Send one clear message rather than several. Do not DM an individual moderator. Reddit's own help describes ModMail as the shared inbox for the moderator team and says it is preferable to a direct chat with one moderator.
+
+### Automatic filters
+
+Reddit's spam filter and the subreddit's AutoModerator can filter or remove posts automatically. Moderators may be able to review and approve a filtered item, but approval is not guaranteed. AutoModerator rules are configured per subreddit, and the wiki does not know this subreddit's configuration or thresholds. This page does not publish guesses about karma, account age or keywords.
+
+If a post is filtered, send one ModMail with the permalink and ask whether the team can review it. Do not delete and repost repeatedly to get around a filter.
 
 ## Enforcement and appeals
 
-Enforcement is handled by the subreddit moderators, not by this wiki. The wiki has no role in banning, muting or reinstating accounts. If you believe a moderation action was wrong, use Reddit's moderation and appeal mechanisms rather than editing the wiki to argue the point.
+Subreddit enforcement is handled by the moderators. Reddit enforces its site-wide rules and handles platform appeals. AWS administers its own agreement and certification sanctions. The wiki has no role in removing posts, banning, muting or reinstating accounts, and it cannot appeal an AWS or Reddit decision for you.
+
+This page does not describe private moderation details, individual moderator decisions or a universal sanction for every case. The live rules, the AWS agreement and the platform rules are the authoritative sources for their respective subjects.
 
 ## Sources and attribution
 
-**Reddit policy notice:** [No resale / transfer of 50% exam benefit vouchers in this subreddit](https://www.reddit.com/r/AWSCertifications/comments/1prmdv5/no_resale_transfer_of_50_exam_benefit_vouchers_in/) by `u/madrasi2021`, posted 2025-12-20. Retrieved 2026-12-02. The thread had zero comments, so there is no community discussion or correction to incorporate. The quoted agreement language and its section numbering should be checked against the current AWS Certification Agreement; this page therefore paraphrases the rule and links the agreement rather than reproducing a section number.
+**Live sources** (subreddit rules checked 2026-12-04; voucher notices and AWS terms checked 2026-12-05):
 
-**Legacy page:** `_legacy_docs/subreddit-rules.md`, reviewed on 2026-12-02, for the general rules and the dump prohibition.
+- [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/) for the live community.
+- [r/AWSCertifications rules](https://www.reddit.com/r/AWSCertifications/about/rules/) for the live moderator rules. These take precedence over the summary above.
+- [AWS Certification Program Agreement](https://aws.amazon.com/certification/certification-agreement/) (last updated 2026-07-17), sections 1.4, 1.6, 1.7, 2.2, 2.4 and 2.5.
+- [Protecting AWS Certification value through security measures](https://aws.amazon.com/blogs/training-and-certification/protecting-aws-certification-value-through-security-measures/), AWS Exam Security, 25 June 2025.
+- [Reddit site-wide rules](https://www.redditinc.com/policies/reddit-rules), checked 2026-12-05.
+- [Reddit AutoModerator documentation](https://support.reddithelp.com/hc/en-us/articles/52866343172500-Full-automoderator-documentation) for automatic filtering and moderator review.
+- [Reddit ModMail help](https://support.reddithelp.com/hc/en-us/articles/210896606-What-s-mod-mail-and-how-do-I-send-a-message) for the shared moderator inbox.
 
-Community rules are not official AWS guidance. The AWS Certification Agreement and the live subreddit rules are the authoritative sources for their respective subjects.
+**Moderator notices and community records:**
 
-Last reviewed: 2026-12-02.
+- [No resale / transfer of 50% exam benefit vouchers in this subreddit](https://www.reddit.com/r/AWSCertifications/comments/1prmdv5/no_resale_transfer_of_50_exam_benefit_vouchers_in/) by `u/madrasi2021`, posted 2025-12-20, retrieved 2026-12-02. The thread had zero comments, so there is no community discussion or correction to incorporate.
+- [2026 AWS vouchers, discounts and promotions thread](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/) by `u/madrasi2021`, posted 2026-01-01, last edited 2026-06-14, retrieved 2026-12-02. The body warns against buying, selling, sharing, swapping or exchanging vouchers. It is a dated community record, not an official AWS page.
+- [AutoModerator voucher marketplace notice](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/otnshu4/) in the 2026 voucher thread, retrieved 2026-12-05. It lists requesting, offering, selling, buying, trading, sharing and transferring vouchers, coupons, discount codes or promotional codes as prohibited, and says official AWS discount, benefit and promotion discussion is allowed.
+- [Moderator team voucher comment](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/otq99qu/) in the same thread, retrieved 2026-12-05. It says selling, trading or transferring AWS certification vouchers is against AWS Certification policy and that posts related to voucher sales will be removed.
+
+**Historical snapshot:** [archived r/AWSCertifications rules](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/subreddit-rules.md), legacy migration reference reviewed 2026-12-02. It is not authority for current rules.
+
+Community rules are not official AWS guidance. The AWS Certification Program Agreement and the live subreddit rules are the authoritative sources for their respective subjects.
+
+Last reviewed: 2026-12-05.

@@ -5,8 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
+        Anyone may propose a documentation improvement. Council of Testers membership is not required for ordinary documentation, UI, accessibility or navigation fixes.
+
         Use this template for structure, clarity, accessibility or navigation feedback.
-        Use the certification, resource, broken-link or voucher templates for factual changes.
+        Use the certification, resource, broken-link or voucher templates for factual changes. Changes to the substance of a course, practice-test, book, tutorial, lab or study-resource listing go through Council review instead.
 
   - type: input
     id: page

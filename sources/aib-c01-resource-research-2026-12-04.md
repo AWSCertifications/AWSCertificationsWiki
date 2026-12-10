@@ -118,3 +118,17 @@ The bundled draft was checked against live pages before publication. These corre
 - No exam dumps or leaked/recalled live questions are linked.
 
 Verification log with per-resource observations: `sources/aib-c01-resource-audit.md`.
+
+## Follow-up 2026-12-04: Neal Davis practice tests and AIF/AIB/AIP comparison
+
+- Neal Davis / Digital Cloud Training — AWS Certified AI Business Strategist Practice Exams AIB-C01: https://www.udemy.com/course/aws-certified-ai-business-strategist-practice-exams-aib/
+  - Udemy listing checked 2026-12-04. 390 questions across six 65-question practice tests; multiple-choice and multiple-response; timed tests, answer explanations and test reports; last updated December 2026.
+  - Paid Udemy course; price varies by region and promotion. The page links to the listing for current pricing rather than stating a price.
+  - Each test has 65 questions, so this is a supplementary question bank, not an exact 85-question / 170-minute beta simulation. No AWS endorsement, rating or review count is claimed.
+- AIF-C01 official positioning: https://aws.amazon.com/certification/certified-ai-practitioner/
+  - Validates foundational AI, ML and generative AI concepts and AWS AI use cases; the comparison presents this as foundational AI literacy.
+- AIB-C01 official positioning: https://aws.amazon.com/certification/certified-ai-business-strategist/
+  - Validates business judgment for AI investment, business cases, governance and adoption from pilot to production. Does not assess AWS AI services knowledge; no coding or AWS implementation experience; about six months working with or alongside AI initiatives recommended.
+- AIP-C01 official positioning: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html
+  - Design, implementation, integration, testing, security and operation of production GenAI solutions, including RAG, vector stores, prompt engineering, agents, evaluation and troubleshooting. Recommends 2+ years of application development and 1 year of hands-on GenAI experience.
+- The comparison treats the certifications as distinct roles and work, not as a prerequisite chain or increasingly advanced versions of one another.

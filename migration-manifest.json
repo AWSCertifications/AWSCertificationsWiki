@@ -4,11 +4,12 @@
   "productionUrl": "https://awscertifications.github.io/AWSCertificationsWiki/",
   "basePath": "/AWSCertificationsWiki",
   "phase": 3,
-  "routePolicy": "All 32 legacy public routes are preserved. 30 legacy routes are served by static meta-refresh redirect pages generated under public/, and each target includes the /AWSCertificationsWiki base path. The home route / and /404.html are retained without redirects.",
+  "routePolicy": "All 32 legacy public routes are preserved, plus one v2 route alias for the moved Cloud Institute page. 31 redirect pages are served by static meta-refresh pages generated under public/, and each target includes the /AWSCertificationsWiki base path. The home route / and /404.html are retained without redirects.",
   "totalLegacyPages": 32,
   "legacyMarkdownFiles": 32,
-  "redirectedPages": 30,
+  "redirectedPages": 31,
   "retainedPages": 2,
+  "additionalRouteAliases": 1,
   "routes": [
     {
       "legacyPath": "/404.html",
@@ -101,15 +102,28 @@
     {
       "legacyPath": "/aws-cloud-institute/",
       "legacyFile": "docs/aws-cloud-institute.md",
-      "targetPath": "/programs/cloud-institute/",
-      "targetFile": "src/content/docs/programs/cloud-institute.mdx",
-      "section": "Programs",
+      "targetPath": "/archive/cloud-institute/",
+      "targetFile": "src/content/docs/archive/cloud-institute.mdx",
+      "section": "Archive",
       "action": "redirect",
       "status": "complete",
       "redirectRequired": true,
       "examCode": null,
       "sources": [],
-      "notes": "The concluded program keeps a dated historical record under Programs. Static redirect generated at public/aws-cloud-institute/index.html."
+      "notes": "The concluded program now keeps its dated historical record in the Archive. Static redirect generated at public/aws-cloud-institute/index.html."
+    },
+    {
+      "legacyPath": "/programs/cloud-institute/",
+      "legacyFile": "src/content/docs/programs/cloud-institute.mdx",
+      "targetPath": "/archive/cloud-institute/",
+      "targetFile": "src/content/docs/archive/cloud-institute.mdx",
+      "section": "Archive",
+      "action": "redirect",
+      "status": "complete",
+      "redirectRequired": true,
+      "examCode": null,
+      "sources": [],
+      "notes": "V2 route alias for the Cloud Institute page moved from Programs to the Archive. The former source file no longer exists; the target is the historical record. Static redirect generated at public/programs/cloud-institute/index.html."
     },
     {
       "legacyPath": "/aws-community-builder/",

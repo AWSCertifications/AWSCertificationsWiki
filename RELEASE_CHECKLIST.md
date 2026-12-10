@@ -47,7 +47,7 @@ pnpm build
   - `/certs/associate/developer-associate.md`
   - `/certs/associate/dva-c03.md`
   - `/certs/professional/sap-c03.md`
-  - `/pathways/cloud-engineer.md`
+  - `/pathways.md`
   - `/prepare/study-strategy.md`
 - Search (Pagefind), catalogue search/filter/sort, home directory expand/filter,
   bookmarks (save, drawer, remove), breadcrumbs, Discord link, voucher tables,

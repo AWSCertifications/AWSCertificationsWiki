@@ -1,13 +1,24 @@
 ---
 title: Active vouchers & discounts
-description: AWS certification offers that are open now, with verified terms, official sources, purchase deadlines and exam windows.
+description: AWS certification offers open to new participation on 6 December 2026, with verified terms, sources, purchase deadlines and exam windows.
 ---
 
 import VoucherTable from '../../../components/VoucherTable.astro';
+import { withBase } from '../../../lib/paths';
 
 This page lists only offers that pass three checks: the terms are verified against an official AWS or Pearson VUE source, the source is linked, and the purchase or participation window is open on the date the page is built. A stale promo code cannot appear here just because a blog or comment still repeats it.
 
 <VoucherTable referenceDate={new Date()} sections={['active']} heading="Open now" id="open-now" />
+
+## What is active on 6 December 2026
+
+One dated voucher passes the test: the **APCR 2026 partner-employee voucher**. It is active while supplies last and the programme ends on 31 December 2026 at 5:00 PM PDT.
+
+It is not a public code. You must be an employee of an AWS Partner registered with the AWS Partner Network, register for an APCR cohort, complete more than 50% of the assigned self-paced plan, and attend more than one live session. Registering, or attending one session, does not create a voucher.
+
+The **AWS re:Invent 2026 in-person attendee voucher** is not active for new participants. The event ended on 4 December 2026. Existing in-person attendees can still redeem the voucher until 31 January 2027; that window is tracked in the [archive](../archive/) so it is not mistaken for a new offer.
+
+No verified general-public AWS certification discount code was active on 6 December 2026.
 
 ## What counts as active
 
@@ -16,24 +27,41 @@ An offer is active when:
 - its discount, eligibility, audience and geographic limits are published;
 - the official source and retrieval date are recorded;
 - the offer has started and has not passed its expiry;
-- any purchase deadline is still in the future;
+- any purchase, registration or attendance window is still open;
 - the record is verified, not a community claim.
 
-Offers that are closed to new purchases but still usable by existing holders are deliberately excluded. They appear under [redemption windows in the archive](../archive/) instead.
+Offers that are closed to new purchases or attendance but still usable by existing holders are deliberately excluded here. They appear under [redemption windows in the archive](../archive/) instead. A conditional award is listed only when its programme is still accepting participants, and it is marked **Conditional** rather than **Active**.
 
 ## Before you rely on an offer
 
 1. **Open the official source in the row.** This wiki summarises terms; the issuer's page is the authority.
-2. **Check the deadline that applies to you.** A purchase deadline, an initial-exam deadline and a retake deadline can be different dates.
+2. **Check the deadline that applies to you.** A purchase deadline, an appointment deadline and a retake deadline can be different dates.
 3. **Check the geography.** Several campaigns exclude specific countries and regions, and event-based offers may have no separate country list but still require attendance.
-4. **Check whether the award is guaranteed.** A training programme can make you *eligible* for a voucher without guaranteeing one. The APCR row is marked conditional for this reason.
-5. **Do not buy a voucher from a reseller.** AWS's voucher page names Pearson VUE as its authorized seller. Transferring or reselling an AWS benefit can put the certification outcome at risk under the [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/).
+4. **Check whether the award is guaranteed.** A training programme can make you *eligible* for a voucher without guaranteeing one. The APCR row is conditional for this reason.
+5. **Check which exam the voucher covers.** APCR vouchers are tied to the cohort's exam track; they are not general-purpose codes.
+6. **Do not buy a voucher from a reseller.** AWS names Pearson VUE and Xvoucher as authorized team-voucher sellers. Transferring or reselling an AWS benefit can put the certification outcome at risk under the [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/).
+
+## Book-by, take-by and expiry
+
+These are different dates. Missing the distinction is how people lose a voucher they already hold.
+
+| Offer | What has closed | What is still open |
+| --- | --- | --- |
+| re:Invent 2026 in-person voucher | In-person event ended 4 December 2026; no new registration or purchase | Existing in-person attendees: exam appointment on a day before 31 January 2027; voucher expires 31 January 2027 at 11:59 PM PDT |
+| APCR 2026 | Programme ends 31 December 2026 at 5:00 PM PDT; awards depend on supply | Voucher must be used within 30 days of receipt; cohort distributions include 18 December and 21 December 2026 |
+| Q2 2026 Professional/Specialty voucher | Purchases closed 30 June 2026 at 16:00 UTC | Initial exam by 31 December 2026; eligible failed first attempt by 30 April 2027 |
+| Pearson VUE Global Retake 2026 | Opt-in and first attempt closed 17 November 2026 | Free retake for eligible existing opt-ins between 4 January and 7 April 2027 |
+
+A purchase deadline is not an exam deadline. An exam appointment deadline is not the voucher's expiry. The voucher's own expiry is the final limit even if the exam provider still shows available appointments.
 
 ## Using a voucher
 
-- Vouchers are redeemed in the exam booking flow. AWS's [Before Testing policies](https://aws.amazon.com/certification/policies/before-testing/) state that a voucher's expiry cannot be extended.
-- Check what the voucher covers before relying on it. Campaign terms decide whether it pays for one booking and whether it can be combined with another discount.
+- Vouchers are redeemed in the exam booking flow. AWS states that a voucher's expiry cannot be extended.
+- Check what the voucher covers before relying on it. Campaign terms decide whether it pays for one booking, one exam track and whether it can be combined with another discount.
+- Do not assume a voucher stacks with the 50% Exam Pass Benefit or another code. AWS campaign terms say an offer may not be combined with other offers, and the booking flow has one voucher field.
 - If an exam is rescheduled, the new appointment still has to fit inside the voucher's validity. Rescheduling does not extend the expiry.
+- You can reschedule up to 24 hours before the appointment and only twice. A third change requires cancelling and booking again.
+- After a failed attempt, the standard wait is 14 calendar days. A voucher normally pays for one attempt; a retake is a new booking unless the campaign explicitly includes a free retake.
 
 ## If nothing is listed
 
@@ -42,17 +70,26 @@ No verified public offer may be open at the time you read this. That is a normal
 - the [50% Exam Pass Benefit](../exam-pass-benefit/) after passing any AWS Certification exam;
 - an employer-sponsored attempt or an AWS Partner programme, if you are eligible;
 - an institution's AWS Academy arrangement, where one exists;
+- a verified student reward, if you meet its milestone and verification rules;
 - paying the standard fee and treating a voucher as a bonus rather than a planning assumption.
 
 The [archive](../archive/) shows what has closed and why, so an old code is not mistaken for a current one.
 
+## Anti-scam rules
+
+- A code offered in a comment, DM or resale listing is not a verified offer.
+- No legitimate AWS benefit requires you to share your certification account, Builder ID or Pearson VUE login.
+- Do not pay a stranger for a "50% exam benefit". The benefit is account-bound and non-transferable.
+- The subreddit prohibits buying, selling, requesting, trading, sharing or transferring vouchers and codes. Read the <a href={withBase('/community/rules/#no-voucher-trading')}>no voucher trading rule</a>.
+
 ## Sources
 
-- [AWS Certification exam vouchers](https://aws.amazon.com/certification/bulk-voucher/) — Pearson VUE is the authorized seller; no public discount stated.
+- [AWS Certification exam vouchers](https://aws.amazon.com/certification/bulk-voucher/) — Pearson VUE is the authorized team-voucher seller; no public individual discount stated.
+- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) — Pearson VUE and Xvoucher as authorized team-voucher sellers; retake and benefit rules.
 - [Voucher Campaigns Terms and Conditions](https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/).
 - [AWS Certification: Before Testing](https://aws.amazon.com/certification/policies/before-testing/) — rescheduling limits and voucher expiry.
 - [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/) — benefit non-transferability.
 
 Community context: [2026 vouchers and discounts thread](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/) by `u/madrasi2021`, 1 January 2026, last edited 14 June 2026. Only 30 of 117 comments were reviewed; community views are not official AWS guidance.
 
-Last verified: 2 December 2026.
+Last verified: 6 December 2026.

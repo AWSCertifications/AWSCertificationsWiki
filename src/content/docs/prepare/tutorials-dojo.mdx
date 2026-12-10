@@ -1,9 +1,10 @@
 ---
 title: Tutorials Dojo
-description: The community comparison of Jon Bonso practice exams bought on Udemy versus directly from Tutorials Dojo, including access terms and an unresolved SCS-C03 coverage report.
+description: The community comparison of Jon Bonso practice exams bought on Udemy versus directly from Tutorials Dojo, current exam coverage, access terms and the SCS-C03 update record.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import { withBase } from '../../../lib/paths';
 
 Tutorials Dojo sells AWS practice exams and related study material associated with Jon Bonso. It is a **third-party paid provider**, not AWS. Two resource guides in this wiki's source set recommend its practice exams; that is a community recommendation, not an official endorsement.
 
@@ -13,77 +14,71 @@ The recurring question is not whether to use practice exams, but **where to buy 
   Udemy pricing varies by region and sale. Direct pricing and access terms change. This page publishes no price, no discount and no pass guarantee. Check the provider's current listing before buying.
 </Aside>
 
-## Channel comparison
+## Current catalogue and access
+
+The direct catalogue currently lists exam-specific practice exams for the current codes below. Question counts, mode names and access terms are provider statements, not independently audited exam facts.
+
+| Current listing | What the provider advertises | Access |
+| --- | --- | --- |
+| [DVA-C03 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-developer-associate-practice-exams/) | 65-question randomized final test, timed, review and section-based modes, explanations, reference links and flashcards | Paid; direct purchase currently lists one-year access |
+| [SAP-C03 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-solutions-architect-professional-practice-exams/) | 300 questions, 75 per set, timed, review and section-based modes, explanations and flashcards | Paid; direct purchase currently lists one-year access |
+| [SCS-C03 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-security-specialty-practice-exams-scs-c03/) | 65-question randomized final test, timed, review and section-based modes, explanations and flashcards | Paid; direct purchase currently lists one-year access |
+| [AIB-C01 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-ai-business-strategist-aib-c01-practice-exams/) | 100+ questions, timed, review, section-based and randomized test modes, explanations and flashcards | Paid; direct purchase currently lists one-year access; a free sampler is available |
+
+The modes are usually described as timed, review, section-based or topic-based, and randomized or final. Exact names vary by course. A review mode is useful for learning; a timed final test is useful for pacing. Neither is the real exam.
+
+## Free samplers
+
+Tutorials Dojo publishes free samplers through its [free practice exam category](https://portal.tutorialsdojo.com/product-category/free-practice-exams/) and an [AIB-C01 sampler](https://portal.tutorialsdojo.com/courses/free-aws-certified-ai-business-strategist-practice-exams-aib-c01-sampler/). A sampler shows the interface and question style. It is not the full bank and it is not a readiness measurement.
+
+## SCS-C03 coverage
+
+The SCS-C03 update record is a useful example of why the exam code on a product page is not enough.
+
+| Date | What was recorded |
+| --- | --- |
+| 2025-11-30 | The SCS-C03 resource thread recommended Tutorials Dojo's SCS-C03 practice exams but noted that the reviewer was still being migrated from C02 content. |
+| 2025-12-08 | A provider administrator acknowledged that the bank needed more coverage of new SCS-C03 areas including Amazon Security Lake, AI/Bedrock and EKS security, and said updates were being worked on that week. |
+| 2025-12-12 | The provider said the SCS-C03 eBook had been updated and the practice exams were being reviewed and finalised. |
+| 2026-01-05 | The provider said some SCS-C03 updates had been rolled out, with more questions and refinements continuing. |
+| Current listing | The course is titled SCS-C03, references the official SCS-C03 exam guide, and says it is continually updated to the current exam content. |
+
+What this establishes:
+
+- The provider acknowledged an early C02-to-C03 coverage gap and described a staged update.
+- The current product is presented as SCS-C03, not C02.
+- The provider says updates are ongoing.
+- No independent audit in this wiki verifies that every question was rewritten or that every question matches the current guide.
+
+What it does not establish:
+
+- It does not prove that every question in the bank is current.
+- It does not support describing the bank as still C02-only.
+- It does not replace checking the current listing, the sample questions and the provider's last-update note before buying.
+
+## Udemy versus direct
 
 The comparison below paraphrases u/madrasi2021's June 2025 post, updated in May 2026. Treat each row as a community report about the author's experience, not a provider term.
 
 | Feature | Udemy | TutorialsDojo.com (direct) |
 | --- | --- | --- |
 | **Price** | Can be much cheaper where regional pricing applies; sales vary | Direct price; the author says it pays the authors more because there is no Udemy cut |
-| **Access** | Lifetime access reported | One-year access reported as the current direct term; recheck before buying |
+| **Access** | Lifetime access reported | One-year access currently listed on the direct product pages; recheck before buying |
 | **Updates** | New questions and fixes reportedly arrive later | Faster updates reported |
-| **Review mode** | A practice/review mode was added and noted in the May 2026 edit | Long-standing question-by-question review mode, valued by the author |
-| **Community/Q&A** | Udemy's course Q&A and community aspect | Less community discussion; one commenter misses it |
+| **Review mode** | A practice and review mode was added and noted in the May 2026 edit | Long-standing question-by-question review mode, valued by the author |
+| **Community and Q&A** | Udemy's course Q&A and community aspect | Less community discussion; one commenter misses it |
 | **Catalogue coverage** | Some exams may lag the direct catalogue | The author's reference catalogue |
-| **Author support** | Lower margin to the author | Higher margin to the author |
+| **Author compensation** | Lower margin to the author | Higher margin to the author |
 
-The author's earlier complaint that Udemy had no review mode was struck through in the May 2026 edit. The current post says a practice/review mode now exists there. Whether it is present on every Jon Bonso course is unverified.
-
-## Udemy: when it makes sense
-
-Community-reported advantages:
-
-- **Regional pricing.** In some countries the Udemy edition is far cheaper than the direct price. The thread's example figures are historical and should not be quoted.
-- **Lifetime access.** Buy once and keep access, according to the author. A commenter who bought direct and lost access after a year said they would prefer Udemy for this reason.
-- **Library access.** Some US public libraries provide free Udemy access. This is location-dependent; check your library before paying.
-- **Review mode now exists**, according to the May 2026 update.
-
-Community-reported trade-offs:
-
-- Updates arrive later than direct purchases.
-- The catalogue may not include every exam. One commenter could not find the Data Engineer Associate practice test on Udemy in June 2025; that gap may have changed.
-- The author says Udemy takes a larger cut, so less money reaches the author.
-
-## Direct: when it makes sense
-
-Community-reported advantages:
-
-- Faster question and answer updates.
-- The review mode the author values for short study sessions.
-- More money goes to the author.
-- The direct site is the channel the author uses for review mode and faster updates.
-
-Community-reported trade-offs:
-
-- **One-year access**, not lifetime, per the 2025-2026 report. Recheck the current term.
-- Higher upfront cost in regions where Udemy pricing is heavily localized.
-- [u/general_smooth](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/mvwnl9u/) reported a review-mode UI problem: closing the browser and returning could shuffle answer choices and change the score already recorded for answered questions. This is a user-reported bug, not confirmed behaviour, and may have been fixed.
-- [u/muscclinad](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/ogxjqw8/) values Tutorials Dojo's review mode but misses Udemy's community/Q&A aspect.
+The author's earlier complaint that Udemy had no review mode was struck through in the May 2026 edit. The current post says a practice and review mode now exists there. Whether it is present on every Jon Bonso course is unverified.
 
 ## What community users actually did
 
 - [u/magicboyy24](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/mvp7s2f/), buying from India, used the Udemy editions, took each test in exam mode, then reviewed every question manually. That workflow was sufficient and worked around the then-current lack of a Udemy review mode.
 - [u/dpsbrutoaki](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/nat5fh5/) regretted buying directly when access expired and said they would not buy there again.
 - [u/Azazel199](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/n4pw5bm/) asked whether the SAA content is identical across both channels. No authoritative answer appears in the inspected sample. Do not assume feature parity.
-
-## The SCS-C03 coverage report
-
-<Aside type="caution" title="Unresolved: SCS-C03 material mismatch">
-  In the November 2025 SCS-C03 resource thread, the author recommended Tutorials Dojo's SCS-C03 practice exams but noted that the reviewer was **still being migrated from C02 content**. A later note in the same record describes the C02-only state as temporary. No captured source confirms when the migration finished or that every question now matches the SCS-C03 guide.
-</Aside>
-
-What this means in practice:
-
-- The product page may carry the SCS-C03 name while some questions still reflect the older exam.
-- Community analysis of the SCS-C03 change points to restructured domains and added GenAI/ML security topics such as guardrails. A renamed bank is not necessarily a re-recorded bank.
-- Before buying, ask the provider which exam guide version the bank targets and when it was last updated. Compare the domains yourself.
-- This is a provider coverage question, not evidence that the whole product line is outdated.
-
-The same thread contains a first-hand report from a commenter who passed SCS-C03 using a free YouTube playlist plus Tutorials Dojo practice exams and said both were current for C03. That is a single February 2026 report. It does not settle the migration question for every question in the bank, and it does not override the author's earlier coverage warning.
-
-## Is Tutorials Dojo legitimate practice or a dump?
-
-It is a commercial practice-exam provider, not a dump. Its explanations and review mode are the features the community values. The usual anti-dump rules still apply: see [Practice exams](../practice-exams/#no-dumps). No provider's questions are the real exam, and a high practice score is not a pass guarantee.
+- [u/general_smooth](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/mvwnl9u/) reported a review-mode UI problem: closing the browser and returning could shuffle answer choices and change the score already recorded for answered questions. This is a user-reported bug, not confirmed behaviour, and may have been fixed.
+- [u/muscclinad](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/ogxjqw8/) values Tutorials Dojo's review mode but misses Udemy's community and Q&A aspect.
 
 ## How to choose
 
@@ -92,10 +87,28 @@ It is a commercial practice-exam provider, not a dump. Its explanations and revi
 3. **Check the exam edition.** Make sure the bank targets your current exam code and guide version.
 4. **Check the review mode on the specific course.** The May 2026 update suggests Udemy has one, but availability across courses is unverified.
 5. **Check your library.** If you are in the US, a library Udemy subscription may include the course for free.
+6. **Sample before buying.** Use the free sampler and read the provider's update note for the exam you need.
+
+## Is Tutorials Dojo legitimate practice or a dump?
+
+It is a commercial practice-exam provider, not a dump. Its explanations and review mode are the features the community values. The usual anti-dump rules still apply: see <a href={withBase('/community/rules/#no-dumps')}>the anti-dump policy</a>. No provider's questions are the real exam, and a high practice score is not a pass guarantee.
 
 ## Sources and attribution
 
-- [Jon Bonso on Udemy vs Tutorialsdojo.com](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/) — u/madrasi2021, r/AWSCertifications, posted 2025-06-02, last edited 2026-05-21. 7 of 11 reported comments inspected at retrieval on 2026-12-02; one long comparison comment was truncated. Not a full comment-tree audit.
-- [AWS Certified Security - Specialty (SCS-C03) resources](https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/) — u/madrasi2021, r/AWSCertifications, posted 2025-11-30, last edited 2026-03-09. All 4 reported comments inspected at retrieval on 2026-12-02.
+Provider:
+
+- [Tutorials Dojo DVA-C03 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-developer-associate-practice-exams/): checked 2026-12-05.
+- [Tutorials Dojo SAP-C03 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-solutions-architect-professional-practice-exams/): checked 2026-12-05.
+- [Tutorials Dojo SCS-C03 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-security-specialty-practice-exams-scs-c03/): checked 2026-12-05.
+- [Tutorials Dojo AIB-C01 practice exams](https://portal.tutorialsdojo.com/courses/aws-certified-ai-business-strategist-aib-c01-practice-exams/): checked 2026-12-05.
+- [Tutorials Dojo SCS-C03 update thread](https://portal.tutorialsdojo.com/forums/discussion/eta-for-scs-c03-practice-exams-content-update): provider replies dated 2025-12-08, 2025-12-12 and 2026-01-05; checked 2026-12-05.
+- [Tutorials Dojo free practice exam samplers](https://portal.tutorialsdojo.com/product-category/free-practice-exams/): checked 2026-12-05.
+
+Community:
+
+- [Jon Bonso on Udemy vs Tutorialsdojo.com](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/): u/madrasi2021, r/AWSCertifications, posted 2025-06-02, last edited 2026-05-21. 7 of 11 reported comments inspected at retrieval on 2026-12-02; one long comparison comment was truncated. Not a full comment-tree audit.
+- [AWS Certified Security - Specialty (SCS-C03) resources](https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/): u/madrasi2021, r/AWSCertifications, posted 2025-11-30, last edited 2026-03-09. All 4 reported comments inspected at retrieval on 2026-12-02.
 
 Community views are not official AWS guidance. Access periods, regional pricing, update timing and SCS-C03 coverage are provider claims or user reports; verify them with Tutorials Dojo or Udemy before purchase.
+
+Last reviewed: 5 December 2026.

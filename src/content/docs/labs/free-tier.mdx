@@ -1,78 +1,215 @@
 ---
 title: Free tier
-description: Using the AWS Free Tier for hands-on practice without confusing included usage with a no-billing sandbox.
+description: How the AWS Free Plan works, what the credits do not cover, how to keep a lab bill under control, and when the account closes.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-The AWS Free Tier is an offer on your own AWS account. Some usage is included at no charge, and usage beyond the included amount is billed. It is **not** a disposable sandbox, and it is not a guarantee that a lab will cost nothing.
+The AWS Free Tier is an offer on your own AWS account. It is not a disposable sandbox, not an unlimited hosting plan and not a guarantee that a lab will cost nothing. The Free Plan can protect you from a bill, but only while you stay inside its service list, credit balance and six-month window. The Paid Plan does not protect you at all: it bills what the credits do not cover.
 
-<Aside type="danger" title="The bill is yours">
-  A workshop, tutorial or course can be free while the AWS resources it asks you to create are chargeable. Free Tier eligibility varies by service, region and account. Check the current offer and your billing dashboard before launching anything.
+<Aside type="danger" title="The bill is yours on a Paid Plan">
+  A workshop, tutorial or course can be free while the AWS resources it asks you to create are chargeable. Free Plan eligibility varies by service, region and account. Check the current offer and your billing dashboard before launching anything.
 </Aside>
 
-## Free Tier is not one thing
+## The current Free Tier model
 
-AWS has changed the Free Tier over time. Depending on the service and the account, you may encounter always-free allowances, time-limited allowances and trial offers. Do not rely on a blog post, a course or a Reddit comment for the current duration or included amount. The [AWS Free Tier page](https://aws.amazon.com/free/) and your own Billing console are the authority. The legacy wiki's "12 months" summary is too simple to use as a planning assumption.
+| Item | What AWS says | What it means for a lab |
+| --- | --- | --- |
+| Sign-up credit | $100 in credits when you create a new AWS account. | The credit is applied to eligible usage. It is not cash and cannot be transferred. |
+| Payment method | A payment method is not required for most new customers, but AWS may request one to verify identity. | Do not assume every sign-up is card-free. The sign-up flow controls. |
+| Activity credit | Up to $100 more for completing activities in the Explore AWS widget. | The activities must be completed within 6 months. Credits can take up to 30 minutes to appear. |
+| Total credit | Up to $200 over the plan. | Up to $200 is a maximum, not a guaranteed package. |
+| Always Free | 30+ services with monthly usage limits on both plans. | The monthly limit resets, but usage beyond it is billed or drawn from credits. |
+| Plan length | 6 months from account opening, or until the credits are exhausted, whichever comes first. | You cannot extend the Free Plan beyond 6 months. |
+| Charges | No charges on the Free Plan unless you upgrade or activate a paid-only service. | The Free Plan is not a Paid Plan with a $0 bill. It has a narrower service list. |
+| Account end | The account closes when the Free Plan ends. | Export what you need before the six-month date. |
+| Retention | AWS retains content for 90 days after the Free Plan ends. | Upgrade within 90 days to reopen the account. After 90 days AWS permanently deletes the account and content. |
+
+The [AWS Free Tier page](https://aws.amazon.com/free/), the [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs/) and [Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) are the authority. The old "12 months of free tier" summary is historical and does not describe the current Free Plan.
+
+## Free Plan versus Paid Plan
+
+| Feature | Free Plan | Paid Plan |
+| --- | --- | --- |
+| Sign-up credit | $100, plus up to $100 for activities | $100, plus up to $100 for activities |
+| Service access | Selected AWS services and features | All AWS services and features |
+| Always Free | 30+ services within monthly limits | 30+ services within monthly limits |
+| Short-term trials | Not included | Included for selected services |
+| Charges | None unless you upgrade or activate a paid-only service | Standard pay-as-you-go rates beyond credits |
+| Promotional credits | Not eligible for other promotional credits or discounts | Eligible for other promotional credits and discounts |
+| Project spend limits | Not available | Available on eligible accounts from the greater of $20 or an AWS estimate |
+| Account end | Closes after 6 months or credit exhaustion | Does not close when credits are exhausted |
+| Downgrade | Not possible after upgrading | Not reversible to the Free Plan |
+
+The Free Plan also restricts some purchasing and feature types that could consume the credit quickly, such as Savings Plans, Reserved Instances and certain AWS Marketplace offers. Those restrictions are removed by upgrading. The account cannot be downgraded afterward.
+
+## Credit expiry is not one clean rule
+
+AWS's own pages disagree about credit expiry, so do not rely on a single sentence copied from a blog or a FAQ.
+
+- The **Free Plan** ends after six months or when credits are exhausted, whichever comes first. Unused credits do not buy extra time.
+- One AWS FAQ answer says Free Tier credits expire **6 months** from account creation.
+- Another FAQ answer says credits expire **12 months** after account creation when you upgrade to the Paid Plan.
+- The activity-credit FAQ says activity credits expire **12 months** from account creation.
+- The advanced-features FAQ says credits expire **6 months** after account creation.
+
+The practical rule: the six-month Free Plan end date is the deadline that closes the account. If you upgrade, remaining credits are applied to future bills, but their expiry depends on the credit type and the date shown in your account. Check the Credits page in AWS Settings or the Billing and Cost Management console. Do not assume unused credits carry over indefinitely, and do not assume the account stays open because a credit balance remains.
+
+<Aside type="caution" title="Remaining credits do not extend the Free Plan">
+  If you have $170 left at month six, the Free Plan still ends. The remaining credit is forfeited or applied after an upgrade according to its terms. The six-month clock is not extended by unused credit.
+</Aside>
+
+## Which services are included
+
+The eligible-service list changes. AWS maintains a filter on the [AWS Free Tier page](https://aws.amazon.com/free/) for Always Free, short-term trials and plan availability. The [supported services for Sign up for AWS (new)](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html) page separates services included in the Free Tier from services that require the Paid Plan and services that need advanced features.
+
+This page does not maintain a hardcoded exclusion list. That would go stale and would be worse than useless when AWS moves a service between plans. Use the live filter and the service's own pricing page.
+
+The Free Tier contains three different things:
+
+| Offer | What it is | Who gets it |
+| --- | --- | --- |
+| **Always Free** | An ongoing monthly allowance for a service, such as a request or storage limit. | Both Free and Paid plans, within the monthly limit. |
+| **Short-term trial** | A limited free trial for a selected paid service, starting when you activate it. | Paid Plan only. |
+| **Credits** | A dollar balance applied to eligible usage. | New accounts, up to $200, subject to expiry. |
+
+Always Free is not the same as a trial. A trial ends after its period or one-time limit. Always Free continues monthly but only up to the stated allowance. Credits are not a service limit: they pay for eligible usage until they run out or expire.
+
+## Automatic upgrades and activity credits
+
+A Free Plan account automatically upgrades to the Paid Plan if you:
+
+- join AWS Organizations;
+- set up an AWS Control Tower landing zone;
+- join the AWS Partner Network;
+- create a Professional Services contract;
+- enroll in an Enterprise Agreement with AWS;
+- purchase an AWS Skill Builder Team subscription;
+- designate the account as HIPAA or SEC compliant.
+
+Joining AWS Organizations or setting up a Control Tower landing zone also makes you immediately ineligible to earn more activity credits. The upgrade cannot be reversed, and you cannot downgrade back to the Free Plan.
+
+<Aside type="caution" title="Do not create an Organization for a solo lab">
+  A lab that tells you to "create an organization" or "set up Control Tower" is an account-architecture lab, not a free beginner sandbox. On a Free Plan, either step can upgrade the account and end the free-credit activities. Use a temporary lab environment or a Paid Plan you understand before following that instruction.
+</Aside>
+
+## Project spend limits are not AWS Budgets
+
+AWS now offers a **project spend limit** on eligible accounts using the new AWS experience. It is a stronger control than a budget alert, but it is still not a real-time meter.
+
+| Control | Scope | Minimum | What happens at the threshold | Credit treatment |
+| --- | --- | --- | --- | --- |
+| Project spend limit | One project | Greater of $20 or an AWS conservative estimate | Notifications at 50%, 75% and 90%; optional early controls; project pauses and resources stop at the limit | Excludes credits; applies to pre-tax charges |
+| AWS Budgets | Account, service, tag or other filter | Any amount you set | Email or SNS notification; actions only if you configure them | Budget monitors gross cost; credits can affect what you actually pay |
+
+Project spend limit details:
+
+- You must be on the Paid Plan.
+- The limit is per project. You can limit some projects and leave others uncapped, up to 10 projects.
+- You get email and console notifications at 50%, 75% and 90%, plus a forecast warning when AWS expects you to reach the limit within 10 days.
+- Optional early controls can stop new resource launches about 7 days before the limit, pause idle EC2, RDS and SageMaker endpoints about 5 days before, and pause top cost drivers about 4 days before.
+- When the project reaches the limit, AWS pauses the project and stops its resources. Data is preserved.
+- If you take no action for 90 days after the pause, AWS permanently deletes the project data.
+- To reactivate, increase the limit. Some resources may need a manual restart.
+- The limit excludes credits. A $20 limit can pause a project even if you have unused credits.
+- It is a type of AWS Budgets, but it is not the same as a normal budget alert. A normal budget only notifies unless you attach actions.
+
+<Aside type="caution" title="Neither control is a real-time kill switch">
+  AWS Budgets data can update up to three times a day, typically 8 to 12 hours after the previous update. A spend limit depends on the same billing data and can act after usage has already occurred. Cost Anomaly Detection can take up to 24 hours to detect an anomaly. Do not run a runaway workload and assume a $5 budget will stop it.
+</Aside>
 
 ## Set up guardrails before the lab
 
-1. **Secure the account.** Use MFA on the root user, create an administrative user for daily work, and do not use root for labs.
-2. **Create a budget.** Use [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) to alert you at a low threshold, not only at a large one.
-3. **Turn on billing alerts** and check the Billing console before and after each session.
-4. **Pick one region** and stay there, so you do not leave resources in a region you forgot.
-5. **Read the cleanup section first.** If the lab has no cleanup instructions, treat that as a warning.
-6. **Prefer infrastructure as code.** A CloudFormation stack or Terraform configuration is easier to delete than manually created resources.
+1. **Secure the account.** Put MFA on the root user, create a separate administrative identity for daily work, and do not use root for labs. Do not share the root credentials.
+2. **Set a small monthly budget.** A $5 monthly cost budget with alerts at 50%, 80% and 100%, plus a forecast alert, is enough to catch a mistake without hiding the signal in a large threshold. AWS Budgets monitoring and notifications are free. The first two action-enabled budgets are free; later action-enabled budgets cost $0.10 per day.
+3. **Turn on Cost Anomaly Detection.** It is free, and it catches unusual spend that a fixed budget may miss. It can take up to 24 hours to detect an anomaly, and a new monitor can take 24 hours to start.
+4. **Turn on billing alerts and check the Billing console** before and after each session. Do not rely only on email.
+5. **Pick one region and stay there.** Resources are regional even though the bill is global. After teardown, check every region you have used, not only the default.
+6. **Read the cleanup section first.** If the lab has no cleanup instructions, treat that as a warning.
+7. **Prefer infrastructure as code.** A CloudFormation stack, Terraform configuration, SAM application or CDK stack is easier to delete than a pile of manually created resources.
+8. **Keep a lab log.** Record the stack name, region, instance IDs and anything you created outside the stack. The next session will not remember for you.
 
 ## Common ways lab bills grow
 
 - An EC2 instance left running after the exercise.
-- A NAT gateway or load balancer left behind.
+- A NAT gateway or load balancer left behind. Both can bill by the hour even with little traffic.
 - EBS volumes or snapshots that outlive the instance.
 - A database left running with storage attached.
 - An Elastic IP not associated with a running instance.
+- A SageMaker notebook, endpoint or training job left active.
+- Bedrock model invocation or provisioned throughput that keeps consuming credit.
 - Cross-region data transfer or excessive logging.
+- CloudWatch logs and custom metrics that grow quietly.
+- A Route 53 hosted zone or domain you created for one lab.
+- A KMS key you no longer use. Keys can carry a monthly charge.
 - Resources created in a second region during troubleshooting.
+- A Marketplace subscription or third-party product attached to the account.
 
 None of these are exotic. They are the ordinary residue of a lab that was not torn down.
 
+## Tear down with infrastructure as code
+
+Use the tool that created the resource, then verify the resource is gone.
+
+| Tool | Teardown action | What to verify |
+| --- | --- | --- |
+| CloudFormation | Delete the stack | Stack status is `DELETE_COMPLETE`; no retained resources or nested stacks remain. |
+| Terraform | `terraform destroy` | The state no longer lists resources; check the provider console for orphans. |
+| AWS SAM | `sam delete` | The CloudFormation stack and artifacts are removed. |
+| AWS CDK | `cdk destroy` | The stack is gone; bootstrap resources are intentional, not accidental. |
+
+If you created resources outside the stack, delete them separately. A stack delete does not remove an Elastic IP, a hosted zone, a manually created bucket, a Marketplace subscription or a resource in another region.
+
 ## Cleanup checklist
 
-- Delete the workload (stack, cluster, instance, database).
-- Delete attached storage and snapshots you created.
+- Delete the workload: stack, cluster, instance, database, endpoint or notebook.
+- Delete attached storage, snapshots and unused AMIs you created.
 - Release Elastic IPs.
 - Delete load balancers, NAT gateways and unused VPC endpoints.
+- Delete CloudWatch log groups and alarms created for the lab if you no longer need them.
+- Check Route 53 hosted zones and domains.
+- Check KMS keys and aliases.
+- Check every region, including regions you opened while troubleshooting.
 - Check the Billing console for the services you used.
-- Check the following day, because some charges appear later.
-- Keep a note of what you created so the next session can find it.
+- Check the next day, and again after a few days, because some charges appear later.
+- Record what you deleted so the next session can confirm it is gone.
 
-## Free Tier versus a sandbox
+## When the Free Plan ends
 
-| Feature | AWS Free Tier | Builder Center Sandbox | Skill Builder lab |
-| --- | --- | --- | --- |
-| Account | Your own | Temporary environment per the legacy guide | Temporary lab account for many labs |
-| Billing | You pay beyond included usage | Designed to avoid charges | Depends on the lab |
-| Cleanup | Manual | Automatic per the legacy guide | Usually automatic |
-| Persistence | Your account persists | Session-scoped | Lab-scoped |
-| Best for | Real account practice and projects | Guided workshops | Structured exercises |
+The account closes automatically after six months or when credits are exhausted. You lose access to resources and data. AWS retains content for 90 days. During that period you can upgrade to a Paid Plan to reopen the account and recover data. If you do not upgrade within 90 days, AWS permanently deletes the account and all content.
 
-If your goal is to experiment without billing anxiety, use [AWS Builder Center Sandbox](../builder-center-sandbox/) or a Skill Builder lab first. Use Free Tier when you specifically need to practise account-level operations, IAM, billing or a project you want to keep.
+Before the deadline:
+
+- Export the data, code and notes you want to keep.
+- Delete resources you no longer need, even if the account will close, so there is no ambiguity about what is running.
+- Decide whether to upgrade or close. Do not wait for the 90-day window to become urgent.
+- If you upgrade, remember that the upgrade cannot be reversed and billing starts for usage beyond credits.
 
 ## If you are charged unexpectedly
 
 - Check the Billing console for the service and region.
 - Confirm whether the usage exceeded an included allowance or came from a service with no free allowance.
-- Delete the resource first; disputing a charge while it keeps running only increases it.
+- Delete the resource first. Disputing a charge while it keeps running only increases it.
+- Check for a subscription, Marketplace product or support plan you did not intend to buy.
 - Contact AWS Support through the relevant plan. The wiki cannot promise a refund or waive a charge.
 
 ## Exam relevance
 
-Free Tier is a safety topic, not an exam domain. Do not spend study time memorising offer durations. Do spend five minutes learning how to set a budget and delete a stack; that protects the time you have already invested.
+Free Tier is a safety topic, not an exam domain. Do not spend study time memorising offer durations. Do spend five minutes learning how to set a budget, enable anomaly detection and delete a stack. That protects the time you have already invested.
 
 ## Sources
 
-- [AWS Free Tier](https://aws.amazon.com/free/) — AWS. Current offer terms; check this page rather than a secondary summary.
-- [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) — AWS. Budget and alert setup.
-- `_legacy_docs/free-learning.md` — migration input. Its "12 months plus always-free and trial offers" summary is historical and should not be treated as current terms.
+- [AWS Free Tier](https://aws.amazon.com/free/): AWS; checked 2026-12-05 for the $100 sign-up credit, up to $100 activity credit, $200 maximum, six-month plan, 30+ Always Free services, Free/Paid comparison and account closure.
+- [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs/): AWS; checked 2026-12-05 for credit expiry statements, 90-day retention, activity-credit rules, no-card sign-up and project spend limits.
+- [Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html): AWS Billing; checked 2026-12-05 for the automatic-upgrade triggers, 90-day retention, no-downgrade rule and Free/Paid comparison.
+- [Explore AWS services with AWS Free Tier](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html): AWS Billing; checked 2026-12-05 for Always Free, short-term trials and the Paid Plan billing rule.
+- [Supported AWS services for Sign up for AWS (new)](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html): AWS Account Management; checked 2026-12-05 for the current Free Tier service list, Paid Plan list and unsupported list.
+- [Create a spend limit in AWS Settings](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html): AWS Account Management; checked 2026-12-05 for the $20 minimum, 50/75/90% notifications, early controls, pause behaviour, 90-day deletion and credit exclusion.
+- [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html): AWS Cost Management; checked 2026-12-05 for the three-times-a-day update cadence, 8 to 12 hour lag and notification delay.
+- [AWS Budgets pricing](https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/): AWS; checked 2026-12-05 for free budget monitoring, the first two action-enabled budgets and $0.10 per day thereafter.
+- [Detecting unusual spend with AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html): AWS Cost Management; checked 2026-12-05 for the up-to-24-hour detection delay and new-monitor behaviour.
+- [archived free-learning page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/free-learning.md): historical migration reference reviewed 2026-12-02. Its "12 months plus always-free and trial offers" summary is historical and does not describe the current Free Plan.
 
 No community recommendation on this page overrides AWS's current Free Tier terms or your account's billing statement.
+
+Last verified: 5 December 2026.

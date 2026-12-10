@@ -36,6 +36,27 @@ Fixes #
 - [ ] Internal links use `withBase()` or the existing path helpers, not hardcoded root-relative URLs.
 - [ ] Sidebar, search, breadcrumbs and mobile navigation still resolve to the new page.
 
+## Resource governance (complete only if educational resource listings change)
+
+Complete this section only if the pull request adds, edits, removes or approves
+a course, practice-test, book, tutorial, lab or other study-resource listing.
+Unrelated UI, documentation, bug, accessibility, voucher or certification-fact
+changes are exempt; leave this section unchecked and say why in the summary.
+
+- [ ] This pull request changes an educational resource listing.
+- [ ] An active Council of Testers member prepared the change. Public Reddit handle: `u/`
+- [ ] A second, different, unconflicted active Council member reviewed the change. Public Reddit handle: `u/`
+- [ ] The preparer did not approve their own change.
+- [ ] No preparer or reviewer has an undisclosed ownership, employment, teaching, sales, affiliate, sponsorship or free-access relationship.
+- [ ] Every relationship to the resource is disclosed in this pull request.
+- [ ] Current exam code and version coverage were checked against the current official exam guide. Check date:
+- [ ] Free/paid/account access, pricing caveats, provider attribution and compatibility warnings have sources and access dates.
+- [ ] The listing contains no dump, "real exam questions", pass guarantee, score claim, provider ranking or AWS-endorsement claim.
+
+Council attestation is a manual governance check, not an automated GitHub
+enforcement. The maintainer still reviews the evidence and decides whether to
+merge; Council status does not grant merge rights.
+
 ## Validation
 
 Run on Node 24 with pnpm:

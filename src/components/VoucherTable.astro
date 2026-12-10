@@ -138,8 +138,13 @@ const dateRows = (voucher: VoucherEntry, bucket: VoucherGroupId): DateRow[] => {
       label: bucket === 'active' ? 'Purchases close' : 'Purchases closed',
       date: voucher.purchaseDeadline,
     });
-  } else if (bucket === 'redemption' && voucher.expiresAt) {
-    rows.push({ label: 'Purchases closed', date: voucher.expiresAt });
+  } else if (voucher.participationDeadline) {
+    rows.push({
+      label:
+        voucher.participationDeadlineLabel ??
+        (bucket === 'active' ? 'Eligibility closes' : 'Eligibility closed'),
+      date: voucher.participationDeadline,
+    });
   }
   if (voucher.startsAt) {
     rows.push({ label: 'Offer opened', date: voucher.startsAt });
@@ -153,7 +158,11 @@ const dateRows = (voucher: VoucherEntry, bucket: VoucherGroupId): DateRow[] => {
   if (voucher.claimDeadline) {
     rows.push({ label: 'Claim by', date: voucher.claimDeadline });
   }
-  if (voucher.expiresAt && voucher.expiresAt !== voucher.purchaseDeadline) {
+  if (
+    voucher.expiresAt &&
+    voucher.expiresAt !== voucher.purchaseDeadline &&
+    voucher.expiresAt !== voucher.participationDeadline
+  ) {
     rows.push({
       label: bucket === 'past' ? 'Offer ended' : 'Offer ends',
       date: voucher.expiresAt,
@@ -173,14 +182,15 @@ const regionDetail = (voucher: VoucherEntry): string | null =>
     : null;
 
 const redemptionNotice = (voucher: VoucherEntry): string | null => {
-  if (!voucher.initialExamDeadline && !voucher.retakeDeadline) return null;
-  const closedOn = voucher.purchaseDeadline ?? voucher.expiresAt;
-  const closedPart = closedOn
-    ? `Purchases closed ${formatLongDate(closedOn)}.`
-    : 'Purchases are closed.';
+  if (!voucher.initialExamDeadline && !voucher.retakeDeadline && !voucher.expiresAt) return null;
+  const closedPart = voucher.purchaseDeadline
+    ? `Purchases closed ${formatLongDate(voucher.purchaseDeadline)}.`
+    : voucher.participationDeadline
+      ? `${voucher.participationDeadlineLabel ?? 'Eligibility closed'} ${formatLongDate(voucher.participationDeadline)}.`
+      : 'Purchases are closed.';
   const examPart = voucher.initialExamDeadline
     ? `Existing holders may complete an initial exam by ${formatLongDate(voucher.initialExamDeadline)}`
-    : 'Existing holders may still have an exam window';
+    : 'Existing holders may still have an open voucher window';
   const retakePart = voucher.retakeDeadline
     ? ` and an eligible retake by ${formatLongDate(voucher.retakeDeadline)}.`
     : '.';
@@ -212,10 +222,10 @@ if (showRedemption) {
   groups.push({
     id: 'redemption',
     title: 'Existing holders: redemption windows',
-    note: 'These campaigns are closed to new purchases. They are listed only so existing voucher holders can see the remaining exam and retake deadlines.',
+    note: 'These offers are closed to new purchases or attendance. They are listed only so existing voucher holders can see the remaining exam, voucher and retake deadlines.',
     emptyTitle: 'No open redemption windows are recorded.',
     emptyText:
-      'A closed campaign appears here only while an existing holder still has a verified exam, claim or retake window.',
+      'A closed campaign appears here only while an existing holder still has a verified exam, voucher, claim or retake window.',
     entries: buckets.redemption,
   });
 }
@@ -302,7 +312,10 @@ const headingId = `${id}-heading`;
 
                     {purchaseNote && (
                       <p class="offer__notice">
-                        <strong>Not purchasable.</strong> {purchaseNote}
+                        <strong>
+                          {voucher.participationDeadline ? 'Not open to new participants.' : 'Not purchasable.'}
+                        </strong>{' '}
+                        {purchaseNote}
                       </p>
                     )}
 

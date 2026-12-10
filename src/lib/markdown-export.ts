@@ -124,6 +124,54 @@ const renderExamStatus = (exam: ExamMeta): string[] => {
 
 const parseProps = (raw: string): string => raw.replace(/^<[A-Za-z]+/, '');
 
+const getStringProp = (props: string, name: string): string | null =>
+  props.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? null;
+
+/** Read a JSX expression prop without trying to evaluate arbitrary code. */
+const getBracedProp = (props: string, name: string): string | null => {
+  const marker = `${name}={`;
+  const start = props.indexOf(marker);
+  if (start === -1) return null;
+  const valueStart = start + marker.length;
+  let depth = 1;
+  for (let index = valueStart; index < props.length; index += 1) {
+    if (props[index] === '{') depth += 1;
+    else if (props[index] === '}') {
+      depth -= 1;
+      if (depth === 0) return props.slice(valueStart, index);
+    }
+  }
+  return null;
+};
+
+const parseQuotedStrings = (value: string): string[] =>
+  Array.from(value.matchAll(/'([^']*)'|"([^"]*)"/g), (match) => match[1] ?? match[2] ?? '').filter(
+    Boolean
+  );
+
+const parsePathGroups = (value: string | null): string[][] => {
+  if (!value) return [];
+  return Array.from(value.matchAll(/\[([^\[\]]*)\]/g), (match) =>
+    parseQuotedStrings(match[1])
+  ).filter((group) => group.length > 0);
+};
+
+const parseOptionalEntry = (
+  value: string | null
+): { exams: string[]; alternatives: string[]; note: string | null } => {
+  if (!value) return { exams: [], alternatives: [], note: null };
+  const exams = value.match(/exams:\s*\[([^\]]*)\]/)?.[1];
+  const alternatives = value.match(/alternatives:\s*\[([^\]]*)\]/)?.[1];
+  if (exams !== undefined || alternatives !== undefined) {
+    return {
+      exams: exams ? parseQuotedStrings(exams) : [],
+      alternatives: alternatives ? parseQuotedStrings(alternatives) : [],
+      note: value.match(/note:\s*'([^']*)'/)?.[1] ?? null,
+    };
+  }
+  return { exams: parseQuotedStrings(value), alternatives: [], note: null };
+};
+
 interface ThreadRef {
   id: string;
   author?: string;
@@ -397,6 +445,11 @@ const examLevels = (voucher: VoucherEntry): string =>
 const deadlineLines = (voucher: VoucherEntry): string[] => {
   const lines: string[] = [];
   if (voucher.purchaseDeadline) lines.push(`Purchases close: ${voucher.purchaseDeadline}`);
+  if (voucher.participationDeadline) {
+    lines.push(
+      `${voucher.participationDeadlineLabel ?? 'Eligibility closed'}: ${voucher.participationDeadline}`
+    );
+  }
   if (voucher.claimDeadline) lines.push(`Claim by: ${voucher.claimDeadline}`);
   if (voucher.initialExamDeadline) lines.push(`Initial exam by: ${voucher.initialExamDeadline}`);
   if (voucher.retakeDeadline) lines.push(`Eligible retake by: ${voucher.retakeDeadline}`);
@@ -477,9 +530,16 @@ const renderVoucherTable = (props: string): string[] => {
       '| --- | --- | --- | --- | --- |'
     );
     for (const voucher of buckets.redemption) {
+      const closedLine = voucher.purchaseDeadline
+        ? `Purchases closed: ${voucher.purchaseDeadline}`
+        : voucher.participationDeadline
+          ? `${voucher.participationDeadlineLabel ?? 'Eligibility closed'}: ${voucher.participationDeadline}`
+          : 'Closed to new holders';
       const dates = [
-        `Purchases closed: ${voucher.purchaseDeadline ?? 'Not recorded'}`,
-        ...deadlineLines(voucher).filter((line) => !line.startsWith('Purchases close:')),
+        closedLine,
+        ...deadlineLines(voucher).filter(
+          (line) => !line.startsWith('Purchases close:') && line !== closedLine
+        ),
       ].join('; ');
       lines.push(
         `| ${escapeCell(
@@ -561,7 +621,7 @@ const renderHomePage = (context: MarkdownExportContext): string[] => {
   lines.push('## Quick access', '');
   for (const link of [
     ['Certifications', '/certs/', 'Browse current and retired exams by tier.'],
-    ['Learning pathways', '/pathways/', 'Role-based routes through the certification tiers.'],
+    ['Learning pathways', '/pathways/', 'Certification recommendations by job role.'],
     ['Exam guide', '/guide/', 'Choose, book and sit an AWS exam.'],
     ['Vouchers & benefits', '/vouchers/', 'Verified offers, eligibility and the exam-pass discount.'],
     ['Preparation', '/prepare/', 'Study plans, free learning and practice exams.'],
@@ -605,7 +665,7 @@ const renderHomePage = (context: MarkdownExportContext): string[] => {
 
   lines.push('## Study resources', '');
   for (const link of [
-    ['Learning pathways', '/pathways/', 'Role-based routes through Foundational, Associate, Professional and Specialty tiers.'],
+    ['Learning pathways', '/pathways/', 'Certification recommendations by job role.'],
     ['Free learning & documentation', '/prepare/free-learning/', 'Official documentation, free digital courses and exam-guide reading lists.'],
     ['Practice & exam prep', '/prepare/practice-exams/', 'Practice-test notes, score reports and study plans from the community wiki.'],
     ['Microcredentials', '/prepare/microcredentials/', 'AWS Skill Builder microcredentials, digital badges and other short-form learning.'],
@@ -648,6 +708,49 @@ const renderHomePage = (context: MarkdownExportContext): string[] => {
     ''
   );
   return lines;
+};
+
+const renderRolePathwayCard = (
+  props: string,
+  context: MarkdownExportContext
+): string[] => {
+  const link = (code: string): string => {
+    const exam = getExamByCode(code);
+    if (!exam) return code;
+    const lifecycle = getPublicLifecycle(exam);
+    const suffix =
+      lifecycle && lifecycle !== 'current' && lifecycle !== 'unknown'
+        ? ` (${lifecycleLabels[lifecycle]})`
+        : '';
+    return `${examLink(exam, context)}${suffix}`;
+  };
+  const renderGroups = (groups: string[][]): string =>
+    groups.map((group) => group.map(link).join(' → ')).join(' OR ');
+  const optional = parseOptionalEntry(getBracedProp(props, 'optionalEntry'));
+  const optionalParts: string[] = [];
+  if (optional.exams.length > 0) {
+    optionalParts.push(optional.exams.map(link).join(', '));
+  }
+  if (optional.alternatives.length > 0) {
+    const prefix = optional.note ? `${optional.note}: ` : '';
+    optionalParts.push(`${prefix}${optional.alternatives.map(link).join(' OR ')}`);
+  }
+
+  const lines: string[] = [];
+  if (optionalParts.length > 0) {
+    lines.push(`- **Optional foundation:** ${optionalParts.join('. ')}`);
+  }
+  for (const [label, prop] of [
+    ['Core progression', 'corePaths'],
+    ['Advanced/specialty', 'advancedPaths'],
+    ['Alternative specialization', 'specializations'],
+  ] as const) {
+    const groups = parsePathGroups(getBracedProp(props, prop));
+    if (groups.length > 0) lines.push(`- **${label}:** ${renderGroups(groups)}`);
+  }
+  const lifecycleNote = getStringProp(props, 'lifecycleNote');
+  if (lifecycleNote) lines.push('', lifecycleNote);
+  return [...lines, ''];
 };
 
 const localPath = (pathname: string, base: string): string => {
@@ -832,6 +935,15 @@ export const renderDocMarkdown = (
       continue;
     }
 
+    if (/^<RolePathwayCard\b/.test(trimmed)) {
+      const start = index;
+      while (index < lines.length && !/\/>\s*$/.test(lines[index])) index += 1;
+      pushGenerated(
+        renderRolePathwayCard(lines.slice(start, index + 1).join('\n'), context)
+      );
+      continue;
+    }
+
     if (/^<HomePage\b/.test(trimmed)) {
       pushGenerated(renderHomePage(context));
       continue;
@@ -928,7 +1040,7 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
     ['Updates', '/updates/', 'Dated, verified certification, exam-guide, retirement and voucher changes.'],
     ['Certifications', '/certs/', 'Current AWS certification catalogue by tier and exam code.'],
     ['Exam guide', '/guide/', 'Getting started, exam-day experience, retakes, accommodations and benefits.'],
-    ['Learning pathways', '/pathways/', 'Role-based routes through the certification tiers.'],
+    ['Learning pathways', '/pathways/', 'Certification recommendations by job role.'],
     ['Vouchers & benefits', '/vouchers/', 'Verified offers, eligibility routes and the standing exam-pass benefit.'],
     ['Preparation', '/prepare/', 'Study strategy, free learning, practice exams and score interpretation.'],
     ['Hands-on', '/labs/', 'Projects, labs, sandboxes and AWS Skill Builder.'],
@@ -977,20 +1089,8 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
   );
 
   lines.push('## Learning pathways', '');
-  for (const [title, path] of [
-    ['Cloud engineer pathway', '/pathways/cloud-engineer/'],
-    ['Data engineer pathway', '/pathways/data-engineer/'],
-    ['Developer pathway', '/pathways/developer/'],
-    ['DevOps pathway', '/pathways/devops/'],
-    ['Machine learning pathway', '/pathways/machine-learning/'],
-    ['Networking pathway', '/pathways/networking/'],
-    ['Security pathway', '/pathways/security/'],
-    ['Solutions architect pathway', '/pathways/solutions-architect/'],
-  ] as const) {
-    lines.push(`- [${title}](${url(path)})`);
-  }
   lines.push(
-    `- [All learning pathways](${url('/pathways/')}) — role-based routes assembled from community guides, not AWS-mandated sequences.`,
+    `- [Learning pathways](${url('/pathways/')}) — certification recommendations by job role; ordering is not a mandatory prerequisite.`,
     ''
   );
 
@@ -1045,7 +1145,7 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
 
   lines.push('## Updates', '');
   lines.push(
-    `- [Verified changes](${url('/#changes')}) — dated certification, exam-guide, retirement and voucher changes confirmed against official sources.`,
+    `- [Verified changes](${url('/#changes')}): dated certification, exam-guide, retirement, voucher and program-directory changes confirmed against official sources.`,
     `- [RSS feed](${url('/rss.xml')}) — the same verified changelog entries.`,
     `- [Sitemap](${url('/sitemap-index.xml')}) — generated public route index.`,
     ''
@@ -1057,7 +1157,7 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
     '',
     `- ${url('/certs/associate/developer-associate.md')}`,
     `- ${url('/certs/professional/solutions-architect-professional.md')}`,
-    `- ${url('/pathways/cloud-engineer.md')}`,
+    `- ${url('/pathways.md')}`,
     `- ${url('/prepare/study-strategy.md')}`,
     '',
     `Exam-code aliases are also available, such as [DVA-C03](${url('/certs/associate/dva-c03.md')}) and [SAP-C03](${url('/certs/professional/sap-c03.md')}). Raw JSON, internal research notes, extraction files and drafts are not published.`,
@@ -1070,6 +1170,8 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
     `- [Retired certifications](${url('/certs/archive/')})`,
     `- [Expired vouchers](${url('/vouchers/archive/')})`,
     `- [Discontinued programs](${url('/archive/discontinued-programs/')})`,
+    `- [ETC rewards archive](${url('/archive/etc-rewards/')})`,
+    `- [Cloud Institute (historical)](${url('/archive/cloud-institute/')})`,
     ''
   );
 

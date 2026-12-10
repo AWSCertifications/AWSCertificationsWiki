@@ -5,7 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for checking the catalogue. Official AWS or exam-provider sources only for factual corrections.
+        Anyone may report a certification correction. Council of Testers membership is not required, and this form does not grant permission to edit official facts without evidence.
+
+        Official AWS or exam-provider sources only for factual corrections.
         Do not include personal data, account details, voucher codes or exam content.
 
   - type: input
