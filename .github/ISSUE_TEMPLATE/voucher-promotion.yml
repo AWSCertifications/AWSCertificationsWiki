@@ -5,8 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
+        Anyone may submit a voucher, discount, benefit or change of terms. Council of Testers membership is not required for this form.
+
         Never post an unredacted voucher code, redemption link, account detail or other personal information.
-        Offers are published only with official terms and exact dates.
+        Offers are published only with public official terms, exact dates and evidence from AWS, Pearson VUE or the named issuing provider. A community claim or screenshot is context, not official verification.
 
   - type: input
     id: offer
@@ -90,6 +92,8 @@ body:
         - label: I included the exact expiry and any separate deadlines.
           required: true
         - label: I did not include a voucher code, personal data or a private redemption link.
+          required: true
+        - label: This is not an offer to buy, sell, transfer or share a voucher; exam benefits are non-transferable.
           required: true
         - label: I understand an expired or unverified offer will not be shown as active.
           required: true

@@ -1,62 +1,109 @@
 ---
 title: Vouchers & exam discounts
-description: Verified AWS certification voucher offers, closed campaigns, eligibility routes and the recurring 50% exam-pass benefit for r/AWSCertifications.
+description: Verified AWS certification vouchers, built-in beta pricing, conditional partner and student rewards, paid retake bundles, reimbursements and the recurring 50% exam-pass benefit.
 ---
 
 import VoucherTable from '../../../components/VoucherTable.astro';
+import { withBase } from '../../../lib/paths';
 
-AWS certification discounts come in several forms: campaign vouchers, partner-employee programmes, event attendee benefits and the recurring benefit for people who have already passed an exam. This page separates them so an expired code is never mistaken for a current offer.
+AWS certification savings are not one programme. A campaign voucher, a built-in beta price, a partner reward, a paid retake bundle, an employer reimbursement and the standing benefit after a pass can all reduce what you pay, but they have different issuers, rules and risks. This page separates them so an expired code is not mistaken for a current offer and a beta price is not mistaken for a voucher.
 
-Every offer listed below has an official AWS or Pearson VUE source, a recorded retrieval date and explicit eligibility. Offers without those are not listed as current, no matter how often they are repeated in the community.
+Every dated offer in the table below has an official AWS or Pearson VUE source, a recorded retrieval date and explicit eligibility. Offers without those are not listed as current, no matter how often they are repeated in the community.
 
 ## Active offers
 
 <VoucherTable referenceDate={new Date()} sections={['active']} heading="Current verified offers" id="current-offers" />
 
-At the 2 December 2026 verification, the two verified active offers were both restricted:
+On **6 December 2026**, the only dated voucher that passes the active test is the **APCR 2026 partner-employee voucher**. It is conditional: employment by an AWS Partner, completion of more than 50% of the assigned self-paced plan, attendance at more than one live session, and supply all matter. It is not a public promo code.
 
-- the **AWS re:Invent 2026 in-person attendee voucher**, available to people who registered to attend the event in person;
-- the **APCR 2026 partner-employee voucher**, available only to employees of AWS Partner Network organisations who complete the programme requirements.
+The **AWS re:Invent 2026 in-person attendee voucher** is no longer open to new attendees. The event ended on 4 December 2026. People who registered to attend in person can still use the voucher: the official FAQ says the exam appointment must be on a day before 31 January 2027, and the voucher expires 31 January 2027 at 11:59 PM PDT. It is listed under [redemption windows in the archive](archive/), not as an active offer.
 
-Neither is a general public promo code. No verified general-public code was active on that date.
+No verified general-public AWS certification code was active on 6 December 2026.
+
+## What is not a voucher
+
+Several genuine savings routes do not belong in a dated voucher table. Mixing them with promo codes is the most common source of bad advice.
+
+| Route | What it actually is | Why it is separate |
+| --- | --- | --- |
+| [AIB-C01 and MLA-C02 beta pricing](exam-pass-benefit/#beta-pricing) | A built-in lower exam fee while an exam is in beta | No code and no campaign; the standard price returns when the beta ends |
+| [50% Exam Pass Benefit](exam-pass-benefit/) | A standing account benefit after passing an AWS exam | Earned by a pass, not issued as a public code; expiry is shown in the account |
+| [AWS Student Rewards](eligibility/#aws-student-rewards) | A milestone reward for verified students | One $100 Foundational voucher at 21 badges; not an open public offer |
+| [AWS Academy](eligibility/#aws-academy) | An institution-controlled programme | Students may receive a 50% institution voucher that redeems at 100% of value; educators may request 100% vouchers |
+| [Employer or team purchase](eligibility/#employer-team-and-bulk-purchase) | An organisation buys and assigns vouchers through Pearson VUE or Xvoucher | Team distribution is not personal resale or transfer |
+| [US military and veteran routes](eligibility/#us-military-and-veterans) | GI Bill reimbursement, O2O exam funding, SpouseWorks or an apprenticeship | Reimbursement and training funding are not AWS vouchers |
+| [Udemy voucher and Second Chance](eligibility/#paid-third-party-bundles) | A paid third-party voucher with optional paid retake assurance | Not an AWS free retake, not combinable with Udemy coupons, and not refundable |
+| [Free Cloud Quest recertification](exam-pass-benefit/#free-cloud-quest-recertification) | A free recertification activity for an expiring Cloud Practitioner | No exam and no exam fee; it is not a discount voucher |
+
+## Exam fees and the 50% benefit
+
+The 50% Exam Pass Benefit is applied to the exam price at the time of purchase. These are the standard USD prices published by AWS on 6 December 2026, before tax:
+
+| Tier | Standard fee | Price with the 50% benefit |
+| --- | ---: | ---: |
+| Business | $100 | $50 |
+| Foundational | $100 | $50 |
+| Associate | $150 | $75 |
+| Professional | $300 | $150 |
+| Specialty | $300 | $150 |
+
+The benefit is worth more on a more expensive exam. A Foundational pass can be used toward an Associate, Professional or Specialty exam; the public benefits page does not restrict the next exam by level.
+
+### Beta pricing is separate
+
+| Exam | Beta fee | Standard fee | Beta language | Status on 6 December 2026 |
+| --- | ---: | ---: | --- | --- |
+| AIB-C01 (AI Business Strategist) | $50 | $100 | English, Japanese | Beta; no published closing date |
+| MLA-C02 (Machine Learning Engineer - Associate) | $75 | $150 | English only | Beta; general availability TBD |
+
+A beta exam is a cheaper attempt, but the public beta policy does **not** state whether a beta pass generates the 50% Exam Pass Benefit. Before choosing a beta solely because it looks cheaper, verify in your own certification account that the pass produced a benefit. Do not assume the saving carries to the next exam.
+
+## Rules and traps
+
+| Rule | What it means in practice |
+| --- | --- |
+| **No stacking** | AWS campaign terms say an offer may not be combined with other offers. The booking flow has one voucher field. Treat one discount per booking as the safe assumption. |
+| **Expiry is not extended** | AWS states that a voucher's expiration date cannot be extended. Rescheduling an exam does not move the voucher's expiry. |
+| **Book-by is not take-by** | A purchase deadline, an appointment deadline and a retake deadline can all be different dates. Check which one applies to you. |
+| **Reschedule limits** | You can reschedule up to 24 hours before the appointment, and only twice per appointment. A third change requires cancelling and booking again. |
+| **Retake wait** | After a failed attempt, wait 14 calendar days before retaking. Each attempt normally costs a full fee; there is no limit on attempts. |
+| **After a pass** | You cannot retake the same exam for two years, unless AWS releases a new exam version with a new series code. |
+| **Single use** | A campaign voucher and the Exam Pass Benefit are normally spent when used on a booking, even if the attempt is failed. |
+| **No transfer or resale** | Benefits are account-bound and non-transferable. Buying, selling, swapping or sharing a voucher is prohibited and can put a certification result at risk. See the subreddit's <a href={withBase('/community/rules/#no-voucher-trading')}>no voucher trading rule</a>. |
+
+### Dates that matter around this reference date
+
+| Date | What changes |
+| --- | --- |
+| 4 December 2026 | re:Invent 2026 in-person event ended. No new attendee voucher eligibility. |
+| 6 December 2026 | This verification. APCR is the only active dated voucher; re:Invent is redemption-only. |
+| 9 December 2026 | Emerging Talent Community retires; points and rewards do not transfer to Student Rewards. |
+| 18 December 2026 | APCR initial voucher distribution for the APJC/EMEA Solutions Architect and AI Business Strategist cohorts. |
+| 21 December 2026 | APCR initial voucher distribution for the AMER Solutions Architect cohort. |
+| 31 December 2026 | APCR programme ends at 5:00 PM PDT. Q2 2026 Professional/Specialty initial exam deadline. |
+| 4 January 2027 | Pearson VUE Global Retake free-retake window opens. |
+| 31 January 2027 | re:Invent voucher expires at 11:59 PM PDT; the official FAQ says the exam appointment must be on a day before this date. |
+| 7 April 2027 | Pearson VUE Global Retake free-retake window closes. |
+| 30 April 2027 | Q2 2026 Professional/Specialty eligible retake deadline. |
 
 ## Where to go next
 
-- [Active offers](active/) — only the offers that are currently open, with their deadlines.
-- [Archive](archive/) — expired campaigns and campaigns that are closed to new purchases but still have redemption windows for existing holders.
-- [Eligibility](eligibility/) — which route fits you: exam-pass benefit, employer partner programme, event attendance or institution.
-- [Exam Pass Benefit](exam-pass-benefit/) — the recurring 50% discount after passing any AWS Certification exam.
-
-## How offers are classified
-
-| Status | Meaning |
-| --- | --- |
-| Active | Verified terms and official source; the purchase or participation window is open. |
-| Upcoming | Verified terms, but the window has not opened. |
-| Redemption open | Purchases are closed; existing voucher holders may still have an exam or retake window. Never shown as purchasable. |
-| Closed to new purchases | No new purchases or registrations; retained for history. |
-| Expired | The published deadlines have passed. |
-| Historical | Retained for context; not a current offer. |
-| Unverified | A community claim without official terms. Not published as an offer. |
-
-The distinction between **closed to new purchases** and **expired** matters. A campaign can stop selling vouchers while people who already bought one can still sit the exam or take an eligible retake. Those holders need the dates; new readers need to know they cannot buy in.
-
-## What this page will not list
-
-- Community-reported voucher codes presented as verified offers.
-- Voucher resale, transfer, swapping or sharing. AWS benefits are tied to the account that earned them, and the [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/) treats misuse as a certification risk, not a victimless transaction.
-- Exam dumps or "guaranteed pass" material sold alongside a discount.
-- A replacement programme invented for an expired offer. If AWS has not announced one, this page does not imply one.
+- [Active offers](active/) — only offers open to new participation, with their deadlines.
+- [Archive](archive/) — expired campaigns and closed offers that still have redemption windows for existing holders.
+- [Eligibility](eligibility/) — which route fits you: exam-pass benefit, partner programme, student reward, institution, employer, military or paid third party.
+- [Exam Pass Benefit](exam-pass-benefit/) — the standing 50% benefit, the tier table and the claims that remain unverified.
 
 ## Sources and attribution
 
 Official:
 
-- [AWS Certification exam vouchers](https://aws.amazon.com/certification/bulk-voucher/) — names Pearson VUE as the AWS-authorized voucher seller and states no public discount.
-- [Voucher Campaigns Terms and Conditions](https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/) — campaign terms.
+- [AWS Certification exam vouchers](https://aws.amazon.com/certification/bulk-voucher/) — Pearson VUE as the AWS-authorized team-voucher seller; no public individual discount stated.
+- [Voucher Campaigns Terms and Conditions](https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/) — campaign terms, including Q2 2026 and AIF2CLOUD.
+- [AWS Certification: Before Testing](https://aws.amazon.com/certification/policies/before-testing/) — USD price table, beta policy, rescheduling limits and voucher-expiry rule.
 - [Benefits for AWS Certified Individuals](https://aws.amazon.com/certification/benefits/) — the recurring 50% benefit.
-- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) — retake and result timing.
+- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) — retake, result, benefit and voucher-seller rules.
+- [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/) — benefit non-transferability and misuse consequences.
 
 Community context: [2026: AWS Vouchers / Exam Discounts / Coupons / Other Certification related promotions](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/) by `u/madrasi2021`, created 1 January 2026 and last edited 14 June 2026. The extraction reviewed 30 of 117 comments, so later corrections may be missing. Community views are not official AWS guidance.
 
-Last verified: 2 December 2026.
+Last verified: 6 December 2026.

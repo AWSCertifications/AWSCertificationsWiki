@@ -1,19 +1,52 @@
 ---
 title: Exam Pass Benefit
-description: The recurring 50% AWS Certification discount after passing an exam — eligibility, account rules, non-transferability and how it differs from a promo code.
+description: The standing 50% AWS Certification discount after passing an exam — account rules, tier values, stacking, expiry, beta passes and the claims that are not officially confirmed.
 ---
+
+import { withBase } from '../../../lib/paths';
 
 The AWS Exam Pass Benefit is the standing discount for people who have already passed an AWS Certification exam. It is not a campaign, not a promo code and not tied to a voucher thread. Passing an exam earns a 50% discount voucher toward recertification or another AWS Certification exam.
 
-This page explains the evergreen rules. Current campaign offers are tracked separately under [Vouchers](../).
+This page explains the evergreen rules. Current campaign offers are tracked separately under [Vouchers](../). The benefit is not part of the dated voucher table because it has no fixed campaign window.
 
-## Eligibility
+## What is verified
 
-- **Pass any AWS Certification exam.** The public benefits page describes the discount as available to certified individuals for recertification or another exam.
-- **A failed attempt does not earn the benefit.** Only a pass generates it.
-- **The benefit is tied to the individual account that earned it.** It is not a public code that can be shared.
-- **The exam level of the first pass does not restrict the next exam.** The community explainer describes using a Foundational pass toward an Associate, Professional or Specialty exam; the public benefits page describes the voucher as usable for recertification or another exam without a level restriction.
-- **How the first exam was paid does not change the entitlement.** The community thread states that a discounted, voucher-paid or full-price pass all earn the benefit. This is a community interpretation; the official page does not itemise payment methods.
+- **Earned by a pass.** AWS describes the discount as a benefit for certified individuals. A failed attempt does not earn it.
+- **50% off the exam price at purchase.** It is not a fixed dollar credit. The value depends on the exam tier and the price on the day you buy.
+- **Account-bound.** The voucher appears in the **Benefits** section of your AWS Certification Account. AWS says benefits are available within five business days after passing.
+- **Single use.** AWS's FAQ says exam vouchers are valid for a single use. Once the benefit is applied to a booking, it is normally spent even if the attempt is failed.
+- **One discount per booking.** The booking flow has one voucher field. Do not assume the benefit stacks with a campaign code or another discount.
+- **Non-transferable.** The [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/) treats benefits, including discounted exam vouchers, as intended solely for the individual who earned them and the account to which they were assigned.
+- **Expiry is shown in the account.** The public benefits page does not state a fixed validity period. The account controls, and AWS states that a voucher's expiration date cannot be extended.
+
+## USD value by tier
+
+These are the standard USD exam prices published by AWS on 6 December 2026, before tax. The 50% column is arithmetic, not a separate published price list.
+
+| Tier | Standard fee | 50% benefit price |
+| --- | ---: | ---: |
+| Business | $100 | $50 |
+| Foundational | $100 | $50 |
+| Associate | $150 | $75 |
+| Professional | $300 | $150 |
+| Specialty | $300 | $150 |
+
+The benefit is worth more on a more expensive exam. A Foundational pass can be used toward an Associate, Professional or Specialty exam; the public benefits page does not restrict the next exam by level.
+
+Taxes and local-currency pricing can change the amount you pay. AWS applies the benefit to the price at the time of exam purchase, so a currency update can change the dollar value of a 50% voucher.
+
+## Beta pricing
+
+Beta exams are cheaper up front because the beta price is built into the exam listing. There is no code and no campaign voucher.
+
+| Exam | Beta fee | Standard fee | Beta language | Status on 6 December 2026 |
+| --- | ---: | ---: | --- | --- |
+| AIB-C01 (AI Business Strategist) | $50 | $100 | English, Japanese | Beta; no published closing date |
+| MLA-C02 (Machine Learning Engineer - Associate) | $75 | $150 | English only | Beta; general availability TBD |
+
+AWS's beta policy says a beta exam can be taken only once, and a candidate who passes earns the certification with three years of validity. The policy does **not** state whether a beta pass generates the 50% Exam Pass Benefit.
+
+**Best-value caveat:** a beta pass at $50 or $75 looks cheaper than a standard attempt, but if it does not generate the 50% benefit, the apparent saving may not carry to your next exam. Verify the benefit in your own account after the result posts before choosing a beta solely for price. Do not treat the community claim that beta passes qualify as policy.
 
 ## Where the voucher appears
 
@@ -21,27 +54,65 @@ AWS directs certified individuals to their AWS Certification account benefits. T
 
 The community explainer's navigation, from December 2024, was: sign in through AWS Training and Certification, open the certification account (Certmetrics), expand **BENEFITS**, then open **Certification benefits** to see active and used tokens. Portal menus change; treat that path as community experience, not a guaranteed current layout.
 
-## Account and non-transfer rules
+## One per pass and multiple passes
 
-- **One voucher per exam passed.** Passing two exams can leave you with two separate benefits. They do not combine into a larger discount.
-- **Single use.** Once redeemed on a booking, the benefit is spent, even if that attempt is failed.
-- **One discount per booking.** A booking has one voucher field; do not assume the exam-pass benefit stacks with a campaign code or another discount.
-- **Non-transferable.** The [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/) treats benefits, including discounted exam vouchers, as intended solely for the individual who earned them and the account to which they were assigned.
-- **Misuse has certification consequences.** The agreement warns that AWS may invalidate the related exam result and will not reinstate the benefit or provide compensation if a benefit is misused, transferred or improperly accessed. Selling, buying, swapping or sharing the benefit is not a workaround; it puts the certification at risk.
-- **Expiry is shown in the account.** The public benefits page does not state a fixed validity period. Check the expiry date attached to the voucher in your account before booking.
+- **One voucher per exam passed** is the community-described pattern. Passing two exams can leave you with two separate benefits.
+- The official benefits page describes a benefit for certified individuals but does not publish an accumulation limit. Check your account after each pass rather than assuming how many vouchers will appear.
+- Separate benefits do **not** combine into a larger discount. Each is a 50% voucher for one booking.
+- A voucher used on a failed attempt is normally spent. The next attempt is a new booking at the applicable price.
+- If you pass a new exam version while you already hold a benefit, check the account for the new benefit and its separate expiry. Do not assume the dates match.
 
-The [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) cover the surrounding exam rules, including retakes and result timing; the benefit's own terms sit with the certification account and the AWS Certification Agreement.
+## Stacking and booking
+
+- **No stacking assumption.** AWS campaign terms say an offer may not be combined with other offers. The booking flow has one voucher field. Treat the benefit as one discount per booking.
+- **The benefit is not a promo code.** A code circulating in a comment thread is not the Exam Pass Benefit.
+- **Use it on the booking you intend to sit.** The benefit is spent when redeemed.
+- **Check the exam version.** A retired version cannot be booked; the current guide is the scoring contract.
+- **Check the price before applying it.** The 50% is calculated on the price at purchase, so comparing tiers is part of choosing where the benefit is most valuable.
+
+## Expiry and extension
+
+AWS states that exam voucher expiration dates cannot be extended. Rescheduling an exam does not move the voucher's expiry.
+
+The public benefits page does not state a fixed three-year term. The community explainer says the benefit lasts three years and is tied to the certification's validity, but the official pages captured for this wiki do not confirm that fixed term. **Do not plan around a three-year window without checking the date in your own account.**
+
+An expired certification may remove access to the benefit attached to it. The community explainer says the benefit expires with the certification; the public benefits page captured here does not state that rule explicitly. Check the account before letting a certification lapse.
+
+## Failed, cancelled and missed bookings
+
+- **Failed attempt.** No new benefit is earned. If the benefit was used on that attempt, it is normally spent.
+- **Cancelled booking more than 24 hours before the appointment.** AWS says the exam fee paid at purchase is refunded. The official pages do not state whether a voucher or benefit is restored to the account. Ask AWS Training and Certification support before assuming it will reappear.
+- **Cancelled inside 24 hours or a missed appointment.** The exam fee is forfeited. The official pages do not state whether the benefit is restored. Do not treat a missed appointment as a free way to preserve the voucher.
+- **Rescheduled booking.** You can reschedule up to 24 hours before the appointment and only twice. The new appointment must still fit inside the voucher's validity. A third change requires cancelling and booking again.
+
+These gaps are recorded as unknown rather than filled with community guesses. The account and AWS support are the authority for a specific booking.
+
+## Beta passes and the benefit
+
+AWS's beta policy confirms that a beta pass earns the certification and that a beta exam can be taken only once. It does not state whether the pass issues the 50% Exam Pass Benefit.
+
+The community explainer says a beta pass qualifies. That is community experience, not official confirmation. If you are choosing between a beta and a standard attempt, treat the benefit as unverified for beta passes and confirm it in the account after the result.
 
 ## Recertification is a separate system
 
 The 50% Exam Pass Benefit is an **exam discount**. It is not the same thing as AWS Skill Builder maintenance, and it does not pay for a Skill Builder subscription.
 
-AWS now publishes two recertification routes:
+AWS publishes two recertification routes:
 
 - **Renew by exam** — pass the latest version of the certification exam, or another qualifying exam. This adds three years.
 - **Maintain on AWS Skill Builder** — for eligible certifications, complete the maintenance activities with an active paid Skill Builder subscription and a certification within 90 days of expiration. This adds one year.
 
-The [AWS Recertification page](https://aws.amazon.com/certification/recertification/) lists which certifications accept maintenance and which exams can renew each credential. Cloud Practitioner also has a separate free [Cloud Quest: Recertify Cloud Practitioner](https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW) option with a six-month eligibility window and a three-year extension.
+The [AWS Recertification page](https://aws.amazon.com/certification/recertification/) lists which certifications accept maintenance and which exams can renew each credential.
+
+### Free Cloud Quest recertification
+
+Cloud Practitioner has a separate free option that is not an exam and not a voucher. [AWS Cloud Quest: Recertify Cloud Practitioner](https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW) is listed by AWS as a **free** game-based activity with no exam or prep required.
+
+- It is available when the Cloud Practitioner certification is **due to expire within six months**.
+- Completing it extends the certification by **three years**.
+- The six-month window is different from the 90-day window for paid Skill Builder maintenance.
+- It applies to Cloud Practitioner only; do not assume the same activity recertifies another certification.
+- AWS lists the activity as free. The public recertification page does not state a paid Skill Builder subscription requirement for Cloud Quest, unlike the paid maintenance route.
 
 Use the 50% benefit only where an exam booking is involved. Do not describe it as a maintenance credit, a subscription discount or a way to extend a certification without passing an exam or completing the separate Cloud Quest activity.
 
@@ -49,10 +120,11 @@ Use the 50% benefit only where an exam booking is involved. Do not describe it a
 
 Some widely repeated claims are not supported by the public pages captured for this wiki:
 
-- **A fixed three-year expiry.** The community explainer says the benefit lasts three years and is tied to the certification's validity. The public benefits page captured here does not state that fixed term; it says to check the expiry in the account. Do not plan around a three-year window without confirming it in your own account.
-- **Beta exam passes.** The community explainer says a beta pass qualifies. This wiki has not verified that against a current official beta-benefit statement.
+- **A fixed three-year expiry.** The community explainer says the benefit lasts three years and is tied to the certification's validity. The public benefits page captured here does not state that fixed term; it says to check the expiry in the account.
+- **Beta exam passes.** The community explainer says a beta pass qualifies. The public beta policy does not state benefit eligibility either way.
 - **Cancelled bookings.** The community explainer says a cancelled booking can release the benefit if it has not expired. The official terms captured here do not confirm the cancellation mechanics.
 - **Automatic extension.** No official source captured here supports extending a benefit because a certification is still active. The expiry in the account controls.
+- **Multiple passes creating stackable vouchers.** The community pattern is one benefit per pass, but the public page does not state an accumulation limit or stacking rule beyond single use.
 
 When a claim is not confirmed, this page leaves it as community experience rather than turning it into policy.
 
@@ -66,30 +138,36 @@ When a claim is not confirmed, this page leaves it as community experience rathe
 | One per pass; single use | Terms vary; may be limited to one per customer |
 | Non-transferable | Also non-transferable under campaign terms |
 
-A code circulating in a comment thread is not the Exam Pass Benefit. If someone offers to sell you a "50% exam benefit", that is a red flag: the benefit is account-bound and non-transferable.
+A code circulating in a comment thread is not the Exam Pass Benefit. If someone offers to sell you a "50% exam benefit", that is a red flag: the benefit is account-bound and non-transferable. See the subreddit's <a href={withBase('/community/rules/#no-voucher-trading')}>no voucher trading rule</a>.
 
 ## Practical checklist
 
 1. Pass the exam and wait for the result to post.
 2. Open your AWS Certification account and find the benefit and its expiry.
-3. Use it on the booking you actually intend to sit; it is spent when redeemed.
-4. Do not combine it with another discount unless the booking flow explicitly allows it.
-5. Do not share the code or account access.
+3. Compare the 50% value across the tiers you are considering.
+4. Use it on the booking you actually intend to sit; it is normally spent when redeemed.
+5. Do not combine it with another discount unless the booking flow explicitly allows it.
+6. Do not share the code or account access.
+7. If a booking is cancelled or missed, contact AWS support rather than assuming the benefit returns.
+8. If you took a beta exam, check the account for the benefit after the result; do not assume it is there.
 
 ## Sources and attribution
 
 Official:
 
 - [Benefits for AWS Certified Individuals](https://aws.amazon.com/certification/benefits/) — 50% discount for certified individuals; no fixed expiry stated on the public page.
-- [AWS Recertification](https://aws.amazon.com/certification/recertification/) — separate three-year exam renewal, one-year Skill Builder maintenance and certification-specific options.
-- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) — retake and result rules.
+- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) — benefits within five business days; single-use vouchers; retake rules.
+- [AWS Certification: Before Testing](https://aws.amazon.com/certification/policies/before-testing/) — USD price table, beta policy, rescheduling limits and voucher-expiry rule.
+- [AWS Recertification](https://aws.amazon.com/certification/recertification/) — separate three-year exam renewal, one-year Skill Builder maintenance and the free Cloud Quest Cloud Practitioner option.
 - [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/) — benefit non-transferability and misuse consequences.
+- [AWS Certified AI Business Strategist](https://aws.amazon.com/certification/certified-ai-business-strategist/) — AIB-C01 beta price and languages.
+- [AWS Certified Machine Learning Engineer - Associate](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/) — MLA-C02 beta price and language.
 
 Community:
 
-- [AWS Exam Benefit: 50% off any other AWS exam if you pass any AWS Exam](https://www.reddit.com/r/AWSCertifications/comments/1hliosn/aws_exam_benefit_50_off_any_other_aws_exam_if_you/) by `u/madrasi2021`, 24 December 2024. Six of 11 comments were reviewed; the portal path and three-year claim are from that thread, not official confirmation.
+- [AWS Exam Benefit: 50% off any other AWS exam if you pass any AWS Exam](https://www.reddit.com/r/AWSCertifications/comments/1hliosn/aws_exam_benefit_50_off_any_other_aws_exam_if_you/) by `u/madrasi2021`, 24 December 2024. Six of 11 comments were reviewed; the portal path, three-year term, beta-pass claim and cancellation claim are from that thread, not official confirmation.
 - [No resale / transfer of 50% exam benefit vouchers in this subreddit](https://www.reddit.com/r/AWSCertifications/comments/1prmdv5/no_resale_transfer_of_50_exam_benefit_vouchers_in/) by `u/madrasi2021`, 20 December 2025. The thread has no comments.
 
 Community views are not official AWS guidance. Verify the benefit and its expiry in your own AWS Certification account.
 
-Last verified: 4 December 2026.
+Last verified: 6 December 2026.

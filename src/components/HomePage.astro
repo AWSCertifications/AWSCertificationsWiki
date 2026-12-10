@@ -154,7 +154,8 @@ const offerDate = (voucher: VoucherEntry): string | null => {
     if (voucher.retakeDeadline) {
       parts.push(`retake by ${formatDate(voucher.retakeDeadline)}`);
     }
-    return parts.length > 0 ? parts.join(' · ') : null;
+    if (parts.length > 0) return parts.join(' · ');
+    return voucher.expiresAt ? `Voucher expires ${formatDate(voucher.expiresAt)}` : null;
   }
 
   const date = voucher.expiresAt ?? voucher.claimDeadline ?? voucher.purchaseDeadline;

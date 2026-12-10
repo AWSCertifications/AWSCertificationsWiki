@@ -134,6 +134,7 @@ export const EXAMS: readonly ExamMeta[] = [
       'aib-skillbuilder-exam-prep-faq',
       'aib-aws-builder-preparation-article',
       'aib-aws-cert-policies',
+      'aib-neal-davis-udemy-practice-tests',
       '1wtz7gu',
       '1wu3e1w',
       '1wwsvrp',

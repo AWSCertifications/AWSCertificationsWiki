@@ -1,11 +1,12 @@
 ---
 title: Voucher archive
-description: Expired AWS certification campaigns and closed voucher offers, including redemption windows that existing holders can still use.
+description: Expired AWS certification campaigns and closed voucher offers, including redemption windows that existing holders can still use on 6 December 2026.
 ---
 
 import VoucherTable from '../../../components/VoucherTable.astro';
+import { withBase } from '../../../lib/paths';
 
-Expired campaigns stay visible so old advice can be checked, but they are never presented as purchasable. This page also separates a **closed purchase window** from a **dead offer**: a campaign can stop selling vouchers while people who already hold one still have time to sit the exam or take an eligible retake.
+Expired campaigns stay visible so old advice can be checked, but they are never presented as purchasable. This page also separates a **closed purchase or attendance window** from a **dead offer**: a campaign can stop accepting new people while those who already hold a voucher still have time to sit the exam or take an eligible retake.
 
 <VoucherTable
   referenceDate={new Date()}
@@ -14,25 +15,89 @@ Expired campaigns stay visible so old advice can be checked, but they are never 
   id="archive-offers"
 />
 
+## AWS re:Invent 2026 in-person attendee voucher
+
+The event ended on **4 December 2026**. The voucher is now available only to people who registered to attend re:Invent 2026 in person.
+
+- **Not open to new attendees or purchases.** Virtual attendees were never eligible.
+- The voucher code is in the re:Invent Attendee Portal.
+- The official FAQ says the exam appointment can be for any day **before 31 January 2027**.
+- The voucher expires **31 January 2027 at 11:59 PM PDT** (the time zone as published).
+- One voucher per individual; cannot be combined with other offers; exams were not delivered onsite.
+- No verified route remains to buy or transfer an attendee voucher. A friend's code, a screenshot or a resold code is not a valid route.
+
+If you attended in person, check the attendee portal now and book before the appointment and expiry dates. Do not wait until the last week: the appointment must fit the voucher window, and rescheduling does not extend it.
+
 ## Q2 2026 Professional and Specialty voucher with free retake
 
 This is the campaign most often described incorrectly. The official terms were:
 
+- The offer was limited to **18+** candidates.
 - **Purchases closed on 30 June 2026 at 16:00 UTC** through the Pearson-AWS Mindhub voucher store. No new voucher can be acquired under these terms.
 - The voucher covered **100% of the initial exam**, plus **one free retake** of the same exam version after a failed first attempt.
 - Existing holders could take the **initial exam through 31 December 2026**.
 - An eligible failed first attempt could be **retaken through 30 April 2027**.
 - The retake applies only to the first unsuccessful attempt and is subject to the standard 14-calendar-day retake wait.
 
-It was **not** a 50%-off Professional/Specialty sale. The legacy wiki's "50% off" description and its "12 months validity" claim are not supported by the official terms. The archived campaign was a 100% voucher with a free retake.
+It was **not** a 50%-off Professional/Specialty sale. The [archived legacy voucher page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/vouchers-discounts.md) (historical snapshot dated 2026-06-14) described a "50% off" sale and a "12 months validity" claim. Neither is supported by the official terms. The archived campaign was a 100% voucher with a free retake.
 
 If you already hold one of these vouchers, check the code and the appointment window in your own account before the dates above pass. If you do not hold one, there is nothing to buy.
 
-## Other closed campaigns
+## Pearson VUE Global Retake 2026
 
-**AIF2CLOUD — expired.** The Pearson VUE promotion gave 50% off AIF-C01 with the `AIF2CLOUD` code, then a free CLF-C02 attempt after passing AIF-C01. AIF-C01 had to be passed by 30 September 2026 and CLF-C02 taken by 30 November 2026. Both deadlines have passed. The Pearson VUE page may still display the old terms; that does not make the offer current.
+This is a free-retake promotion for people who opted in before the first-attempt window closed. It is **not** a new first-attempt offer.
 
-**AWS AI Get Certified Challenge for Central and Eastern Europe — registrations closed.** Applications closed on 25 August 2026. Registered participants who completed the learning programme and passed the pre-assessment may still receive a 50% voucher after the December 2026 pre-assessment. No new registrations are accepted, and AWS has not stated a replacement programme on the captured page.
+- Participants had to be **18+**. Opt-in, registration, payment and first attempt had to happen between **29 September and 17 November 2026**. The opt-in and first-attempt window is closed.
+- If the first attempt failed, the free retake must be taken between **4 January and 7 April 2027**. Retakes cannot be taken between 18 November 2026 and 3 January 2027.
+- The offer is limited to **one free retake per participating programme**.
+- AWS exclusions: **ANS, MLA, SAP, DVA and beta exams**.
+- The AWS offer could not be combined with other offers, including vouchers.
+- Participating AWS exams received **50% off the first scheduled exam** under the promotion. That first-attempt window has also closed.
+- All programme retake rules still apply, including the standard wait where applicable.
+
+Existing opt-ins should check their Pearson VUE account and confirmation email. There is no new opt-in or new first-attempt discount here.
+
+## AIF2CLOUD — expired
+
+The Pearson VUE promotion gave 50% off AIF-C01 with the `AIF2CLOUD` code, then a free CLF-C02 attempt after passing AIF-C01.
+
+- AIF-C01 had to be **passed by 30 September 2026**.
+- CLF-C02 had to be **taken by 30 November 2026**.
+- Both deadlines have passed before the 6 December 2026 reference date.
+
+The Pearson VUE page may still display the old terms; that does not make the offer current. No replacement programme is stated on the page.
+
+## AWS AI Get Certified Challenge for Central and Eastern Europe — closed
+
+Applications closed on **25 August 2026**. Registered participants who completed the learning programme and passed the pre-assessment may still receive a 50% voucher after the December 2026 pre-assessment.
+
+No new registrations are accepted. AWS has not stated a replacement programme on the captured page. The AWS page records 25 August as the deadline; the legacy page's 15 August date is not used.
+
+## Emerging Talent Community — transition pending
+
+The ETC is **not yet retired on 6 December 2026**. It retires on **9 December 2026**.
+
+- Existing eligible members can continue to earn points and request ETC rewards until **12AM UTC on 9 December 2026**.
+- ETC activity, progress, points and rewards do **not** transfer to AWS Builder Center.
+- Student Rewards is a separate programme and does not inherit ETC eligibility.
+- The voucher and AWS credit rewards described in 2024–2025 were withdrawn; they are not a current offer.
+
+See the [ETC rewards archive](../../archive/etc-rewards/) for the dated community record.
+
+## Udemy vouchers and Second Chance — paid third party
+
+Udemy is a third-party seller, not an AWS campaign. Its current pages advertise **at least 10% savings** on exam vouchers, and its announcement states 10% for US learners. The exact price varies by exam, bundle, country and promotion; no regional price is published here.
+
+Verified terms on 6 December 2026:
+
+- Udemy coupons and discount codes **cannot** be applied to exam voucher purchases.
+- A voucher is valid for at least **nine months from purchase** and only in the **country of purchase**.
+- Vouchers are **non-refundable and non-transferable**, and valid only for the specified exam and provider.
+- **Second Chance** is an optional paid retake assurance bought with the voucher. It is not an AWS free retake.
+- If you fail, you must claim Second Chance by the original voucher's expiry. Udemy verifies the result and issues a new voucher within seven days; the new voucher is valid for at least nine months from issuance.
+- If you pass on the first attempt, the retake assurance has no further value and is not refundable.
+
+This is a paid bundle. It is not evidence of an AWS discount, and it cannot be combined with an AWS campaign code.
 
 ## Community claims that are not offers
 
@@ -42,10 +107,10 @@ These appeared in community threads but were not published as verified offers. T
 | --- | --- |
 | 25% off any exam plus a free retake (Q1 2026) | No official terms or URL were captured. The claimed deadlines were 15 February 2026 for the first attempt and 31 March 2026 for the retake; both have passed. Unverified. |
 | Pearson VUE 20% off AWS exam vouchers | Reported as expired on 31 December 2025. A timezone difference briefly made the page appear live on 1 January 2026. No primary terms page was captured. Unverified. |
-| Udemy 10% off vouchers and a paid retake option | Third-party offer. AWS names Pearson VUE as its authorized voucher seller and states no public discount. Udemy's prices, regions and refund terms were not verified. |
 | Community-reported 50% off Professional/Specialty voucher | No seller or official terms were captured. The official Q2 2026 campaign was a 100% voucher with a free retake, not 50% off. Unverified and contradicted by the official terms. |
 | AWS Summit student voucher giveaways | Event-specific. No current event terms were captured. Not a standing offer. |
-| Emerging Talent Community (ETC) vouchers | Community reports say the programme was not active in 2026. No current official offer was found. |
+| "100% APCR voucher for everyone" | APCR is restricted to employees of AWS Partner Network organisations, requires cohort completion and live attendance, and is limited to one voucher while supplies last. The 2026 terms do not guarantee an amount. |
+| "Beta passes always earn the 50% benefit" | AWS's beta policy confirms a beta pass earns the certification, but does not state whether it issues the 50% Exam Pass Benefit. Unverified. |
 
 None of these is a code you should try, buy or forward. Community-reported codes are not verified here.
 
@@ -53,17 +118,21 @@ None of these is a code you should try, buy or forward. Community-reported codes
 
 - People arriving from an old search result need a clear correction, not a silent 404.
 - The dates show why an offer in a video or blog post no longer works.
-- The record distinguishes "expired" from "closed to new purchases", which matters to someone holding a voucher.
+- The record distinguishes "expired" from "closed to new purchases or attendance", which matters to someone holding a voucher.
 
 ## Sources and attribution
 
 Official:
 
+- [AWS re:Invent 2026 FAQ](https://aws.amazon.com/events/reinvent/faqs/) — event dates, in-person eligibility, appointment and voucher expiry.
 - [Voucher Campaigns Terms and Conditions](https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/) — Q2 2026 and AIF2CLOUD terms.
+- [Pearson VUE Global Retake 2026](https://www.pearsonvue.com/us/en/test-takers/free-retake.html) — opt-in, retake window, AWS exclusions and no-stacking rule.
 - [Pearson VUE AIF2CLOUD page](https://www.pearsonvue.com/us/en/aws/aif2cloud.html) — expired deadlines still displayed.
 - [AWS AI Get Certified Challenge for Central and Eastern Europe](https://builder.aws.com/content/3Er1Y5Olh0D4EuNKiyDAQbpyzQk/join-the-aws-ai-and-ml-get-certified-challenge-for-central-and-eastern-europe) — applications closed; 25 August 2026 deadline.
-- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) — 14-calendar-day retake wait.
+- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) — 14-calendar-day retake wait and two-year wait after a pass.
+- [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US) — ETC retirement date and no-transfer rule; checked 2026-12-06.
+- [Udemy certification exam vouchers](https://www.udemy.com/all-certification-vouchers/), [AWS Cloud Practitioner voucher](https://www.udemy.com/certification-vouchers/aws-certified-cloud-practitioner) and the [US 10% announcement](https://about.udemy.com/udemy-news/udemy-accelerates-career-journeys-with-in-demand-aws-certification-vouchers) — savings claim, coupon exclusion, nine-month validity and Second Chance terms.
 
 Community context: [2026: AWS Vouchers / Exam Discounts / Coupons / Other Certification related promotions](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/) by `u/madrasi2021`, 1 January 2026, last edited 14 June 2026. The extraction reviewed 30 of 117 comments; later corrections may be missing. Community views are not official AWS guidance.
 
-Last verified: 2 December 2026.
+Last verified: 6 December 2026.

@@ -1106,7 +1106,7 @@ body[data-site-menu-open] {
 }
 
 /* ==========================================================================
-   Documentation shell — 240px sidebar, 768px article, 224px right rail
+   Documentation shell — 240px sidebar, up to 896px article, 224px right rail
    ========================================================================== */
 
 .main-frame {
@@ -1142,11 +1142,22 @@ main {
   margin-inline: 0;
 }
 
-/* Documentation measure: 48rem, centred in the pane so the gaps before the
-   outline and after the sidebar stay visually equal at wide widths. */
+/* Documentation measure: 48rem at medium widths, 56rem on wide desktops,
+   centred in the pane so the gaps before the outline and after the sidebar
+   stay visually equal. */
 .main-pane .content-panel > .sl-container {
-  max-width: min(var(--layout-reading), 100%);
+  max-width: min(var(--sl-content-width), 100%);
   margin-inline: auto;
+}
+
+/* Wide desktops have room for a larger article without crowding the outline.
+   Grow the prose measure with the column so body text does not stay at the
+   medium-width cap. Below 80rem Starlight's normal responsive layout applies. */
+@media (min-width: 80rem) {
+  :root {
+    --sl-content-width: 56rem;
+    --measure: 80ch;
+  }
 }
 
 main:has(.hub-home) .content-panel > .sl-container {
@@ -1295,7 +1306,7 @@ main:has(.cert-page) .content-panel + .content-panel {
 
 .sl-markdown-content p {
   margin: 0.75rem 0;
-  max-width: 72ch;
+  max-width: var(--measure);
   color: var(--atlas-ink-secondary);
   font-size: var(--text-body);
   line-height: var(--leading-body);
@@ -1303,7 +1314,7 @@ main:has(.cert-page) .content-panel + .content-panel {
 }
 
 .sl-markdown-content :is(ul, ol) {
-  max-width: 72ch;
+  max-width: var(--measure);
   margin: 0.75rem 0;
   padding-inline-start: 1.3rem;
   color: var(--atlas-ink-secondary);
@@ -2096,40 +2107,6 @@ main:has(.exam-hub) .exam-hub__group-block:only-child .exam-hub__group-head {
 
 /* Updates: a dated bulletin, with the date/category in its own column so the
    full-width page does not leave a large empty right region. */
-/* Pathway at-a-glance tables read as a connected sequence: one marker per
-   stage, joined down the first column. */
-main:has(#at-a-glance) .sl-markdown-content table tbody td:first-child {
-  position: relative;
-  padding-inline-start: 1.2rem;
-  color: var(--atlas-ink);
-  font-weight: 600;
-}
-
-main:has(#at-a-glance) .sl-markdown-content table tbody td:first-child::before {
-  position: absolute;
-  top: 0.95rem;
-  left: 0.2rem;
-  width: 0.38rem;
-  height: 0.38rem;
-  border-radius: 50%;
-  background: var(--atlas-accent);
-  content: '';
-}
-
-main:has(#at-a-glance) .sl-markdown-content table tbody td:first-child::after {
-  position: absolute;
-  top: 1.5rem;
-  bottom: -0.2rem;
-  left: 0.38rem;
-  width: 1px;
-  background: var(--atlas-border);
-  content: '';
-}
-
-main:has(#at-a-glance) .sl-markdown-content table tbody tr:last-child td:first-child::after {
-  display: none;
-}
-
 main:has(.updates-log) .content-panel > .sl-container {
   max-width: min(66rem, 100%) !important;
 }

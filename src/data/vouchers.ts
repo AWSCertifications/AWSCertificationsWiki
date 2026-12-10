@@ -54,6 +54,13 @@ export interface VoucherEntry {
   expiresAt: string | null;
   /** ISO deadline to buy the voucher. Null when the offer is not purchased. */
   purchaseDeadline: string | null;
+  /**
+   * ISO date a non-purchase eligibility window closed, such as event attendance
+   * or programme registration. Null when eligibility is not time-boxed this way.
+   */
+  participationDeadline: string | null;
+  /** Human label for `participationDeadline`, for example "Event ended". */
+  participationDeadlineLabel?: string;
   /** ISO deadline to claim or activate a voucher. Null when no separate claim step is stated. */
   claimDeadline: string | null;
   /** ISO deadline for the first exam attempt covered by the voucher. */
@@ -87,18 +94,21 @@ export const VOUCHERS: VoucherEntry[] = [
   {
     id: 'reinvent-2026-in-person',
     title: 'AWS re:Invent 2026 in-person attendee voucher',
-    availabilityStatus: 'active',
+    availabilityStatus: 'redemption-open',
     discountLabel: '50% off one AWS Certification exam',
     eligibility:
-      'Register to attend AWS re:Invent 2026 in person. One voucher per individual; cannot be combined with other offers. Exams are not delivered onsite.',
-    eligibleAudience: 'In-person AWS re:Invent 2026 attendees. Virtual attendees are not eligible.',
+      'Registered to attend AWS re:Invent 2026 in person. The event has ended; no new in-person registration or purchase is available. One voucher per individual; cannot be combined with other offers. Exams were not delivered onsite.',
+    eligibleAudience:
+      'People who registered to attend AWS re:Invent 2026 in person. Virtual attendees and new registrants are not eligible.',
     countryOrRegion: 'In-person AWS re:Invent 2026 attendees, Las Vegas, 30 November - 4 December 2026',
     geographicRestrictions:
-      'No separate country restriction is stated. The offer is tied to in-person attendance in Las Vegas, Nevada.',
+      'No separate country restriction is stated. The offer is tied to in-person attendance in Las Vegas, Nevada. The event ended on 2026-12-04.',
     examLevels: ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty'],
     startsAt: '2026-11-30',
     expiresAt: '2027-01-31',
     purchaseDeadline: null,
+    participationDeadline: '2026-12-04',
+    participationDeadlineLabel: 'Event ended',
     claimDeadline: null,
     initialExamDeadline: null,
     retakeDeadline: null,
@@ -110,14 +120,14 @@ export const VOUCHERS: VoucherEntry[] = [
     evidence: evidenceByIds(['aws-reinvent-2026-faq']),
     verificationStatus: 'verified',
     notes:
-      'Voucher code is in the re:Invent Attendee Portal. The exam appointment must be before 2027-01-31; the voucher expires 2027-01-31 at 11:59 PM PDT. No separate purchase deadline is stated beyond registering to attend in person.',
+      'Existing in-person attendees only. Voucher code is in the re:Invent Attendee Portal. The official FAQ says the exam appointment can be for any day before 2027-01-31; the voucher expires 2027-01-31 at 11:59 PM PDT as published. One voucher per individual; cannot be combined with other offers; exams are not delivered onsite.',
     sourceIds: ['aws-reinvent-2026-faq'],
   },
   {
     id: 'apcr-2026',
     title: 'AWS Partner Certification Readiness (APCR) 2026 voucher',
     availabilityStatus: 'active',
-    discountLabel: 'Discounted certification exam voucher (amount not stated in the published terms)',
+    discountLabel: 'Conditional certification exam voucher (amount not guaranteed in the 2026 terms)',
     eligibility:
       'Employees of an AWS Partner registered with the AWS Partner Network. Register for an APCR programme, complete more than 50% of the assigned self-paced learning plan, and attend more than one live session. One voucher per participant while supplies last.',
     eligibleAudience:
@@ -130,6 +140,7 @@ export const VOUCHERS: VoucherEntry[] = [
     startsAt: '2026-01-01',
     expiresAt: '2026-12-31',
     purchaseDeadline: null,
+    participationDeadline: null,
     claimDeadline: null,
     initialExamDeadline: null,
     retakeDeadline: null,
@@ -141,8 +152,8 @@ export const VOUCHERS: VoucherEntry[] = [
     evidence: evidenceByIds(['aws-apcr-terms']),
     verificationStatus: 'verified',
     notes:
-      'Published terms do not state a percentage or fixed discount amount, or an exam-level restriction. A voucher is awarded only after the learning and live-session conditions are met, while supplies last, and must be used within 30 days of receipt; unused vouchers may be revoked. Programme ends 2026-12-31 5:00 PM PDT.',
-    sourceIds: ['aws-apcr-terms'],
+      'Published terms do not state a percentage or fixed discount amount, or an exam-level restriction. A voucher is awarded only after the learning and live-session conditions are met, while supplies last, and must be used within 30 days of receipt; unused vouchers may be revoked. The separate APCR voucher FAQ describes 100% primary vouchers and 50% secondary vouchers once the primary supply is exhausted, and says the voucher is tied to the cohort exam. Programme ends 2026-12-31 at 5:00 PM PDT. Cohort distribution dates include 2026-12-18 for APJC/EMEA Solutions Architect and AI Business Strategist cohorts, and 2026-12-21 for the AMER Solutions Architect cohort.',
+    sourceIds: ['aws-apcr-terms', 'aws-apcr-voucher-faq'],
   },
   {
     id: 'aif2cloud-2026',
@@ -161,6 +172,7 @@ export const VOUCHERS: VoucherEntry[] = [
     startsAt: '2026-05-26',
     expiresAt: '2026-11-30',
     purchaseDeadline: null,
+    participationDeadline: null,
     claimDeadline: null,
     initialExamDeadline: '2026-09-30',
     retakeDeadline: null,
@@ -172,7 +184,7 @@ export const VOUCHERS: VoucherEntry[] = [
     evidence: evidenceByIds(['pearsonvue-aif2cloud', 'aws-voucher-campaign-terms']),
     verificationStatus: 'verified',
     notes:
-      'Both deadlines passed before the 2026-12-02 reference date: AIF-C01 by 2026-09-30 and CLF-C02 by 2026-11-30. No voucher is issued for CLF-C02; the free attempt was applied at registration. No replacement programme is stated on the page.',
+      'Both deadlines passed before the 2026-12-06 reference date: AIF-C01 by 2026-09-30 and CLF-C02 by 2026-11-30. No voucher is issued for CLF-C02; the free attempt was applied at registration. No replacement programme is stated on the page.',
     sourceIds: ['pearsonvue-aif2cloud', 'aws-voucher-campaign-terms'],
   },
   {
@@ -192,6 +204,7 @@ export const VOUCHERS: VoucherEntry[] = [
     startsAt: '2026-04-15',
     expiresAt: '2026-06-30',
     purchaseDeadline: '2026-06-30',
+    participationDeadline: null,
     claimDeadline: null,
     initialExamDeadline: '2026-12-31',
     retakeDeadline: '2027-04-30',
@@ -222,7 +235,9 @@ export const VOUCHERS: VoucherEntry[] = [
     examLevels: ['Foundational', 'Associate', 'Professional'],
     startsAt: '2026-06-30',
     expiresAt: '2026-08-25',
-    purchaseDeadline: '2026-08-25',
+    purchaseDeadline: null,
+    participationDeadline: '2026-08-25',
+    participationDeadlineLabel: 'Registration closed',
     claimDeadline: null,
     initialExamDeadline: null,
     retakeDeadline: null,
@@ -272,12 +287,17 @@ const isOpenOn = (value: string | null, reference: number): boolean => {
 };
 
 const hasOpenRedemptionWindow = (voucher: VoucherEntry, reference: number): boolean =>
-  [voucher.claimDeadline, voucher.initialExamDeadline, voucher.retakeDeadline].some((deadline) =>
-    isOpenOn(deadline, reference)
+  [voucher.claimDeadline, voucher.initialExamDeadline, voucher.retakeDeadline, voucher.expiresAt].some(
+    (deadline) => isOpenOn(deadline, reference)
   );
 
-const purchaseHasClosed = (voucher: VoucherEntry, reference: number): boolean => {
-  const deadline = parseDate(voucher.purchaseDeadline);
+/**
+ * A campaign can close through a voucher purchase deadline or through a
+ * non-purchase window such as event attendance. Both stop new eligibility;
+ * neither necessarily ends an existing holder's redemption window.
+ */
+const eligibilityHasClosed = (voucher: VoucherEntry, reference: number): boolean => {
+  const deadline = parseDate(voucher.purchaseDeadline ?? voucher.participationDeadline);
   return deadline !== null && dayStart(deadline) < reference;
 };
 
@@ -377,7 +397,7 @@ export const splitVouchersByExpiry = (
       continue;
     }
 
-    if (purchaseHasClosed(voucher, reference)) {
+    if (eligibilityHasClosed(voucher, reference)) {
       if (hasOpenRedemptionWindow(voucher, reference)) {
         buckets.redemption.push(voucher);
       } else {

@@ -1,34 +1,42 @@
 ---
 title: Preparation
-description: Study planning, free and paid learning resources, practice exams, digital badges and microcredentials for AWS certification candidates.
+description: Study planning, official and community learning resources, practice exams, digital badges and microcredentials for AWS certification candidates.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import { withBase } from '../../../lib/paths';
 
-Preparation is the part you control: what you study, in what order, and how you check whether it is working. Exam codes, fees, durations and domain weights are official facts and live on each certification page, not here.
+Preparation is the part you control: what you study, in what order, and how you check whether it is working. Exam codes, fees, durations, domain weights and passing scores are official facts. They live on each certification page, not here.
 
 ## Start with the exam, not the resource pile
 
-1. **Open the exam page and its current exam guide.** The guide defines the scope. Material outside it is optional; material inside it is not. See [Certifications](../certs/) and [Getting started](../guide/getting-started/).
-2. **Pick one primary course and one practice set.** The community resource guides warn that stacking courses feels productive and delays the review work that actually finds gaps. One of each is enough to start.
-3. **Do something hands-on.** Scenario questions describe operating services, not just naming them. Labs and projects are in [Hands-on](../labs/).
+1. **Open the exam page and its current exam guide.** The guide defines the scope. Material outside it is optional; material inside it is not. Start with <a href={withBase('/certs/')}>Certifications</a> and <a href={withBase('/guide/getting-started/')}>Getting started</a>.
+2. **Pick one primary learning source plus optional supplements.** Stacking courses feels productive and delays the review work that finds gaps. One course, one question set and a small number of targeted supplements are enough to begin.
+3. **Do something with the material.** Scenario questions describe operating services, not just naming them. Technical exams benefit from <a href={withBase('/labs/')}>hands-on practice</a>. AIB-C01 is business-tier and does not require coding or console work.
 4. **Review every miss, flag and lucky guess.** The score is a diagnostic; the review is the study.
 
 <Aside type="note" title="Community guidance is not official AWS guidance">
   Recommendations on these pages come from r/AWSCertifications threads and are attributed at the bottom of each page. They describe what worked for individual authors and commenters. They are not AWS policy, pass guarantees or statements of current provider terms.
 </Aside>
 
-## Preparation pages
+## Official AWS preparation at a glance
 
-| Page | Use it for |
-| --- | --- |
-| [Study strategy](study-strategy/) | A repeatable study and review loop, and the disagreements worth knowing about |
-| [Free learning](free-learning/) | Zero-cost AWS learning, plus the access caveats that keep changing |
-| [Practice exams](practice-exams/) | Official AWS practice versus third-party question banks, and the anti-dump rules |
-| [Practice exam scores](practice-exam-scores/) | How to read a practice score without treating it as a prediction |
-| [Digital badges](digital-badges/) | AWS Knowledge and training badges: free evidence of study, not certifications |
-| [Microcredentials](microcredentials/) | Skill Builder microcredentials and what is actually confirmed about them |
-| [Tutorials Dojo](tutorials-dojo/) | The Udemy versus direct-purchase comparison, including an unresolved SCS-C03 coverage report |
+AWS publishes several kinds of preparation material. They are not interchangeable, and the live catalogue controls what is available for your exam.
+
+| Option | Cost | What it provides | Main limit |
+| --- | --- | --- | --- |
+| Official Practice Question Set | **Free** with a Skill Builder account | 20 AWS-authored questions with detailed feedback and recommended resources | A sample of question style, not a full practice exam |
+| Exam Prep course | **Free** | About 2 hours covering an exam's topic areas and sample questions for each domain | Teaching and sample questions, not a timed simulation |
+| Official Practice Exam | **Paid** | Full-length, exam-style practice with a scaled pass or fail result and feedback on answer choices | Availability and access vary by exam; the full AIB-C01 practice exam is not available during beta |
+| Enhanced exam prep | **Paid subscription** | 6 to 8 hours of videos, hands-on labs, additional practice questions and access to the Official Practice Exam | Subscription terms, regional pricing and catalogue contents vary |
+
+The free question sets and exam-prep courses are on [AWS Skill Builder](https://skillbuilder.aws/). The paid items are also reached through Skill Builder or the [AWS Certification exam preparation](https://aws.amazon.com/certification/certification-prep/) page. Check the individual item label after signing in. A plan can mix free lessons with subscription labs.
+
+## Exam-specific resources live on the certification pages
+
+This section explains how to choose and use preparation material. It does not duplicate each exam's domain weights, fee, duration or official guide. Those facts and the exam-specific resource notes live on the <a href={withBase('/certs/')}>certification pages</a>.
+
+If a course or question bank does not name the current exam code and guide version, verify it before buying. A product renamed for a new code is not automatically re-recorded for the new objectives.
 
 ## Cost labels used on this site
 
@@ -40,21 +48,50 @@ Preparation is the part you control: what you study, in what order, and how you 
 | **Varies** | Access depends on the exam, region, account, cohort or current catalogue. Do not assume the free version includes everything. |
 
 <Aside type="caution" title="Free learning can still create an AWS bill">
-  A free course is not the same as free AWS usage. Workshops, labs and tutorials that run in your own AWS account can create chargeable resources. Prefer a hosted sandbox or temporary lab account when you are experimenting, and read [Free tier](../labs/free-tier/) before launching anything.
+  A free course is not the same as free AWS usage. Workshops, labs and tutorials that run in your own AWS account can create chargeable resources. Prefer a hosted sandbox or temporary lab account when you are experimenting, and read <a href={withBase('/labs/free-tier/')}>Free tier</a> before launching anything.
 </Aside>
+
+## Free-first routes
+
+Start with official free material before paying for a course or question bank.
+
+- **Free learning:** <a href={withBase('/prepare/free-learning/')}>Free learning</a> covers the Skill Builder free account, AWS Educate, Builder Center workshops and AWS reference material.
+- **Hands-on:** <a href={withBase('/labs/')}>Hands-on</a> compares AWS-funded sandboxes, managed labs and your own account.
+- **Students:** AWS Student Rewards offers verified higher-education students a route to 12 months of Skill Builder Premium, credits and a Foundational exam voucher through badge milestones. It is not guaranteed. See <a href={withBase('/programs/students/')}>Programs for students</a> and <a href={withBase('/programs/rewards/')}>Rewards, credits and vouchers</a>.
+- **Billing safety:** a free course, workshop or tutorial can still create billable AWS resources. Check the lab environment before you start.
+
+## Preparation pages
+
+| Page | Use it for |
+| --- | --- |
+| <a href={withBase('/prepare/study-strategy/')}>Study strategy</a> | An attributed study and review loop, a mistake log and exam-day tactics |
+| <a href={withBase('/prepare/free-learning/')}>Free learning</a> | Zero-cost AWS learning, plus the access caveats that keep changing |
+| <a href={withBase('/prepare/practice-exams/')}>Practice exams</a> | Official AWS practice versus third-party question banks, and the anti-dump rules |
+| <a href={withBase('/prepare/practice-exam-scores/')}>Practice exam scores</a> | How to read a practice score without treating it as a prediction |
+| <a href={withBase('/prepare/digital-badges/')}>Digital badges</a> | AWS training badges and certification badges, and what each one proves |
+| <a href={withBase('/prepare/microcredentials/')}>Microcredentials</a> | Skill Builder microcredentials and what is actually confirmed about them |
+| <a href={withBase('/prepare/tutorials-dojo/')}>Tutorials Dojo</a> | The Udemy versus direct-purchase comparison and current exam coverage |
 
 ## What this section will not do
 
-- It will not host, link or recommend exam dumps, recalled question banks or "exact questions" offers. See the [anti-dump policy](practice-exams/#no-dumps) before buying a question bank.
+- It will not host, link or recommend exam dumps, recalled question banks or "exact questions" offers. See the <a href={withBase('/community/rules/#no-dumps')}>community anti-dump policy</a> before buying a question bank.
 - It will not publish prices, discount codes, course-update promises or pass guarantees. Those change without notice.
 - It will not claim that a provider is "closest to the real exam". Question banks differ; individual experiences differ more.
 
 ## Sources and attribution
 
-This hub summarises community threads that are attributed in full on the child pages. The main ones are:
+Official:
 
-- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/) — u/madrasi2021, r/AWSCertifications, posted 2024-05-27. 30 of 164 reported comments inspected at retrieval on 2026-12-02; not a full comment-tree audit.
-- [Mapping practice exam results to predicting real exam performance - "Am I ready?"](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/) — u/madrasi2021, r/AWSCertifications, posted 2023-08-10. 4 of 5 reported comments inspected at retrieval on 2026-12-02.
-- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) — u/zojjaz, r/AWSCertifications, posted 2025-10-26. All 4 reported comments inspected at retrieval on 2026-12-02.
+- [AWS Certification exam preparation](https://aws.amazon.com/certification/certification-prep/): free 20-question Official Practice Question Sets, free 2-hour Exam Prep courses, paid Official Practice Exams and subscription enhanced preparation. Checked 2026-12-05.
+- [AWS Skill Builder](https://aws.amazon.com/training/digital/): free learning resources and subscription boundaries. Checked 2026-12-05.
+- [AWS Certified AI Business Strategist](https://aws.amazon.com/certification/certified-ai-business-strategist/) and the [AIB-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html): business-tier scope and the beta practice-exam limit. Checked 2026-12-05.
 
-Community views are not official AWS guidance. Official links in this section were checked against the project's 2026-12-02 verification ledger.
+Community:
+
+- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/): u/madrasi2021, r/AWSCertifications, posted 2024-05-27. 30 of 164 reported comments inspected at retrieval on 2026-12-02; not a full comment-tree audit.
+- [Mapping practice exam results to predicting real exam performance - "Am I ready?"](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/): u/madrasi2021, r/AWSCertifications, posted 2023-08-10. 4 of 5 reported comments inspected at retrieval on 2026-12-02.
+- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/): u/zojjaz, r/AWSCertifications, posted 2025-10-26. All 4 reported comments inspected at retrieval on 2026-12-02.
+
+Community views are not official AWS guidance. Official links were checked on 2026-12-05. Community retrieval dates remain 2026-12-02.
+
+Last reviewed: 5 December 2026. This date records a link and copy check, not a guarantee that provider terms are unchanged.

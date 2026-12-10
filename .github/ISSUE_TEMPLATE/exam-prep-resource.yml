@@ -1,12 +1,15 @@
-name: Add or update an exam preparation resource
-description: Suggest a course, practice exam, lab, notes or video for an AWS certification page.
-title: "[Resource]: "
+name: Suggest an exam-preparation resource for Council review
+description: Suggest a course, practice test, lab, notes or video for Council of Testers review. Anyone may suggest; publication is not guaranteed.
+title: "Suggest an exam-preparation resource for Council review: "
 body:
   - type: markdown
     attributes:
       value: |
-        Resources are listed with their compatibility with the current exam version and their author or publisher.
-        Paid, affiliate and sponsored resources must be disclosed.
+        Anyone may suggest an exam-preparation resource. A suggestion is not an approval, and publication is not guaranteed.
+
+        Only active Council of Testers members may add, edit or remove course, practice-test, book, tutorial, lab or study-resource listings. Council membership is administered by r/AWSCertifications moderators through subreddit modmail; this form is not a membership application. Do not claim Council membership or ask to be added to a GitHub team or roster.
+
+        Include a source and the exam code and version. Disclose any relationship to the resource. A disclosure does not make you eligible to add your own resource, and a Council member with a material conflict must recuse from preparing or approving the listing.
 
   - type: input
     id: certification
@@ -35,6 +38,7 @@ body:
         - Video
         - Notes or cheat sheet
         - Book
+        - Tutorial
         - Other
     validations:
       required: true
@@ -43,7 +47,7 @@ body:
     id: fit
     attributes:
       label: Why it belongs on this page
-      description: What it covers, who it suits, and any limits or caveats.
+      description: What it covers, who it suits, how it maps to the exam domains, and any limits or caveats.
     validations:
       required: true
 
@@ -51,8 +55,8 @@ body:
     id: compatibility
     attributes:
       label: Exam version compatibility
-      description: State the exam code and version the resource was made for, or say that it was not verified.
-      placeholder: SAA-C03; not verified against the current exam guide
+      description: State the exam code and version the resource was made for, or say that it was not verified. Include the date you checked the current exam guide.
+      placeholder: SAA-C03; checked against the current exam guide on 2026-12-04
     validations:
       required: true
 
@@ -67,8 +71,8 @@ body:
   - type: textarea
     id: access
     attributes:
-      label: Cost, access and disclosure
-      description: Free or paid, account required, affiliate link, sponsorship or other relationship with the project.
+      label: Cost, access and pricing caveats
+      description: State free, paid, trial, subscription or account required, the price you saw, any regional or expiry caveats, and the date you checked.
     validations:
       required: true
 
@@ -76,20 +80,50 @@ body:
     id: source
     attributes:
       label: Source or official listing URL
-      description: A page that documents the resource. Community recommendations need their original thread.
+      description: A page that documents the resource and its access terms. Community recommendations need their original thread. Include the access date.
+      placeholder: https://... — checked 2026-12-04
     validations:
       required: true
+
+  - type: dropdown
+    id: conflict
+    attributes:
+      label: Conflict of interest
+      description: Disclose any ownership, employment, teaching, sales, affiliate or referral, sponsorship or free-access relationship. Disclosure does not make you eligible for Council self-add; a conflicted Council member must recuse.
+      options:
+        - None
+        - I created it
+        - I own it
+        - I teach it
+        - I sell it
+        - I have an affiliate or referral relationship
+        - Other relationship
+    validations:
+      required: true
+
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Relationship details
+      description: Required if you selected anything other than None. Name the employer, affiliate, sponsor or free-access relationship, and say whether you would benefit from a listing.
+      placeholder: I teach this course for Example Training; I receive no referral fee.
+    validations:
+      required: false
 
   - type: checkboxes
     id: checks
     attributes:
       label: Checklist
       options:
-        - label: The resource is relevant to the current exam version or its compatibility limit is stated.
+        - label: I understand this is a suggestion, not publication, and only active Council members can add, edit or remove listings.
+          required: true
+        - label: The resource is relevant to the current exam version, or its compatibility limit is stated.
           required: true
         - label: The author or publisher is credited.
           required: true
-        - label: Any paid, affiliate or sponsorship relationship is disclosed.
+        - label: Any ownership, employment, teaching, sales, affiliate, sponsorship or free-access relationship is disclosed.
+          required: true
+        - label: The resource does not claim to reproduce live exam questions, guarantee a pass or make misleading score claims.
           required: true
         - label: I did not copy a full Reddit post, comment tree or paid course material.
           required: true

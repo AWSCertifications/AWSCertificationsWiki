@@ -1,0 +1,466 @@
+---
+import {
+  EXAMS,
+  getPublicLifecycle,
+  type ExamLifecycle,
+  type ExamMeta,
+} from '../data/exams';
+import { getExamRoute } from '../lib/exam-links';
+import { withBase } from '../lib/paths';
+
+type ExamCode = string;
+type PathGroup = readonly ExamCode[];
+
+interface OptionalEntry {
+  exams?: readonly ExamCode[];
+  alternatives?: readonly ExamCode[];
+  note?: string;
+}
+
+interface Props {
+  role: string;
+  optionalEntry?: readonly ExamCode[] | OptionalEntry;
+  recommendedFoundation?: readonly ExamCode[];
+  foundationNote?: string;
+  directRouteNote?: string;
+  corePaths?: readonly PathGroup[];
+  advancedPaths?: readonly PathGroup[];
+  specializations?: readonly PathGroup[];
+  lifecycleNote?: string;
+}
+
+const {
+  role,
+  optionalEntry,
+  recommendedFoundation = [],
+  foundationNote,
+  directRouteNote,
+  corePaths = [],
+  advancedPaths = [],
+  specializations = [],
+  lifecycleNote,
+} = Astro.props;
+
+const lifecycleLabels: Record<ExamLifecycle, string> = {
+  current: 'Current',
+  new: 'New',
+  beta: 'Beta',
+  retiring: 'Retiring',
+  retired: 'Retired',
+  unknown: 'Unverified',
+};
+
+const lifecycleTones: Record<ExamLifecycle, string> = {
+  current: 'live',
+  new: 'new',
+  beta: 'beta',
+  retiring: 'warning',
+  retired: 'neutral',
+  unknown: 'neutral',
+};
+
+const resolveExam = (code: string): ExamMeta => {
+  const exam = EXAMS.find((candidate) => candidate.code === code);
+  if (!exam) {
+    throw new Error(
+      `RolePathwayCard: "${code}" is not a current exam in src/data/exams.ts.`
+    );
+  }
+  return exam;
+};
+
+const toItem = (code: string) => {
+  const exam = resolveExam(code);
+  const lifecycle = getPublicLifecycle(exam);
+  return {
+    exam,
+    href: withBase(getExamRoute(exam)),
+    lifecycleLabel: lifecycle ? lifecycleLabels[lifecycle] : 'Unverified',
+    tone: lifecycle ? lifecycleTones[lifecycle] : 'neutral',
+  };
+};
+
+const mapGroups = (groups: readonly PathGroup[]) =>
+  groups
+    .map((group) => group.map(toItem))
+    .filter((group) => group.length > 0);
+
+const isOptionalArray = (
+  value: readonly ExamCode[] | OptionalEntry
+): value is readonly ExamCode[] => Array.isArray(value);
+
+const optional = optionalEntry
+  ? isOptionalArray(optionalEntry)
+    ? { exams: optionalEntry, alternatives: [], note: undefined }
+    : optionalEntry
+  : null;
+
+const optionalExams = optional?.exams?.map(toItem) ?? [];
+const optionalAlternatives = optional?.alternatives?.map(toItem) ?? [];
+const foundationExams = recommendedFoundation.map(toItem);
+const directRoute =
+  directRouteNote ?? 'Experienced candidates can go directly to the core role certification.';
+
+const stageRows = [
+  { key: 'core', label: 'Core progression', groups: mapGroups(corePaths) },
+  { key: 'advanced', label: 'Advanced/specialty', groups: mapGroups(advancedPaths) },
+  {
+    key: 'specialization',
+    label: 'Alternative specialization',
+    groups: mapGroups(specializations),
+  },
+].filter((row) => row.groups.length > 0);
+
+const saaOccurrences = [
+  ...optionalExams,
+  ...optionalAlternatives,
+  ...foundationExams,
+  ...stageRows.flatMap((row) => row.groups.flat()),
+].filter((item) => item.exam.code === 'SAA-C03').length;
+
+if (saaOccurrences > 1) {
+  throw new Error(`RolePathwayCard: "${role}" lists SAA-C03 more than once.`);
+}
+---
+
+<div class="role-path" role="group" aria-label={`${role} certification path`} data-role={role}>
+  {(optionalExams.length > 0 || optionalAlternatives.length > 0) && (
+    <div class="role-path__row role-path__row--optional">
+      <p class="role-path__label">Optional entry</p>
+      <div class="role-path__value">
+        {optionalExams.map((item, index) => (
+          <Fragment>
+            {index > 0 && (
+              <span class="role-path__join" aria-hidden="true">
+                ·
+              </span>
+            )}
+            <a class="role-path__exam" href={item.href}>
+              <span class="role-path__exam-head">
+                <span class="role-path__code">{item.exam.code}</span>
+                <span class:list={['role-path__status', `role-path__status--${item.tone}`]}>
+                  {item.lifecycleLabel}
+                </span>
+              </span>
+              <span class="role-path__title">{item.exam.title}</span>
+            </a>
+          </Fragment>
+        ))}
+        {optionalAlternatives.length > 0 && (
+          <span class="role-path__optional-alt">
+            {optional?.note && (
+              <span class="role-path__optional-note">{optional.note}:</span>
+            )}
+            {optionalAlternatives.map((item, index) => (
+              <Fragment>
+                {index > 0 && <span class="role-path__or">OR</span>}
+                <a class="role-path__exam" href={item.href}>
+                  <span class="role-path__exam-head">
+                    <span class="role-path__code">{item.exam.code}</span>
+                    <span class:list={['role-path__status', `role-path__status--${item.tone}`]}>
+                      {item.lifecycleLabel}
+                    </span>
+                  </span>
+                  <span class="role-path__title">{item.exam.title}</span>
+                </a>
+              </Fragment>
+            ))}
+          </span>
+        )}
+      </div>
+    </div>
+  )}
+
+  {foundationExams.length > 0 && (
+    <div class="role-path__row role-path__row--foundation">
+      <p class="role-path__label">Recommended AWS foundation</p>
+      <div class="role-path__value">
+        {foundationExams.map((item, index) => (
+          <Fragment>
+            {index > 0 && <span class="role-path__or">OR</span>}
+            <a class="role-path__exam" href={item.href}>
+              <span class="role-path__exam-head">
+                <span class="role-path__code">{item.exam.code}</span>
+                <span class:list={['role-path__status', `role-path__status--${item.tone}`]}>
+                  {item.lifecycleLabel}
+                </span>
+              </span>
+              <span class="role-path__title">{item.exam.title}</span>
+            </a>
+          </Fragment>
+        ))}
+        {foundationNote && (
+          <p class="role-path__foundation-note">{foundationNote}</p>
+        )}
+        <p class="role-path__foundation-note">{directRoute}</p>
+      </div>
+    </div>
+  )}
+
+  {stageRows.map((row) => (
+    <div class:list={['role-path__row', `role-path__row--${row.key}`]}>
+      <p class="role-path__label">{row.label}</p>
+      <div class="role-path__value">
+        {row.groups.map((group, groupIndex) => (
+          <Fragment>
+            {groupIndex > 0 && <span class="role-path__or">OR</span>}
+            <span class="role-path__sequence">
+              {group.map((item, itemIndex) => (
+                <Fragment>
+                  {itemIndex > 0 && (
+                    <span class="role-path__arrow" aria-hidden="true">
+                      →
+                    </span>
+                  )}
+                  <a class="role-path__exam" href={item.href}>
+                    <span class="role-path__exam-head">
+                      <span class="role-path__code">{item.exam.code}</span>
+                      <span
+                        class:list={['role-path__status', `role-path__status--${item.tone}`]}
+                      >
+                        {item.lifecycleLabel}
+                      </span>
+                    </span>
+                    <span class="role-path__title">{item.exam.title}</span>
+                  </a>
+                </Fragment>
+              ))}
+            </span>
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  ))}
+
+  {lifecycleNote && <p class="role-path__note">{lifecycleNote}</p>}
+</div>
+
+<style>
+  .role-path {
+    display: flex;
+    flex-direction: column;
+    margin: 0.45rem 0 1.5rem;
+    border-top: 1px solid var(--atlas-border);
+    border-bottom: 1px solid var(--atlas-border);
+  }
+
+  .role-path__row {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: 0.55rem 1.1rem;
+    align-items: start;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--atlas-border);
+  }
+
+  .role-path__row:first-child {
+    border-top: 0;
+  }
+
+  .role-path__label {
+    margin: 0;
+    color: var(--atlas-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.055em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .role-path__label::before {
+    content: '';
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.4rem;
+    border-radius: 1px;
+    background: currentColor;
+    vertical-align: 0.05em;
+  }
+
+  .role-path__row--core .role-path__label {
+    color: var(--status-info-fg);
+  }
+
+  .role-path__row--foundation .role-path__label {
+    color: var(--atlas-accent-text);
+  }
+
+  .role-path__row--advanced .role-path__label {
+    color: var(--atlas-ink);
+  }
+
+  .role-path__row--specialization .role-path__label {
+    color: var(--hub-amber-text);
+  }
+
+  .role-path__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.45rem;
+    min-width: 0;
+  }
+
+  .role-path__sequence {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.35rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .role-path__exam {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.32rem 0.45rem;
+    border: 1px solid var(--atlas-border);
+    border-radius: 6px;
+    background: var(--atlas-surface);
+    color: inherit;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: border-color var(--transition-fast, 140ms ease);
+  }
+
+  .role-path__exam:hover {
+    border-color: var(--atlas-border-strong);
+  }
+
+  .role-path__exam:focus-visible {
+    outline: 2px solid var(--atlas-focus, #1d4ed8);
+    outline-offset: 2px;
+  }
+
+  .role-path__exam-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.4rem;
+  }
+
+  .role-path__code {
+    color: var(--atlas-ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .role-path__title {
+    color: var(--atlas-ink-secondary);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .role-path__status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.05rem 0.36rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .role-path__status--live,
+  .role-path__status--new {
+    background: var(--chip-live-bg);
+    color: var(--chip-live-fg);
+  }
+
+  .role-path__status--beta {
+    background: var(--chip-beta-bg);
+    color: var(--chip-beta-fg);
+  }
+
+  .role-path__status--warning {
+    background: var(--chip-warning-bg);
+    color: var(--chip-warning-fg);
+  }
+
+  .role-path__status--neutral {
+    background: var(--chip-neutral-bg);
+    color: var(--chip-neutral-fg);
+  }
+
+  .role-path__arrow,
+  .role-path__join {
+    color: var(--atlas-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .role-path__or {
+    color: var(--hub-amber-text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+
+  .role-path__optional-alt {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.45rem;
+    min-width: 0;
+  }
+
+  .role-path__optional-note {
+    color: var(--atlas-ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .role-path__foundation-note {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--atlas-ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .role-path__note {
+    margin: 0;
+    padding: 0.45rem 0 0.55rem;
+    border-top: 1px solid var(--atlas-border);
+    color: var(--atlas-ink-muted);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 40rem) {
+    .role-path__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+    }
+
+    .role-path__exam {
+      max-width: 100%;
+    }
+
+    .role-path__join {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .role-path__exam {
+      transition: none;
+    }
+  }
+</style>

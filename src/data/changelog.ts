@@ -21,10 +21,27 @@ export interface ChangelogEntry {
 }
 
 /**
- * Only lifecycle, guide, retirement and voucher changes confirmed against an
- * official AWS or Pearson VUE source on 2026-12-02 are listed here.
+ * Lifecycle, guide, retirement and voucher changes are confirmed against an
+ * official AWS or Pearson VUE source. The 2026-12-05 program directory refresh
+ * is included because it changes public route and program status information.
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    id: 'programs-directory-follow-up-2026-12-05',
+    date: '2026-12-05',
+    category: 'community',
+    title: 'Programs directory refreshes student, military, community and startup routes',
+    summary:
+      'The directory now separates AWS, Amazon, VA, Military OneSource, IVMF and DoD ownership; adds VET TEC 2.0 and current Activate tiers; updates Student Rewards limits and Student Builder Group deadlines; and moves Cloud Institute to the Archive. Closed cohorts and the Community Builders waitlist keep explicit next-cycle uncertainty.',
+    sourceIds: ['aws-student-rewards-faq', 'aws-student-builder-groups-2026', 'va-vet-tec-2', 'aws-activate-credits'],
+    evidence: evidenceByIds([
+      'aws-student-rewards-faq',
+      'aws-student-builder-groups-2026',
+      'va-vet-tec-2',
+      'aws-activate-credits',
+    ]),
+    verificationStatus: 'verified',
+  },
   {
     id: 'dva-c03-ga-2026-12-01',
     date: '2026-12-01',

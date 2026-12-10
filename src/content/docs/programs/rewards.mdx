@@ -1,65 +1,178 @@
 ---
 title: Rewards, credits and vouchers
-description: How AWS program rewards differ from the standing exam-pass benefit, the current ETC transition, and where the 2024–2025 ETC reward record is archived.
+description: How AWS Student Rewards, Free Tier credits, AWS Activate credits, community and campus perks, AWS Academy support and historical programs differ, with current terms and limits.
 ---
 
 import { withBase } from '../../../lib/paths';
 
-AWS programs sometimes offer credits, vouchers, badges or recognition. They are not the same thing, and most are not guaranteed. This page separates the standing exam-pass benefit from program-specific rewards and points to the archived ETC record for older discussions.
+AWS programs sometimes offer credits, vouchers, badges or recognition. They are not the same thing, most are not guaranteed, and they are not interchangeable. This page separates the current routes, records the limits, and keeps historical programs in the Archive.
 
-**Current status:** no active ETC voucher or credit reward is claimed here. An AWS Educate sign-in notice checked on 2026-12-05 says ETC transitions to AWS Builder Center effective December 9 (the notice does not show a year). ETC is **not** labelled discontinued. The reported 2024–2025 reward changes are preserved in the <a href={withBase('/archive/etc-rewards/')}>ETC rewards archive</a>.
+## Not interchangeable
 
-## Types of reward
+| Route | What it gives | Where it applies | Main limit |
+| --- | --- | --- | --- |
+| AWS Student Rewards | Skill Builder access, AWS credits and a Foundational exam voucher | A verified student's Builder Center and AWS account | Badge milestones; one voucher; six-month claim window |
+| AWS Free Tier credits | AWS service usage credits for a new account | The new AWS account | Six-month Free plan; selected services; account closes |
+| AWS Activate credits | Startup credits | An eligible startup's AWS account | Tier and funding-stage rules; not guaranteed |
+| Community Builders perks | Promotional credits and resources | An accepted member's content and community work | No published amount or voucher guarantee |
+| Student Builder Group leader benefits | Credits, vouchers, learning license, badges and swag | An approved group leader | Leader-only; not a member entitlement |
+| AWS Academy support | Institution-requested student vouchers and educator discounts | A member institution's students and educators | Institution-controlled; not a public code |
+| Exam-pass benefit | A voucher after passing an AWS certification exam | The certified individual | Standing AWS terms; see the dedicated page |
 
-| Reward | What it is | Current status |
+A credit cannot be spent as a voucher, a voucher cannot be deposited as a credit, and a Free Tier credit is not a general AWS promotional credit. Check the issuing program's terms before planning a purchase.
+
+## AWS Student Rewards
+
+AWS Student Rewards is the current student rewards program on AWS Builder Center. AWS launched it on 20 August 2026 for verified higher-education students. It is separate from the old Emerging Talent Community points system.
+
+**Eligibility.** You must be 18 or older, currently enrolled at an eligible accredited higher-education institution, have an AWS Builder ID, and complete student verification through SheerID. The FAQ excludes some countries and regions, including China, Cuba, Hong Kong, Iran, North Korea, Syria, Taiwan, the Crimea region of Ukraine, Tunisia, and the Donetsk and Luhansk regions of Ukraine. Check the FAQ for the current list.
+
+**Milestones.** The program is badge-based:
+
+| Milestone | Reward |
+| --- | --- |
+| Verify student status and complete your Builder Center profile | 12 months of Skill Builder Premium (announced $449 value) |
+| Earn 7 Builder Center badges | $10 in AWS credits |
+| Earn 14 badges | A further $20 in AWS credits |
+| Earn 21 badges | A $100 AWS Foundational Certification exam voucher |
+
+AWS advertises a total potential value of **$579** per student: $449 of Skill Builder access, $30 in credits and a $100 voucher. That is an advertised maximum, not a guaranteed package.
+
+**Voucher and redemption limits.** The voucher is for a Foundational exam, covers the full exam fee up to $100, is limited to one per student, and is redeemable for up to six months from the date it is claimed. No replacement voucher is issued for a failed attempt. Credits are valid for at least 12 months, must be applied to the student's own AWS account, and are non-transferable. Skill Builder access is linked to the Builder ID.
+
+**Verification and referrals.** Verified student status is valid for 11 months and must be renewed. Earned rewards are honored when verification lapses, but new rewards stop accruing. A verified student can earn $5 in AWS credits for each verified peer referral, capped at $25.
+
+**Voucher-scope conflict.** One FAQ answer names Cloud Practitioner; another names Cloud Practitioner or AI Practitioner. Confirm the current exam scope when claiming.
+
+See <a href={withBase('/programs/students/')}>programs for students</a> for the full eligibility and referral details.
+
+- [AWS Student Rewards](https://builder.aws.com/student-rewards)
+- [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards)
+- [Introducing Student Rewards on AWS Builder Center](https://builder.aws.com/content/3I1qkUtKhwU6K1VaGkfYRwtbz3o): AWS Builder Center announcement, 20 August 2026
+- [Amazon announcement](https://www.aboutamazon.com/news/aws/aws-student-rewards-free-cloud-ai-training): 20 August 2026
+
+## AWS Free Tier credits
+
+The AWS Free Tier is an offer on your own AWS account, not a voucher and not an unlimited hosting plan.
+
+**Free plan.** A new customer gets **$100 in credits** immediately and can earn **up to $100 more** by completing activities, for **up to $200 over six months**. The Free plan includes selected AWS services, more than 30 Always Free services within monthly usage limits, and no charges unless you upgrade to a Paid plan or activate paid-only services. The account closes automatically six months after opening or when the credits run out, whichever comes first.
+
+**Expiry and deletion.** AWS retains the account and its content for **90 days** after the Free plan expires. If you do not upgrade to a Paid plan within that period, AWS permanently deletes the account and its resources. Upgrading reopens the account and applies remaining credits to future bills under the then-current terms.
+
+**Paid plan.** The Paid plan gives access to all AWS services, short-term trials and other promotional credits. You pay standard rates for usage beyond the credit balance. The Paid plan does not close when credits are exhausted.
+
+**Credit-expiry conflict.** The official FAQ says Free Tier credits expire six months after account creation in one answer, and says credits expire 12 months after account creation after an upgrade in another. Do not assume unused credits carry over. Check the current terms and the Billing console.
+
+**No unlimited hosting.** Neither plan includes unlimited hosting, unlimited data transfer or unlimited service usage. Always Free limits still apply, and usage beyond them is billed or drawn from credits. Use the Free Tier for learning with guardrails, not for a production workload or a permanent free host.
+
+See <a href={withBase('/labs/free-tier/')}>Free Tier</a> for setup and cleanup guidance.
+
+- [AWS Free Tier](https://aws.amazon.com/free/)
+- [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs)
+- [Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)
+
+## AWS Activate credits
+
+AWS Activate offers promotional credits by startup stage. It is not an individual learning credit and not a substitute for Student Rewards or Free Tier.
+
+| Tier | Credits | Access |
 | --- | --- | --- |
-| <a href={withBase('/vouchers/exam-pass-benefit/')}>Exam-pass benefit</a> | A benefit available after passing an AWS certification exam | Standing AWS benefit; see the dedicated page for terms |
-| AWS Student Rewards | Milestone rewards for verified higher-education students | Open/ongoing; credits and a foundational voucher depend on badge milestones |
-| AWS Community Builders perks | Program benefits for accepted members | Current benefit amounts are not published; old voucher and credit figures are historical |
-| AWS Academy exam support | Institution-dependent discounts or vouchers | Not universal; controlled by the member institution |
-| Cloud Institute learner grants | Tuition grants for accepted learners | Ended with the programme on 2026-06-30 |
-| ETC points and rewards | Points earned through AWS Educate activities | Reward availability unverified; reported 2024–2025 changes archived |
+| Activate Founders (self-funded) | Starts at $1,000; up to $5,000 for select self-funded startups | Apply directly if bootstrapped or self-funded |
+| Activate Portfolio (pre-Series B) | Up to $200,000 | Apply with an Organization ID from an Activate Provider such as an accelerator, angel investor or venture capital firm |
+| AWS Credits for AI Startups | $200,000 or more | Invite-only after Activate Portfolio; talk with an Account Manager |
 
-Do not treat any row as a promise of a free exam. The <a href={withBase('/vouchers/')}>vouchers section</a> lists offers checked against official terms, and the <a href={withBase('/vouchers/archive/')}>voucher archive</a> lists closed ones.
+Eligibility includes pre-Series B status, a company founded within the last 10 years, an AWS account on the Paid plan, and either new to Activate or requesting more credits than previously received. Credit amounts are not guaranteed. All Activate credits are in USD and subject to the AWS Promotional Credit Terms.
 
-## ETC in brief
+- [AWS Activate Credits](https://aws.amazon.com/activate/portfolio)
+- [AWS Startups](https://aws.amazon.com/startups/)
 
-ETC was an invite-based community associated with AWS Educate. Members could earn points through learning activities and sometimes redeem them for rewards, including exam vouchers and AWS credits at its peak.
+## Community and campus credits
 
-The rewards route changed repeatedly in 2024–2025: reported 50% vouchers, then reported 100% coverage, a points-rate change, the removal of the Associate voucher, and the withdrawal of exam vouchers and AWS credits. Those details are community-reported and belong in the archive, not in a current offer.
+These are program perks, not open credit schemes:
 
-Read the <a href={withBase('/archive/etc-rewards/')}>ETC rewards archive</a> for the dated timeline, the May 2025 changes, the 50%/100% discussion, reported removals and the cohort/country uncertainty. The archive attributes the Reddit report and labels it as a historical community report, not an AWS statement.
+- **AWS Community Builders.** Accepted members may receive AWS promotional credits and other resources for content creation and community work. The current page does not publish an amount or a voucher guarantee. See <a href={withBase('/programs/community-builder/')}>AWS Community Builders</a>.
+- **Student Builder Group leaders.** Approved leaders are listed as receiving AWS credits, certification vouchers, a QA learning license, badges and swag. Those are leader benefits, not automatic member benefits. See <a href={withBase('/programs/students/')}>programs for students</a>.
+- **Student Rewards referrals.** Verified students can earn $5 per verified peer referral, capped at $25. This is separate from the badge milestones.
+
+## AWS Academy support
+
+AWS Academy support is institution-controlled:
+
+- students at member institutions are listed as receiving a complimentary 12-month Skill Builder subscription;
+- educators are listed as receiving 100% discounts on AWS Certification exams;
+- the Academy FAQ says institutions may request a 50% discount voucher for student exams, which redeems at 100% of value.
+
+There is no public student voucher code, and the wiki cannot request a voucher on a student's behalf. Ask your institution's Academy administrator what it has requested and which exams are covered.
+
+- [AWS Academy](https://aws.amazon.com/training/awsacademy/)
+- [AWS Academy FAQ](https://aws.amazon.com/training/awsacademy/faq)
+
+## Low-billing-risk ways to learn
+
+If the goal is to build skills without a surprise bill:
+
+- use the <a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a> for guided, session-scoped practice;
+- use Skill Builder labs where the lab provides a temporary account;
+- use the Free Tier only with a budget, billing alerts and a cleanup checklist;
+- avoid leaving NAT gateways, load balancers, databases or EC2 instances running after a lab;
+- do not treat the Free Tier as unlimited hosting.
+
+The <a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a> and <a href={withBase('/prepare/free-learning/')}>free learning</a> pages cover the practical setup.
+
+## Historical programs
+
+### Emerging Talent Community (ETC)
+
+The Emerging Talent Community was an invite-only community associated with AWS Educate. Learners aged 18+ who earned a qualifying badge through AWS Educate, AWS Academy or AWS re/Start could join, earn points through activities and redeem them for rewards. At its peak the catalogue included exam vouchers and AWS credits.
+
+The 2024-2025 record is historical and community-reported: a reported move from 50% to 100% voucher coverage, a points-rate change, the removal of the Associate voucher, and the reported withdrawal of exam vouchers and AWS credits in mid-2025. Those reports were not universal and may have depended on cohort or country.
+
+ETC retires on **9 December 2026**. Activity, points and rewards do not transfer to Builder Center. Eligible members can request rewards until 12AM UTC on 9 December 2026. Student Rewards is a separate program and does not inherit ETC eligibility.
+
+- <a href={withBase('/archive/etc-rewards/')}>ETC rewards archive</a>
+
+### AWS Cloud Institute
+
+AWS Cloud Institute was a paid, cohort-based virtual training program that concluded on 30 June 2026. Learner grants ended with it. There is no current application, no automatic Student Rewards successor and no identified replacement program.
+
+- <a href={withBase('/archive/cloud-institute/')}>AWS Cloud Institute historical record</a>
 
 ## If you need exam funding now
 
 - Check the <a href={withBase('/vouchers/active/')}>active vouchers page</a> for offers verified against official terms.
+- Apply for AWS Student Rewards if you meet the eligibility rules; its $100 voucher is milestone-based and not guaranteed.
 - Check the <a href={withBase('/vouchers/exam-pass-benefit/')}>exam-pass benefit</a> if you have already passed an AWS exam.
 - Ask your employer or AWS Partner organization about certification support. The <a href={withBase('/vouchers/eligibility/')}>eligibility page</a> covers common routes.
 - Use <a href={withBase('/prepare/free-learning/')}>free learning</a> and <a href={withBase('/prepare/microcredentials/')}>microcredentials</a> to build evidence of skill without paying for an exam.
 - Do not buy a voucher from another person. It may be invalid, non-transferable or subject to revocation.
 
-## Other program rewards
-
-**AWS Student Rewards.** Verified students can earn a 12-month Skill Builder subscription, AWS credits at 7 and 14 badges, and a $100 foundational exam voucher at 21 badges. AWS advertises a $579 potential total; the rewards are milestone-based and not guaranteed. See <a href={withBase('/programs/students/')}>programs for students</a>.
-
-**AWS Community Builders.** The legacy guide listed credits and one certification voucher per year. The current program page does not publish those amounts. See <a href={withBase('/programs/community-builder/')}>AWS Community Builders</a>.
-
-**AWS Academy.** Exam discounts and vouchers are institution-dependent. The public programme page does not state a universal student amount or code. See <a href={withBase('/programs/students/')}>programs for students</a>.
-
-**Cloud Institute.** Learner grants reduced tuition for accepted learners, but the programme concluded on 2026-06-30 and grants are no longer available to new applicants. See <a href={withBase('/programs/cloud-institute/')}>AWS Cloud Institute</a>.
-
 ## Official links
 
-- [AWS Educate](https://aws.amazon.com/education/awseducate/)
+- [AWS Student Rewards](https://builder.aws.com/student-rewards)
+- [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards)
+- [AWS Free Tier](https://aws.amazon.com/free/)
+- [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs)
+- [AWS Activate Credits](https://aws.amazon.com/activate/portfolio)
+- [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US)
 - [AWS Builder Center](https://builder.aws.com/)
 - [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/)
 
 ## Sources and attribution
 
-**Official transition notice:** the [AWS Educate sign-in page](https://www.awseducate.com/signin/SiteLogin) says ETC will transition to AWS Builder Center and the AWS Educate Job Board will be retired effective December 9. Checked 2026-12-05; the notice does not show a year.
+**Official Student Rewards sources:** the [AWS Student Rewards page](https://builder.aws.com/student-rewards), the [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards), the [AWS Builder Center announcement](https://builder.aws.com/content/3I1qkUtKhwU6K1VaGkfYRwtbz3o) by Rick Suttles (AWS Employee, Director, AWS Builder Center), published 2026-08-20, and the [Amazon announcement](https://www.aboutamazon.com/news/aws/aws-student-rewards-free-cloud-ai-training), published 2026-08-20. All checked 2026-12-05.
 
-**Community report:** [ETC - Emerging Talent Community - FAQ on Rewards / Points](https://www.reddit.com/r/AWSCertifications/comments/1kx9s2q/etc_emerging_talent_community_faq_on_rewards/) by `u/madrasi2021`, posted 2025-05-28 and last edited 2025-08-17. The extraction was reviewed 2026-12-02; only 6 of 16 reported comments were inspected. Community views are not official AWS guidance.
+**Official Free Tier sources:** the [AWS Free Tier page](https://aws.amazon.com/free/), the [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs) and [Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html). Checked 2026-12-05. The six-month and 12-month credit-expiry statements conflict in the FAQ and are recorded above rather than resolved by guesswork.
 
-**Historical migration reference:** [archived ETC rewards page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/etc-rewards.md) — reviewed 2026-12-02; not authority for current rewards.
+**Official Activate sources:** [AWS Activate Credits](https://aws.amazon.com/activate/portfolio) and [AWS Startups](https://aws.amazon.com/startups/). Checked 2026-12-05.
+
+**Official Academy sources:** [AWS Academy](https://aws.amazon.com/training/awsacademy/) and the [AWS Academy FAQ](https://aws.amazon.com/training/awsacademy/faq). Checked 2026-12-05.
+
+**Official ETC transition sources:** the [AWS Educate sign-in page](https://www.awseducate.com/signin/SiteLogin) says ETC will transition to AWS Builder Center and the AWS Educate Job Board will be retired effective December 9; the banner does not show a year. The [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US) says ETC will be retired on 9 December 2026, that points and rewards do not transfer, and that reward requests close at 12AM UTC on 9 December 2026. Checked 2026-12-05.
+
+**Secondary report:** [AWS Emerging Talent Community Is Retiring on 9 December 2026: What Learners Need to Know](https://builder.aws.com/content/3KxsYBu5j0UNRrIFYX9ljwVc28S/aws-emerging-talent-community-is-retiring-on-9-december-2026-what-learners-need-to-know) by Bhawani Prasad Sah, published 2026-10-20. This is a community-authored Builder Center article, not an AWS statement; it reports the same retirement date and no-transfer rule. Checked 2026-12-05.
+
+**Historical community report:** [ETC - Emerging Talent Community - FAQ on Rewards / Points](https://www.reddit.com/r/AWSCertifications/comments/1kx9s2q/etc_emerging_talent_community_faq_on_rewards/) by `u/madrasi2021`, posted 2025-05-28 and last edited 2025-08-17. The extraction was reviewed 2026-12-02; only 6 of 16 reported comments were inspected. Community views are not official AWS guidance.
+
+**Historical migration reference:** [archived ETC rewards page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/etc-rewards.md), reviewed 2026-12-02; not authority for current rewards. [archived AWS Cloud Institute page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/aws-cloud-institute.md), reviewed 2026-12-02; the closure date and former grants are historical.
 
 Last reviewed: 2026-12-05.

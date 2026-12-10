@@ -1,44 +1,69 @@
 ---
 title: Hands-on
-description: AWS labs, projects and sandboxes for certification preparation, with clear free, paid and potentially chargeable usage labels.
+description: Choose between AWS-funded sandboxes, Skill Builder, AWS Educate and your own AWS account, with clear cost boundaries and account-safety rules.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import { withBase } from '../../../lib/paths';
 
 Reading about AWS and operating AWS are different skills. Scenario questions ask you to choose between services under constraints; a lab makes those constraints concrete. The community hands-on guide puts it simply: reading and video alone leave a gap that shows up in scenario questions.
 
-This section covers where to practise and how to do it without an avoidable bill.
+The first decision is not which lab to do. It is whose AWS account pays for it.
 
-## Where to start
+## Choose your lab environment
 
-| Page | Use it for |
-| --- | --- |
-| [Projects](../labs/projects/) | Free AWS labs and workshops, project-based learning, and selected paid programmes |
-| [AWS Builder Center Sandbox](../labs/builder-center-sandbox/) | Official temporary environments through supported Builder Center workshops |
-| [AWS Skill Builder](../labs/aws-skill-builder/) | Guided labs, exam prep and free/paid catalogues in AWS's learning platform |
-| [Free tier](../labs/free-tier/) | Running labs in your own account without losing control of the bill |
+| Option | Account and card | What it is | Cost boundary | Main limit |
+| --- | --- | --- | --- | --- |
+| [Builder Center Sandbox](./builder-center-sandbox/) | AWS Builder ID. No personal AWS account or card. | A free, temporary AWS account requested from an eligible self-paced Builder Center workshop. | AWS funds the sandbox within the workshop's limits. | 8 hours from readiness, one active sandbox, one request per week, selected workshops only. |
+| [Builder Center Workshops](./builder-center-sandbox/) | Builder ID. Some workshops include a sandbox; others use your AWS account or an AWS event. | Scheduled and self-paced workshops with instructions, filters and, for some, a provisioned lab. | Workshop access is free. AWS usage is AWS-funded only when the workshop supplies the sandbox. | Availability, schedule and lab limits vary by workshop. Read the lab page. |
+| [AWS Skill Builder](./aws-skill-builder/) | Free Skill Builder account. A subscription is optional. | AWS courses, exam prep, guided labs, Cloud Quest, SimuLearn and microcredentials. | Free account: limited hands-on. Subscription: $29/month or $449/year. Team: $449 per seat per year, minimum 5 seats. | Managed labs usually supply the environment. Check the price and access label on each item. |
+| [AWS Educate](https://aws.amazon.com/education/awseducate/) | Email address. Learners aged 13+. No card. | Free, self-paced beginner courses and hands-on labs. | Free. No exam voucher is promised. | Catalogue and lab availability vary. It is not a Skill Builder tier. |
+| [AWS Free Plan](./free-tier/) | Personal AWS account. Most new customers do not need a card at sign-up, but AWS may request one for identity checks. | $100 at sign-up plus up to $100 for activities, 30+ Always Free services, and selected services for up to 6 months. | Up to $200 in credits and Always Free allowances. No charge on the Free plan unless you upgrade or activate a paid-only service. | 6 months or credit exhaustion, whichever comes first. Limited service list. Account closes. |
+| [AWS Paid Plan](./free-tier/) | Personal AWS account and payment method. | Full AWS service access with pay-as-you-go billing. | You pay for usage beyond credits. Project spend limits start at the greater of $20 or an AWS estimate on eligible accounts. | Credits do not make the account free. A spend limit is a project control, not a real-time meter. |
 
-## Cost labels
-
-| Label | Meaning in this section |
-| --- | --- |
-| **Free to access** | The instructions or workshop page cost nothing. AWS usage may still be charged. |
-| **Free lab account** | The lab supplies a temporary AWS environment. You do not pay for the resources in it, within the provider's limits. |
-| **Free tier** | Your own AWS account is covered only up to the included usage. Beyond that, you pay. |
-| **Paid** | The learning platform or lab programme charges a fee. AWS usage may be separate. |
-| **Varies** | Access depends on the lab, subscription, region or current catalogue. |
-
-<Aside type="caution" title="The account is the cost boundary">
-  A free workshop that asks you to sign in to your own AWS account is not a free lab. The workshop instructions are free; the resources you create are billed to you. Use a temporary sandbox or lab account for experiments, or set a budget alarm before you start.
+<Aside type="danger" title="A free workshop is not a free AWS deployment">
+  Workshop instructions can be free while the resources they ask you to create are billed to your own account. The only AWS-funded option in this table is a lab that explicitly supplies a temporary environment, such as a Builder Center Sandbox or a managed Skill Builder lab. Check that label before you create anything.
 </Aside>
 
-## A safe order of operations
+## Recommended order
 
-1. **Use a hosted lab first.** No account setup, no card, automatic cleanup.
-2. **Use your own account only when the lab requires it.** Set a budget alarm and know how to delete every resource.
-3. **Prefer infrastructure as code for teardown.** A CloudFormation stack or Terraform configuration is easier to destroy than a pile of manually created resources.
-4. **Check the billing dashboard after the session**, not only during it.
-5. **Do not leave idle resources running** to "finish later". That is how lab bills grow.
+1. **Start with an AWS-funded lab if one fits.** Use a [Builder Center Sandbox](./builder-center-sandbox/) for an eligible workshop, or [AWS Educate](https://aws.amazon.com/education/awseducate/) if you are a beginner aged 13 or older. Neither needs a personal AWS account for the lab.
+2. **Use the free Skill Builder account next.** Take the free courses, free practice question sets and free foundational labs before paying. See [AWS Skill Builder](./aws-skill-builder/).
+3. **Subscribe only when a specific item is blocked.** If the lab or full practice exam you need is paid, one month at $29 is cheaper than a year you do not use. Check the item label first.
+4. **Use the Free Plan only when the task needs a real account.** Account-level practice, IAM, billing, a persistent project or a workshop without a sandbox belongs in your own account. Set guardrails before the first launch. See [Free tier](./free-tier/).
+5. **Move to the Paid Plan when the Free Plan cannot do the job.** The Paid Plan unlocks the full service list and does not close when credits run out. It also means you pay when credits do not cover usage.
+
+<Aside type="tip" title="Students: check Student Rewards before paying">
+  AWS Student Rewards is for verified higher-education students aged 18 and over at eligible institutions. The advertised route includes 12 months of Skill Builder Premium, milestone credits and a Foundational exam voucher, but each reward depends on verification and badge milestones. Check <a href={withBase('/programs/students/')}>Programs for students</a> and <a href={withBase('/programs/rewards/')}>Rewards, credits and vouchers</a> before buying a subscription.
+</Aside>
+
+## Cost labels used in this section
+
+| Label | What it means | What it does not mean |
+| --- | --- | --- |
+| **Free to access** | The instructions, course page or workshop page cost nothing to read or register for. | The AWS resources you create are free. |
+| **AWS-funded lab** | AWS supplies a temporary AWS account and covers the resources inside it, within that lab's limits. | The same workshop is free when you run it in your own account. |
+| **Free-plan credits** | Your personal Free Plan has credit and Always Free allowances. | Unlimited usage, a permanent free host or a hard spending cap. |
+| **Subscription lab** | A Skill Builder Individual or Team subscription unlocks the item. | Your personal AWS account is billed for a managed lab. Check the lab type. |
+| **Paid course** | The provider charges for the course, project or platform. | AWS usage is included. |
+| **Paid course plus AWS usage** | You pay the provider and your own AWS bill for resources the project creates. | The project is low risk because the course was cheap. |
+| **Varies** | Access depends on the item, subscription, region or current catalogue. | The label can be ignored. Open the item and read it. |
+
+## Account safety before any personal-account lab
+
+The full checklist is on [Free tier](./free-tier/). The short version:
+
+- Put MFA on the root user and stop using root for daily work. Create a separate administrative identity for labs.
+- Set a small monthly AWS Budget, for example $5, with alerts at several thresholds. AWS Budgets is not real time: budget data can update up to three times a day, typically 8 to 12 hours apart.
+- Turn on Cost Anomaly Detection. It can take up to 24 hours to detect an anomaly after usage occurs.
+- Choose one region for the lab, then check all regions after teardown. Resources left in a second region are a common cause of surprise charges.
+- Prefer CloudFormation, Terraform, AWS SAM or AWS CDK so teardown is one action, then verify the stack or state is actually gone.
+- Read the cleanup section before the build section. Check the Billing console the next day, not only at the end of the session.
+- Do not put real customer data, production credentials or personal data in a learning account.
+
+<Aside type="caution" title="Temporary lab is not the same as your account">
+  A Builder Center Sandbox, Skill Builder managed lab or AWS Educate lab is an AWS-managed environment. Your own Free Plan or Paid Plan is a different account with a different bill, different service limits and different retention. Do not assume progress, IAM users, data or credits carry between them.
+</Aside>
 
 ## What hands-on does not fix
 
@@ -48,7 +73,13 @@ This section covers where to practise and how to do it without an avoidable bill
 
 ## Sources and attribution
 
-- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) — u/zojjaz, r/AWSCertifications, posted 2025-10-26, last edited 2025-11-23. All 4 reported comments inspected at retrieval on 2026-12-02.
-- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) — u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02.
+- [AWS Builder Center Sandbox announcement](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/) and the [Builder Center workshops FAQ](https://builder.aws.com/faq#workshops): official; checked 2026-12-05 for the 8-hour session, one-active and one-per-week limits, Sunday reset, 15-minute typical provisioning, up to one hour for complex environments, automatic cleanup and personal-account-free access.
+- [AWS Skill Builder](https://aws.amazon.com/training/digital/) and the [Team subscription](https://aws.amazon.com/training/digital/team-subscription/): official; checked 2026-12-05 for the $29 monthly, $449 annual and $449 per-seat annual prices. Recheck checkout before paying.
+- [AWS Free Tier](https://aws.amazon.com/free/), the [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs/) and [Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html): official; checked 2026-12-05 for credits, the six-month plan, Always Free services, account closure and 90-day retention.
+- [AWS Educate](https://aws.amazon.com/education/awseducate/): official; checked 2026-12-05 for the 13+ age minimum, email registration, no card and free self-paced labs.
+- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) by u/zojjaz, r/AWSCertifications, posted 2025-10-26, last edited 2025-11-23. All 4 reported comments inspected at retrieval on 2026-12-02.
+- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) by u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02.
 
-Community views are not official AWS guidance. Free/paid status and AWS usage charges change; check the provider and your own billing dashboard.
+Community views are not official AWS guidance. Free and paid status, prices and AWS usage charges change; check the provider, the item label and your own billing dashboard.
+
+Last verified: 5 December 2026.

@@ -1,76 +1,102 @@
 ---
 title: Free learning
-description: Zero-cost AWS learning options, what the community beginner path looks like, and the access changes that make old "free" claims unreliable.
+description: Zero-cost AWS learning options, what the free Skill Builder account includes, and the access changes that make old "free" claims unreliable.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import { withBase } from '../../../lib/paths';
 
 "Free" on this page means no payment for the learning resource itself. It does not always mean no account, no credit card or no AWS bill. Several free courses send you into a real AWS account, and the services you launch there can cost money.
 
 <Aside type="caution" title="Free course, chargeable lab">
-  AWS Educate, Skill Builder labs, workshops and documentation tutorials differ in where the lab runs. If a lab opens your own AWS account, you are responsible for what it creates. Use a sandbox where available, set a budget alarm, and clean up. See [Free tier](../../labs/free-tier/).
+  AWS Educate, Skill Builder labs, workshops and documentation tutorials differ in where the lab runs. If a lab opens your own AWS account, you are responsible for what it creates. Use a sandbox where available, set a budget alarm, and clean up. See <a href={withBase('/labs/free-tier/')}>Free tier</a>.
 </Aside>
 
-## What the community beginner path looks like
+## Start with official free material
 
-A beginner route described in u/madrasi2021's two "no payment options" threads runs as follows. It is a learning path, not a certification:
+AWS gives away more than exam candidates often realise, but the free and paid boundary is per item, not per platform.
 
-1. **Start with AWS Educate** if you are completely new. The author valued it because it was free, beginner-oriented and ran labs in a supplied console rather than a personal account.
-2. **Work through the Cloud Essentials knowledge-badge readiness path.** It bundles foundational material, cloud job roles, Cloud Practitioner Essentials and cloud economics.
-3. **Do some hands-on labs.** The author treats this as the step that turns vocabulary into familiarity.
-4. **Treat Cloud Quest and SimuLearn as optional.** Access to both has moved between free and paid tiers; do not plan around a free tier without checking.
-5. **Use the badge assessments as low-stakes checks.** They are unproctored and retakeable, and they are not certification exams.
+| Resource | Cost label | What it gives you | Caveat |
+| --- | --- | --- | --- |
+| [AWS Skill Builder](https://skillbuilder.aws/) | Free and paid | 1,000+ free learning resources, including 900+ free self-paced digital courses, free 20-question practice sets, free 2-hour Exam Prep courses, limited Cloud Quest and Cloud Foundations labs | The free account is a subset. Full Official Practice Exams, the full lab catalogue and most immersive roles need a subscription. |
+| [AWS Educate](https://aws.amazon.com/education/awseducate/) | Free | Self-paced beginner courses, hands-on labs and digital badges for learners aged 13+; email registration and no credit card required | Lab format has changed over time. The official page does not promise an exam voucher. |
+| [AWS Builder Center Workshops](https://builder.aws.com/build/workshops) | Free to access | Guided workshops across services and architectures; some include a temporary sandbox | AWS usage is AWS-funded only when the workshop supplies the sandbox. Otherwise your own account can be billed. |
+| [AWS Builder Center Sandbox](https://builder.aws.com/build/workshops) | Free | A temporary AWS account requested from an eligible self-paced workshop | Eight hours from the ready notification, one active sandbox, one request per week, selected workshops only. See <a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a>. |
+| [AWS documentation](https://docs.aws.amazon.com/) | Free | Service guides, API references, tutorials and whitepapers | A tutorial can create billable resources in your account. |
 
-The author's own caveat matters more than the list: content moves between free and paid, and every link needs checking before you invest time.
+The free Skill Builder account is the best first stop for exam preparation because it includes AWS-authored questions and courses. It is not a full subscription, and a learning plan can mix free lessons with subscription labs.
 
-<Aside type="caution" title="The no-account promise has been contradicted">
-  [u/nonwork reported in 2024](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/lxopvzh/) that several AWS Educate labs had been replaced by simulations that required the learner's own AWS account, and that some steps could not be completed. That is a community report, not an AWS statement, but it is the most important correction in the thread. Verify what an AWS Educate lab actually opens before assuming it is hosted.
+## Skill Builder free tier, precisely
+
+AWS advertises **1,000+ free learning resources**, including **900+ free self-paced digital courses**. The free account also includes:
+
+- **Official Practice Question Sets:** 20 questions with feedback and recommended resources.
+- **Exam Prep Review and limited Exam Prep Practice.** Full Official Pretests and Official Practice Exams are subscription content.
+- **Cloud Quest:** Cloud Practitioner and Generative AI Practitioner roles only.
+- **SimuLearn:** Cloud Practitioner and Generative AI Practitioner roles only.
+- **Guided Builder Labs:** Cloud Foundations only. AWS also documents a 10-lab Introduction to AWS Cloud plan at no charge.
+- **Microcredentials:** the hands-on assessments are free, separate from the subscription.
+- **AWS Card Clash:** the free mobile architecture game.
+
+It does not include the full Official Practice Exam set, the full lab catalogue, Industry Quest, all Cloud Quest roles, full SimuLearn, Digital Classroom, Lab Maker or certification maintenance.
+
+<Aside type="note" title="Check the item label, not the platform">
+  "Skill Builder is free" is false as a general statement. Open the specific course, lab or learning plan and read its price and access label. A free course can sit beside a subscription lab, and a plan can mix free lessons with paid assessments.
 </Aside>
 
-## Official AWS learning
+## Builder Center workshops and sandbox
+
+Builder Center workshops are free to access. Some workshops include a pre-provisioned sandbox with no personal AWS account or card. Others ask you to use your own account, where the resources you create can be billed.
+
+The sandbox is designed for short, guided practice. AWS lists an eight-hour session from the ready notification, one active sandbox at a time, one request per week with a Sunday reset, and automatic cleanup. Availability and limits vary by workshop. Read <a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a> before relying on one.
+
+## AWS Educate
+
+AWS Educate is free, self-paced cloud learning for beginners. The official page says learners as young as 13 can register with an email address, with no credit card required. It offers courses, hands-on labs, career pathways and digital badges. Learners 18+ are listed as having access to the AWS Educate Job Board, but the learner FAQ says the Job Board retires on 9 December 2026; check the current state before relying on it.
+
+Three current caveats:
+
+- The official AWS Educate page does not promise an exam voucher.
+- The lab format has changed. A 2024 community report described some AWS Educate labs being replaced by simulations that required the learner's own AWS account. That is a community report, not an AWS statement, but it is a useful warning to verify what a lab actually opens before starting.
+- AWS Educate is not a Skill Builder subscription tier. Its catalogue and access rules are separate.
+
+## Official reference material
+
+These are free to read and useful for filling gaps that a course skips. They are not a substitute for the exam guide.
+
+| Resource | Use it for | Billing note |
+| --- | --- | --- |
+| [AWS documentation](https://docs.aws.amazon.com/) | Service behaviour, limits, API details and current feature names | Tutorials can create billable resources |
+| [AWS Well-Architected](https://aws.amazon.com/architecture/well-architected/) and [Well-Architected Labs](https://wellarchitectedlabs.com/) | Design trade-offs and hands-on architecture practice | Labs generally need an AWS account and can bill |
+| [AWS Whitepapers](https://aws.amazon.com/whitepapers/) | Architecture, security, cost and AI guidance | Free to read |
+| [AWS Architecture Center](https://aws.amazon.com/architecture/) | Reference architectures and decision guides | Free to read |
+| [AWS FAQs](https://aws.amazon.com/faqs/) | Service and programme questions | Free to read |
+| [AWS Ramp-Up Guides](https://aws.amazon.com/training/ramp-up-guides/) | Role and solution learning plans that mix courses, videos and whitepapers | Free downloads; linked training can be paid |
+| [AWS Training Live on Twitch](https://www.twitch.tv/awstraininglive) | Live and on-demand training sessions | Free to watch |
+
+## Trusted free community resources
+
+These are independent resources, not AWS material. Check the exam code and the last update before relying on them.
 
 | Resource | Cost label | What it is | Caveat |
 | --- | --- | --- | --- |
-| [AWS Educate](https://aws.amazon.com/education/awseducate/) | Free | Beginner content and labs for learners aged 13+ | Lab format has changed over time; no exam-voucher entitlement is stated on the official page |
-| [AWS Skill Builder](https://skillbuilder.aws/) | Free and paid | Digital courses, learning plans, exam prep, labs and assessments | Some catalogues and courses need sign-in or a subscription; the free tier is a subset |
-| [AWS Training Badges](https://aws.amazon.com/training/badges/) | Free | Service and knowledge badges issued for completing learning and assessments | Badges are not certifications |
-| [AWS documentation](https://docs.aws.amazon.com/) | Free | Service guides, API references, tutorials and whitepapers | A tutorial can create billable resources in your account |
-| [AWS Workshops](https://builder.aws.com/build/workshops) | Free to access, AWS account required | Guided workshops across services and architectures | AWS usage can be charged; some workshops create substantial infrastructure |
-| [Well-Architected Labs](https://wellarchitectedlabs.com/) | Free to access, AWS account required | Labs aligned to the Well-Architected Framework | Same billing caveat; some labs are periodically unavailable for revision |
-| [AWS certification prep](https://aws.amazon.com/certification/certification-prep/) | Free and paid | Official entry point for exam prep, practice questions, labs and Cloud Quest | Individual items vary; check the current catalogue |
-| [Immersive learning](https://aws.amazon.com/training/digital/immersive-learning/) | Varies | Current home for Cloud Quest, AWS Builder Labs and microcredentials | Old Cloud Quest and Builder Labs deep links redirect here |
-
-### Skill Builder free tier
-
-Skill Builder's free tier is useful but not a full subscription. The community threads describe three recurring problems:
-
-- A course that was free can move behind a subscription.
-- A learning plan can mix free courses with paid labs.
-- A legacy `explore.skillbuilder.aws` link can redirect to a search page or the Skill Builder home instead of the named course.
-
-Start from the current catalogue, filter by price, and confirm the price label on the item itself before starting. Do not rely on a deep link copied from an older post.
-
-## Community and third-party free material
-
-| Resource | Cost label | Community note |
-| --- | --- | --- |
-| [Andrew Brown's Cloud Practitioner course on freeCodeCamp](https://youtu.be/NhDYbskXRgc) | Free | The CLF-C02 guide author's preferred free video course and a faster alternative to Cloud Practitioner Essentials. The linked recording is a 2024 refresh; coverage of the current guide is not established. |
-| [ExamPro](https://www.exampro.co/) | Free and paid | Andrew Brown's training site. The community guide says it includes one free practice exam; confirm the current offer. |
-| [Adrian Cantrill - Tech Fundamentals](https://learn.cantrill.io/p/tech-fundamentals) | Not stated | Recommended as a foundation course for people with no IT background. The Reddit post listed it inside a no-payment guide but did not state its price; check before treating it as free. |
-| [freeCodeCamp](https://www.freecodecamp.org/) | Free | Hosts the Andrew Brown course and a wider free IT catalogue. |
-| [AWS Skill Builder microcredentials](https://skillbuilder.aws/certification/microcredentials) | Free since 2026-04-23 per AWS | Hands-on validation, not certifications. See [Microcredentials](../microcredentials/). |
-| [AWS Knowledge badge collection on Credly](https://www.credly.com/organizations/amazon-web-services/collections/customer-learning-programs/badge_templates) | Free to browse; badge access varies | Discovery tool for the current badge list. Individual badges can be added or retired. |
+| [Andrew Brown's Cloud Practitioner course on freeCodeCamp](https://youtu.be/NhDYbskXRgc) | Free | A full CLF-C02 video course, refreshed in 2024 | The code is current, but check that the recording covers the current guide's domains and services |
+| [Adrian Cantrill - Tech Fundamentals](https://learn.cantrill.io/p/tech-fundamentals) | Free | Beginner IT foundations: networking, security, DNS, containers and cloud models | General foundation, not exam-specific |
+| [ExamPro](https://exampro.co/catalog) | Free and paid | AWS courses and practice exams; course pages advertise a free practice exam and free video access | Full catalogue and labs are paid. Check the exam code; some listings may lag a new version. |
+| [Tutorials Dojo free samplers](https://portal.tutorialsdojo.com/product-category/free-practice-exams/) | Free | Sample questions in the provider's exam interface | A sampler, not the full bank. Current paid coverage includes DVA-C03, SAP-C03, SCS-C03 and AIB-C01. |
+| [freeCodeCamp AWS Cloud Project Bootcamp](https://www.freecodecamp.org/news/free-107-hour-aws-cloud-project-bootcamp/) | Free | A 107-hour project bootcamp by Andrew Brown / ExamPro | Project skills, not an exam simulation |
+| [AWS Knowledge badge collection on Credly](https://www.credly.com/organizations/amazon-web-services/collections/customer-learning-programs/badge_templates) | Free to browse; badge access varies | Discovery tool for the current training-badge list | Individual badges can be added or retired. See <a href={withBase('/prepare/digital-badges/')}>Digital badges</a>. |
 
 <Aside type="note" title="Do not treat a community list as a current catalogue">
-  The two "no payment" threads were written in 2024 and edited through 2025. Cloud Quest, SimuLearn, Skill Builder learning plans and AWS Educate have all changed since. The threads are useful for the method and the warnings, not as a live list of free products.
+  The older "no payment" threads were written in 2024 and edited through 2025. Cloud Quest, SimuLearn, Skill Builder learning plans and AWS Educate have all changed since. The threads are useful for the method and the warnings, not as a live list of free products.
 </Aside>
 
 ## Digital badges and microcredentials
 
 Both are official AWS learning credentials, and neither is an AWS Certification.
 
-- **AWS Knowledge and training badges** are earned through learning plus an unproctored assessment. Most are free, but not all, and some learning paths point at paid labs. See [Digital badges](../digital-badges/).
-- **Skill Builder microcredentials** were made free to all builders in April 2026 according to AWS. AWS named ten through 2026-09-29; the live catalogue is the authoritative list and may show more. See [Microcredentials](../microcredentials/).
+- **AWS training badges** are earned through learning plus an assessment. AWS says most are free to earn, but some require programme membership or paid learning. See <a href={withBase('/prepare/digital-badges/')}>Digital badges</a>.
+- **Skill Builder microcredentials** were made free to all builders in April 2026 according to AWS. AWS named ten through 2026-09-29; the live catalogue is the authoritative list and may show more. See <a href={withBase('/prepare/microcredentials/')}>Microcredentials</a>.
 
 The beginner thread framed badges as interview talking points and evidence of study, not as a substitute for an exam. That framing is worth keeping.
 
@@ -78,30 +104,47 @@ The beginner thread framed badges as interview talking points and evidence of st
 
 | Claim from older threads | Current status |
 | --- | --- |
-| "Cloud Quest is free" | Only partly. AWS says free accounts get limited access to most immersive experiences; a subscription unlocks the full suite. |
-| "SimuLearn is free" | Unresolved. Different plans and different dates; check the current listing. |
+| "Cloud Quest is free" | Only partly. Cloud Practitioner and Generative AI Practitioner are free. Most other roles need a subscription. |
+| "SimuLearn is free" | Only the Cloud Practitioner and Generative AI Practitioner roles are free. The full catalogue needs a subscription. |
 | "AWS Educate gives you exam vouchers" | Not supported. AWS Educate is free, but the official page does not state an exam-voucher entitlement. |
-| "Emerging Talent Community points earn vouchers" | The community FAQ records that voucher and credit rewards were withdrawn in May 2025 for members who signed up before March 2025, with some later exceptions reported. No current entitlement is established. See the [ETC rewards discussion](https://www.reddit.com/r/AWSCertifications/comments/1kx9s2q/etc_emerging_talent_community_faq_on_rewards/). |
+| "Emerging Talent Community points earn vouchers" | Historical. ETC retires on 9 December 2026, and points and rewards do not transfer to Builder Center. See <a href={withBase('/programs/students/')}>Programs for students</a>. |
 | "This badge path is free forever" | Not established. Badges are added and retired, and learning plans change tiers. |
+| "A free course means free AWS usage" | False. A course can be free while the lab it opens is billed to your account. |
 
 <Aside type="danger" title="No voucher promises">
-  Do not choose a learning path because a post says it leads to a free exam voucher. The ETC/Educate voucher route described in 2025 threads is historical. The [vouchers section](../../vouchers/) publishes only verified, dated offers and separates expired ones.
+  Do not choose a learning path because a post says it leads to a free exam voucher. The ETC and Educate voucher routes described in 2025 threads are historical. The <a href={withBase('/vouchers/')}>vouchers section</a> publishes only verified, dated offers and separates expired ones.
 </Aside>
 
 ## A practical free-first sequence
 
 1. Create an AWS Builder ID and open [AWS Skill Builder](https://skillbuilder.aws/).
-2. Check whether AWS Educate fits your background and region; read the current lab requirements before starting.
-3. Pick one foundational learning plan and finish it, rather than sampling five.
-4. Take one badge assessment as a checkpoint. Review the wrong answers.
-5. Do a small lab in a hosted environment. If it needs your own account, set a budget alarm first.
-6. Only then decide whether a paid course or practice set is worth it.
+2. Pick one free Exam Prep course or learning plan for your current exam code.
+3. Take the free official 20-question set and review every explanation.
+4. Do a small lab in a hosted environment: Cloud Foundations, a Builder Center Sandbox, or AWS Educate if you are a beginner. If it needs your own account, set a budget alarm first.
+5. Use official documentation to close the gaps the questions exposed.
+6. Take one badge assessment or free microcredential as a checkpoint if it matches your goal.
+7. Only then decide whether a paid course, lab or practice exam is worth it.
 
 ## Sources and attribution
 
-- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) — u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02; not a full comment-tree audit.
-- [No payment options to learn AWS (with Digital Badges) - Intermediate level](https://www.reddit.com/r/AWSCertifications/comments/1d1o522/no_payment_options_to_learn_aws_with_digital/) — u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-06-08. 12 of 15 reported comments inspected at retrieval on 2026-12-02.
-- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/) — u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-11-13. 30 of 164 reported comments inspected at retrieval on 2026-12-02.
-- [ETC - Emerging Talent Community - FAQ on Rewards / Points](https://www.reddit.com/r/AWSCertifications/comments/1kx9s2q/etc_emerging_talent_community_faq_on_rewards/) — u/madrasi2021, r/AWSCertifications, posted 2025-05-28, last edited 2025-08-17. 6 of 16 reported comments inspected at retrieval on 2026-12-02.
+Official:
 
-Community views are not official AWS guidance. Free/paid status, badge counts and voucher benefits are volatile; the live AWS page or catalogue controls.
+- [AWS Skill Builder](https://aws.amazon.com/training/digital/): 1,000+ free learning resources, 900+ free self-paced digital courses, subscription boundaries. Checked 2026-12-05.
+- [AWS Skill Builder subscriptions](https://skillbuilder.aws/subscriptions): free and paid comparison. Checked 2026-12-05 in a browser.
+- [AWS Certification exam preparation](https://aws.amazon.com/certification/certification-prep/): free 20-question sets, free 2-hour Exam Prep courses, paid Official Practice Exams, subscription enhanced preparation. Checked 2026-12-05.
+- [AWS immersive learning](https://aws.amazon.com/training/digital/immersive-learning/): 200+ Builder Labs, nine Cloud Quest roles, SimuLearn, limited free immersive access. Checked 2026-12-05.
+- [Microcredentials from AWS are now free](https://aws.amazon.com/blogs/training-and-certification/microcredentials-from-aws-are-now-free-heres-why-that-matters/): AWS Training and Certification blog, 2026-04-23. Checked 2026-12-05.
+- [AWS Educate](https://aws.amazon.com/education/awseducate/): 13+, email registration, no credit card, labs and badges. Checked 2026-12-05.
+- [AWS Builder Center workshops FAQ](https://builder.aws.com/faq#workshops): sandbox limits and workshop billing. Checked 2026-12-05.
+- [AWS Ramp-Up Guides](https://aws.amazon.com/training/ramp-up-guides/): role and solution guides. Checked 2026-12-05.
+
+Community:
+
+- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/): u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02; not a full comment-tree audit.
+- [No payment options to learn AWS (with Digital Badges) - Intermediate level](https://www.reddit.com/r/AWSCertifications/comments/1d1o522/no_payment_options_to_learn_aws_with_digital/): u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-06-08. 12 of 15 reported comments inspected at retrieval on 2026-12-02.
+- [AWS Certified Cloud Practitioner CLF-C02 (CCP) Resources](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/): u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-11-13. 30 of 164 reported comments inspected at retrieval on 2026-12-02.
+- [ETC - Emerging Talent Community - FAQ on Rewards / Points](https://www.reddit.com/r/AWSCertifications/comments/1kx9s2q/etc_emerging_talent_community_faq_on_rewards/): u/madrasi2021, r/AWSCertifications, posted 2025-05-28, last edited 2025-08-17. 6 of 16 reported comments inspected at retrieval on 2026-12-02.
+
+Community views are not official AWS guidance. Free and paid status, badge counts and voucher benefits are volatile; the live AWS page or catalogue controls.
+
+Last reviewed: 5 December 2026.

@@ -6,6 +6,34 @@ The full contribution workflow, evidence policy and command reference live in
 [README.md](README.md) and the public
 [contribution guide](https://awscertifications.github.io/AWSCertificationsWiki/community/contributing/).
 
+## Who can contribute what
+
+- **General contributors** may submit vouchers and benefits with official
+  evidence, correct official certification facts with AWS evidence, propose
+  changelog entries, fix bugs, broken links, accessibility, UI or ordinary
+  documentation, and suggest study resources. They may not add, edit, remove or
+  approve course, practice-test, book, tutorial, lab or study-resource listings.
+- **Council of Testers members** maintain those listings directly and verify
+  exam and version coverage, domain relevance, provider attribution,
+  free/paid/account access, pricing caveats, dump or misleading claims, and
+  compatibility warnings. Official AWS facts still require AWS, Pearson VUE or
+  issuing-provider sources.
+- **A suggestion is not publication.** Resource changes follow: suggestion
+  issue -> active Council review -> Council-prepared update -> second, different,
+  unconflicted Council review -> maintainer merge. No self-approval.
+- **Membership is moderator-administered.** Council membership is handled
+  exclusively by r/AWSCertifications moderators through subreddit modmail.
+  There is no GitHub application, roster or team, and Council status grants no
+  repository write or merge rights. The maintainer retains final merge and
+  publication authority.
+- **Conflicts are disclosed and excluded.** No self-promotion in listings: do
+  not add or approve your own, employer, affiliate or sponsored resource. No
+  proxy additions, rankings, AWS-endorsement claims or pass guarantees. Disclose
+  relationships and recuse from a conflicted review.
+
+The full permission matrix, Council workflow and conflict-of-interest rules are
+in the [public contribution guide](https://awscertifications.github.io/AWSCertificationsWiki/community/contributing/).
+
 ## Before you start
 
 - Open an issue with the matching form in
@@ -42,8 +70,10 @@ official verification.
 
 Complete the checklist in
 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md). Include
-source links, access dates and screenshots for visual changes. A maintainer
-reviews the evidence and merges to `main`; pull requests do not deploy directly.
+source links, access dates and screenshots for visual changes. A resource
+listing PR also needs an active Council preparer and a second, different,
+unconflicted Council reviewer. A maintainer reviews the evidence and merges to
+`main`; pull requests do not deploy directly.
 
 The legacy MkDocs files (`_legacy_docs/`, `_legacy_mkdocs.yml`, `overrides/` and
 `requirements.txt`) are preserved for audit and rollback reference. Do not

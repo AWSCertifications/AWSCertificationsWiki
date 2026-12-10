@@ -113,7 +113,7 @@ const REQUIRED_RETIRED_CODES = [
 ] as const;
 
 /** Ledger generation date; callers must not silently use the build date. */
-const VOUCHER_REFERENCE_ISO = '2026-12-02';
+const VOUCHER_REFERENCE_ISO = '2026-12-06';
 const VOUCHER_REFERENCE_DATE = new Date(`${VOUCHER_REFERENCE_ISO}T00:00:00.000Z`);
 
 const isOneOf = <T extends string>(value: string, allowed: readonly T[]): value is T =>
@@ -399,6 +399,7 @@ const validateVoucher = (voucher: VoucherEntry, errors: string[]): void => {
   checkOptionalIsoDate(voucher.startsAt, `${label}: startsAt`, errors);
   checkOptionalIsoDate(voucher.expiresAt, `${label}: expiresAt`, errors);
   checkOptionalIsoDate(voucher.purchaseDeadline, `${label}: purchaseDeadline`, errors);
+  checkOptionalIsoDate(voucher.participationDeadline, `${label}: participationDeadline`, errors);
   checkOptionalIsoDate(voucher.claimDeadline, `${label}: claimDeadline`, errors);
   checkOptionalIsoDate(voucher.initialExamDeadline, `${label}: initialExamDeadline`, errors);
   checkOptionalIsoDate(voucher.retakeDeadline, `${label}: retakeDeadline`, errors);
@@ -411,6 +412,20 @@ const validateVoucher = (voucher: VoucherEntry, errors: string[]): void => {
   }
   if (voucher.expiresAt && voucher.purchaseDeadline && voucher.purchaseDeadline > voucher.expiresAt) {
     push(errors, `${label}: purchaseDeadline is after expiresAt`);
+  }
+  if (
+    voucher.startsAt &&
+    voucher.participationDeadline &&
+    voucher.participationDeadline < voucher.startsAt
+  ) {
+    push(errors, `${label}: participationDeadline is before startsAt`);
+  }
+  if (
+    voucher.expiresAt &&
+    voucher.participationDeadline &&
+    voucher.participationDeadline > voucher.expiresAt
+  ) {
+    push(errors, `${label}: participationDeadline is after expiresAt`);
   }
   if (voucher.startsAt && voucher.claimDeadline && voucher.claimDeadline < voucher.startsAt) {
     push(errors, `${label}: claimDeadline is before startsAt`);
@@ -455,6 +470,12 @@ const validateVoucher = (voucher: VoucherEntry, errors: string[]): void => {
     if (voucher.purchaseDeadline && voucher.purchaseDeadline < VOUCHER_REFERENCE_ISO) {
       push(errors, `${label}: active voucher purchase deadline has passed`);
     }
+    if (
+      voucher.participationDeadline &&
+      voucher.participationDeadline < VOUCHER_REFERENCE_ISO
+    ) {
+      push(errors, `${label}: active voucher participation window has closed`);
+    }
   }
 
   if (voucher.availabilityStatus === 'upcoming') {
@@ -464,22 +485,35 @@ const validateVoucher = (voucher: VoucherEntry, errors: string[]): void => {
   }
 
   if (voucher.availabilityStatus === 'redemption-open') {
-    if (!voucher.purchaseDeadline || voucher.purchaseDeadline >= VOUCHER_REFERENCE_ISO) {
-      push(errors, `${label}: redemption-open voucher must have a closed purchase deadline`);
+    const closed =
+      (voucher.purchaseDeadline && voucher.purchaseDeadline < VOUCHER_REFERENCE_ISO) ||
+      (voucher.participationDeadline && voucher.participationDeadline < VOUCHER_REFERENCE_ISO);
+    if (!closed) {
+      push(
+        errors,
+        `${label}: redemption-open voucher must have a closed purchase or participation window`
+      );
     }
     const openRedemption = [
       voucher.claimDeadline,
       voucher.initialExamDeadline,
       voucher.retakeDeadline,
+      voucher.expiresAt,
     ].some((deadline) => deadline !== null && deadline >= VOUCHER_REFERENCE_ISO);
     if (!openRedemption) {
-      push(errors, `${label}: redemption-open voucher has no open claim or exam deadline`);
+      push(errors, `${label}: redemption-open voucher has no open claim, exam or voucher window`);
     }
   }
 
   if (voucher.availabilityStatus === 'closed-to-new-purchases') {
-    if (!voucher.purchaseDeadline || voucher.purchaseDeadline >= VOUCHER_REFERENCE_ISO) {
-      push(errors, `${label}: closed-to-new-purchases voucher must have a closed purchase deadline`);
+    const closed =
+      (voucher.purchaseDeadline && voucher.purchaseDeadline < VOUCHER_REFERENCE_ISO) ||
+      (voucher.participationDeadline && voucher.participationDeadline < VOUCHER_REFERENCE_ISO);
+    if (!closed) {
+      push(
+        errors,
+        `${label}: closed-to-new-purchases voucher must have a closed purchase or participation window`
+      );
     }
   }
 
@@ -488,6 +522,7 @@ const validateVoucher = (voucher: VoucherEntry, errors: string[]): void => {
       voucher.claimDeadline,
       voucher.initialExamDeadline,
       voucher.retakeDeadline,
+      voucher.expiresAt,
     ].some((deadline) => deadline !== null && deadline >= VOUCHER_REFERENCE_ISO);
     if (openRedemption) {
       push(errors, `${label}: expired voucher still has an open redemption deadline`);
@@ -585,9 +620,18 @@ const validateCatalog = (): string[] => {
     if (voucher.purchaseDeadline && voucher.purchaseDeadline < VOUCHER_REFERENCE_ISO) {
       push(errors, `voucher ${voucher.id}: active bucket contains a closed purchase window`);
     }
+    if (
+      voucher.participationDeadline &&
+      voucher.participationDeadline < VOUCHER_REFERENCE_ISO
+    ) {
+      push(errors, `voucher ${voucher.id}: active bucket contains a closed participation window`);
+    }
   }
   for (const voucher of buckets.redemption) {
-    if (voucher.availabilityStatus !== 'redemption-open') {
+    if (
+      voucher.availabilityStatus !== 'redemption-open' &&
+      voucher.availabilityStatus !== 'closed-to-new-purchases'
+    ) {
       push(errors, `voucher ${voucher.id}: redemption bucket contains an unexpected status`);
     }
   }
@@ -692,6 +736,7 @@ const runSelfTest = (): void => {
     startsAt: '2026-01-01',
     expiresAt: '2026-11-30',
     purchaseDeadline: null,
+    participationDeadline: null,
     claimDeadline: null,
     initialExamDeadline: null,
     retakeDeadline: null,
@@ -740,6 +785,23 @@ const runSelfTest = (): void => {
     'closed purchase with an open exam window moves to redemption'
   );
 
+  const eventFixture: VoucherEntry = {
+    ...base,
+    id: 'fixture-event',
+    availabilityStatus: 'redemption-open',
+    startsAt: '2026-11-30',
+    expiresAt: '2027-01-31',
+    participationDeadline: '2026-12-04',
+    participationDeadlineLabel: 'Event ended',
+  };
+  const eventBuckets = splitVouchersByExpiry([eventFixture], VOUCHER_REFERENCE_DATE);
+  assert.equal(eventBuckets.active.length, 0, 'ended event must not be active');
+  assert.equal(
+    eventBuckets.redemption.length,
+    1,
+    'ended event with an open voucher expiry moves to redemption'
+  );
+
   const closedFixture: VoucherEntry = {
     ...base,
     id: 'fixture-closed',
@@ -751,7 +813,7 @@ const runSelfTest = (): void => {
   assert.equal(closedBuckets.active.length, 0, 'closed offer must not be active');
   assert.equal(closedBuckets.expired.length, 1, 'closed offer with no redemption goes to past');
 
-  console.log('self-test: OK (14 assertions)');
+  console.log('self-test: OK (16 assertions)');
 };
 
 const main = (): void => {

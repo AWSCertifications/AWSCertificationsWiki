@@ -1,113 +1,165 @@
 ---
 title: AWS Skill Builder
-description: How to use AWS Skill Builder for certification preparation without assuming that "free tier" covers the course you need.
+description: What is free in AWS Skill Builder, what the Individual and Team subscriptions add, and how to avoid paying for a lab you cannot use.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import { withBase } from '../../../lib/paths';
 
-[AWS Skill Builder](https://skillbuilder.aws/) is AWS's own learning platform. It hosts digital courses, learning plans, exam-prep material, labs, practice questions, Knowledge badge paths and microcredentials. It is the official source for AWS-authored training, but not all of it is free.
+[AWS Skill Builder](https://skillbuilder.aws/) is AWS's own learning platform. It hosts digital courses, learning plans, exam-prep material, guided labs, Cloud Quest, SimuLearn, Card Clash and microcredentials. It is the official source for AWS-authored training, but not all of it is free.
 
-## Free tier and subscription
+The useful question is not "Is Skill Builder free?" It is "Is the item I need free, included in a subscription, or sold separately?"
 
-Skill Builder mixes at least three access levels:
+## Free, Individual and Team at a glance
 
-- **Free** courses and learning plans.
-- **Subscription** content, often exam-prep courses, larger practice sets and some labs.
-- **Labs** with their own access rules, sometimes included, sometimes paid, sometimes limited.
+| Capability | Free Skill Builder account | Individual subscription | Team subscription |
+| --- | --- | --- | --- |
+| Price | $0 | $29 per month or $449 per year | $449 per seat per year, minimum 5 seats |
+| Digital courses | 1,000+ free learning resources, including 900+ self-paced digital courses | Full catalogue | Full catalogue |
+| Exam prep | Exam Prep Review, limited Exam Prep Practice, and free 20-question Official Practice Question Sets | Full exam prep, official practice exams and enhanced courses | Full exam prep and official practice exams |
+| Guided Builder Labs | Cloud Foundations only. AWS also documents a 10-lab Introduction to AWS Cloud plan at no charge. | Full 200+ Guided Builder Labs catalogue | Full catalogue, plus team tools |
+| Cloud Quest | Cloud Practitioner and Generative AI Practitioner roles only | All nine Cloud Quest roles | All nine Cloud Quest roles |
+| SimuLearn and other immersive learning | Cloud Practitioner and Generative AI Practitioner SimuLearn roles only; limited access elsewhere | Full immersive catalogue | Full immersive catalogue |
+| AWS Digital Classroom | Not included | Included with the annual plan only | Included |
+| Lab Maker | Not included | Not included | Included |
+| Certification maintenance | Not included | Included for eligible certifications | Included for eligible certifications |
+| Team administration | Not applicable | Not applicable | Cohorts Studio, administrator dashboard, reporting and optional SSO |
+| Billing | No platform fee | Recurring subscription until cancelled | Per-seat recurring subscription |
 
-The split is not fixed. A course that was free can move behind a subscription; a learning plan can mix free lessons with paid labs. The community threads document exactly this happening to Cloud Quest, SimuLearn and several knowledge-badge plans.
+The [AWS Skill Builder page](https://aws.amazon.com/training/digital/) listed $29 per month and $449 per year on 2026-12-05. The [Team subscription page](https://aws.amazon.com/training/digital/team-subscription/) listed $449 per seat per year for teams of 5 or more. Prices and inclusions can change, so confirm the checkout total before paying.
 
 <Aside type="caution" title="Check the price label on the item, not the platform">
-  "Skill Builder is free" is false as a general statement. Open the specific course or plan and read its price/access label. Filter search results by free where that option is available, then confirm on the item page.
+  "Skill Builder is free" is false as a general statement. Open the specific course, lab or learning plan and read its price and access label. A free course can sit beside a subscription lab, and a plan can mix free lessons with paid assessments.
 </Aside>
 
-## Current entry points
+## What the free account actually gives you
 
-| Entry point | Use it for | Cost label |
+A free Skill Builder account is useful on its own. AWS advertises 1,000+ free learning resources, including more than 900 self-paced digital courses. The free tier includes:
+
+- Official Practice Question Sets: 20 questions with feedback and recommended resources.
+- Exam Prep Review and limited Exam Prep Practice. Full Official Pretests and Practice Exams are subscription content.
+- Cloud Quest: Cloud Practitioner and Generative AI Practitioner roles only.
+- SimuLearn: Cloud Practitioner and Generative AI Practitioner roles only.
+- The Cloud Foundations guided labs. AWS also documents a 10-lab Introduction to AWS Cloud - AWS Builder Labs plan at no charge.
+- Free microcredential assessments, separate from the subscription.
+- The free Card Clash game.
+
+It does not include the full Official Practice Exam set, the full lab catalogue, Industry Quest, all Cloud Quest roles, full SimuLearn, Digital Classroom, Lab Maker or certification maintenance.
+
+## Individual monthly versus annual
+
+The monthly and annual Individual plans are not identical.
+
+| Item | $29 monthly | $449 annual |
 | --- | --- | --- |
-| [Skill Builder home](https://skillbuilder.aws/) | Search the catalogue and sign in | Free account |
-| [Skill Builder labs](https://skillbuilder.aws/labs) | Guided hands-on labs | Varies by lab |
-| [Microcredentials](https://skillbuilder.aws/certification/microcredentials) | Hands-on, topic-focused credentials | Free since 2026-04-23 per AWS |
-| [Certification preparation hub](https://aws.amazon.com/certification/certification-prep/) | Official exam-prep overview | Free and paid |
-| [Immersive learning](https://aws.amazon.com/training/digital/immersive-learning/) | Cloud Quest, Builder Labs and related experiences | Limited free access; full suite by subscription |
-| [AWS Cloud Quest: Cloud Practitioner](https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT) | Role-based game with hands-on AWS assignments | Limited free access; full suite by subscription |
+| Full exam prep and official practice exams | Yes | Yes |
+| Full Guided Builder Labs catalogue | Yes | Yes |
+| All Cloud Quest roles and SimuLearn | Yes | Yes |
+| Certification maintenance for eligible certifications | Yes | Yes |
+| AWS Digital Classroom | No | Yes |
 
-Exam-prep categories exist for current exams, for example `skillbuilder.aws/category/exam-prep/...` paths. Verified examples include Cloud Practitioner, AI Practitioner, CloudOps Engineer, Developer Associate, Solutions Architect Professional, ML Engineer Associate and AI Business Strategist. Those paths resolve, but the content behind them requires sign-in and was not verified item by item. Use the category page that your [certification page](../../certs/) links, and confirm the plan matches the current exam code.
+AWS describes Digital Classroom as self-paced instructor-delivered video courses with labs, knowledge checks and assessments. If you do not need Digital Classroom, a single month can be enough to finish a lab or practice exam before an exam date. If you want the annual plan for the classroom courses, confirm that the specific course you need is still included.
 
-## Cloud Quest refresh (2026-08-11)
+<Aside type="note" title="Student Rewards can change the maths">
+  Verified higher-education students aged 18 and over at eligible institutions can receive 12 months of Skill Builder Premium through AWS Student Rewards, subject to verification and program terms. That is an advertised reward value, not a guaranteed entitlement for every learner. Check <a href={withBase('/programs/students/')}>Programs for students</a> before buying an Individual plan.
+</Aside>
 
-AWS refreshed [AWS Cloud Quest](https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT) on **2026-08-11**. The 3D, role-based learning game now centres on:
+## Cloud Quest refresh: 11 August 2026
+
+AWS refreshed [AWS Cloud Quest](https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT) on **11 August 2026**. The role-based game now centres on:
 
 - **AI customer dialogue.** Each assignment starts with a virtual customer describing a problem. The conversation is generative-AI powered, and a feedback panel shows soft-skill development.
 - **Live AWS solution building.** Learners explore an interactive solution diagram, build the solution in a live AWS environment, then apply and validate it in a do-it-yourself challenge.
-- **Certification-aligned assignments.** Assignments map to services and scenarios on AWS Certification exams, complementing digital courses and exam-prep content.
-- **Replayable labs.** Every learner, including free-tier players, can relaunch a completed lab to revisit a topic before exam day.
-- **Official badges.** The Cloud Practitioner badge prepares learners for CLF-C02; the Generative AI Practitioner badge prepares learners for AIF-C01. Other roles cover solution architecture, machine learning, security and more.
+- **Certification-aligned assignments.** Assignments map to services and scenarios on AWS Certification exams.
+- **Replayable labs.** Learners, including free-tier players, can relaunch a completed lab to revisit a topic.
+- **Official badges.** Completing a role can earn an official AWS Cloud Quest badge. The Cloud Practitioner badge prepares learners for CLF-C02; the Generative AI Practitioner badge prepares learners for AIF-C01.
+- **Nine roles.** Cloud Quest covers Cloud Practitioner, Generative AI Practitioner, solutions architecture, security, networking, data analytics, machine learning, serverless development and generative AI architecture.
+- **Progress carry-over.** Reputation level, builder level, badges, completed assignments, earned vehicles and city progress carry over from the previous version.
 
-<Aside type="caution" title="Not all Cloud Quest is free">
-  AWS says free-account learners get **limited access to most immersive learning experiences**, and a
-  Skill Builder Individual or Team subscription unlocks the full suite. The 2026-08-11 refresh did
-  not make the whole game free. Check the access label on the role or assignment you open.
+<Aside type="caution" title="Not all Cloud Quest roles are free">
+  Cloud Practitioner and Generative AI Practitioner are free with any Skill Builder account. The other seven roles require an Individual or Team subscription. The 11 August refresh did not make the whole game free. Check the access label on the role you open.
 </Aside>
 
-### Cloud Practitioner recertification
+## Guided Builder Labs: free on-ramp, paid catalogue
 
-[Cloud Quest: Recertify Cloud Practitioner](https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW) is a separate, free activity for current Cloud Practitioner holders. It uses 13 hands-on assignments instead of retaking the exam. AWS says it is available when the certification is due to expire within **six months** and that completion extends the certification by **three years**.
+The subscription comparison labels free Guided AWS Builder Labs access as **Cloud Foundations only**. AWS's free on-ramp is the **Introduction to AWS Cloud - AWS Builder Labs** learning plan, which includes 10 foundational guided labs. AWS announced the plan on 4 August 2025, covering services such as Amazon VPC, Amazon S3, Amazon EC2, AWS IAM, AWS KMS, Amazon DynamoDB, Amazon CloudFront, AWS Lambda and Amazon API Gateway.
 
-That six-month window is specific to this activity. It is not the 90-day window for paid Skill Builder maintenance, and it is not the 50% Exam Pass Benefit. See [Exam benefits](../../guide/exam-benefits/) for the full recertification comparison.
+The full Guided Builder Labs catalogue is subscription content. AWS describes it as more than 200 guided, interactive experiences in safe AWS Console environments. A managed Builder Lab supplies the AWS environment, so you are not expected to pay for the lab resources inside it. Check the lab page for any exception.
 
-## The legacy-link problem
+## SimuLearn and Card Clash
 
-Many community posts use `explore.skillbuilder.aws` deep links with numeric course or learning-plan IDs. Several of those now redirect to a Skill Builder search page or the home page with a not-found banner. They still return HTTP 200, so a simple link checker will not catch them.
+**AWS SimuLearn** combines AI-powered customer conversations with architecture decisions and guided building in a risk-free AWS environment. Free accounts get the Cloud Practitioner and Generative AI Practitioner SimuLearn roles only. The full SimuLearn catalogue is included with an Individual or Team subscription. Check the item label before starting a plan.
 
-Practical rule: if a link came from a Reddit post, a blog or an older course description, do not trust the deep link. Search the course by name in Skill Builder and open the current result.
+**AWS Card Clash** is a free mobile strategy game for learning AWS architecture. It is available on iOS and Android. It is a game, not a console lab, and it does not create billable AWS resources.
 
-## What the community reports
+## Microcredentials are separate
 
-- **Cloud Quest** has moved between free and paid tiers. The beginner thread described the Cloud Practitioner quest as paid at its last edit, while other quests were free at different points. Treat any "free" claim as volatile.
-- **SimuLearn** access has also varied. One author doubted it was free; another described a plan as free from June 2025. Check the current plan.
-- **Knowledge badge plans** can include subscription labs even when the badge assessment is free.
-- **Official practice exams** are not uniformly free. A community guide noted that a free trial for one official practice exam had been removed.
-- **AWS Educate** is a separate programme, not a Skill Builder tier. See [Free learning](../../prepare/free-learning/).
+AWS made Skill Builder microcredentials free on **23 April 2026**. They are timed, hands-on assessments in a provisioned AWS environment, not multiple-choice exams. A Credly badge is issued on passing.
 
-## A sensible way to use it
+This page does not fix a catalogue count. AWS has added microcredentials since the April launch, and the live catalogue controls the current list. This page also does not claim a universal 90-minute assessment length; the time limit, number of tasks and services vary by credential. Read the individual assessment page.
+
+See <a href={withBase('/prepare/microcredentials/')}>Microcredentials</a> for the current list, format and limits. Do not use a certification catalogue URL for that page.
+
+## Cloud Practitioner recertification
+
+[AWS Cloud Quest: Recertify Cloud Practitioner](https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW) is a separate, free activity for current Cloud Practitioner holders. It uses 13 hands-on assignments instead of retaking the exam. AWS says it is available when the certification is due to expire within **six months**, and completion extends the certification by **three years**.
+
+That is not the same as the paid Skill Builder maintenance route:
+
+| Route | Who it is for | Timing | What it extends |
+| --- | --- | --- | --- |
+| Cloud Quest: Recertify Cloud Practitioner | Current Cloud Practitioner holders | Certification due to expire within 6 months | 3 years |
+| Skill Builder certification maintenance | Holders of eligible Associate, Professional or Specialty certifications | Active certification within 90 days of expiration | 1 year |
+| Exam Pass Benefit | Anyone who passes an eligible AWS exam | Terms in the AWS Certification account | A 50% discount voucher for a future exam |
+
+Do not describe the free Cloud Quest route as the paid maintenance route, and do not describe the 50% Exam Pass Benefit as part of either one. See [Exam benefits](../../guide/exam-benefits/) and the [Exam Pass Benefit](../../vouchers/exam-pass-benefit/) page.
+
+## A sensible way to use Skill Builder
 
 1. **Start with one learning plan** that matches your exam code. Do not enrol in five.
-2. **Check the price and access label** before starting. If the plan mixes free and paid items, note which is which.
-3. **Use the free labs** for hands-on work, or use a sandbox if the lab needs your own account.
-4. **Take the official question set or practice exam** if your exam has one and it fits your budget.
-5. **Finish the plan before adding another.** Completion beats collection.
-6. **Review the assessment feedback**, not just the score.
+2. **Check the price and access label** before starting. Note which items are free and which need a subscription.
+3. **Use the free practice question set** to find weak domains before paying for a full practice exam.
+4. **Use the 10 free guided labs** or an AWS-funded sandbox for your first hands-on work. See [Builder Center Sandbox](../builder-center-sandbox/).
+5. **Subscribe for one month** when a specific paid lab or official practice exam is the blocker. Cancel before renewal if you do not need another month.
+6. **Finish the plan before adding another.** Completion beats collection.
 
 ## Skill Builder and certifications
 
-Skill Builder completion does not earn an AWS Certification. It can prepare you for one, and it can issue training badges or microcredentials. Those are separate credentials with separate status. See [Digital badges](../../prepare/digital-badges/) and [Microcredentials](../../prepare/microcredentials/).
+Skill Builder completion does not earn an AWS Certification. It can prepare you for one, and it can issue training badges, Cloud Quest badges or microcredentials. Those are separate credentials with separate status. See [Digital badges](../../prepare/digital-badges/) and <a href={withBase('/prepare/microcredentials/')}>Microcredentials</a>.
 
 ## Billing and account safety
 
-- Skill Builder itself does not usually create AWS resources, but a lab can open a real AWS account.
-- If a lab asks you to sign in with your own account, the resources you create can be billed.
+- Skill Builder itself does not usually create AWS resources in your personal account. Managed labs and Cloud Quest supply the environment.
+- If a lab asks you to sign in with your own AWS account, the resources you create can be billed. Check before you launch.
 - Use a temporary lab account where offered.
-- Set a budget alarm before any lab that creates infrastructure.
-- Clean up at the end of the session.
+- Set a budget and enable Cost Anomaly Detection before any lab that creates infrastructure in your own account.
+- Clean up at the end of the session and check the Billing console the next day.
 
-See [Free tier](../free-tier/).
+The full checklists are on [Free tier](../free-tier/) and [Hands-on](../).
 
 ## Sources and attribution
 
 Official:
 
-- [Introducing the new AWS Cloud Quest](https://aws.amazon.com/blogs/training-and-certification/introducing-the-new-aws-cloud-quest-ai-powered-practice-hands-on-building-and-a-path-to-official-aws-badges/) — AWS Training and Certification blog, 2026-08-11. Covers the AI customer dialogue, live building, diagrams, DIY challenges, certification-aligned assignments, lab replay, badges and progress carry-over.
-- [AWS immersive learning](https://aws.amazon.com/training/digital/immersive-learning/) — access tiers, Cloud Quest roles and the separate Recertify activity.
-- [AWS Recertification](https://aws.amazon.com/certification/recertification/) — free Cloud Quest recertification option, six-month window and three-year extension.
-- [AWS Cloud Quest: Recertify Cloud Practitioner](https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW) — activity page.
+- [AWS Skill Builder](https://aws.amazon.com/training/digital/): checked 2026-12-05 for the 1,000+ free resources, 900+ free digital courses, $29 monthly, $449 annual and $449 per-seat Team prices, Digital Classroom inclusion and the free/subscription split.
+- [AWS Skill Builder subscriptions](https://skillbuilder.aws/subscriptions): checked 2026-12-05 in a browser. The comparison table supplied the free-account limits: Exam Prep Practice limited, Official Pretests and Practice Exams not included, Cloud Quest and SimuLearn limited to Cloud Practitioner and Generative AI Practitioner, Guided Builder Labs limited to Cloud Foundations, Digital Classroom annual or Team only, Lab Maker Team only, and certification maintenance included with each paid plan.
+- [AWS Skill Builder Team subscription](https://aws.amazon.com/training/digital/team-subscription/): checked 2026-12-05 for the 5-seat minimum and $449 per-seat annual price.
+- [AWS Certification exam preparation](https://aws.amazon.com/certification/certification-prep/): checked 2026-12-05 for the free practice question sets, free 2-hour exam prep courses, paid official practice exams and subscription exam prep.
+- [AWS immersive learning](https://aws.amazon.com/training/digital/immersive-learning/): checked 2026-12-05 for 200+ Builder Labs, nine Cloud Quest roles, SimuLearn, Card Clash, limited free immersive access and Cloud Quest Recertify.
+- [Introducing the new AWS Cloud Quest](https://aws.amazon.com/blogs/training-and-certification/introducing-the-new-aws-cloud-quest-ai-powered-practice-hands-on-building-and-a-path-to-official-aws-badges/): AWS Training and Certification blog, 11 August 2026. Covers AI customer dialogue, live building, diagrams, certification-aligned assignments, replay, badges and progress carry-over.
+- [AWS Cloud Quest: Cloud Practitioner](https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT): checked 2026-12-05. The item page lists Access as Free and describes 12 free hands-on assignments.
+- [AWS Cloud Quest product page](https://skillbuilder.aws/cloudquest): checked 2026-12-05. The general product page requires a Skill Builder subscription; the Cloud Practitioner and Generative AI Practitioner role pages are the free exceptions.
+- [Begin your AWS journey with new free AWS Builder Labs learning plan](https://aws.amazon.com/blogs/training-and-certification/begin-your-aws-journey-with-new-free-aws-builder-labs-learning-plan-on-aws-skill-builder): AWS Training and Certification blog, 4 August 2025. Covers the 10 free foundational labs and the paid 200+ lab catalogue.
+- [AWS Recertification](https://aws.amazon.com/certification/recertification/): checked 2026-12-05 for the free Cloud Quest recertification, six-month window, three-year extension, 90-day paid maintenance window and 50% discount voucher.
+- [AWS Cloud Quest: Recertify Cloud Practitioner](https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW): activity page.
+- [Microcredentials from AWS are now free](https://aws.amazon.com/blogs/training-and-certification/microcredentials-from-aws-are-now-free-heres-why-that-matters/): AWS Training and Certification blog, 23 April 2026.
 
 Community:
 
-- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) — u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02.
-- [No payment options to learn AWS (with Digital Badges) - Intermediate level](https://www.reddit.com/r/AWSCertifications/comments/1d1o522/no_payment_options_to_learn_aws_with_digital/) — u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-06-08. 12 of 15 reported comments inspected at retrieval on 2026-12-02.
-- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) — u/zojjaz, r/AWSCertifications, posted 2025-10-26, last edited 2025-11-23. All 4 reported comments inspected at retrieval on 2026-12-02.
+- [No payment options to learn AWS (with Digital Badges) for Beginners](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/) by u/madrasi2021, r/AWSCertifications, posted 2024-01-18, last edited 2025-09-05. 19 of 40 reported comments inspected at retrieval on 2026-12-02.
+- [No payment options to learn AWS (with Digital Badges) - Intermediate level](https://www.reddit.com/r/AWSCertifications/comments/1d1o522/no_payment_options_to_learn_aws_with_digital/) by u/madrasi2021, r/AWSCertifications, posted 2024-05-27, last edited 2025-06-08. 12 of 15 reported comments inspected at retrieval on 2026-12-02.
+- [Resources to get hands on for passing exams and beyond](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/) by u/zojjaz, r/AWSCertifications, posted 2025-10-26, last edited 2025-11-23. All 4 reported comments inspected at retrieval on 2026-12-02.
 
-Community views are not official AWS guidance. Free/paid access and catalogue contents change; the item page in Skill Builder controls.
+Community views are not official AWS guidance. Free and paid access and catalogue contents change; the item page in Skill Builder controls.
 
-Last verified: 4 December 2026.
+Last verified: 5 December 2026.

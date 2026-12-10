@@ -2,6 +2,40 @@
 
 Generated: 2026-12-02T09:22:45.301Z
 
+## Voucher follow-up (2026-12-06)
+
+The Vouchers & Benefits refresh rechecked every live route and split vouchers, built-in beta pricing, conditional rewards, paid retake bundles, reimbursements and free recertification. The detailed record is in `sources/voucher-verification-report.md`; the machine-readable record is `sources/official-verification-ledger.json`.
+
+### Resolved or reclassified on 2026-12-06
+
+| Claim | Resolution | Evidence |
+| --- | --- | --- |
+| re:Invent 2026 voucher is active | Reclassified as **redemption-open** for existing in-person attendees only. The event ended 2026-12-04; no new registration or purchase. The exam appointment is before 2027-01-31 and the voucher expires 2027-01-31 at 11:59 PM PDT. | AWS re:Invent FAQ |
+| APCR 2026 is a public voucher | No. It is conditional and restricted to employees of AWS Partner Network organisations; >50% self-paced, >1 live session, one voucher while supplies last, 30-day use. | APCR 2026 terms; APCR voucher FAQ |
+| APCR 100% / 50% tiers | The 2026 T&C do not state an amount. The separate APCR voucher FAQ describes 100% primary and 50% secondary vouchers once the primary supply is exhausted. Treat the amount as cohort-specific and supply-dependent. | APCR terms; APCR voucher FAQ |
+| APCR December cohort dates | APJC/EMEA Solutions Architect and AI Business Strategist distribution: 2026-12-18. AMER Solutions Architect distribution: 2026-12-21. AI Business Strategist final live session: 2026-12-10. No AI Business Strategist 21 December distribution was found. | APCR voucher FAQ; AWS Partner training schedule |
+| Student Rewards voucher scope | Unresolved conflict: one FAQ answer says Cloud Practitioner; another says Cloud Practitioner or AI Practitioner. | Builder Center Student Rewards FAQ |
+| Student Rewards voucher limits | One per student, single-use, no replacement for a failed attempt, code issued within eight business days of claiming, redeemable for six months from claim. | Builder Center Student Rewards FAQ |
+| AWS Academy student voucher | Institution may request a 50% discount voucher; it redeems to students for 100% of value. Educators may request 100% vouchers. | AWS Academy FAQ |
+| Pearson VUE Global Retake is a new offer | No. Opt-in and first attempt closed 2026-11-17; only the 2027-01-04 to 2027-04-07 free retake remains for eligible existing opt-ins. AWS exclusions: ANS, MLA, SAP, DVA and beta. | Pearson VUE terms |
+| Udemy 10% and Second Chance | Verified as a third-party paid product: at least 10% advertised, coupons cannot be applied, voucher valid at least nine months from purchase, country-limited, non-refundable, and Second Chance is a paid retake assurance, not an AWS free retake. | Udemy voucher pages and announcement |
+| ETC already retired | No. It retires 2026-12-09. On 2026-12-06 it is transition pending; points and rewards do not transfer to Student Rewards. | AWS Educate learner FAQ |
+| Free Cloud Quest recertification is a voucher | No. It is a free activity for an active Cloud Practitioner within six months of expiry; completion adds three years. It is not an exam-fee voucher. | AWS Recertification page |
+| Beta pricing is a voucher | No. AIB-C01 is $50 beta / $100 standard; MLA-C02 is $75 beta / $150 standard. These are built-in exam prices with no code. | AWS AIB-C01 and MLA-C02 pages |
+
+### Still unresolved on 2026-12-06
+
+| Claim | What remains unknown | Why |
+| --- | --- | --- |
+| Exam Pass Benefit fixed three-year expiry | No fixed public term | The public benefits page says to check the expiry in the account; only the community explainer states three years. |
+| Beta pass earns the 50% Exam Pass Benefit | No official statement either way | The beta policy confirms the certification, not the discount benefit. |
+| Cancelled or missed booking restores the benefit | No official statement | The cancellation policy describes the exam fee, not the benefit-restoration mechanics. |
+| Multiple passes create multiple stackable vouchers | No published accumulation limit | One benefit per pass is community-described; the public page does not state a stacking or accumulation rule. |
+| AIB-C01 beta closing date / GA | Not published | The page gives the early-adopter badge deadline (2027-02-15), not a beta closing date. |
+| MLA-C02 beta closing date / GA | Not published | GA is TBD. |
+| Udemy regional prices and current per-exam stock | Not stable | Prices vary by exam, bundle, country and promotion; no regional price is published. |
+| APCR AI Business Strategist 21 December distribution | No official source found | The voucher FAQ records 18 December for APJC/EMEA AIB and 21 December for AMER Solutions Architect. |
+
 ## Phase 2C official verification (2026-12-02)
 
 Phase 2C checked the 13 candidate exams and six retired/transition records against AWS certification pages, official exam guides, AWS Training and Certification announcements, AWS policy pages and Pearson VUE. The detailed evidence is in `sources/exam-verification-report.md`, `sources/voucher-verification-report.md`, `sources/official-resource-audit.md` and `sources/official-verification-ledger.json`.
@@ -21,7 +55,7 @@ Phase 2C checked the 13 candidate exams and six retired/transition records again
 | AIB-C01 duration 130 vs 170 | Different formats: the beta page states 170 minutes/85 questions; the guide states 130 minutes for the standard format. The record publishes the beta value (170) for the current beta lifecycle. | AIB-C01 page, AIB-C01 guide, AWS Before Testing beta policy |
 | Exam fees, durations, question counts, passing scores and domain weights | Verified for all 13 candidates from AWS pages and guides. | See exam report per-exam tables |
 | Official page and guide URLs | Verified for all 13 candidates. Legacy seed URLs were replaced where the current guide path differs. | AWS pages and AWS Documentation |
-| Active vouchers | The re:Invent 2026 in-person 50% voucher and the APCR 2026 partner voucher are active with verified terms. | AWS re:Invent FAQ; APCR terms |
+| Active vouchers | As of 2026-12-06, APCR 2026 is the only active dated voucher. The re:Invent 2026 in-person voucher is redemption-only after the event ended on 2026-12-04. | AWS re:Invent FAQ; APCR terms |
 | AIF2CLOUD status | Expired: AIF-C01 deadline 2026-09-30 and CLF-C02 deadline 2026-11-30 both passed. | Pearson VUE and AWS voucher terms |
 | Legacy Professional/Specialty 50% claim | Not supported. The official Q2 2026 offer was a 100% voucher plus a free retake, not 50% off. | AWS voucher campaign terms |
 | CEE AI Get Certified Challenge deadline | Registration closed on 2026-08-25, not 2026-08-15. | AWS Builder Center programme page |
@@ -39,7 +73,7 @@ Phase 2C checked the 13 candidate exams and six retired/transition records again
 | AIO-C00 to AIP-C01 transition | No such code | No AWS page, guide or Pearson VUE page uses AIO-C00 or AP1-C01. The official code is AIP-C01. No predecessor is recorded. |
 | 25% off plus free retake (Q1 2026) | No official terms or URL | The Reddit thread and legacy page repeat the claim without a primary link. It remains expired and unverified. |
 | Pearson VUE 20% voucher offer (2025) | No official terms or URL | No primary page captured. It remains expired and unverified. |
-| Udemy 10% voucher and retake terms | No official AWS terms | Udemy is a third party; AWS names Pearson VUE as its authorized voucher seller. Prices and regional terms were not verified. |
+| Udemy 10% voucher and retake terms | **Partially resolved 2026-12-06** | Udemy is still a third party, not an AWS-authorized team-voucher seller. Its pages verify at least 10% advertised savings, a nine-month minimum voucher validity, country-of-purchase limits, no coupon stacking, non-refundable terms and paid Second Chance retake assurance. Exact regional prices and stock remain variable. |
 | Community-reported Professional/Specialty 50% voucher | No seller, eligibility or end date | The official Q2 2026 terms describe a different offer. The community report remains unverified. |
 | Microcredential count (4 vs 5) | **Resolved on 2026-12-04** | AWS announcements through 2026-09-29 name ten microcredentials: four in April, MLOps in May, three data-analytics credentials in July, and two agentic-AI credentials in September. The old four-versus-five comparison was a dated snapshot, not a conflict. The live catalogue remains authoritative and may list more. |
 | Per-thread Reddit claims listed below | Varies | The original per-thread conflicts and stale claims remain as recorded. They are community context, not official facts. |
@@ -50,7 +84,7 @@ Phase 2C checked the 13 candidate exams and six retired/transition records again
 - Historical guides: do not link a successor guide as if it were the old version. SOA-C02, SCS-C02 and MLA-C01 guide URLs are 404 and stay pending.
 - AIB-C01: do not label the exam current or published with a GA date until AWS announces GA. The beta duration is 170 minutes; the standard-format guide value is 130 minutes.
 - AIP-C01: use AIP-C01 only. Do not publish AIO-C00, AP1-C01 or any other code as an AWS certification.
-- Vouchers: only the re:Invent 2026 in-person voucher and the APCR 2026 partner voucher are active. AIF2CLOUD and the Q2 2026 Professional/Specialty purchase window are closed.
+- Vouchers: as of 2026-12-06, APCR 2026 is the only active dated voucher. The re:Invent 2026 in-person voucher is redemption-only after the event ended on 2026-12-04. AIF2CLOUD and the Q2 2026 Professional/Specialty purchase window are closed. See the 2026-12-06 follow-up section above for the current split.
 - Resource links: replace legacy `explore.skillbuilder.aws` deep links with current Skill Builder category pages; do not republish them as direct course links.
 - Reddit claims: keep the per-thread conflicts, stale notes and comment limitations below. They are not resolved by Phase 2C and must not be presented as official facts.
 

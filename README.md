@@ -44,7 +44,7 @@ verified changelog entries, backed by 59 evidence sources.
 | Retired exams | `/certs/archive/` | Dated records for retired or transition exam versions |
 | Updates | `/updates/` | Verified changelog, also available as RSS |
 | Exam guide | `/guide/`, `/guide/getting-started/`, `/guide/exam-experience/`, `/guide/exam-rescheduling/`, `/guide/exam-retakes/`, `/guide/exam-accommodations/`, `/guide/exam-benefits/` | Choosing, booking, sitting, rescheduling and retaking an exam |
-| Pathways | `/pathways/` and eight role pages | Community-recommended study routes for cloud, data, developer, DevOps, ML, networking, security and solutions-architecture roles |
+| Pathways | `/pathways/` | Certification recommendations for cloud, data, developer, DevOps, ML, networking, security and solutions-architecture roles |
 | Vouchers | `/vouchers/`, `/vouchers/active/`, `/vouchers/eligibility/`, `/vouchers/exam-pass-benefit/`, `/vouchers/archive/` | Verified offers, eligibility routes, the 50% Exam Pass Benefit and closed campaigns |
 | Preparation | `/prepare/`, `/prepare/study-strategy/`, `/prepare/free-learning/`, `/prepare/practice-exams/`, `/prepare/practice-exam-scores/`, `/prepare/microcredentials/`, `/prepare/digital-badges/`, `/prepare/tutorials-dojo/` | Study planning, free resources, practice-test guidance and score interpretation |
 | Hands-on | `/labs/`, `/labs/projects/`, `/labs/builder-center-sandbox/`, `/labs/free-tier/`, `/labs/aws-skill-builder/` | Projects, labs and sandboxes with cost and billing caveats |
@@ -78,7 +78,7 @@ verified changelog entries, backed by 59 evidence sources.
   - `/certs/associate/developer-associate.md`
   - `/certs/associate/dva-c03.md` (exam-code alias)
   - `/certs/professional/sap-c03.md`
-  - `/pathways/cloud-engineer.md`
+  - `/pathways.md`
   - `/prepare/study-strategy.md`
   - `/index.md`
 - **Sitemap, robots and SEO metadata.** Astro's sitemap integration writes
@@ -88,9 +88,10 @@ verified changelog entries, backed by 59 evidence sources.
 - **Legacy route preservation.** All 32 legacy routes are accounted for: 30 are
   static, `noindex` redirect stubs and the home and 404 routes are retained.
 - **Contribution templates.** Structured GitHub issue forms cover incorrect
-  certification facts, broken links, exam-prep resources, vouchers and general
-  documentation improvements. The pull-request template carries the evidence
-  and validation checklist.
+  certification facts, broken links, exam-prep resource suggestions routed to
+  Council review, vouchers and general documentation improvements. The
+  pull-request template carries the evidence, validation and resource-governance
+  checklist.
 - **Accessibility and responsive behaviour.** Keyboard-accessible controls,
   visible focus styles, reduced-motion handling, a mobile menu, and layouts that
   avoid horizontal overflow at narrow widths.
@@ -277,6 +278,31 @@ The source registry lives in `src/data/evidence.ts`. The research ledger,
 per-source manifests and audit reports are in `sources/`.
 
 ## Contributing
+
+The wiki has two contributor categories. **General contributors** may submit
+vouchers and benefits with official evidence, correct official certification
+facts with AWS evidence, propose changelog entries, fix bugs, broken links,
+accessibility, UI or ordinary documentation, and suggest study resources. They
+may not add, edit, remove or approve course, practice-test, book, tutorial, lab
+or study-resource listings.
+
+**Council of Testers members** maintain those listings directly and verify exam
+and version coverage, domain relevance, provider attribution, free/paid/account
+access, pricing caveats, dump or misleading claims, and compatibility warnings.
+Official AWS facts remain governed by official AWS, Pearson VUE or
+issuing-provider sources.
+
+A resource suggestion is not publication. The path is: suggestion issue ->
+active Council review -> Council-prepared update -> second, different,
+unconflicted Council review -> maintainer merge. No self-approval. Council
+membership is administered exclusively by r/AWSCertifications moderators through
+subreddit modmail; there is no GitHub application, roster or team, and
+membership grants no repository write or merge rights. The maintainer retains
+final merge and publication authority. Ownership, employment, teaching, sales,
+affiliate, sponsorship and other material interests must be disclosed, and
+conflicted people recuse. No self-promotion in listings, proxy additions,
+rankings, AWS-endorsement claims or pass guarantees. The full policy is in the
+[public contribution guide](https://awscertifications.github.io/AWSCertificationsWiki/community/contributing/).
 
 1. Open an issue with the matching form in `.github/ISSUE_TEMPLATE/`:
    incorrect certification, broken link, exam-prep resource, voucher or

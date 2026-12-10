@@ -106,70 +106,109 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/faqs/',
     title: 'AWS Certification FAQs',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-06',
     notes:
-      'States the 14-calendar-day retake wait, the two-year wait after passing, and results within five business days.',
+      'States the 14-calendar-day retake wait, the two-year wait after passing, results within five business days, benefits within five business days, the 50% benefit location, Xvoucher and Pearson VUE as team-voucher sellers, and the GI Bill reimbursement route.',
   },
   {
     id: 'aws-before-testing',
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/policies/before-testing/',
     title: 'AWS Certification: Before Testing policies',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-06',
     notes:
-      'Current exam price table by tier, beta-exam policy, rescheduling limits and voucher expiry rules.',
+      'Current USD price table by tier, exam-cancellation and rescheduling limits (up to 24 hours before, twice per appointment), beta-exam policy (one attempt; pass earns a three-year certification), and the rule that voucher expiration dates cannot be extended.',
   },
   {
     id: 'aws-certification-benefits',
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/benefits/',
     title: 'Benefits for AWS Certified Individuals',
-    accessedAt: '2026-12-02',
-    notes: 'Standing 50% exam discount voucher for certified individuals; not a dated public offer.',
+    accessedAt: '2026-12-06',
+    notes:
+      'Standing 50% discount voucher toward recertification or any other AWS Certification exam; account-bound; not a dated public offer and no fixed expiry is stated on the page.',
   },
   {
     id: 'aws-bulk-voucher',
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/bulk-voucher/',
     title: 'AWS Certification exam vouchers',
-    accessedAt: '2026-12-02',
-    notes: 'Names Pearson VUE as the AWS-authorized voucher seller; no public discount is stated.',
+    accessedAt: '2026-12-06',
+    notes:
+      'Team voucher purchase through Pearson VUE, with a self-service portal to assign, manage and track vouchers; no public individual discount is stated. The AWS FAQ also names Xvoucher as an authorized team-voucher seller.',
+  },
+  {
+    id: 'aws-student-rewards-faq',
+    type: 'aws-official',
+    url: 'https://builder.aws.com/faq#student-rewards',
+    title: 'AWS Builder Center FAQ: Student Rewards',
+    accessedAt: '2026-12-06',
+    notes:
+      '11-month verification; 12-month Skill Builder welcome reward; 12-month credit validity; one $100 Foundational voucher; voucher code issued within eight business days of claiming; redeemable for six months from claim; single-use; no replacement for a failed attempt; non-transferable; $5 referral capped at $25; country exclusions. One answer names Cloud Practitioner and another names Cloud Practitioner or AI Practitioner.',
+  },
+  {
+    id: 'aws-student-builder-groups-2026',
+    type: 'aws-official',
+    url: 'https://builder.aws.com/content/3ITldzpQS7bvgVN01IkU2rFJn1o/applications-are-open-become-an-aws-student-builder-group-leader',
+    title: 'Applications Are Open: Become an AWS Student Builder Group Leader',
+    accessedAt: '2026-12-05',
+    publishedAt: '2026-08-27',
+    notes:
+      'Join an existing group by 2026-11-15 at 11:59 PM PT; start a new group by 2027-01-24 at 11:59 PM PT. 12-month leader term, six or more events, 18+ and enrolled at a post-secondary institution.',
+  },
+  {
+    id: 'va-vet-tec-2',
+    type: 'other',
+    url: 'https://www.va.gov/education/other-va-education-benefits/vet-tec-2/',
+    title: 'VA VET TEC 2.0',
+    accessedAt: '2026-12-05',
+    notes:
+      '4,000 paid participants per fiscal year; 2,061 openings as of 2026-12-01; funded through 2027-09-30; first participation does not require prior VA education eligibility; repeat participation requires one day of Post-9/11 entitlement and an 18-month wait.',
+  },
+  {
+    id: 'aws-activate-credits',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/activate/portfolio',
+    title: 'AWS Activate Credits',
+    accessedAt: '2026-12-05',
+    notes:
+      'Activate Founders starts at $1,000 and reaches $5,000 for select self-funded startups; Portfolio offers up to $200,000; AI startup credits are invite-only at $200,000 or more; pre-Series B, 10-year age limit and Paid plan eligibility.',
   },
   {
     id: 'aws-voucher-campaign-terms',
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/',
     title: 'Voucher Campaigns Terms and Conditions',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-06',
     notes:
-      'Publishes the Q2 2026 Professional/Specialty voucher-with-free-retake terms and the AIF2CLOUD terms.',
+      'Publishes the Q2 2026 Professional/Specialty voucher-with-free-retake terms (purchase closed 2026-06-30 16:00 UTC; initial exam to 2026-12-31; retake to 2027-04-30; 14-day wait) and the expired AIF2CLOUD terms.',
   },
   {
     id: 'pearsonvue-aif2cloud',
     type: 'exam-provider',
     url: 'https://www.pearsonvue.com/us/en/aws/aif2cloud.html',
     title: 'AWS AI & Cloud Foundational Certifications: 50% off AIF-C01 and free CLF-C02',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-06',
     notes:
-      'Promo code AIF2CLOUD; AIF-C01 must be passed by 2026-09-30 and CLF-C02 by 2026-11-30.',
+      'Promo code AIF2CLOUD; AIF-C01 had to be passed by 2026-09-30 and CLF-C02 taken by 2026-11-30. The page may still display the expired terms, but both deadlines have passed.',
   },
   {
     id: 'aws-apcr-terms',
     type: 'aws-official',
     url: 'https://pages.awscloud.com/GLOBAL_TRAINCERT_LN_Terms-and-conditions-APCR.html',
     title: 'AWS Partner Certification Readiness (APCR) 2026 terms and conditions',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-06',
     notes:
-      '2026 partner-employee programme; one voucher per participant while supplies last; voucher must be used within 30 days.',
+      '2026 partner-employee programme: 18+, AWS Partner employee, more than 50% of the self-paced plan, more than one live session, one voucher per participant while supplies last, 30-day use, unused vouchers may be revoked, excludes listed countries, ends 2026-12-31 at 5:00 PM PDT. The terms do not state a voucher amount or exam-level restriction.',
   },
   {
     id: 'aws-reinvent-2026-faq',
     type: 'aws-official',
     url: 'https://aws.amazon.com/events/reinvent/faqs/',
     title: 'AWS re:Invent 2026 FAQ: AWS Certification',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-06',
     notes:
-      'In-person registrants receive one 50% discount voucher; exam appointment before 2027-01-31; voucher expires 2027-01-31 11:59 PM PDT.',
+      'Event ran 2026-11-30 to 2026-12-04. In-person registrants receive one 50% discount voucher; virtual attendees are excluded; exam appointment can be for any day before 2027-01-31; voucher expires 2027-01-31 at 11:59 PM PDT; one per individual; cannot combine; exams were not delivered onsite.',
   },
   {
     id: 'builder-aws-get-certified-cee',
@@ -180,6 +219,114 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     publishedAt: '2026-06-15',
     notes:
       'Applications closed; registration deadline recorded as 2026-08-25. Programme offered a 50% voucher to eligible participants.',
+  },
+  {
+    id: 'aws-apcr-voucher-faq',
+    type: 'other',
+    url: 'https://events.ringcentral.com/canvas/org/O21ecmfda3XwvnOVWG5rBbcXU/page/aws-partner-certification-readiness-voucher-faq',
+    title: 'AWS Partner Certification Readiness: Voucher FAQ',
+    accessedAt: '2026-12-06',
+    notes:
+      'AWS Partner Training event platform. States 100% primary and 50% secondary vouchers while supplies last, exam-specific vouchers, 30-day use, one attempt, matched company email, live attendance only, and cohort distribution dates including 2026-12-18 and 2026-12-21. Its "at least 50%" and "at least one live session" wording is looser than the APCR 2026 terms and is not used as the controlling rule.',
+  },
+  {
+    id: 'aws-partner-training-certification',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/partners/training/certification/',
+    title: 'AWS Partner Certification Readiness training schedule',
+    accessedAt: '2026-12-06',
+    notes:
+      'Official partner-training page. Lists the November 2026 Solutions Architect and AI Business Strategist cohorts; the voucher FAQ supplies the December distribution dates.',
+  },
+  {
+    id: 'pearsonvue-global-retake-2026',
+    type: 'exam-provider',
+    url: 'https://www.pearsonvue.com/us/en/test-takers/free-retake.html',
+    title: 'Pearson VUE Global Retake 2026: redeem your free retake',
+    accessedAt: '2026-12-06',
+    notes:
+      'Opt-in and first attempt completed 2026-09-29 through 2026-11-17; free retake 2027-01-04 through 2027-04-07; one retake per participating programme; AWS excludes ANS, MLA, SAP, DVA and beta exams; cannot combine with vouchers; AWS participants received 50% off the first scheduled exam.',
+  },
+  {
+    id: 'aws-academy-faq',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/training/awsacademy/faq',
+    title: 'AWS Academy FAQs',
+    accessedAt: '2026-12-06',
+    notes:
+      'Institutions may request a 50% discount voucher for student AWS Certification exams; the voucher redeems to students for 100% of its value. Educators may request 100% discount vouchers. Institution membership and educator nomination are required.',
+  },
+  {
+    id: 'aws-student-rewards-page',
+    type: 'aws-official',
+    url: 'https://builder.aws.com/student-rewards',
+    title: 'AWS Builder Center: Student Rewards',
+    accessedAt: '2026-12-06',
+    notes:
+      'Verified students receive 12 months of Skill Builder, $10 at 7 badges, $20 at 14 badges and a $100 AWS Certification voucher at 21 badges; SheerID verification; about five minutes to start.',
+  },
+  {
+    id: 'aws-veterans-reimbursement',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/certification/veterans-reimbursement/',
+    title: 'AWS Certification exam reimbursement for US veterans',
+    accessedAt: '2026-12-06',
+    notes:
+      'VA GI Bill reimbursement up to $2,000 per AWS Certification exam fee; veterans only; active duty is not eligible for this route; training and practice exams are not reimbursable; VA Form 22-0803; retakes follow AWS policy.',
+  },
+  {
+    id: 'va-licensing-certification-tests',
+    type: 'other',
+    url: 'https://www.va.gov/education/about-gi-bill-benefits/how-to-use-benefits/licensing-and-certification-tests/',
+    title: 'VA: Licensing and certification tests and prep courses',
+    accessedAt: '2026-12-06',
+    notes:
+      'Up to $2,000 per approved test, including registration and administrative fees; pay first and request reimbursement on VA Form 22-0803; retakes and recertification tests may be reimbursed; only VA-approved tests qualify.',
+  },
+  {
+    id: 'ivmf-o2o-faq',
+    type: 'other',
+    url: 'https://ivmf.syracuse.edu/programs/o2o/faq',
+    title: 'IVMF Onward to Opportunity FAQ',
+    accessedAt: '2026-12-06',
+    notes:
+      'Free training and coaching; one certification exam fee covered only for transitioning active-duty participants, unemployed veterans or unemployed military spouses; retakes are out of pocket; one-time participation.',
+  },
+  {
+    id: 'udemy-exam-vouchers',
+    type: 'other',
+    url: 'https://www.udemy.com/all-certification-vouchers/',
+    title: 'Udemy: certification exam vouchers and Second Chance',
+    accessedAt: '2026-12-06',
+    notes:
+      'Third-party paid vouchers advertised with at least 10% savings; Udemy coupons and discount codes cannot be applied to voucher purchases; retake assurance is an optional paid add-on, not an AWS free retake; vouchers and retakes are non-refundable and non-transferable and expire as stated.',
+  },
+  {
+    id: 'udemy-aws-voucher-clf',
+    type: 'other',
+    url: 'https://www.udemy.com/certification-vouchers/aws-certified-cloud-practitioner',
+    title: 'Udemy: AWS Certified Cloud Practitioner Exam Voucher + Second Chance',
+    accessedAt: '2026-12-06',
+    notes:
+      'AWS voucher sold by Udemy; valid for at least nine months from purchase; country-of-purchase restriction; Second Chance retake voucher valid at least nine months from issuance; claim by original voucher expiry; non-refundable and non-transferable.',
+  },
+  {
+    id: 'udemy-aws-voucher-news',
+    type: 'other',
+    url: 'https://about.udemy.com/udemy-news/udemy-accelerates-career-journeys-with-in-demand-aws-certification-vouchers',
+    title: 'Udemy: AWS certification vouchers with 10% savings for US learners',
+    accessedAt: '2026-12-06',
+    notes:
+      'Udemy announcement that US learners receive 10% savings on AWS exam vouchers; this is a third-party seller, not an AWS public discount.',
+  },
+  {
+    id: 'aws-educate-learner-faq',
+    type: 'aws-official',
+    url: 'https://www.awseducate.com/registration/s/learner-faqs?language=en_US',
+    title: 'AWS Educate learner FAQs: Emerging Talent Community',
+    accessedAt: '2026-12-06',
+    notes:
+      'ETC retires on 2026-12-09; activity, points and rewards do not transfer to AWS Builder Center; rewards can be requested until 12AM UTC on 2026-12-09.',
   },
   {
     id: 'aws-september-2026-offerings',
@@ -206,9 +353,9 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/recertification/',
     title: 'AWS Recertification',
-    accessedAt: '2026-12-04',
+    accessedAt: '2026-12-06',
     notes:
-      'Three-year exam renewal; one-year Skill Builder maintenance for eligible certifications; active certification and 90-day window; paid subscription requirement; per-certification options; free Cloud Quest CLF recertification with a six-month window and three-year extension.',
+      'Three-year exam renewal; one-year Skill Builder maintenance for eligible certifications; active certification and 90-day window; paid subscription requirement for maintenance; per-certification options; free Cloud Quest CLF recertification with a six-month eligibility window and three-year extension. The page lists Cloud Quest as free and does not state a paid subscription requirement for it.',
   },
   {
     id: 'skillbuilder-recertification',
@@ -374,9 +521,9 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/certified-ai-business-strategist/',
     title: 'AWS Certified AI Business Strategist (beta exam)',
-    accessedAt: '2026-12-04',
+    accessedAt: '2026-12-06',
     notes:
-      'Beta exam: 170 minutes, 85 questions, USD 50 beta price, standard price USD 100; English and Japanese; no coding or AWS implementation experience required; six months of experience alongside AI initiatives recommended. The page says the exam does not assess AWS services knowledge.',
+      'Beta exam: 170 minutes, 85 questions, USD 50 beta price, standard price USD 100; English and Japanese; no published beta end date; early-adopter badge for earning the certification by 2027-02-15, which is not a beta closing date; no coding or AWS implementation experience required; six months alongside AI initiatives recommended. The page says the exam does not assess AWS services knowledge.',
   },
   {
     id: 'aib-c01-exam-guide',
@@ -497,9 +644,9 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/',
     title: 'AWS Certified Machine Learning Engineer - Associate official page',
-    accessedAt: '2026-12-02',
+    accessedAt: '2026-12-06',
     notes:
-      'Comparison table: MLA-C02 beta is 170 minutes, 85 questions, USD 75; MLA-C01 current is 130 minutes, 65 questions, USD 150.',
+      'Comparison table: MLA-C02 beta is 170 minutes, 85 questions, USD 75, English only, general availability TBD; MLA-C01 current is 130 minutes, 65 questions, USD 150. Beta registration opened 2026-09-01 and delivery began 2026-09-29; no beta end date is published.',
   },
   {
     id: 'mla-c02-exam-guide',
@@ -862,6 +1009,14 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     title: 'Abhishek Singh and Stéphane Maarek — AIB-C01 Practice Exams',
     accessedAt: '2026-12-04',
     notes: 'Udemy listing checked 2026-12-04; advertises 340 questions across four practice tests with explanations. Price varies.',
+  },
+  {
+    id: 'aib-neal-davis-udemy-practice-tests',
+    type: 'exam-provider',
+    url: 'https://www.udemy.com/course/aws-certified-ai-business-strategist-practice-exams-aib/',
+    title: 'AWS Certified AI Business Strategist Practice Exams AIB-C01 — Neal Davis / Digital Cloud Training',
+    accessedAt: '2026-12-04',
+    notes: 'Udemy listing checked 2026-12-04; Neal Davis / Digital Cloud Training; 390 questions across six 65-question practice tests; multiple-choice and multiple-response; timed tests, answer explanations and test reports; updated December 2026. Paid; price varies. The 65-question tests make this a supplementary question bank, not an exact 85-question / 170-minute beta simulation.',
   },
   {
     id: 'aib-whizlabs-tests',
