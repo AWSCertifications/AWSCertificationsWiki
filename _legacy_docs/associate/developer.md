@@ -36,7 +36,7 @@ A comprehensive resource guide for the AWS Developer Associate exam.
 1. Get **one** video course:
     - **Exam-focused:** Stephane Maarek on Udemy
 2. Read whitepapers and review re:Invent announcements
-3. Do **one** set of quality practice exams — TutorialsDojo or Stephane Maarek
+3. Do **one** set of quality practice exams: TutorialsDojo or Stephane Maarek
 4. Take and pass the exam!
 
 ---
@@ -53,7 +53,7 @@ A comprehensive resource guide for the AWS Developer Associate exam.
 
 ### Free
 
-**AWS Skill Builder — Developer Learning Plan**
+**AWS Skill Builder: Developer Learning Plan**
 
 Not exam-oriented but helpful for learning the basics. Includes both free and subscription items.
 
@@ -76,7 +76,7 @@ Not exam-oriented but helpful for learning the basics. Includes both free and su
 | **QA Learning** | Enterprise training; includes learning plan and practice exam | [QA DVA Course](https://platform.qa.com/learning-paths/aws-developer-associate-dva-c02-certification-preparation-1-9403/) |
 
 !!! warning "Udemy Pricing"
-    Never pay more than **USD 20**. Prices fluctuate daily — use the author's coupon site or open in incognito.
+    Never pay more than **USD 20**. Prices fluctuate daily, use the author's coupon site or open in incognito.
 
 ### Deep Learning Resources
 
@@ -117,12 +117,12 @@ Official free temporary AWS environment for hands-on learning and certification 
 ## Practice Exams
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam — that is a dump. Using dumps risks a ban. Stick to legitimate sources.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam, that is a dump. Using dumps risks a ban. Stick to legitimate sources.
 
 ### Free
 
-- [AWS Official Practice Questions — 20 questions](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Developer+-+Associate&price=free&searchText=%22official+practice+question+set%22)
-- [ExamPro — 1 free practice exam](https://exampro.co)
+- [AWS Official Practice Questions: 20 questions](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Developer+-+Associate&price=free&searchText=%22official+practice+question+set%22)
+- [ExamPro: 1 free practice exam](https://exampro.co)
 
 ### Paid
 
@@ -137,7 +137,7 @@ Official free temporary AWS environment for hands-on learning and certification 
 
 ### Not Recommended
 
-A Cloud Guru / Pluralsight — their courses have fallen behind. Use their sandbox if you have free access but do not rely on their courses.
+A Cloud Guru / Pluralsight, their courses have fallen behind. Use their sandbox if you have free access but do not rely on their courses.
 
 ---
 
@@ -168,7 +168,7 @@ The AWS Free Tier covers core DVA services: Lambda (1 million requests/month), A
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Builder Labs
 
@@ -184,19 +184,19 @@ Skill Builder offers additional labs covering CI/CD pipelines, serverless applic
 
 ### Developer Services to Practice
 
-- **AWS Lambda** — Write and deploy functions, configure triggers from S3, DynamoDB Streams, and API Gateway.
-- **Amazon API Gateway** — Build REST and HTTP APIs with authentication, throttling, and caching.
-- **Amazon DynamoDB** — Design tables, use secondary indexes, implement DynamoDB Streams with Lambda.
-- **AWS CodePipeline / CodeBuild / CodeDeploy** — Build end-to-end CI/CD pipelines for serverless and container applications.
-- **Amazon S3** — Configure event notifications, static website hosting, and versioning.
+- **AWS Lambda**: Write and deploy functions, configure triggers from S3, DynamoDB Streams, and API Gateway.
+- **Amazon API Gateway**: Build REST and HTTP APIs with authentication, throttling, and caching.
+- **Amazon DynamoDB**: Design tables, use secondary indexes, implement DynamoDB Streams with Lambda.
+- **AWS CodePipeline / CodeBuild / CodeDeploy**: Build end-to-end CI/CD pipelines for serverless and container applications.
+- **Amazon S3**: Configure event notifications, static website hosting, and versioning.
 
 ### Third-Party Platforms
 
-- **KodeKloud** — Developer-oriented AWS labs covering Lambda, CI/CD, and containerization.
-- **Whizlabs** — Sandbox environment for practicing AWS developer services.
-- **A Cloud Guru / Pluralsight** — Includes sandboxes for lab exercises. Best if you have free access through work.
+- **KodeKloud**: Developer-oriented AWS labs covering Lambda, CI/CD, and containerization.
+- **Whizlabs**: Sandbox environment for practicing AWS developer services.
+- **A Cloud Guru / Pluralsight**: Includes sandboxes for lab exercises. Best if you have free access through work.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
@@ -224,7 +224,7 @@ Skill Builder offers additional labs covering CI/CD pipelines, serverless applic
 No. One from each category is enough. Example: Stephane Maarek's course + TutorialsDojo.
 
 **Do I need hands-on work?**
-Yes — hands-on experience is recommended at the Associate level. Secure your account and set billing alarms.
+Yes, hands-on experience is recommended at the Associate level. Secure your account and set billing alarms.
 
 **Where can I find vouchers?**
 See [Vouchers & Discounts](../vouchers-discounts.md).
@@ -235,7 +235,7 @@ You risk a ban. Not worth it.
 **Can I pass with only free resources?**
 Possible, but spending on quality practice exams is strongly recommended.
 
-**I skipped CCP — is that okay?**
+**I skipped CCP, is that okay?**
 Yes. Almost all DVA courses teach from scratch.
 
 **Can someone new to IT take this?**
@@ -245,13 +245,13 @@ Yes, but invest sufficient time.
 The exam won't ask you to write code in Java/Python. It focuses on AWS developer tools: CloudFormation, CLI, CDK, and related services. You need to know service capabilities and parameters more than actual coding.
 
 **Can I use ChatGPT / Amazon Q to learn?**
-Use them cautiously — they can give incorrect answers. Always double-check against official docs.
+Use them cautiously: they can give incorrect answers. Always double-check against official docs.
 
 **Should I buy TutorialsDojo via Udemy or direct?**
 Buy direct from their site for the **review mode** that lets you go question-by-question.
 
-**Which should I do first — SAA or DVA?**
-SAA first is recommended — it builds a broader foundation.
+**Which should I do first: SAA or DVA?**
+SAA first is recommended, it builds a broader foundation.
 
 ---
 

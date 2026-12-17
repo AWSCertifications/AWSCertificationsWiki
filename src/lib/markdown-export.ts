@@ -1,5 +1,16 @@
+import { getCertificationProfile } from '../data/certification-content';
+import {
+  getCertificationResources,
+  getCertificationResourcesByCategory,
+  getResourceEvidence,
+  RESOURCE_ACCESS_LABELS,
+  RESOURCE_CATEGORY_LABELS,
+  RESOURCE_FLAG_LABELS,
+  type CertificationResource,
+} from '../data/certification-resources';
 import { getVerifiedChangelog } from '../data/changelog';
 import { publicValue, getEvidence } from '../data/evidence';
+import { getResourceProvider } from '../data/resource-providers';
 import {
   EXAMS,
   RETIRED_EXAMS,
@@ -47,7 +58,7 @@ const statusLabels = {
   active: 'Active',
   upcoming: 'Upcoming',
   'closed-to-new-purchases': 'Closed to new purchases',
-  'redemption-open': 'Redemption — existing holders only',
+  'redemption-open': 'Redemption, existing holders only',
   expired: 'Expired',
   historical: 'Historical',
   unverified: 'Unverified',
@@ -99,28 +110,6 @@ export const getExamMarkdownAliases = (): Array<{ id: string; route: string }> =
     id: getExamRoute(exam).replace(/^\/+|\/+$/g, ''),
     route: examAliasRoute(exam),
   }));
-
-const renderExamStatus = (exam: ExamMeta): string[] => {
-  const lifecycle = getPublicLifecycle(exam);
-  const lines: string[] = [];
-  const isBanner = lifecycle === 'new' || lifecycle === 'beta' || lifecycle === 'retiring';
-  if (isBanner) {
-    const dateFact = lifecycle === 'retiring' ? exam.retirementDate : exam.releaseDate;
-    const date = publicValue(dateFact);
-    const label = lifecycle === 'retiring' ? 'Official retirement date' : 'Official release date';
-    const source = exam.lifecycle.evidence.find(
-      (item) =>
-        (item.type === 'aws-official' || item.type === 'exam-provider') &&
-        item.url !== null &&
-        /^https?:\/\//i.test(item.url)
-    );
-    lines.push(`> **${lifecycleLabels[lifecycle as ExamLifecycle]}**`);
-    if (date) lines.push(`> ${label}: **${date}**`);
-    if (source?.url) lines.push(`> [Official source](${source.url})`);
-    lines.push('');
-  }
-  return lines;
-};
 
 const parseProps = (raw: string): string => raw.replace(/^<[A-Za-z]+/, '');
 
@@ -199,6 +188,28 @@ const parseThreads = (props: string): ThreadRef[] => {
   });
 };
 
+const renderResourceMarkdown = (resource: CertificationResource): string => {
+  const provider = getResourceProvider(resource.providerId);
+  const flags = resource.flags ?? [];
+  const access =
+    resource.access === 'free' && flags.includes('sampler')
+      ? 'Free sampler'
+      : RESOURCE_ACCESS_LABELS[resource.access];
+  const labels = [
+    ...(resource.providerId === 'aws' ? ['Official AWS'] : []),
+    access,
+    ...flags.map((flag) => RESOURCE_FLAG_LABELS[flag]),
+  ];
+  const evidence = getResourceEvidence(resource)[0];
+  const source =
+    evidence && evidence.url && /^https?:\/\//i.test(evidence.url)
+      ? ` Source: [${evidence.title}](${evidence.url}).`
+      : '';
+  return `- **${provider?.name ?? resource.providerId}**: [${resource.title}](${resource.url}): ${labels.join(' · ')}. ${resource.summary}${
+    resource.note ? ` ${resource.note}` : ''
+  } Verified ${resource.verifiedAt}.${source}`;
+};
+
 const renderCertificationPage = (
   exam: ExamMeta,
   props: string,
@@ -207,6 +218,7 @@ const renderCertificationPage = (
   const lines: string[] = [];
   const after: string[] = [];
   const archived = isArchivedExam(exam);
+  const profile = getCertificationProfile(exam.code);
   const lifecycle = getPublicLifecycle(exam);
   const officialPageUrl = publicValue(exam.officialPageUrl);
   const officialGuideUrl = publicValue(exam.officialGuideUrl);
@@ -218,39 +230,35 @@ const renderCertificationPage = (
   const totalWeight = domainRows.reduce((total, domain) => total + domain.weight, 0);
 
   lines.push(`**${exam.code} · ${exam.tier}**`, '');
-  lines.push(exam.description, '');
-  lines.push(
-    '> Exam facts on this page are rendered from the wiki\'s verified data layer. Community notes below are attributed and are not official AWS guidance.',
-    ''
-  );
-
-  lines.push('## Status and changes', '');
-  lines.push(...renderExamStatus(exam));
-  if (archived) {
-    lines.push(
-      '> **Historical record:** ' +
-        (lifecycle === 'retiring'
-          ? 'This exam version is closing. Check the verified lifecycle details above before booking; availability may differ by language.'
-          : 'This page documents an exam version kept for context. It is not current preparation guidance for a new candidate. Current lifecycle facts are shown below.'),
-      ''
-    );
-  }
+  lines.push(profile.heroSummary, '');
   lines.push(`- **Lifecycle:** ${lifecycleLabel(exam)}`);
   if (releaseDate) lines.push(`- **Official release date:** ${releaseDate}`);
   if (retirementDate) lines.push(`- **Official retirement date:** ${retirementDate}`);
-  if (exam.lifecycle.notes) lines.push('', exam.lifecycle.notes);
   lines.push('');
+  if (profile.lifecycleNotice) lines.push(`> ${profile.lifecycleNotice}`, '');
+  if (exam.lifecycle.notes) lines.push(`Lifecycle note: ${exam.lifecycle.notes}`, '');
 
-  lines.push('## Quick facts', '');
+  const officialActions: string[] = [];
+  if (officialGuideUrl && /^https?:\/\//i.test(officialGuideUrl)) {
+    officialActions.push(`[Official exam guide](${officialGuideUrl})`);
+  }
+  if (officialPageUrl && /^https?:\/\//i.test(officialPageUrl)) {
+    officialActions.push(`[AWS certification page](${officialPageUrl})`);
+  }
+  if (officialActions.length > 0) {
+    lines.push(`Official actions: ${officialActions.join(' · ')}`, '');
+  }
+
+  lines.push('## Exam snapshot', '');
   const facts: string[] = [];
   const duration = publicValue(exam.durationMinutes);
   const questionCount = publicValue(exam.questionCount);
   const feeUsd = publicValue(exam.feeUsd);
   const passingScore = publicValue(exam.passingScore);
-  if (duration !== null) facts.push(`| Duration | ${duration} minutes |`);
+  if (duration !== null) facts.push(`| Duration | ${duration} min |`);
   if (questionCount !== null) facts.push(`| Questions | ${questionCount} |`);
-  if (feeUsd !== null) facts.push(`| Fee | ${formatUsd(feeUsd)} |`);
-  if (passingScore !== null) facts.push(`| Passing score | ${passingScore} |`);
+  if (feeUsd !== null) facts.push(`| Exam fee | ${formatUsd(feeUsd)} |`);
+  if (passingScore !== null) facts.push(`| Passing score | ${passingScore} / 1000 |`);
   if (facts.length > 0) {
     lines.push('| Field | Value |', '| --- | --- |', ...facts, '');
     lines.push('Only details verified against an official source are shown.', '');
@@ -259,53 +267,106 @@ const renderCertificationPage = (
   }
   if (lifecycle === 'beta') {
     lines.push(
-      'This is a beta exam. Fees, duration and question counts can differ from the standard exam; confirm the current terms on the official page.',
+      'Values reflect the current beta exam; standard-format fee and duration may differ.',
       ''
     );
   }
 
-  lines.push('## Official guide', '');
-  const officialLinks: Array<{ label: string; description: string; url: string }> = [];
-  if (officialPageUrl && /^https?:\/\//i.test(officialPageUrl)) {
-    officialLinks.push({
-      label: 'AWS certification page',
-      description: 'Exam details, registration entry point and current AWS notices.',
-      url: officialPageUrl,
-    });
+  if (!archived || domainRows.length > 0) {
+    lines.push('## Exam blueprint', '');
+    if (domainRows.length > 0) {
+      lines.push('| Domain | Weight |', '| --- | --- |');
+      lines.push(...domainRows.map((domain) => `| ${escapeCell(domain.name)} | ${domain.weight}% |`));
+      lines.push('');
+      lines.push(
+        totalWeight === 100
+          ? 'Weights are published in the official exam guide.'
+          : `Published weights total ${totalWeight}%; no value has been adjusted.`,
+        ''
+      );
+      for (const domain of domainRows) {
+        const detail = profile.domainDetails?.[domain.name];
+        if (!detail) continue;
+        lines.push(`### Domain ${domainRows.indexOf(domain) + 1}: ${domain.name}`, '');
+        lines.push(detail.explanation, '');
+        lines.push(...detail.topics.map((topic) => `- ${topic}`), '');
+        lines.push(`Source: official ${exam.code} exam guide.`, '');
+      }
+    } else {
+      lines.push(
+        "Domain weights for this historical version are not recorded in the wiki's verified data.",
+        ''
+      );
+    }
   }
-  if (officialGuideUrl && /^https?:\/\//i.test(officialGuideUrl)) {
-    officialLinks.push({
-      label: 'Official exam guide',
-      description: 'Scope, task statements and the authoritative domain weighting.',
-      url: officialGuideUrl,
-    });
-  }
-  if (officialLinks.length > 0) {
-    lines.push(
-      ...officialLinks.map((link) => `- [${link.label}](${link.url}) — ${link.description}`),
-      ''
-    );
-  } else {
-    lines.push(
-      'No verified official link is recorded for this exam version. Check the AWS Certification site before relying on any other source.',
-      ''
-    );
+  if (profile.versionChanges) {
+    lines.push('### Changes from the previous exam version', '');
+    lines.push(...profile.versionChanges.items.map((item) => `- ${item}`), '');
+    const sources = profile.versionChanges.evidenceIds
+      .map((id) => getEvidence(id))
+      .filter((source): source is NonNullable<typeof source> => source !== undefined && source.url !== null);
+    if (sources.length > 0) {
+      lines.push(
+        `Sources: ${sources.map((source) => `[${source.title}](${source.url})`).join(' · ')}`,
+        ''
+      );
+    }
   }
 
-  lines.push('## Exam domains', '');
-  if (domainRows.length > 0) {
-    lines.push('| Domain | Weight |', '| --- | --- |');
-    lines.push(...domainRows.map((domain) => `| ${escapeCell(domain.name)} | ${domain.weight}% |`));
-    lines.push('');
-    lines.push(
-      totalWeight === 100
-        ? 'Weights are published in the official exam guide.'
-        : `Published weights total ${totalWeight}%; no value has been adjusted.`,
-      ''
-    );
+  if (archived) {
+    lines.push('## Historical context', '');
+    lines.push(...(profile.historicalContext ?? []).map((item) => `- ${item}`), '');
+    const archivedResources = getCertificationResources(exam.code);
+    if (archivedResources.length > 0) {
+      lines.push('## Study resources', '');
+      for (const group of getCertificationResourcesByCategory(exam.code)) {
+        lines.push(`### ${RESOURCE_CATEGORY_LABELS[group.category]}`, '');
+        lines.push(...group.resources.map(renderResourceMarkdown), '');
+      }
+    }
   } else {
+    lines.push('## Study resources', '');
+    const groups = getCertificationResourcesByCategory(exam.code);
+    if (groups.length > 0) {
+      for (const group of groups) {
+        lines.push(`### ${RESOURCE_CATEGORY_LABELS[group.category]}`, '');
+        if (group.category === 'practice') {
+          const free = group.resources.filter((resource) => resource.access === 'free');
+          const paid = group.resources.filter((resource) => resource.access !== 'free');
+          if (free.length > 0) {
+            lines.push('#### Free', '', ...free.map(renderResourceMarkdown), '');
+          }
+          if (paid.length > 0) {
+            lines.push('#### Paid', '', ...paid.map(renderResourceMarkdown), '');
+          }
+        } else {
+          lines.push(...group.resources.map(renderResourceMarkdown), '');
+        }
+      }
+    } else {
+      lines.push('No verified study resources are recorded for this exam yet.', '');
+    }
+
+    lines.push('## Preparation', '');
+    if (profile.bestFor) lines.push('### Best suited for', '', profile.bestFor, '');
+    if (profile.background) lines.push('### Recommended background', '', profile.background, '');
+    if (profile.prepSteps) {
+      lines.push('### Preparation sequence', '');
+      lines.push(...profile.prepSteps.map((step, index) => `${index + 1}. ${step}`), '');
+    }
+    if (profile.examTips) {
+      lines.push('### Exam tips', '');
+      lines.push(...profile.examTips.map((tip) => `- ${tip}`), '');
+    }
+    if (profile.optionalHandsOnNote) {
+      lines.push('### Optional hands-on', '', profile.optionalHandsOnNote, '');
+      lines.push(
+        `Shared practice pages: [Skill Builder labs](${absolute('/labs/aws-skill-builder/', context)}) · [Builder Center Sandbox](${absolute('/labs/builder-center-sandbox/', context)}) · [Free Tier](${absolute('/labs/free-tier/', context)}) · [Projects](${absolute('/labs/projects/', context)}).`,
+        ''
+      );
+    }
     lines.push(
-      "Domain weights for this historical version are not recorded in the wiki's verified data.",
+      `More guidance: [Study strategy](${absolute('/prepare/study-strategy/', context)}) · [Practice exams](${absolute('/prepare/practice-exams/', context)}) · [Practice exam scores](${absolute('/prepare/practice-exam-scores/', context)}) · [Exam guide](${absolute('/guide/', context)}).`,
       ''
     );
   }
@@ -316,20 +377,23 @@ const renderCertificationPage = (
   const relatedExams = (relatedCodes ?? [])
     .map((code) => getExamByCode(code))
     .filter((related): related is ExamMeta => related !== undefined);
+  after.push('## Continue learning', '');
+  after.push(profile.nextStep, '');
   if (relatedExams.length > 0) {
-    after.push('## Related certifications', '');
+    after.push('### Related certifications', '');
     after.push(
       ...relatedExams.map(
-        (related) =>
-          `- ${examLink(related, context)} — ${related.code} · ${related.tier}`
+        (related) => `- ${examLink(related, context)}: ${related.code} · ${related.tier}`
       ),
-      '',
-      `Browse [role-based certification pathways](${absolute('/pathways/', context)}).`,
       ''
     );
   }
+  after.push(
+    `Browse [role-based certification pathways](${absolute('/pathways/', context)}) or [AWS microcredentials](${absolute('/prepare/microcredentials/', context)}).`,
+    ''
+  );
 
-  after.push('## Reddit sources', '');
+  after.push('## Sources', '');
   const threads = parseThreads(props);
   const threadRows = threads.flatMap((thread) => {
     const source = getEvidence(thread.id);
@@ -347,22 +411,27 @@ const renderCertificationPage = (
     ]
       .filter(Boolean)
       .join(', ');
-    return [`- [${source.title}](${source.url}) — ${meta}${count}`];
+    const takeaway = profile.communityTakeaways?.[thread.id];
+    return [
+      `- [${source.title}](${source.url}): ${meta}${count}${
+        takeaway ? `\n  - Reported takeaway: ${takeaway}` : ''
+      }`,
+    ];
   });
   if (threadRows.length > 0) {
+    after.push('### Community experiences and discussion', '');
+    after.push(
+      'Anecdotal candidate reports from r/AWSCertifications, not official AWS guidance or a representative sample.',
+      ''
+    );
     after.push(...threadRows, '');
     after.push(
       'Community views are not official AWS guidance. Threads were sampled, not read in full; comment coverage is stated above. Verify any recommendation against the current official guide before acting on it.',
       ''
     );
-  } else {
-    after.push(
-      "No r/AWSCertifications thread for this exam version is recorded in the wiki's sources yet. Nothing has been substituted from an older or different exam.",
-      ''
-    );
   }
 
-  after.push('## Sources and last verified', '');
+  after.push('### Official sources and last verified', '');
   const officialSources = Array.from(
     new Map(
       exam.evidence
@@ -379,7 +448,7 @@ const renderCertificationPage = (
     after.push(
       ...officialSources.map(
         (source) =>
-          `- [${source.title}](${source.url})${source.accessedAt ? ` — official source accessed ${source.accessedAt}` : ''}`
+          `- [${source.title}](${source.url})${source.accessedAt ? `: official source accessed ${source.accessedAt}` : ''}`
       ),
       ''
     );
@@ -418,7 +487,7 @@ const renderExamHubGrid = (
       const details = [exam.tier, lifecycleLabel(exam)];
       if (fee !== null) details.push(formatUsd(fee));
       if (duration !== null) details.push(`${duration} minutes`);
-      return `- ${examLink(exam, context)} — ${details.join(' · ')}`;
+      return `- ${examLink(exam, context)}: ${details.join(' · ')}`;
     }),
     ''
   );
@@ -474,7 +543,7 @@ const renderVoucherTable = (props: string): string[] => {
   const sourceCell = (voucher: VoucherEntry): string => {
     const source = voucherSource(voucher);
     if (!source.url) return 'Not recorded';
-    return `[Official source](${source.url})${source.checkedAt ? ` — checked ${source.checkedAt}` : ''}`;
+    return `[Official source](${source.url})${source.checkedAt ? `: checked ${source.checkedAt}` : ''}`;
   };
 
   if (showActive) {
@@ -501,7 +570,7 @@ const renderVoucherTable = (props: string): string[] => {
         ].join('; ');
         lines.push(
           `| ${escapeCell(
-            voucher.notes ? `${voucher.title} — ${voucher.notes}` : voucher.title
+            voucher.notes ? `${voucher.title}: ${voucher.notes}` : voucher.title
           )} | ${escapeCell(voucher.discountLabel ?? 'Not recorded')} | ${escapeCell(
             eligibility
           )} | ${escapeCell(
@@ -543,7 +612,7 @@ const renderVoucherTable = (props: string): string[] => {
       ].join('; ');
       lines.push(
         `| ${escapeCell(
-          voucher.notes ? `${voucher.title} — ${voucher.notes}` : voucher.title
+          voucher.notes ? `${voucher.title}: ${voucher.notes}` : voucher.title
         )} | ${escapeCell(statusLabels[voucher.availabilityStatus])} | ${escapeCell(
           dates
         )} | ${escapeCell(
@@ -588,7 +657,7 @@ const renderVoucherTable = (props: string): string[] => {
       ].join('; ');
       lines.push(
         `| ${escapeCell(
-          voucher.notes ? `${voucher.title} — ${voucher.notes}` : voucher.title
+          voucher.notes ? `${voucher.title}: ${voucher.notes}` : voucher.title
         )} | ${escapeCell(statusLabels[voucher.availabilityStatus])} | ${escapeCell(
           voucher.discountLabel ?? 'Not recorded'
         )} | ${escapeCell(
@@ -629,7 +698,7 @@ const renderHomePage = (context: MarkdownExportContext): string[] => {
     ['Programs', '/programs/', 'AWS training, community and rewards programs.'],
     ['Community', '/community/', 'Rules, contribution guide and community resources.'],
   ] as const) {
-    lines.push(`- [${link[0]}](${absolute(link[1], context)}) — ${link[2]}`);
+    lines.push(`- [${link[0]}](${absolute(link[1], context)}): ${link[2]}`);
   }
   lines.push('');
 
@@ -656,7 +725,7 @@ const renderHomePage = (context: MarkdownExportContext): string[] => {
       const details = [lifecycleLabel(exam)];
       if (fee !== null) details.push(formatUsd(fee));
       if (duration !== null) details.push(`${duration} minutes`);
-      lines.push(`- ${examLink(exam, context)} — ${details.join(' · ')}`);
+      lines.push(`- ${examLink(exam, context)}: ${details.join(' · ')}`);
     }
     lines.push('');
   }
@@ -670,7 +739,7 @@ const renderHomePage = (context: MarkdownExportContext): string[] => {
     ['Practice & exam prep', '/prepare/practice-exams/', 'Practice-test notes, score reports and study plans from the community wiki.'],
     ['Microcredentials', '/prepare/microcredentials/', 'AWS Skill Builder microcredentials, digital badges and other short-form learning.'],
   ] as const) {
-    lines.push(`- [${link[0]}](${absolute(link[1], context)}) — ${link[2]}`);
+    lines.push(`- [${link[0]}](${absolute(link[1], context)}): ${link[2]}`);
   }
   lines.push('');
 
@@ -680,14 +749,14 @@ const renderHomePage = (context: MarkdownExportContext): string[] => {
     ['Builder Center sandbox', '/labs/builder-center-sandbox/', 'Notes on using AWS Builder Center environments for safe, low-cost practice.'],
     ['AWS Skill Builder', '/labs/aws-skill-builder/', 'Official AWS courses and labs, and what the free tier does and does not include.'],
   ] as const) {
-    lines.push(`- [${link[0]}](${absolute(link[1], context)}) — ${link[2]}`);
+    lines.push(`- [${link[0]}](${absolute(link[1], context)}): ${link[2]}`);
   }
   lines.push('');
 
   lines.push('## Recent verified changes', '');
   if (verifiedChanges.length > 0) {
     for (const entry of verifiedChanges.slice(0, 6)) {
-      lines.push(`- ${entry.date} — **${entry.title}** (${entry.category}): ${entry.summary}`);
+      lines.push(`- ${entry.date}: **${entry.title}** (${entry.category}): ${entry.summary}`);
     }
   } else {
     lines.push('No verified changes yet.');
@@ -696,11 +765,11 @@ const renderHomePage = (context: MarkdownExportContext): string[] => {
 
   lines.push('## Community', '');
   lines.push(
-    `- [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/) — discussions, exam experiences and study threads.`,
-    `- [AWS Cloud Community on Discord](https://discord.com/servers/amazon-web-services-aws-cloud-423842546947457024) — community-run discussions and study support; not AWS-endorsed.`,
-    `- [GitHub repository](https://github.com/AWSCertifications/AWSCertificationsWiki) — source, issues and the migration record.`,
-    `- [Community hub](${absolute('/community/', context)}) — what the subreddit is for and where the wiki fits.`,
-    `- [Contribution guide](${absolute('/community/contributing/', context)}) — how to add sources, verify facts and propose corrections.`,
+    `- [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/): discussions, exam experiences and study threads.`,
+    `- [AWS Cloud Community on Discord](https://discord.com/servers/amazon-web-services-aws-cloud-423842546947457024): community-run discussions and study support; not AWS-endorsed.`,
+    `- [GitHub repository](https://github.com/AWSCertifications/AWSCertificationsWiki): source, issues and the migration record.`,
+    `- [Community hub](${absolute('/community/', context)}): what the subreddit is for and where the wiki fits.`,
+    `- [Contribution guide](${absolute('/community/contributing/', context)}): how to add sources, verify facts and propose corrections.`,
     ''
   );
   lines.push(
@@ -953,7 +1022,7 @@ export const renderDocMarkdown = (
       const type = line.match(/type="([^"]+)"/)?.[1];
       const title = line.match(/title="([^"]+)"/)?.[1];
       const label = type
-        ? `${type.charAt(0).toUpperCase()}${type.slice(1)}${title ? ` — ${title}` : ''}`
+        ? `${type.charAt(0).toUpperCase()}${type.slice(1)}${title ? `: ${title}` : ''}`
         : title;
       const asideLines: string[] = [];
       index += 1;
@@ -1048,10 +1117,10 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
     ['Community', '/community/', 'Subreddit context, rules, contribution guide and resources.'],
     ['Archive', '/archive/', 'Dated historical records for retired exams, expired vouchers and closed programs.'],
   ] as const) {
-    lines.push(`- [${link[0]}](${url(link[1])}) — ${link[2]}`);
+    lines.push(`- [${link[0]}](${url(link[1])}): ${link[2]}`);
   }
   lines.push(
-    `- [Markdown source endpoint](${url('/index.md')}) — Plain-Markdown representation of the home page.`
+    `- [Markdown source endpoint](${url('/index.md')}): Plain-Markdown representation of the home page.`
   );
   lines.push('');
 
@@ -1071,7 +1140,7 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
       if (fee !== null) meta.push(formatUsd(fee));
       if (duration !== null) meta.push(`${duration} minutes`);
       lines.push(
-        `- [${exam.title} (${exam.code})](${url(getExamRoute(exam))}) — ${meta.join(' · ')}. ${exam.description}`
+        `- [${exam.title} (${exam.code})](${url(getExamRoute(exam))}): ${meta.join(' · ')}. ${exam.description}`
       );
     }
     lines.push('');
@@ -1079,28 +1148,28 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
 
   lines.push('## Certification levels', '');
   lines.push(
-    '- **Business** — AI strategy, governance, adoption and business-value roles.',
-    '- **Foundational** — entry-level cloud and AI literacy for candidates starting out.',
-    '- **Associate** — hands-on architecture, development, data and operations roles.',
-    '- **Professional** — senior architecture, DevOps and generative AI roles.',
-    '- **Specialty** — deep security and advanced networking practice.',
-    '- **Retired and transition versions** — historical records kept for context, not current study plans.',
+    '- **Business**: AI strategy, governance, adoption and business-value roles.',
+    '- **Foundational**: entry-level cloud and AI literacy for candidates starting out.',
+    '- **Associate**: hands-on architecture, development, data and operations roles.',
+    '- **Professional**: senior architecture, DevOps and generative AI roles.',
+    '- **Specialty**: deep security and advanced networking practice.',
+    '- **Retired and transition versions**: historical records kept for context, not current study plans.',
     ''
   );
 
   lines.push('## Learning pathways', '');
   lines.push(
-    `- [Learning pathways](${url('/pathways/')}) — certification recommendations by job role; ordering is not a mandatory prerequisite.`,
+    `- [Learning pathways](${url('/pathways/')}): certification recommendations by job role; ordering is not a mandatory prerequisite.`,
     ''
   );
 
   lines.push('## Vouchers and benefits', '');
   lines.push(
-    `- [Vouchers and exam discounts](${url('/vouchers/')}) — verified offers, classification of active/closed/expired states and source links.`,
-    `- [Active offers](${url('/vouchers/active/')}) — only offers open at build time with verified terms.`,
-    `- [Voucher eligibility](${url('/vouchers/eligibility/')}) — employer, partner, student, event and exam-pass routes.`,
-    `- [Exam Pass Benefit](${url('/vouchers/exam-pass-benefit/')}) — the standing 50% benefit after passing an AWS exam.`,
-    `- [Voucher archive](${url('/vouchers/archive/')}) — closed campaigns and redemption windows for existing holders.`,
+    `- [Vouchers and exam discounts](${url('/vouchers/')}): verified offers, classification of active/closed/expired states and source links.`,
+    `- [Active offers](${url('/vouchers/active/')}): only offers open at build time with verified terms.`,
+    `- [Voucher eligibility](${url('/vouchers/eligibility/')}): employer, partner, student, event and exam-pass routes.`,
+    `- [Exam Pass Benefit](${url('/vouchers/exam-pass-benefit/')}): the standing 50% benefit after passing an AWS exam.`,
+    `- [Voucher archive](${url('/vouchers/archive/')}): closed campaigns and redemption windows for existing holders.`,
     '',
     'Expired or unverified offers are never presented as active. Community-reported codes are not published as verified offers.',
     ''
@@ -1134,20 +1203,20 @@ export const renderLlmsTxt = (context: MarkdownExportContext): string => {
 
   lines.push('## Community and contribution', '');
   lines.push(
-    `- [Community overview](${url('/community/')}) — how the subreddit and this wiki fit together.`,
-    `- [Community rules](${url('/community/rules/')}) — posting standards, academic integrity and voucher-transfer rules.`,
-    `- [Contributing](${url('/community/contributing/')}) — evidence requirements, review and correction workflow.`,
-    `- [Community resources](${url('/community/resources/')}) — official starting points and selected threads.`,
-    `- [AWS Cloud Community on Discord](https://discord.com/servers/amazon-web-services-aws-cloud-423842546947457024) — community-run discussions and study support; not AWS-endorsed.`,
-    `- [GitHub repository](https://github.com/AWSCertifications/AWSCertificationsWiki) — source and issue tracker.`,
+    `- [Community overview](${url('/community/')}): how the subreddit and this wiki fit together.`,
+    `- [Community rules](${url('/community/rules/')}): posting standards, academic integrity and voucher-transfer rules.`,
+    `- [Contributing](${url('/community/contributing/')}): evidence requirements, review and correction workflow.`,
+    `- [Community resources](${url('/community/resources/')}): official starting points and selected threads.`,
+    `- [AWS Cloud Community on Discord](https://discord.com/servers/amazon-web-services-aws-cloud-423842546947457024): community-run discussions and study support; not AWS-endorsed.`,
+    `- [GitHub repository](https://github.com/AWSCertifications/AWSCertificationsWiki): source and issue tracker.`,
     ''
   );
 
   lines.push('## Updates', '');
   lines.push(
     `- [Verified changes](${url('/#changes')}): dated certification, exam-guide, retirement, voucher and program-directory changes confirmed against official sources.`,
-    `- [RSS feed](${url('/rss.xml')}) — the same verified changelog entries.`,
-    `- [Sitemap](${url('/sitemap-index.xml')}) — generated public route index.`,
+    `- [RSS feed](${url('/rss.xml')}): the same verified changelog entries.`,
+    `- [Sitemap](${url('/sitemap-index.xml')}): generated public route index.`,
     ''
   );
 

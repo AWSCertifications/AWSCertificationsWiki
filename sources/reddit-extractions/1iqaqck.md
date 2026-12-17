@@ -56,27 +56,27 @@ A resource index for ANS-C01 aimed at candidates deciding how to prepare for wha
 
 Official AWS resources:
 
-- **ANS-C01 exam guide** — https://d1.awsstatic.com/training-and-certification/docs-advnetworking-spec/AWS-Certified-Advanced-Networking-Specialty_Exam-Guide.pdf — free — author's scope authority; he tells readers to check it rather than trusting course coverage.
-- **AWS certification page for Advanced Networking - Specialty** — https://aws.amazon.com/certification/certified-advanced-networking-specialty/ — free — exam details and registration; also the page where any retirement notice would appear.
-- **Skill Builder ANS-C01 free exam-prep plan** — https://skillbuilder.aws/learning-plan/QR39N4AN1C/exam-prep-plan-aws-certified-advanced-networking--specialty-ansc01--english/VR4PVUD9TY — mixed free/paid — covers domains at high level, not a deep dive; the same plan contains subscription-tier labs.
-- **Skill Builder free 20-question practice set** — https://skillbuilder.aws/learn/VCYQ5V8ZXS/official-practice-question-set-aws-certified-advanced-networking--specialty-ansc01--english/Y7JQK1D6P1 — free — author says it is worth only a glance and is not indicative of the real exam.
-- **"Building a Scalable and Secure Multi-VPC AWS Network Infrastructure" whitepaper** — https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html — free — one of three AWS-recommended papers.
-- **"Amazon Virtual Private Cloud Connectivity Options" whitepaper** — https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/welcome.html — free — second AWS-recommended paper.
-- **"High Performance Computing on AWS" whitepaper** — https://d1.awsstatic.com/whitepapers/Intro_to_HPC_on_AWS.pdf — free — third AWS-recommended paper.
-- **Skill Builder "Networking Core" knowledge-badge readiness path** — https://skillbuilder.aws/learning-plan/KG2Z8NEHYV/networking-core--knowledge-badge-readiness-path-includes-labs/ZDTDSRZ9NE — mixed free/paid — free portion plus free unproctored assessment earns the badge; author suggests it as a morale boost before the exam.
+- **ANS-C01 exam guide**: https://d1.awsstatic.com/training-and-certification/docs-advnetworking-spec/AWS-Certified-Advanced-Networking-Specialty_Exam-Guide.pdf (free): author's scope authority; he tells readers to check it rather than trusting course coverage.
+- **AWS certification page for Advanced Networking - Specialty**: https://aws.amazon.com/certification/certified-advanced-networking-specialty/ (free): exam details and registration; also the page where any retirement notice would appear.
+- **Skill Builder ANS-C01 free exam-prep plan**: https://skillbuilder.aws/learning-plan/QR39N4AN1C/exam-prep-plan-aws-certified-advanced-networking--specialty-ansc01--english/VR4PVUD9TY (mixed free/paid): covers domains at high level, not a deep dive; the same plan contains subscription-tier labs.
+- **Skill Builder free 20-question practice set**: https://skillbuilder.aws/learn/VCYQ5V8ZXS/official-practice-question-set-aws-certified-advanced-networking--specialty-ansc01--english/Y7JQK1D6P1 (free): author says it is worth only a glance and is not indicative of the real exam.
+- **"Building a Scalable and Secure Multi-VPC AWS Network Infrastructure" whitepaper**: https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html (free): one of three AWS-recommended papers.
+- **"Amazon Virtual Private Cloud Connectivity Options" whitepaper**: https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/welcome.html (free): second AWS-recommended paper.
+- **"High Performance Computing on AWS" whitepaper**: https://d1.awsstatic.com/whitepapers/Intro_to_HPC_on_AWS.pdf (free): third AWS-recommended paper.
+- **Skill Builder "Networking Core" knowledge-badge readiness path**: https://skillbuilder.aws/learning-plan/KG2Z8NEHYV/networking-core--knowledge-badge-readiness-path-includes-labs/ZDTDSRZ9NE (mixed free/paid): free portion plus free unproctored assessment earns the badge; author suggests it as a morale boost before the exam.
 
 Community and third-party resources:
 
-- **Adrian Cantrill courses** — https://learn.cantrill.io/ — paid — author positions these as deeper than the exam requires, longer, and more expensive; community sentiment in the post is positive.
-- **Stéphane Maarek courses (via Datacumulus)** — https://courses.datacumulus.com/ — paid — entry point for coupon pricing; note the body text mistakenly calls it his "Security course".
-- **Neal Davis ANS-C01 course (Udemy)** — https://www.udemy.com/course/aws-advanced-networking-specialty-ans/ — paid — labelled "Security course by Neal Davis" in the post despite linking the networking course; mislabel, not a different resource.
-- **QA learning platform (formerly Cloud Academy) ANS-C01 path** — https://platform.qa.com/learning-paths/aws-advanced-networking-specialty-ans-c01-certification-preparation-for-aws-1-7410/ — paid — listed without further comment.
-- **Tutorials Dojo ANS-C01 practice exams** — https://portal.tutorialsdojo.com/courses/aws-certified-advanced-networking-specialty-practice-exams/ — paid — author's top independent practice recommendation; Tutorials Dojo is described as an AWS Authorized Training Partner.
-- **Neal Davis ANS-C01 practice exams (Udemy)** — https://www.udemy.com/course/aws-certified-advanced-networking-specialty-practice-exams-ans/ — paid — alternative practice set.
-- **re:Invent 2024 advanced VPC design session** — https://www.youtube.com/watch?v=7qaSfmnFiI0 — free — offered as newer than the video linked from the older pass post.
-- **Cross-reference: "Just cleared the Advanced Networking Specialty"** — https://www.reddit.com/r/AWSCertifications/comments/18cc26z/just_cleared_the_advanced_networking_specialty/ — free — author flags it as dated but still useful; links to complementary YouTube material including a "Containers from the Couch" EKS networking session.
-- **Cross-reference: "Passed AWS Certified Networking Specialty ANS-C01"** — https://www.reddit.com/r/AWSCertifications/comments/15lm0vs/passed_aws_certified_networking_specialty_ansc01/ — free — large articles section; author says to ignore some of the Udemy links.
-- **Cross-reference: 2025 vouchers and discounts thread** — https://www.reddit.com/r/AWSCertifications/comments/1hlhj0k/2025_aws_vouchers_exam_discounts_coupons_other/ — mixed — year-stamped, likely superseded.
+- **Adrian Cantrill courses**: https://learn.cantrill.io/ (paid): author positions these as deeper than the exam requires, longer, and more expensive; community sentiment in the post is positive.
+- **Stéphane Maarek courses (via Datacumulus)**: https://courses.datacumulus.com/ (paid): entry point for coupon pricing; note the body text mistakenly calls it his "Security course".
+- **Neal Davis ANS-C01 course (Udemy)**: https://www.udemy.com/course/aws-advanced-networking-specialty-ans/ (paid): labelled "Security course by Neal Davis" in the post despite linking the networking course; mislabel, not a different resource.
+- **QA learning platform (formerly Cloud Academy) ANS-C01 path**: https://platform.qa.com/learning-paths/aws-advanced-networking-specialty-ans-c01-certification-preparation-for-aws-1-7410/ (paid): listed without further comment.
+- **Tutorials Dojo ANS-C01 practice exams**: https://portal.tutorialsdojo.com/courses/aws-certified-advanced-networking-specialty-practice-exams/ (paid): author's top independent practice recommendation; Tutorials Dojo is described as an AWS Authorized Training Partner.
+- **Neal Davis ANS-C01 practice exams (Udemy)**: https://www.udemy.com/course/aws-certified-advanced-networking-specialty-practice-exams-ans/ (paid): alternative practice set.
+- **re:Invent 2024 advanced VPC design session**: https://www.youtube.com/watch?v=7qaSfmnFiI0 (free): offered as newer than the video linked from the older pass post.
+- **Cross-reference: "Just cleared the Advanced Networking Specialty"**: https://www.reddit.com/r/AWSCertifications/comments/18cc26z/just_cleared_the_advanced_networking_specialty/ (free): author flags it as dated but still useful; links to complementary YouTube material including a "Containers from the Couch" EKS networking session.
+- **Cross-reference: "Passed AWS Certified Networking Specialty ANS-C01"**: https://www.reddit.com/r/AWSCertifications/comments/15lm0vs/passed_aws_certified_networking_specialty_ansc01/ (free): large articles section; author says to ignore some of the Udemy links.
+- **Cross-reference: 2025 vouchers and discounts thread**: https://www.reddit.com/r/AWSCertifications/comments/1hlhj0k/2025_aws_vouchers_exam_discounts_coupons_other/ (mixed): year-stamped, likely superseded.
 
 ## Community experiences
 
@@ -88,10 +88,10 @@ Community and third-party resources:
 
 ## Useful comments and corrections
 
-- `u/achocolatepineapple` (2025-02-18) — https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/mde35h3/ — post-exam report that Cloud WAN and other guide topics were under-covered by popular courses. Worth pairing with the exam guide on the wiki page.
-- `u/No_Consideration7318` (2025-02-16) — https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/md4c2gy/ — CBT Nuggets caveat (possible errors in TGW material). Record as caution, not endorsement.
-- `u/bobcat888` (2025-08-25) — https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/naj9ee9/ — book recommendation; no link, no verification.
-- `u/CyrilDevOps` (2025-08-24) — https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/naeaktv/ — reports the post had been removed by Reddit's filters at some point. Signals the thread was intermittently unavailable; explains gaps in some readers' experience.
+- `u/achocolatepineapple` (2025-02-18), https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/mde35h3/: post-exam report that Cloud WAN and other guide topics were under-covered by popular courses. Worth pairing with the exam guide on the wiki page.
+- `u/No_Consideration7318` (2025-02-16), https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/md4c2gy/: CBT Nuggets caveat (possible errors in TGW material). Record as caution, not endorsement.
+- `u/bobcat888` (2025-08-25), https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/naj9ee9/: book recommendation; no link, no verification.
+- `u/CyrilDevOps` (2025-08-24), https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/naeaktv/: reports the post had been removed by Reddit's filters at some point. Signals the thread was intermittently unavailable; explains gaps in some readers' experience.
 - A since-deleted comment recommends finding the book via "YakiBooki". That is an unauthorised-copy channel; do not record the URL or reproduce the recommendation.
 
 ## Outdated information

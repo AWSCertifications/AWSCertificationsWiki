@@ -39,8 +39,8 @@ A comprehensive resource guide for the AWS CloudOps Engineer Associate exam.
 1. Get **one** video course:
     - **Free:** Andrew Brown's YouTube course on FreeCodeCamp
     - **Exam-focused:** Stephane Maarek on Udemy
-2. Get hands-on with CLI and scripting — SysOps needs command line skills
-3. Do **one** set of quality practice exams — TutorialsDojo or Stephane Maarek
+2. Get hands-on with CLI and scripting: SysOps needs command line skills
+3. Do **one** set of quality practice exams: TutorialsDojo or Stephane Maarek
 4. Take and pass the exam!
 
 ---
@@ -57,7 +57,7 @@ A comprehensive resource guide for the AWS CloudOps Engineer Associate exam.
 
 ### Free
 
-**AWS Skill Builder — Exam Prep Course**
+**AWS Skill Builder: Exam Prep Course**
 
 Covers high-level domains but is **not** a comprehensive deep dive.
 
@@ -103,7 +103,7 @@ Andrew also has additional content on [ExamPro](https://exampro.co).
 **Cheat Sheets (for revision only)**
 
 - [TutorialsDojo Cheat Sheets](https://tutorialsdojo.com/aws-cheat-sheets/)
-- [Neil Davis — Digital Cloud Cheat Sheets](https://digitalcloud.training/category/aws-cheat-sheets/aws-sysops-administrator-associate/)
+- [Neil Davis: Digital Cloud Cheat Sheets](https://digitalcloud.training/category/aws-cheat-sheets/aws-sysops-administrator-associate/)
 
 ### AWS Skill Builder Microcredentials
 
@@ -135,8 +135,8 @@ Official free temporary AWS environment for hands-on learning and certification 
 
 ### Free
 
-- [AWS Official Practice Questions — 20 free questions](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+SysOps+Administrator+-+Associate&price=free&searchText=%22official+practice+question+set%22)
-- [ExamPro — 1 free practice exam](https://exampro.co)
+- [AWS Official Practice Questions: 20 free questions](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+SysOps+Administrator+-+Associate&price=free&searchText=%22official+practice+question+set%22)
+- [ExamPro: 1 free practice exam](https://exampro.co)
 
 ### Paid
 
@@ -151,11 +151,11 @@ Official free temporary AWS environment for hands-on learning and certification 
 | **QA Learn** | [QA Platform](https://platform.qa.com/learning-paths/sysops-administrator-associate-soa-c02-certification-preparation-for-aws-1-7445/) | Includes learning plan + practice exam |
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam — that is a dump. Using dumps risks a ban. Stick to legitimate sources.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam, that is a dump. Using dumps risks a ban. Stick to legitimate sources.
 
 ### Not Recommended
 
-A Cloud Guru / Pluralsight — their courses have fallen behind. If you have free access via work, use their sandbox/labs but do not rely on their courses or practice exams.
+A Cloud Guru / Pluralsight: their courses have fallen behind. If you have free access via work, use their sandbox/labs but do not rely on their courses or practice exams.
 
 ---
 
@@ -180,7 +180,7 @@ The AWS Free Tier covers key SOA services: CloudFormation (free), Systems Manage
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Builder Labs
 
@@ -196,21 +196,21 @@ Skill Builder offers additional labs for operations and management services incl
 
 ### Operations Services to Practice
 
-- **AWS CloudFormation** — Write templates to provision and manage infrastructure as code.
-- **AWS Systems Manager** — Automate patching, run commands, and manage EC2 at scale.
-- **Amazon CloudWatch** — Create metrics, alarms, dashboards, and log insights.
-- **Amazon EventBridge** — Build event-driven automation rules across AWS services.
-- **AWS Config** — Track resource compliance and configuration changes.
-- **AWS Auto Scaling** — Configure scaling policies for EC2 and other services.
+- **AWS CloudFormation**: Write templates to provision and manage infrastructure as code.
+- **AWS Systems Manager**: Automate patching, run commands, and manage EC2 at scale.
+- **Amazon CloudWatch**: Create metrics, alarms, dashboards, and log insights.
+- **Amazon EventBridge**: Build event-driven automation rules across AWS services.
+- **AWS Config**: Track resource compliance and configuration changes.
+- **AWS Auto Scaling**: Configure scaling policies for EC2 and other services.
 
 ### Third-Party Platforms
 
-- **KodeKloud** — Operations-focused AWS labs covering CloudFormation, Systems Manager, and monitoring scenarios.
-- **Whizlabs** — Sandbox environment for practicing AWS operations and management services.
-- **Cloud Academy** — Structured SysOps learning paths with hands-on labs.
-- **A Cloud Guru / Pluralsight** — Includes operations sandboxes. Best if you have free access through work.
+- **KodeKloud**: Operations-focused AWS labs covering CloudFormation, Systems Manager, and monitoring scenarios.
+- **Whizlabs**: Sandbox environment for practicing AWS operations and management services.
+- **Cloud Academy**: Structured SysOps learning paths with hands-on labs.
+- **A Cloud Guru / Pluralsight**: Includes operations sandboxes. Best if you have free access through work.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
@@ -238,7 +238,7 @@ Skill Builder offers additional labs for operations and management services incl
 No. One from each category is enough. Example: Stephane Maarek's course + TutorialsDojo.
 
 **Do I need hands-on work?**
-Yes — hands-on experience is strongly recommended at the Associate level. Use a sandbox or your own account (with billing alarms enabled).
+Yes, hands-on experience is strongly recommended at the Associate level. Use a sandbox or your own account (with billing alarms enabled).
 
 **Where can I find vouchers?**
 See [Vouchers & Discounts](../vouchers-discounts.md).
@@ -249,7 +249,7 @@ No, labs were removed. Only multiple choice questions.
 **Can I pass with only free resources?**
 Possible, but spending on quality practice exams is strongly recommended.
 
-**I skipped CCP / CLF — is that okay?**
+**I skipped CCP / CLF, is that okay?**
 Yes. Most courses teach from scratch.
 
 **Can someone new to IT take this?**
@@ -259,16 +259,16 @@ Yes, but be prepared to invest significant time.
 No coding required, but basic CLI and shell scripting (Bash / PowerShell) are very helpful. SysOps roles need command line skills.
 
 **Can I use ChatGPT / Amazon Q to learn?**
-Use them cautiously — they can give incorrect answers. Always double-check against official docs.
+Use them cautiously: they can give incorrect answers. Always double-check against official docs.
 
 **Are there books for this exam?**
 Books go out of date quickly. Not recommended.
 
 **Should I buy TutorialsDojo via Udemy or direct?**
-Buy direct from their site — the **review mode** lets you go question-by-question rather than taking full exams.
+Buy direct from their site, the **review mode** lets you go question-by-question rather than taking full exams.
 
 **Why are practice exams harder than the video course?**
-Video courses don't cover 100% of the curriculum. That's normal — work through incorrect answers and learn from them.
+Video courses don't cover 100% of the curriculum. That's normal, work through incorrect answers and learn from them.
 
 **What score should I get on practice exams?**
 There is no magic number. High 80s is good, but the **learning** from reviewing incorrect answers matters more than the score.

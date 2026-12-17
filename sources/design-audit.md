@@ -1,4 +1,4 @@
-# Design audit — MSFTHub fidelity pass
+# Design audit: MSFTHub fidelity pass
 
 Date: 2026-12-03. Reference: <https://msfthub.com/>. Local site:
 `http://localhost:4321/AWSCertificationsWiki/` (Astro dev; production build verified

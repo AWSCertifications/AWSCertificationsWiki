@@ -1,4 +1,4 @@
-# DESIGN.md — AWS Certifications Wiki
+# DESIGN.md: AWS Certifications Wiki
 
 Permanent product design brief for the public site. Read this before changing any UI.
 It records the MSFTHub-referenced direction, the tokens that implement it, and the
@@ -72,7 +72,7 @@ defect is deliberately **not** copied.
 Tokens live in `src/styles/custom.css`. Use the semantic roles, not raw hex values, in
 components.
 
-### 4.1 Colour — light
+### 4.1 Colour: light
 
 | Token | Value | Role |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ components.
 | `--hub-amber` | `#ff9900` | restrained AWS accent rule/dot |
 | `--hub-amber-text` | `#92400e` | accent text on light |
 
-### 4.2 Colour — dark
+### 4.2 Colour: dark
 
 | Token | Value | Role |
 | --- | --- | --- |
@@ -380,7 +380,7 @@ Before shipping a UI change:
   full-width desktop composition. Added a compact 13-exam directory with real tier
   counts, compact quick links, Discord alongside Reddit/GitHub, seven-row lifecycle
   cap, compact footer, focusable scrollable tables with a visible hint, and a 72ch
-  prose measure. Q2 2026 voucher is labelled `REDEMPTION — EXISTING HOLDERS ONLY`.
+  prose measure. Q2 2026 voucher is labelled `REDEMPTION: EXISTING HOLDERS ONLY`.
 - 2026-12-03: Space-efficiency pass. Standardised the shell to 240/768/224px, moved
   certification quick facts, official links, related records and the outline into a
   sticky right rail, replaced the separate certificate title panel with a compact

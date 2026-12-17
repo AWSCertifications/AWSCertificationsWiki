@@ -1,0 +1,66 @@
+---
+import type { CertificationProfile } from '../../data/certification-content';
+import { withBase } from '../../lib/paths';
+
+interface Props {
+  profile: CertificationProfile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section class="cert-section" aria-labelledby="preparation">
+  <div class="cert-section__head">
+    <h2 class="cert-section__title" id="preparation">Preparation</h2>
+    <span class="cert-section__kicker">Plan and exam tips</span>
+  </div>
+
+  <div class="cert-prep__intro">
+    <div class="cert-prep__fact">
+      <h3>Best suited for</h3>
+      <p>{profile.bestFor}</p>
+    </div>
+    <div class="cert-prep__fact">
+      <h3>Recommended background</h3>
+      <p>{profile.background}</p>
+    </div>
+  </div>
+
+  <div class="cert-prep__block">
+    <h3>Preparation sequence</h3>
+    <ol class="cert-prep__steps">
+      {profile.prepSteps?.map((step) => <li>{step}</li>)}
+    </ol>
+  </div>
+
+  <div class="cert-prep__block">
+    <h3>Exam tips</h3>
+    <ul class="cert-prep__tips">
+      {profile.examTips?.map((tip) => <li>{tip}</li>)}
+    </ul>
+  </div>
+
+  {profile.optionalHandsOnNote && (
+    <div class="cert-prep__optional">
+      <h3>Optional hands-on</h3>
+      <p>{profile.optionalHandsOnNote}</p>
+      {profile.showSharedHandsOnLinks !== false && (
+        <p class="cert-prep__links">
+          Shared practice pages:{' '}
+          <a href={withBase('/labs/aws-skill-builder/')}>Skill Builder labs</a> ·{' '}
+          <a href={withBase('/labs/builder-center-sandbox/')}>Builder Center Sandbox</a> ·{' '}
+          <a href={withBase('/labs/free-tier/')}>Free Tier</a> ·{' '}
+          <a href={withBase('/labs/projects/')}>Projects</a>
+        </p>
+      )}
+    </div>
+  )}
+
+  <p class="cert-prep__shared">
+    More guidance:{' '}
+    <a href={withBase('/prepare/study-strategy/')}>Study strategy</a> ·{' '}
+    <a href={withBase('/prepare/practice-exams/')}>Practice exams</a> ·{' '}
+    <a href={withBase('/prepare/practice-exam-scores/')}>Practice exam scores</a> ·{' '}
+    <a href={withBase('/guide/')}>Exam guide</a>
+  </p>
+</section>

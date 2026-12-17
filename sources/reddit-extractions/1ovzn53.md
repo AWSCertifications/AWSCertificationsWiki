@@ -57,30 +57,30 @@ A resource guide for the AWS Certified Generative AI Developer – Professional 
 
 **Official AWS resources**
 
-- **AWS Certified Generative AI Developer – Professional page** — https://aws.amazon.com/certification/certified-generative-ai-developer-professional/ — free — official starting point.
-- **Official exam guide (docs)** — https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html — free — now maintained as documentation with a PDF download; service changes are tracked here.
-- **Domain 1 review** — https://skillbuilder.aws/learn/GT2P1KK636/domain-1-review-aws-certified-generative-ai-developer--professional-aipc01-english/4GWFTZBZ74 — free — revision, not a full course.
-- **Domain 2 review** — https://skillbuilder.aws/learn/AK4C3YGY67/domain-2-review-aws-certified-generative-ai-developer--professional-aipc01--english/NJ1JV3UWM9 — free — revision.
-- **Domain 3 review** — https://skillbuilder.aws/learn/9UFTNQDJ8U/domain-3-review-aws-certified-generative-ai-developer--professional-aipc01--english/J43656ADK3 — free — revision.
-- **Domain 4 review** — https://skillbuilder.aws/learn/PEYR7XMDFQ/domain-4-review-aws-certified-generative-ai-developer--professional-aipc01--english/RKHB3VMJ23 — free — revision.
-- **Domain 5 review** — https://skillbuilder.aws/learn/UHY3CG2Q5T/domain-5-review-aws-certified-generative-ai-developer--professional-aipc01--english/Q6K7K67UEW — free — revision.
-- **AWS Generative AI Developer Advanced Learning Plan with labs** — https://skillbuilder.aws/learning-plan/BGTH16YCTU/aws-generative-ai-developer-advanced-learning-plan-includes-labs/ZDN46CX881 — paid subscription — includes labs; highly recommended by the author for at least one month.
-- **Official 20-question practice set** — https://skillbuilder.aws/learn/HSEKTD11NX/official-practice-question-set-aws-certified--generative-ai-developer--professional-aipc01--english/ZDANP82P4V — free — sample only; full exam is subscription tier.
-- **Official pretest** — https://skillbuilder.aws/learn/24FDAZ9UKG/official-pretest-aws-certified--generative-ai-developer--professional-aipc01--english/VFBSB1C83U — paid subscription — full official practice exam.
-- **AWS Agentic AI Demonstrated micro-credential** — https://skillbuilder.aws/learn/32Y249P272/aws-agentic-ai-demonstrated/TTAJ5WKYTS — paid subscription — hands-on, non-proctored assessment with a digital badge; overlaps AIP domains.
-- **Generative AI Application Builder architecture overviews** — https://docs.aws.amazon.com/solutions/latest/generative-ai-application-builder-on-aws/architecture-overview.html — free — reference architecture reading.
+- **AWS Certified Generative AI Developer – Professional page**: https://aws.amazon.com/certification/certified-generative-ai-developer-professional/ (free): official starting point.
+- **Official exam guide (docs)**: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html (free): now maintained as documentation with a PDF download; service changes are tracked here.
+- **Domain 1 review**: https://skillbuilder.aws/learn/GT2P1KK636/domain-1-review-aws-certified-generative-ai-developer--professional-aipc01-english/4GWFTZBZ74 (free): revision, not a full course.
+- **Domain 2 review**: https://skillbuilder.aws/learn/AK4C3YGY67/domain-2-review-aws-certified-generative-ai-developer--professional-aipc01--english/NJ1JV3UWM9 (free): revision.
+- **Domain 3 review**: https://skillbuilder.aws/learn/9UFTNQDJ8U/domain-3-review-aws-certified-generative-ai-developer--professional-aipc01--english/J43656ADK3 (free): revision.
+- **Domain 4 review**: https://skillbuilder.aws/learn/PEYR7XMDFQ/domain-4-review-aws-certified-generative-ai-developer--professional-aipc01--english/RKHB3VMJ23 (free): revision.
+- **Domain 5 review**: https://skillbuilder.aws/learn/UHY3CG2Q5T/domain-5-review-aws-certified-generative-ai-developer--professional-aipc01--english/Q6K7K67UEW (free): revision.
+- **AWS Generative AI Developer Advanced Learning Plan with labs**: https://skillbuilder.aws/learning-plan/BGTH16YCTU/aws-generative-ai-developer-advanced-learning-plan-includes-labs/ZDN46CX881 (paid subscription): includes labs; highly recommended by the author for at least one month.
+- **Official 20-question practice set**: https://skillbuilder.aws/learn/HSEKTD11NX/official-practice-question-set-aws-certified--generative-ai-developer--professional-aipc01--english/ZDANP82P4V (free): sample only; full exam is subscription tier.
+- **Official pretest**: https://skillbuilder.aws/learn/24FDAZ9UKG/official-pretest-aws-certified--generative-ai-developer--professional-aipc01--english/VFBSB1C83U (paid subscription): full official practice exam.
+- **AWS Agentic AI Demonstrated micro-credential**: https://skillbuilder.aws/learn/32Y249P272/aws-agentic-ai-demonstrated/TTAJ5WKYTS (paid subscription): hands-on, non-proctored assessment with a digital badge; overlaps AIP domains.
+- **Generative AI Application Builder architecture overviews**: https://docs.aws.amazon.com/solutions/latest/generative-ai-application-builder-on-aws/architecture-overview.html (free): reference architecture reading.
 
 **Community and third-party resources**
 
-- **Frank Kane and Stephane Maarek Udemy course** — https://www.udemy.com/course/ultimate-aws-certified-generative-ai-developer-professional/ — paid — described as the most popular resource across the subreddit and social media; the author notes it includes AI-generated content.
-- **TutorialsDojo AIP video course** — https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-aip-c01-video-course/ — paid — author is less familiar with TD video courses, mainly using TD for practice exams.
-- **Same TD course via LinkedIn Learning** — https://www.linkedin.com/learning/aws-certified-generative-ai-developer-professional-aip-c01-cert-prep/aws-certified-generative-ai-developer-professional-course-aip-c01-exam-overview-31625577 — paid or included with employer/library access — alternative access route.
-- **TutorialsDojo free 30-question sampler** — https://portal.tutorialsdojo.com/product/free-aws-certified-generative-ai-developer-professional-practice-exams-sampler/ — free — sample set.
-- **Frank Kane practice exams on Udemy** — https://www.udemy.com/course/aws-certified-generative-ai-developer-pro-3-practice-exams/ — paid — described as the most updated and popular practice set; the older Kane link has been reported broken.
-- **TutorialsDojo full AIP practice exams** — https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-practice-exams-aip-c01-2025/ — paid — TD's usual quality reputation, but less visible feedback for this exam.
-- **Stephane Maarek / Abhishek Singh practice exams on Udemy** — https://www.udemy.com/course/practice-exams-aws-certified-generative-ai-developer-pro/ — paid — added after release.
-- **ExamPro AIP practice exams** — https://www.exampro.co/aip-c01 — paid — author has minimal feedback on these.
-- **Broken Frank Kane practice-exam link cited in comments** — https://www.udemy.com/course/aws-certified-generative-ai-developer-professional-practice-exams/ — paid — reported as no longer valid; retained only as a link-rot example.
+- **Frank Kane and Stephane Maarek Udemy course**: https://www.udemy.com/course/ultimate-aws-certified-generative-ai-developer-professional/ (paid): described as the most popular resource across the subreddit and social media; the author notes it includes AI-generated content.
+- **TutorialsDojo AIP video course**: https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-aip-c01-video-course/ (paid): author is less familiar with TD video courses, mainly using TD for practice exams.
+- **Same TD course via LinkedIn Learning**: https://www.linkedin.com/learning/aws-certified-generative-ai-developer-professional-aip-c01-cert-prep/aws-certified-generative-ai-developer-professional-course-aip-c01-exam-overview-31625577 (paid or included with employer/library access): alternative access route.
+- **TutorialsDojo free 30-question sampler**: https://portal.tutorialsdojo.com/product/free-aws-certified-generative-ai-developer-professional-practice-exams-sampler/ (free): sample set.
+- **Frank Kane practice exams on Udemy**: https://www.udemy.com/course/aws-certified-generative-ai-developer-pro-3-practice-exams/ (paid): described as the most updated and popular practice set; the older Kane link has been reported broken.
+- **TutorialsDojo full AIP practice exams**: https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-practice-exams-aip-c01-2025/ (paid): TD's usual quality reputation, but less visible feedback for this exam.
+- **Stephane Maarek / Abhishek Singh practice exams on Udemy**: https://www.udemy.com/course/practice-exams-aws-certified-generative-ai-developer-pro/ (paid): added after release.
+- **ExamPro AIP practice exams**: https://www.exampro.co/aip-c01 (paid): author has minimal feedback on these.
+- **Broken Frank Kane practice-exam link cited in comments**: https://www.udemy.com/course/aws-certified-generative-ai-developer-professional-practice-exams/ (paid): reported as no longer valid; retained only as a link-rot example.
 
 ## Community experiences
 

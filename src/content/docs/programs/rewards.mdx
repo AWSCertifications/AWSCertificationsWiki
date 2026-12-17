@@ -4,6 +4,7 @@ description: How AWS Student Rewards, Free Tier credits, AWS Activate credits, c
 ---
 
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 AWS programs sometimes offer credits, vouchers, badges or recognition. They are not the same thing, most are not guaranteed, and they are not interchangeable. This page separates the current routes, records the limits, and keeps historical programs in the Archive.
 
@@ -25,7 +26,7 @@ A credit cannot be spent as a voucher, a voucher cannot be deposited as a credit
 
 AWS Student Rewards is the current student rewards program on AWS Builder Center. AWS launched it on 20 August 2026 for verified higher-education students. It is separate from the old Emerging Talent Community points system.
 
-**Eligibility.** You must be 18 or older, currently enrolled at an eligible accredited higher-education institution, have an AWS Builder ID, and complete student verification through SheerID. The FAQ excludes some countries and regions, including China, Cuba, Hong Kong, Iran, North Korea, Syria, Taiwan, the Crimea region of Ukraine, Tunisia, and the Donetsk and Luhansk regions of Ukraine. Check the FAQ for the current list.
+**Eligibility.** You must be 18 or older, currently enrolled at an eligible accredited higher-education institution, have an AWS Builder ID, and complete student verification through SheerID. The FAQ checked 2026-12-16 excludes China, Cuba, Iran, North Korea, Syria, the Crimea region of Ukraine, Tunisia, and the Donetsk and Luhansk regions of Ukraine. Hong Kong and Taiwan are not in the current FAQ list. Check the FAQ for the current list.
 
 **Milestones.** The program is badge-based:
 
@@ -38,17 +39,19 @@ AWS Student Rewards is the current student rewards program on AWS Builder Center
 
 AWS advertises a total potential value of **$579** per student: $449 of Skill Builder access, $30 in credits and a $100 voucher. That is an advertised maximum, not a guaranteed package.
 
+**Builder Center badge changes (11 December 2026).** AWS announced six new badges (45-Day Login Streak, Read 20 Articles, First Mobile Login, 45-Day Like Streak, First Vote on Featured Poll, 4 Votes in 4 Weeks) and retired six (7-day, 30-day and 90-day comment streaks, 10 likes on 5 articles, 10 likes on 5 comments, replies on 10 comments). Earned badges, including retired ones, remain on profiles and already earned rewards stay in place. In-progress progress on retired badges ended and does not carry over; existing progress on some new badges counts. The 7/14/21 Student Rewards milestones are unchanged. See <a href={withBase('/programs/students/')}>Programs for students</a> for the badge-by-badge qualifying actions.
+
 **Voucher and redemption limits.** The voucher is for a Foundational exam, covers the full exam fee up to $100, is limited to one per student, and is redeemable for up to six months from the date it is claimed. No replacement voucher is issued for a failed attempt. Credits are valid for at least 12 months, must be applied to the student's own AWS account, and are non-transferable. Skill Builder access is linked to the Builder ID.
 
-**Verification and referrals.** Verified student status is valid for 11 months and must be renewed. Earned rewards are honored when verification lapses, but new rewards stop accruing. A verified student can earn $5 in AWS credits for each verified peer referral, capped at $25.
+**Verification and referrals.** Verified student status is valid for 11 months and must be renewed; rewards already earned remain honored, while new rewards stop accruing until renewal. A verified student can earn $5 in AWS credits for each peer who signs up through their invite link or QR code with a new Builder ID, completes student verification and completes their profile, capped at $25 (five eligible referrals). Peers linked before 20 November 2026 or signing in with an existing Builder ID do not count. Referral rewards exclude Brazil, Thailand, Malaysia, Italy, Argentina, Mexico, Germany, Spain, Poland, France, China, Cuba, Iran, North Korea, Syria, the Crimea region of Ukraine, Tunisia, and the Donetsk and Luhansk regions of Ukraine.
 
-**Voucher-scope conflict.** One FAQ answer names Cloud Practitioner; another names Cloud Practitioner or AI Practitioner. Confirm the current exam scope when claiming.
+**Voucher-scope conflict.** Two FAQ answers say the voucher is redeemable toward Cloud Practitioner; a third says Cloud Practitioner or AI Practitioner. The conflict remained unresolved on 2026-12-16. Confirm the current exam scope when claiming.
 
 See <a href={withBase('/programs/students/')}>programs for students</a> for the full eligibility and referral details.
 
 - [AWS Student Rewards](https://builder.aws.com/student-rewards)
 - [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards)
-- [Introducing Student Rewards on AWS Builder Center](https://builder.aws.com/content/3I1qkUtKhwU6K1VaGkfYRwtbz3o): AWS Builder Center announcement, 20 August 2026
+- [Builder Center badge announcement (11 December 2026)](https://builder.aws.com/content/3NIfCDpnEaBjtDb173bJmrpjd9J/six-new-badges-are-here-more-ways-to-learn-build-and-connect) and [Badges FAQ](https://builder.aws.com/faq#badges)
 - [Amazon announcement](https://www.aboutamazon.com/news/aws/aws-student-rewards-free-cloud-ai-training): 20 August 2026
 
 ## AWS Free Tier credits
@@ -127,7 +130,7 @@ The Emerging Talent Community was an invite-only community associated with AWS E
 
 The 2024-2025 record is historical and community-reported: a reported move from 50% to 100% voucher coverage, a points-rate change, the removal of the Associate voucher, and the reported withdrawal of exam vouchers and AWS credits in mid-2025. Those reports were not universal and may have depended on cohort or country.
 
-ETC retires on **9 December 2026**. Activity, points and rewards do not transfer to Builder Center. Eligible members can request rewards until 12AM UTC on 9 December 2026. Student Rewards is a separate program and does not inherit ETC eligibility.
+The ETC was **retired on 9 December 2026**, and the AWS Educate Job Board retired on the same date. Activity, points and rewards did not transfer to Builder Center. The earlier FAQ had allowed eligible members to request rewards until 12AM UTC on 9 December 2026; that window has now closed. Student Rewards is a separate program and does not inherit ETC eligibility.
 
 - <a href={withBase('/archive/etc-rewards/')}>ETC rewards archive</a>
 
@@ -159,15 +162,17 @@ AWS Cloud Institute was a paid, cohort-based virtual training program that concl
 
 ## Sources and attribution
 
-**Official Student Rewards sources:** the [AWS Student Rewards page](https://builder.aws.com/student-rewards), the [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards), the [AWS Builder Center announcement](https://builder.aws.com/content/3I1qkUtKhwU6K1VaGkfYRwtbz3o) by Rick Suttles (AWS Employee, Director, AWS Builder Center), published 2026-08-20, and the [Amazon announcement](https://www.aboutamazon.com/news/aws/aws-student-rewards-free-cloud-ai-training), published 2026-08-20. All checked 2026-12-05.
+<SourceAttribution label="View sources and verification">
+
+**Official Student Rewards sources:** the [AWS Student Rewards page](https://builder.aws.com/student-rewards), the [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards), the [Six New Badges Are Here announcement](https://builder.aws.com/content/3NIfCDpnEaBjtDb173bJmrpjd9J/six-new-badges-are-here-more-ways-to-learn-build-and-connect) published 2026-12-11 and the [Badges FAQ](https://builder.aws.com/faq#badges). Checked 2026-12-16. The [AWS Builder Center launch announcement](https://builder.aws.com/content/3I1qkUtKhwU6K1VaGkfYRwtbz3o) by Rick Suttles and the [Amazon announcement](https://www.aboutamazon.com/news/aws/aws-student-rewards-free-cloud-ai-training) were published 2026-08-20 and checked 2026-12-05.
 
 **Official Free Tier sources:** the [AWS Free Tier page](https://aws.amazon.com/free/), the [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs) and [Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html). Checked 2026-12-05. The six-month and 12-month credit-expiry statements conflict in the FAQ and are recorded above rather than resolved by guesswork.
 
 **Official Activate sources:** [AWS Activate Credits](https://aws.amazon.com/activate/portfolio) and [AWS Startups](https://aws.amazon.com/startups/). Checked 2026-12-05.
 
-**Official Academy sources:** [AWS Academy](https://aws.amazon.com/training/awsacademy/) and the [AWS Academy FAQ](https://aws.amazon.com/training/awsacademy/faq). Checked 2026-12-05.
+**Official Academy sources:** [AWS Academy](https://aws.amazon.com/training/awsacademy/) and the [AWS Academy FAQ](https://aws.amazon.com/training/awsacademy/faq). Checked 2026-12-16; the FAQ still contains outdated ETC reward copy.
 
-**Official ETC transition sources:** the [AWS Educate sign-in page](https://www.awseducate.com/signin/SiteLogin) says ETC will transition to AWS Builder Center and the AWS Educate Job Board will be retired effective December 9; the banner does not show a year. The [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US) says ETC will be retired on 9 December 2026, that points and rewards do not transfer, and that reward requests close at 12AM UTC on 9 December 2026. Checked 2026-12-05.
+**Official ETC transition sources:** the [AWS Educate sign-in page](https://www.awseducate.com/signin/SiteLogin) says ETC transitions to AWS Builder Center and the AWS Educate Job Board will be retired effective December 9; the banner does not show a year. The [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US) (checked 2026-12-16) says the ETC was retired on 9 December 2026 in favour of AWS Builder Center and the AWS Educate Job Board retired on 9 December 2026. Earlier FAQ text said points and rewards do not transfer and reward requests closed at 12AM UTC on 9 December 2026. The public AWS Educate and AWS Academy pages still mention ETC access or rewards; those references are outdated.
 
 **Secondary report:** [AWS Emerging Talent Community Is Retiring on 9 December 2026: What Learners Need to Know](https://builder.aws.com/content/3KxsYBu5j0UNRrIFYX9ljwVc28S/aws-emerging-talent-community-is-retiring-on-9-december-2026-what-learners-need-to-know) by Bhawani Prasad Sah, published 2026-10-20. This is a community-authored Builder Center article, not an AWS statement; it reports the same retirement date and no-transfer rule. Checked 2026-12-05.
 
@@ -175,4 +180,6 @@ AWS Cloud Institute was a paid, cohort-based virtual training program that concl
 
 **Historical migration reference:** [archived ETC rewards page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/etc-rewards.md), reviewed 2026-12-02; not authority for current rewards. [archived AWS Cloud Institute page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/aws-cloud-institute.md), reviewed 2026-12-02; the closure date and former grants are historical.
 
-Last reviewed: 2026-12-05.
+Last reviewed: 2026-12-05; Student Rewards, Builder Center badge changes and ETC sections refreshed 2026-12-16.
+
+</SourceAttribution>

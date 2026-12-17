@@ -44,10 +44,10 @@ A comprehensive resource guide for the AWS Certified Cloud Practitioner exam.
 
 Everyone can benefit from learning the Cloud Practitioner material. Whether you should actually take the exam depends on your background:
 
-- **Complete beginners** — Yes. CLF is designed for you. It teaches cloud concepts without assuming technical skills.
-- **Students** — Yes. Low barrier to entry, validates foundational knowledge.
-- **Experienced developers / IT professionals** — Learning the material is useful, but you may skip the exam and go directly to Associate level.
-- **Existing cloud professionals** — You can skip CLF entirely. The material is review; the exam is optional.
+- **Complete beginners**: Yes. CLF is designed for you. It teaches cloud concepts without assuming technical skills.
+- **Students**: Yes. Low barrier to entry, validates foundational knowledge.
+- **Experienced developers / IT professionals**: Learning the material is useful, but you may skip the exam and go directly to Associate level.
+- **Existing cloud professionals**: You can skip CLF entirely. The material is review; the exam is optional.
 
 Learning the material is valuable regardless of whether you take the certification.
 
@@ -55,7 +55,7 @@ Learning the material is valuable regardless of whether you take the certificati
 
 ## Exam Details
 
-- **Exam code:** CLF-C02 (also called CCP — Certified Cloud Practitioner)
+- **Exam code:** CLF-C02 (also called CCP: Certified Cloud Practitioner)
 - **Official page:** [AWS Cloud Practitioner](https://aws.amazon.com/certification/certified-cloud-practitioner/)
 - **Exam guide:** [CLF-C02 Exam Guide v1.2 (PDF)](https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/pdfs/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf)
 - **Third-party overview:** [TutorialsDojo Exam Guide](https://tutorialsdojo.com/aws-cloud-practitioner-clf-c02-exam-guide/)
@@ -72,7 +72,7 @@ Most people need three things to pass:
 
 #### Free
 
-**AWS Skill Builder — Cloud Practitioner Essentials**
+**AWS Skill Builder: Cloud Practitioner Essentials**
 
 [Access the course](https://explore.skillbuilder.aws/learn/course/external/view/elearning/134/aws-cloud-practitioner-essentials)
 
@@ -98,21 +98,21 @@ Andrew also has additional content on [ExamPro](https://exampro.co).
 | **Neil Davis** | [Udemy Course](https://www.udemy.com/course/aws-certified-cloud-practitioner-training-course/) |
 | **Andrew Brown (ExamPro)** | [exampro.co](https://exampro.co) |
 
-Pick **one** — any of these is sufficient.
+Pick **one**: any of these is sufficient.
 
 ### 2. Additional Material
 
-**CAF — Cloud Adoption Framework**
+**CAF: Cloud Adoption Framework**
 
 - [AWS CAF Overview](https://aws.amazon.com/cloud-adoption-framework/)
 - [Free course on Skill Builder](https://explore.skillbuilder.aws/learn/course/external/view/elearning/189/introduction-to-the-aws-cloud-adoption-framework-caf)
 
-**WAF — Well-Architected Framework**
+**WAF: Well-Architected Framework**
 
 - [AWS WAF Overview](https://aws.amazon.com/architecture/well-architected/)
 - [Free course on Skill Builder](https://explore.skillbuilder.aws/learn/course/external/view/elearning/108/aws-well-architected-foundations)
 
-You need to know the pillars at a high level — not every detail.
+You need to know the pillars at a high level, not every detail.
 
 **Cheat Sheets (for revision only)**
 
@@ -122,18 +122,18 @@ You need to know the pillars at a high level — not every detail.
 ### 3. Practice Exams
 
 !!! danger "Avoid Dumps"
-    If someone offers the **exact list of AWS questions** or guarantees the question bank matches the real exam — that's a dump. Using them risks a ban. Stick to legitimate sources.
+    If someone offers the **exact list of AWS questions** or guarantees the question bank matches the real exam, that's a dump. Using them risks a ban. Stick to legitimate sources.
 
 #### Free
 
 - [AWS Official 20-question set](https://explore.skillbuilder.aws/learn/courses/14050/exam-prep-official-question-set-aws-certified-cloud-practitioner-clf-c02-english)
-- [ExamPro — 1 free practice exam](https://exampro.co)
+- [ExamPro: 1 free practice exam](https://exampro.co)
 
 #### Paid
 
 | Provider | Notes |
 |----------|-------|
-| **AWS Official Practice Exam** | [Skill Builder](https://explore.skillbuilder.aws/learn/course/external/view/elearning/14637/aws-certified-cloud-practitioner-official-practice-exam-clf-c02-english) — free trial no longer available |
+| **AWS Official Practice Exam** | [Skill Builder](https://explore.skillbuilder.aws/learn/course/external/view/elearning/14637/aws-certified-cloud-practitioner-official-practice-exam-clf-c02-english): free trial no longer available |
 | **TutorialsDojo** | Highly recommended. Detailed explanations with review mode |
 | **Stephane Maarek (Udemy)** | [courses.datacumulus.com](https://courses.datacumulus.com/) |
 | **Neil Davis (Udemy)** | [Practice Exams Course](https://www.udemy.com/course/aws-certified-cloud-practitioner-practice-exams-c/) |
@@ -142,7 +142,7 @@ You need to know the pillars at a high level — not every detail.
 
 ### Not Recommended
 
-A Cloud Guru / Pluralsight — their courses have fallen behind the competition.
+A Cloud Guru / Pluralsight: their courses have fallen behind the competition.
 
 ---
 
@@ -167,7 +167,7 @@ The AWS Free Tier lets you experiment with core AWS services at no cost. Service
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Skill Builder Labs
 
@@ -183,18 +183,18 @@ Cloud Quest is a gamified 3D role-playing game that teaches AWS concepts through
 
 ### Third-Party Platforms
 
-- **KodeKloud** — Beginner-friendly AWS scenarios with browser-based labs. Good for building confidence before attempting real AWS accounts.
-- **Whizlabs** — AWS sandbox environment for hands-on practice without worrying about costs.
-- **A Cloud Guru / Pluralsight** — Includes AWS sandboxes for lab exercises. Best used if you have free access through work.
+- **KodeKloud**: Beginner-friendly AWS scenarios with browser-based labs. Good for building confidence before attempting real AWS accounts.
+- **Whizlabs**: AWS sandbox environment for hands-on practice without worrying about costs.
+- **A Cloud Guru / Pluralsight**: Includes AWS sandboxes for lab exercises. Best used if you have free access through work.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
 ## Additional Reading
 
-- [SkillBuilder ExamPrep Course](https://explore.skillbuilder.aws/learn/course/external/view/elearning/16434/exam-prep-standard-course-aws-certified-cloud-practitioner-clf-c02-english) — 4.5-hour course covering exam domains and sample questions
-- [CLF-C02 notes by u/cgreciano](https://psychedelic-cuticle-e7b.notion.site/AWS-Cloud-Practitioner-CLF-C02-1cb86c7395e78094a7cfff1bcec54c81) — popular in the community. Use as a **complementary** resource, not your only source. Also check [his website](https://www.christiangreciano.com/).
+- [SkillBuilder ExamPrep Course](https://explore.skillbuilder.aws/learn/course/external/view/elearning/16434/exam-prep-standard-course-aws-certified-cloud-practitioner-clf-c02-english): 4.5-hour course covering exam domains and sample questions
+- [CLF-C02 notes by u/cgreciano](https://psychedelic-cuticle-e7b.notion.site/AWS-Cloud-Practitioner-CLF-C02-1cb86c7395e78094a7cfff1bcec54c81): popular in the community. Use as a **complementary** resource, not your only source. Also check [his website](https://www.christiangreciano.com/).
 ### AWS Skill Builder Microcredentials
 
 Official AWS Skill Builder learning paths that include focused training, knowledge assessments, and digital badges. Useful for strengthening knowledge in specific AWS domains before or after certification preparation.
@@ -220,14 +220,14 @@ Official free temporary AWS environment for hands-on learning and certification 
 [https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/)
 
 !!! tip
-    Making your own notes or flashcards is always the best approach — the act of writing aids recollection.
+    Making your own notes or flashcards is always the best approach, the act of writing aids recollection.
 
 ---
 
 ## Community Advice
 
 - Hands-on practice matters, even at this level.
-- Don't memorize dumps — they risk a ban and teach nothing.
+- Don't memorize dumps: they risk a ban and teach nothing.
 - Practice exams identify weak areas; review every wrong answer.
 - Read AWS documentation for unfamiliar services.
 
@@ -263,13 +263,13 @@ Possible, but spending on decent practice exams is strongly recommended. If you 
 Absolutely. If you are aiming higher than foundational, go directly to Associate level.
 
 **Can someone new to IT take this exam?**
-Yes — it is designed for beginners.
+Yes, it is designed for beginners.
 
 **Is it worth it?**
 That depends on your goals. Search the community for discussion threads.
 
 **Is coding required?**
-No — this is a beginner-level exam with no coding involved.
+No, this is a beginner-level exam with no coding involved.
 
 ---
 

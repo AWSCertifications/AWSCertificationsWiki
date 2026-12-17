@@ -1,4 +1,4 @@
-# Broken-link audit — 2026-12-03
+# Broken-link audit: 2026-12-03
 
 Scope: the built site at `https://awscertifications.github.io/AWSCertificationsWiki/` (local static build served under the same base), the 30 legacy redirect pages, the 404 page, the 90 Markdown endpoints, `llms.txt`, `rss.xml`, `sitemap-index.xml` and every external URL in `src/content/docs/**/*.mdx` and `README.md`.
 

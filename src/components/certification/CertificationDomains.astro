@@ -1,0 +1,120 @@
+---
+import type { CertificationProfile, DomainDetail } from '../../data/certification-content';
+import type { ExamMeta } from '../../data/exams';
+import { getEvidence, publicValue } from '../../data/evidence';
+import SourceAttribution from '../SourceAttribution.astro';
+
+interface Props {
+  exam: ExamMeta;
+  profile: CertificationProfile;
+}
+
+const { exam, profile } = Astro.props;
+
+const domainRows = exam.domains
+  .map((domain) => ({
+    name: domain.name,
+    weight: publicValue(domain.weight),
+    detail: profile.domainDetails?.[domain.name] as DomainDetail | undefined,
+  }))
+  .filter((domain): domain is { name: string; weight: number; detail: DomainDetail | undefined } => domain.weight !== null);
+
+const totalWeight = domainRows.reduce((total, domain) => total + domain.weight, 0);
+
+const versionSources = (profile.versionChanges?.evidenceIds ?? [])
+  .map((id) => getEvidence(id))
+  .filter((source): source is NonNullable<typeof source> => source !== undefined && source.url !== null);
+---
+
+<section class="cert-section" aria-labelledby="exam-blueprint">
+  <div class="cert-section__head">
+    <h2 class="cert-section__title" id="exam-blueprint">Exam blueprint</h2>
+    <span class="cert-section__kicker">Published weighting</span>
+  </div>
+
+  {domainRows.length > 0 ? (
+    <>
+      <ol class="cert-domains">
+        {domainRows.map((domain, index) => (
+          <li class="cert-domain">
+            {domain.detail ? (
+              <details class="cert-domain__details">
+                <summary class="cert-domain__summary">
+                  <span class="cert-domain__number" aria-hidden="true">{index + 1}</span>
+                  <span class="cert-domain__name">{domain.name}</span>
+                  <span class="cert-domain__track" aria-hidden="true">
+                    <span class="cert-domain__bar" style={`width: ${domain.weight}%`}></span>
+                  </span>
+                  <span class="cert-domain__weight">{domain.weight}%</span>
+                  <span class="cert-domain__chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="cert-domain__body">
+                  <p class="cert-domain__explanation">{domain.detail.explanation}</p>
+                  <p class="cert-domain__subhead">Key task areas</p>
+                  <ul class="cert-domain__topics">
+                    {domain.detail.topics.map((topic) => (
+                      <li>{topic}</li>
+                    ))}
+                  </ul>
+                  <p class="cert-domain__source">Source: official {exam.code} exam guide.</p>
+                </div>
+              </details>
+            ) : (
+              <div class="cert-domain__summary cert-domain__summary--static">
+                <span class="cert-domain__number" aria-hidden="true">{index + 1}</span>
+                <span class="cert-domain__name">{domain.name}</span>
+                <span class="cert-domain__track" aria-hidden="true">
+                  <span class="cert-domain__bar" style={`width: ${domain.weight}%`}></span>
+                </span>
+                <span class="cert-domain__weight">{domain.weight}%</span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p class="cert-section__note">
+        {totalWeight === 100
+          ? 'Weights are published in the official exam guide.'
+          : `Published weights total ${totalWeight}%; no value has been adjusted.`}
+      </p>
+    </>
+  ) : (
+    <p class="cert-section__pending">
+      Domain weights for this historical version are not recorded in the wiki's verified data.
+    </p>
+  )}
+
+  {profile.versionChanges && (
+    <div class="cert-version-changes">
+      <h3>Changes from the previous exam version</h3>
+      <ul>
+        {profile.versionChanges.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      {versionSources.length > 0 && (
+        <SourceAttribution
+          label="View version change sources"
+          count={versionSources.length}
+          countLabel={versionSources.length === 1 ? 'source' : 'sources'}
+        >
+          <ul class="cert-sources">
+            {versionSources.map((source) => (
+              <li class="cert-sources__item">
+                <a class="cert-sources__link" href={source.url ?? undefined}>
+                  {source.title} <span aria-hidden="true">↗</span>
+                </a>
+                {source.accessedAt && (
+                  <p class="cert-sources__meta">
+                    Official source accessed{' '}
+                    <time datetime={source.accessedAt}>{source.accessedAt}</time>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </SourceAttribution>
+      )}
+    </div>
+  )}
+</section>

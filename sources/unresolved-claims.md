@@ -2,6 +2,36 @@
 
 Generated: 2026-12-02T09:22:45.301Z
 
+## Maintenance follow-up (2026-12-16)
+
+The 2026-12-16 local maintenance pass rechecked official sources. The machine-readable record is `sources/official-verification-ledger.json`; public updates are in `src/data/changelog.ts` and the pages listed in the final report. This addendum supersedes the dated status statements below where they differ.
+
+### Resolved or reclassified on 2026-12-16
+
+| Claim | Resolution | Evidence |
+| --- | --- | --- |
+| ETC already retired | Yes. The AWS Educate learner FAQ states the ETC and AWS Educate Job Board were retired on 2026-12-09 in favour of AWS Builder Center. Earlier FAQ text said points and rewards did not transfer and reward requests closed at 12AM UTC that day. | [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US) |
+| ETC references on AWS Educate marketing and AWS Academy pages | Stale. Those pages still mention Job Board/ETC access or rewards; the learner FAQ is the current status source. | AWS Educate page, AWS Academy page and FAQ |
+| Recertification Skill Builder eligibility | AWS Recertification on 2026-12-16 lists one-year Skill Builder maintenance for SAA-C03, DVA-C03, SOA-C03, DEA-C01, MLA-C02, SAP-C03, DOP-C02, SCS-C03 and ANS-C01. AIB-C01, CLF-C02, AIF-C01 and AIP-C01 do not list it. DEA-C01, MLA-C02, SCS-C03 and ANS-C01 are all listed, so the earlier audit concern is resolved. | [AWS Recertification](https://aws.amazon.com/certification/recertification/) |
+| Builder Center badges | Six new badges and six retired badges announced 2026-12-11. Earned badges and rewards remain; in-progress retired-badge progress ended; Student Rewards 7/14/21 milestones unchanged. | [Announcement](https://builder.aws.com/content/3NIfCDpnEaBjtDb173bJmrpjd9J/six-new-badges-are-here-more-ways-to-learn-build-and-connect), [Badges FAQ](https://builder.aws.com/faq#badges) |
+| Student Rewards country exclusions | Current FAQ excludes China, Cuba, Iran, North Korea, Syria, Crimea, Tunisia and Donetsk/Luhansk; Hong Kong and Taiwan are not in the current list. Referral rewards have additional exclusions and count referrals linked from 2026-11-20. | [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards) |
+| CEE AI Get Certified Challenge voucher | Registration closed 2026-08-25. Up to 5,000 eligible participants; complete learning period and score at least 80% on the pre-test for 3 months premium Skill Builder and a 50% voucher for AIF-C01, Machine Learning Engineer - Associate or AIP-C01; voucher usable on or before 2027-01-30; not beta; cannot combine. | [Challenge page](https://builder.aws.com/content/3Er1Y5Olh0D4EuNKiyDAQbpyzQk/join-the-aws-ai-and-ml-get-certified-challenge-for-central-and-eastern-europe) |
+| Microcredential validity and retakes | Catalogue listed 10 on 2026-12-16. AWS Certification FAQs state 12-month validity, renewal from 9 months after passing, and a 25-day wait after a failed attempt; the catalogue also offers a Preview Experience. | Skill Builder catalogue, [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) |
+| DoD SkillBridge link | The old dodskillbridge.defense.gov hostname no longer resolves. The official program site is [skillbridge.mil](https://www.skillbridge.mil/) (DoW SkillBridge). | [DoW SkillBridge](https://www.skillbridge.mil/) |
+| Link-check failures | Localhost examples converted to inline code; exact Reddit Help article URLs and the About Udemy announcement URL excluded as browser-only 403 pages; no AWS domain added to exclusions. | `.lycheeignore`, `.lychee.toml`, README, contribution guide |
+| AIB-C01 and MLA-C02 status | Both remain beta on 2026-12-16; no beta closing or GA date is published. | AIB-C01 page/guide, MLA page |
+
+### Still unresolved on 2026-12-16
+
+| Claim | What remains unknown | Why |
+| --- | --- | --- |
+| Student Rewards voucher scope | Cloud Practitioner only vs Cloud Practitioner or AI Practitioner | Two FAQ answers name Cloud Practitioner; a third names Cloud Practitioner or AI Practitioner. The conflict remained in the live FAQ on 2026-12-16. |
+| Exam Pass Benefit fixed three-year expiry, beta-pass eligibility, cancellation restoration and stacking | No official statement | The public benefits page and beta policy do not state these terms; community claims are not promoted. |
+| AIB-C01 and MLA-C02 beta closing/GA dates | Not published | AIB-C01 early-adopter badge deadline 2027-02-15 is not a GA date; MLA-C02 GA is TBD. |
+| APCR voucher amount and 21 December AI Business Strategist distribution | Not confirmed in the 2026 terms / not found | Terms do not state an amount or exam restriction; voucher FAQ describes supply-dependent 100%/50% vouchers and was last checked 2026-12-06. |
+| AWS Educate and AWS Academy stale ETC copy | Official pages conflict | The learner FAQ says ETC retired 2026-12-09; the Educate marketing page and Academy page/FAQ still mention ETC or Job Board. |
+| Udemy regional prices and per-exam stock | Variable | Product pages were last checked 2026-12-06; the announcement page was live in a browser on 2026-12-16. |
+
 ## Voucher follow-up (2026-12-06)
 
 The Vouchers & Benefits refresh rechecked every live route and split vouchers, built-in beta pricing, conditional rewards, paid retake bundles, reimbursements and free recertification. The detailed record is in `sources/voucher-verification-report.md`; the machine-readable record is `sources/official-verification-ledger.json`.
@@ -90,14 +120,14 @@ Phase 2C checked the 13 candidate exams and six retired/transition records again
 
 ## Inaccessible or incomplete sources
 
-- `1q0vu4p` — 2026 : AWS Vouchers / Exam Discounts / Coupons / Other Certification related promotions: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 30 of 117 reported comments inspected as a top-ranked/update-relevant sample. 16 recommended links extracted. See sources/reddit-extractions/1q0vu4p.md. Frontmatter declared 8 links; 16 parseable resource links found.
-- `1db1vhf` — AWS Certified Developer Associate  (DVA-C02) Resources: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 23 of 55 reported comments inspected as a top-ranked/update-relevant sample. 15 recommended links extracted. See sources/reddit-extractions/1db1vhf.md.
-- `1iqaqck` — AWS Certified Advanced Networking - Specialty (ANS-C01) resources: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 7 of 10 reported comments inspected as a top-ranked/update-relevant sample. 18 recommended links extracted. See sources/reddit-extractions/1iqaqck.md. Frontmatter declared 15 links; 18 parseable resource links found.
-- `1l1pmnr` — The "How long does it take for Exam Results" thread...: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 19 of 56 reported comments inspected as a top-ranked/update-relevant sample. 0 recommended links extracted. See sources/reddit-extractions/1l1pmnr.md.
-- `1it2onf` — Absolute beginners guide to starting on AWS and working way up to Certification levels: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 26 of 63 reported comments inspected as a top-ranked/update-relevant sample. 17 recommended links extracted. See sources/reddit-extractions/1it2onf.md. Frontmatter declared 15 links; 17 parseable resource links found.
-- `199nbun` — No payment options to learn AWS (with Digital Badges) for Beginners: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 19 of 40 reported comments inspected as a top-ranked/update-relevant sample. 23 recommended links extracted. See sources/reddit-extractions/199nbun.md. Frontmatter declared 19 links; 23 parseable resource links found.
-- `1t9buyp` — 32 AWS Knowledge Digital Badges & most are FREE: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 10 of 15 reported comments inspected as a top-ranked/update-relevant sample. 8 recommended links extracted. See sources/reddit-extractions/1t9buyp.md.
-- `1kx9s2q` — ETC - Emerging Talent Community - FAQ on Rewards / Points: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 6 of 16 reported comments inspected as a top-ranked/update-relevant sample. 3 recommended links extracted. See sources/reddit-extractions/1kx9s2q.md.
+- `1q0vu4p`: 2026 : AWS Vouchers / Exam Discounts / Coupons / Other Certification related promotions: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 30 of 117 reported comments inspected as a top-ranked/update-relevant sample. 16 recommended links extracted. See sources/reddit-extractions/1q0vu4p.md. Frontmatter declared 8 links; 16 parseable resource links found.
+- `1db1vhf`: AWS Certified Developer Associate  (DVA-C02) Resources: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 23 of 55 reported comments inspected as a top-ranked/update-relevant sample. 15 recommended links extracted. See sources/reddit-extractions/1db1vhf.md.
+- `1iqaqck`: AWS Certified Advanced Networking - Specialty (ANS-C01) resources: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 7 of 10 reported comments inspected as a top-ranked/update-relevant sample. 18 recommended links extracted. See sources/reddit-extractions/1iqaqck.md. Frontmatter declared 15 links; 18 parseable resource links found.
+- `1l1pmnr`: The "How long does it take for Exam Results" thread...: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 19 of 56 reported comments inspected as a top-ranked/update-relevant sample. 0 recommended links extracted. See sources/reddit-extractions/1l1pmnr.md.
+- `1it2onf`: Absolute beginners guide to starting on AWS and working way up to Certification levels: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 26 of 63 reported comments inspected as a top-ranked/update-relevant sample. 17 recommended links extracted. See sources/reddit-extractions/1it2onf.md. Frontmatter declared 15 links; 17 parseable resource links found.
+- `199nbun`: No payment options to learn AWS (with Digital Badges) for Beginners: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 19 of 40 reported comments inspected as a top-ranked/update-relevant sample. 23 recommended links extracted. See sources/reddit-extractions/199nbun.md. Frontmatter declared 19 links; 23 parseable resource links found.
+- `1t9buyp`: 32 AWS Knowledge Digital Badges & most are FREE: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 10 of 15 reported comments inspected as a top-ranked/update-relevant sample. 8 recommended links extracted. See sources/reddit-extractions/1t9buyp.md.
+- `1kx9s2q`: ETC - Emerging Talent Community - FAQ on Rewards / Points: partial. Phase 2A extraction completed from Reddit JSON. Body reviewed in full; 6 of 16 reported comments inspected as a top-ranked/update-relevant sample. 3 recommended links extracted. See sources/reddit-extractions/1kx9s2q.md.
 
 ## Unresolved conflicts and stale claims
 

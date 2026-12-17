@@ -4,10 +4,11 @@ description: VA GI Bill test reimbursement, VET TEC 2.0, SpouseWorks, IVMF Onwar
 ---
 
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 Military and veteran routes span several different owners. A VA benefit, a Military OneSource scholarship, a Syracuse University program, an Amazon apprenticeship and a Department of Defense transition program are not interchangeable, even when they point to the same cloud career.
 
-This page separates those owners, records what the official pages said on **2026-12-05**, and labels historical or unverified routes. It does not claim that a particular apprenticeship site, training provider or cohort is open.
+This page separates those owners, records what the official pages said on **2026-12-05**, with the DoW SkillBridge link and status rechecked on **2026-12-16**, and labels historical or unverified routes. It does not claim that a particular apprenticeship site, training provider or cohort is open.
 
 ## Who owns which route
 
@@ -19,7 +20,7 @@ This page separates those owners, records what the official pages said on **2026
 | D'Aniello Institute for Veterans and Military Families (IVMF), Syracuse University | Onward to Opportunity (O2O) | Free certification preparation, coaching and employer connections |
 | Amazon | Technical Apprenticeship | Paid cloud and technical apprenticeship for veterans and spouses |
 | Amazon | Military Ambassador, Military Mentoring and Warriors at Amazon | Employee onboarding, mentoring and employee-led community |
-| US Department of Defense | SkillBridge | Transition training with approved providers; eligibility is set by the military service |
+| U.S. Department of War (DoW) | DoW SkillBridge (formerly DoD SkillBridge) | Transition training with approved providers; eligibility is set by the military service |
 | AWS | re/Start, Skills Centers, Educate, Training Live | General cloud training routes, not VA or Amazon benefits |
 
 ## VA: GI Bill licensing and certification test reimbursement
@@ -142,15 +143,15 @@ These are not open to the general public. Do not treat them as a route to an AWS
 
 - [Amazon military careers](https://amazon.jobs/content/en/career-programs/military)
 
-## DoD SkillBridge and Amazon status
+## DoW SkillBridge and Amazon status
 
-SkillBridge is a US Department of Defense transition program. Eligible service members can train with an approved provider during their final period of service, subject to command approval and service-specific rules. It is not an AWS or Amazon program.
+DoW SkillBridge (formerly DoD SkillBridge) is a U.S. Department of War transition program. Eligible service members can train with an approved provider during their final period of service, subject to command approval and service-specific rules. It is not an AWS or Amazon program.
 
-Amazon's current military and apprenticeship pages do not list a live SkillBridge route. A third-party provider directory recorded Amazon's SkillBridge MOU as expired in November 2026. That is not an AWS or DoD statement, so this page treats Amazon SkillBridge as **historical/unverified** and does not present an old listing as current.
+Amazon's current military and apprenticeship pages do not list a live SkillBridge route. A third-party provider directory recorded Amazon's SkillBridge MOU as expired in November 2026. That is not an AWS or DoW statement, so this page treats Amazon SkillBridge as **historical/unverified** and does not present an old listing as current.
 
-Check the DoD SkillBridge provider list and your service's transition office before relying on any employer listing.
+Check the DoW SkillBridge provider list and your service's transition office before relying on any employer listing. The official site moved to `skillbridge.mil`; the old `dodskillbridge.defense.gov` hostname no longer resolves.
 
-- [DoD SkillBridge](https://www.dodskillbridge.defense.gov/)
+- [DoW SkillBridge](https://www.skillbridge.mil/)
 
 ## AWS training routes for veterans and spouses
 
@@ -183,6 +184,8 @@ The archived legacy page stated that the AWS Educate starter account included US
 
 ## Sources and verification
 
+<SourceAttribution label="View sources and verification">
+
 - [VA licensing and certification tests](https://www.va.gov/education/about-gi-bill-benefits/how-to-use-benefits/licensing-and-certification-tests/) and [VA Form 22-0803](https://www.va.gov/forms/22-0803/): official; page last updated 2026-10-23; checked 2026-12-05.
 - [VET TEC 2.0](https://www.va.gov/education/other-va-education-benefits/vet-tec-2/): official; page last updated 2026-12-02; checked 2026-12-05. The openings count (2,061) is dated 2026-12-01.
 - [VET TEC 2.0 provider FAQ](https://benefits.va.gov/gibill/vettec2_training_provider_faqs.asp): official; page last updated 2026-07-29; checked 2026-12-05. It states funding through 30 September 2027 and the 4,000-per-fiscal-year limit.
@@ -190,10 +193,12 @@ The archived legacy page stated that the AWS Educate starter account included US
 - [IVMF Onward to Opportunity](https://ivmf.syracuse.edu/programs/o2o) and the [O2O FAQ](https://ivmf.syracuse.edu/programs/o2o/faq): official; checked 2026-12-05. The FAQ supplied the one-exam limit, eligibility categories, one-time participation and out-of-pocket retake rule.
 - [Amazon Technical Apprenticeship](https://www.amazon.jobs/content/en/teams/amazon-web-services/technical-apprenticeships): official; checked 2026-12-05.
 - [Amazon military careers](https://amazon.jobs/content/en/career-programs/military): official; checked 2026-12-05.
-- [DoD SkillBridge](https://www.dodskillbridge.defense.gov/): official DoD program page; checked 2026-12-05. Amazon's current pages did not list a live SkillBridge route. A third-party provider directory recorded the Amazon MOU as expired in November 2026; that is secondary and is labelled unverified above.
+- [DoW SkillBridge](https://www.skillbridge.mil/): official Department of War program page, checked 2026-12-16; the former dodskillbridge.defense.gov hostname no longer resolves. Amazon's current pages did not list a live SkillBridge route. A third-party provider directory recorded the Amazon MOU as expired in November 2026; that is secondary and is labelled unverified above.
 - [AWS re/Start](https://aws.amazon.com/training/restart/), [AWS Skills Centers](https://aws.amazon.com/training/skills-centers/), [AWS Educate](https://aws.amazon.com/education/awseducate/) and [AWS Training Live](https://aws.amazon.com/training/twitch): official; checked 2026-12-05.
 - [archived programs and Skills to Jobs page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/programs-similar-skills-to-jobs.md): historical migration reference reviewed 2026-12-02; it supplied the military-focused descriptions and the USD 50 Educate credit claim, both labelled historical above.
 
 No Reddit thread was used as a source for this page. No current apprenticeship site, re/Start cohort or Amazon SkillBridge route was verified. The 2,061 VET TEC 2.0 openings are a point-in-time count and will change.
 
-Last reviewed: 2026-12-05.
+Last reviewed: 2026-12-16 (DoW SkillBridge link/status refreshed; other sources checked 2026-12-05).
+
+</SourceAttribution>

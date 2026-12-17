@@ -1,4 +1,4 @@
-# ETC (Emerging Talent Community) — Rewards & Points FAQ
+# ETC (Emerging Talent Community): Rewards & Points FAQ
 
 The **Emerging Talent Community (ETC)** is an AWS program tied to AWS Educate that allowed members to earn points through learning activities and redeem them for exam vouchers and AWS credits. This page summarises the current status and history of the rewards program.
 
@@ -25,7 +25,7 @@ The **Emerging Talent Community (ETC)** is an AWS program tied to AWS Educate th
 | Mid-May 2025 | All exam vouchers ended or were removed. AWS Credits also expired. |
 
 !!! note
-    During its peak popularity, some users created multiple accounts (resulting in bans) or attempted to sell/transfer vouchers — which is not permitted.
+    During its peak popularity, some users created multiple accounts (resulting in bans) or attempted to sell/transfer vouchers, which is not permitted.
 
 ---
 
@@ -56,6 +56,6 @@ No. Per the AWS Educate FAQ: *"No, points do not expire."*
 
 ## Related Pages
 
-- [Vouchers & Discounts](vouchers-discounts.md) — current active promotions for AWS certifications
-- [Free Learning](free-learning.md) — free AWS learning resources
-- [Digital Badges](digital-badges.md) — earn badges through AWS Skill Builder
+- [Vouchers & Discounts](vouchers-discounts.md): current active promotions for AWS certifications
+- [Free Learning](free-learning.md): free AWS learning resources
+- [Digital Badges](digital-badges.md): earn badges through AWS Skill Builder

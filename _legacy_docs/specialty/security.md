@@ -36,7 +36,7 @@ A comprehensive resource guide for the AWS Security Specialty exam.
 1. Get **one** video course:
     - **Exam focus:** Stephane Maarek
 2. Read **whitepapers** and review re:Invent announcements (security changes fast)
-3. Do **one** set of quality practice exams — TutorialsDojo, Stephane Maarek, or Neil Davis
+3. Do **one** set of quality practice exams: TutorialsDojo, Stephane Maarek, or Neil Davis
 
 ---
 
@@ -52,7 +52,7 @@ A comprehensive resource guide for the AWS Security Specialty exam.
 
 ### Free
 
-**AWS Skill Builder — Exam Prep Course**
+**AWS Skill Builder: Exam Prep Course**
 
 Free exam prep course covering the high-level domains.
 
@@ -65,8 +65,8 @@ Free exam prep course covering the high-level domains.
 | **Stephane Maarek** | Frequently updated, exam-focused, recommended for most certification candidates. Best suited for preparing for the latest AWS certification exams. | [courses.datacumulus.com](https://courses.datacumulus.com/) |
 | **Neil Davis** | Solid hands-on course on Udemy | [Udemy](https://www.udemy.com/course/aws-certified-security-specialty/) |
 | **QA Learning (Cloud Academy)** | Enterprise training; includes learning plan and practice exam | [QA Platform](https://platform.qa.com/) |
-| **SkillBuilder Enhanced** | Subscription — same course content as free plus labs | [Skill Builder](https://skillbuilder.aws/) |
-| **ExamPro** | Partially complete — not yet recommended | [exampro.co](https://exampro.co) |
+| **SkillBuilder Enhanced** | Subscription: same course content as free plus labs | [Skill Builder](https://skillbuilder.aws/) |
+| **ExamPro** | Partially complete: not yet recommended | [exampro.co](https://exampro.co) |
 
 !!! warning "Udemy Pricing"
     Never pay more than **USD 20** for any Udemy course. Prices fluctuate daily. Use the author's coupon site, open in incognito, or create a new account for the best price.
@@ -131,7 +131,7 @@ None worth it.
 | **QA Learning** | [QA Platform](https://platform.qa.com/) | Includes learning plan + practice exam |
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam — that is a dump. Using dumps risks a ban. Stick to legitimate sources.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam, that is a dump. Using dumps risks a ban. Stick to legitimate sources.
 
 ---
 
@@ -156,7 +156,7 @@ The AWS Free Tier covers security services: IAM (free), KMS (20,000 requests/mon
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Builder Labs
 
@@ -172,21 +172,21 @@ Skill Builder offers additional security labs covering GuardDuty, Security Hub, 
 
 ### Security Services to Practice
 
-- **AWS IAM** — Write fine-grained policies, set up permission boundaries, and implement least-privilege access.
-- **AWS KMS** — Create and manage keys, enable envelope encryption, and configure key rotation.
-- **Amazon GuardDuty** — Set up threat detection and automate response with EventBridge and Lambda.
-- **AWS Security Hub** — Aggregate findings from GuardDuty, Inspector, Config, and third-party tools.
-- **Amazon Inspector** — Automate vulnerability assessments for EC2 and container workloads.
-- **AWS Config** — Write Config rules for compliance monitoring and remediation.
-- **AWS WAF** — Build web ACLs and rate-based rules to protect applications.
+- **AWS IAM**: Write fine-grained policies, set up permission boundaries, and implement least-privilege access.
+- **AWS KMS**: Create and manage keys, enable envelope encryption, and configure key rotation.
+- **Amazon GuardDuty**: Set up threat detection and automate response with EventBridge and Lambda.
+- **AWS Security Hub**: Aggregate findings from GuardDuty, Inspector, Config, and third-party tools.
+- **Amazon Inspector**: Automate vulnerability assessments for EC2 and container workloads.
+- **AWS Config**: Write Config rules for compliance monitoring and remediation.
+- **AWS WAF**: Build web ACLs and rate-based rules to protect applications.
 
 ### Third-Party Platforms
 
-- **KodeKloud** — Security-focused labs covering IAM policies, KMS, and security automation scenarios.
-- **Whizlabs** — Sandbox for practicing AWS security configurations.
-- **Cloud Academy** — Structured security learning paths with hands-on labs.
+- **KodeKloud**: Security-focused labs covering IAM policies, KMS, and security automation scenarios.
+- **Whizlabs**: Sandbox for practicing AWS security configurations.
+- **Cloud Academy**: Structured security learning paths with hands-on labs.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
@@ -214,7 +214,7 @@ Skill Builder offers additional security labs covering GuardDuty, Security Hub, 
 No. One from each category is enough.
 
 **Do I need hands-on work?**
-Yes — hands-on experience is strongly recommended.
+Yes, hands-on experience is strongly recommended.
 
 **Where can I find vouchers?**
 See [Vouchers & Discounts](../vouchers-discounts.md). Usually no discounts for Specialty exams. Passing SAA gives 50% off SCS.
@@ -226,7 +226,7 @@ You risk a ban. Not worth it.
 Very few free resources exist for this exam. Spending on quality practice exams is strongly recommended.
 
 **Can I take SCS as my first cert?**
-No — you need Solutions Architect Associate level knowledge first.
+No, you need Solutions Architect Associate level knowledge first.
 
 **Are there books for this exam?**
 Books go out of date quickly. A Sybex guide exists but video courses are recommended instead.
@@ -234,7 +234,7 @@ Books go out of date quickly. A Sybex guide exists but video courses are recomme
 **Should I buy TutorialsDojo via Udemy?**
 Not available for Security Specialty on Udemy. Buy direct from their site.
 
-**I failed my practice exams — is that normal?**
+**I failed my practice exams, is that normal?**
 Yes. Very normal. Work through incorrect answers and learn from them.
 
 **What score should I get on practice exams?**

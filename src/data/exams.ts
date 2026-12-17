@@ -73,7 +73,7 @@ export const EXAMS: readonly ExamMeta[] = [
     lifecycle: verified(
       'beta',
       ['aib-c01-official-page', 'aws-aib-c01-beta-announcement'],
-      'Beta delivery began 2026-09-29. AWS has not announced a general-availability date.'
+      'Beta delivery began 2026-09-29. Still beta on 2026-12-16; AWS has not announced a general-availability date.'
     ),
     durationMinutes: verified(
       170,
@@ -121,7 +121,6 @@ export const EXAMS: readonly ExamMeta[] = [
       '1xhqc2i',
       '1y5dg8s',
       '1yb1e1i',
-      '1y9e772',
     ],
     evidence: evidenceByIds([
       'aib-c01-official-page',
@@ -134,7 +133,6 @@ export const EXAMS: readonly ExamMeta[] = [
       'aib-skillbuilder-exam-prep-faq',
       'aib-aws-builder-preparation-article',
       'aib-aws-cert-policies',
-      'aib-neal-davis-udemy-practice-tests',
       '1wtz7gu',
       '1wu3e1w',
       '1wwsvrp',
@@ -143,9 +141,8 @@ export const EXAMS: readonly ExamMeta[] = [
       '1xhqc2i',
       '1y5dg8s',
       '1yb1e1i',
-      '1y9e772',
     ]),
-    lastVerified: '2026-12-04',
+    lastVerified: '2026-12-16',
   },
   {
     id: 'exam-clf-c02',
@@ -195,7 +192,7 @@ export const EXAMS: readonly ExamMeta[] = [
       'aws-clf-c02-announcement',
       '1d1xg1p',
     ]),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-16',
   },
   {
     id: 'exam-aif-c01',
@@ -246,17 +243,17 @@ export const EXAMS: readonly ExamMeta[] = [
     title: 'AWS Certified Solutions Architect - Associate',
     tier: 'Associate',
     description:
-      'Associate certification focused on designing cost- and performance-optimized AWS architectures. It is intended for candidates with AWS Cloud or on-premises IT experience.',
+      'Associate certification for cloud engineers, systems administrators, developers and IT professionals designing secure, resilient, high-performing and cost-optimized AWS architectures.',
     lifecycle: verified(
       'current',
-      ['saa-c03-official-page'],
-      'The exam remains current. The Italian language version retires after 2026-12-31; the exam itself is not retiring.'
+      ['saa-c03-official-page', 'saa-c03-exam-guide'],
+      'SAA-C03 remains current under exam guide version 1.1 (published 2026-10-29). The Italian language version retires after 2026-12-31; the exam itself is not retiring.'
     ),
-    durationMinutes: verified(130, ['saa-c03-official-page']),
+    durationMinutes: verified(130, ['saa-c03-official-page', 'saa-c03-exam-guide']),
     questionCount: verified(
       65,
       ['saa-c03-official-page', 'saa-c03-exam-guide'],
-      '65 questions are presented; 50 questions affect the score.'
+      '65 questions are presented: 50 scored and 15 unscored.'
     ),
     feeUsd: verified(150, ['saa-c03-official-page']),
     passingScore: verified(720, ['saa-c03-exam-guide']),
@@ -277,8 +274,13 @@ export const EXAMS: readonly ExamMeta[] = [
       ['Design Cost-Optimized Architectures', 20],
     ]),
     redditSourceIds: ['1d5kkuw'],
-    evidence: evidenceByIds(['saa-c03-official-page', 'saa-c03-exam-guide', '1d5kkuw']),
-    lastVerified: LAST_VERIFIED,
+    evidence: evidenceByIds([
+      'saa-c03-official-page',
+      'saa-c03-exam-guide',
+      'saa-c03-exam-guide-revisions',
+      '1d5kkuw',
+    ]),
+    lastVerified: '2026-12-17',
   },
   {
     id: 'exam-dva-c03',
@@ -325,9 +327,10 @@ export const EXAMS: readonly ExamMeta[] = [
     evidence: evidenceByIds([
       'dva-c03-official-page',
       'dva-c03-exam-guide',
+      'dva-c03-comparison',
       'aws-september-2026-offerings',
     ]),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-16',
   },
   {
     id: 'exam-soa-c03',
@@ -428,12 +431,14 @@ export const EXAMS: readonly ExamMeta[] = [
     lifecycle: verified(
       'beta',
       ['mla-c02-official-page', 'aws-september-2026-offerings'],
-      'Beta delivery began 2026-09-29 in English. GA delivery begins 2027-01-14; MLA-C01 retires in all languages that day.'
+      'Beta registration opened 2026-09-01; MLA-C01 English delivery ended 2026-09-28; beta delivery began 2026-09-29 in English. GA delivery begins 2027-01-14; MLA-C01 retires in all languages that day.'
     ),
     durationMinutes: verified(170, ['mla-c02-official-page'], 'Beta exam duration.'),
     questionCount: verified(85, ['mla-c02-official-page'], 'Beta exam question count.'),
     feeUsd: verified(75, ['mla-c02-official-page'], 'Beta price; standard price is USD 150.'),
-    passingScore: verified(720, ['mla-c02-exam-guide']),
+    passingScore: pendingFact(
+      'The standard exam minimum scaled passing score is 720; the standard pass or fail threshold does not apply to the beta examination, so no beta passing score is published.'
+    ),
     officialPageUrl: verified(
       'https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/',
       ['mla-c02-official-page']
@@ -458,10 +463,12 @@ export const EXAMS: readonly ExamMeta[] = [
     evidence: evidenceByIds([
       'mla-c02-official-page',
       'mla-c02-exam-guide',
+      'mla-c02-update-blog',
+      'mla-c02-comparison',
       'aws-september-2026-offerings',
       '1fn0hrw',
     ]),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-17',
   },
   {
     id: 'exam-sap-c03',
@@ -550,7 +557,7 @@ export const EXAMS: readonly ExamMeta[] = [
     ]),
     redditSourceIds: ['1hpk48l'],
     evidence: evidenceByIds(['dop-c02-official-page', 'dop-c02-exam-guide', '1hpk48l']),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-17',
   },
   {
     id: 'exam-aip-c01',
@@ -660,11 +667,11 @@ export const EXAMS: readonly ExamMeta[] = [
     title: 'AWS Certified Advanced Networking - Specialty',
     tier: 'Specialty',
     description:
-      'Specialty certification for advanced networking design, implementation, management, and security on AWS. The exam retires after 2026-12-31; AWS names no replacement certification.',
+      'Specialty certification for advanced networking design, implementation, management, and security on AWS. The exam retires after 2026-12-31; AWS names no replacement certification, and certifications earned before retirement remain active for the standard three-year period.',
     lifecycle: verified(
       'retiring',
       ['ans-c01-exam-page'],
-      'Last day to take the exam is 2026-12-31. New certifications will not be issued after retirement.'
+      'Last day to take the exam is 2026-12-31. Certifications earned before retirement remain active for the standard three-year period; new certifications will not be issued after retirement.'
     ),
     durationMinutes: verified(170, ['ans-c01-exam-page']),
     questionCount: verified(
@@ -701,7 +708,7 @@ export const EXAMS: readonly ExamMeta[] = [
       'ans-c01-guide-revisions',
       '1iqaqck',
     ]),
-    lastVerified: '2026-12-04',
+    lastVerified: '2026-12-16',
   },
 ];
 

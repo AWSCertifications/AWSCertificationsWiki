@@ -1,16 +1,16 @@
-# Replacement FAQ post — draft
+# Replacement FAQ post: draft
 
 Status: **unpublished draft**. Do not post, schedule or edit the live subreddit without explicit maintainer approval.
 
 Prepared: 2026-12-02
 
-Suggested title: **r/AWSCertifications FAQ — the community wiki index (2026)**
+Suggested title: **r/AWSCertifications FAQ: the community wiki index (2026)**
 
 Suggested flair: **Mod post** or **Resource**
 
 ---
 
-# r/AWSCertifications FAQ — the community wiki index (2026)
+# r/AWSCertifications FAQ: the community wiki index (2026)
 
 **The wiki is now the index. The original discussions stay exactly where they are.**
 
@@ -51,41 +51,41 @@ Status is the verified position at the 2 December 2026 check. Lifecycle can chan
 | Professional | AWS Certified DevOps Engineer - Professional | DOP-C02 | Current | [Guide](https://awscertifications.github.io/AWSCertificationsWiki/certs/professional/devops-engineer-professional/) |
 | Professional | AWS Certified Generative AI Developer - Professional | AIP-C01 | Current | [Guide](https://awscertifications.github.io/AWSCertificationsWiki/certs/professional/generative-ai-developer-professional/) |
 | Specialty | AWS Certified Security - Specialty | SCS-C03 | Current | [Guide](https://awscertifications.github.io/AWSCertificationsWiki/certs/specialty/security-specialty/) |
-| Specialty | AWS Certified Advanced Networking - Specialty | ANS-C01 | Retiring — last test 31 December 2026 | [Guide](https://awscertifications.github.io/AWSCertificationsWiki/certs/specialty/advanced-networking-specialty/) |
+| Specialty | AWS Certified Advanced Networking - Specialty | ANS-C01 | Retiring: last test 31 December 2026 | [Guide](https://awscertifications.github.io/AWSCertificationsWiki/certs/specialty/advanced-networking-specialty/) |
 
 ## Cost, vouchers and benefits
 
-- [Active vouchers and discounts](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/active/) — only offers with recorded eligibility, region and end date.
-- [Voucher eligibility](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/eligibility/) — the rules that decide whether an offer applies to you.
-- [Exam Pass Benefit](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/exam-pass-benefit/) — the standing 50% benefit after a pass, separate from promotional vouchers.
-- [Voucher archive](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/archive/) — expired and closed offers, kept so old codes are not reused.
+- [Active vouchers and discounts](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/active/): only offers with recorded eligibility, region and end date.
+- [Voucher eligibility](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/eligibility/): the rules that decide whether an offer applies to you.
+- [Exam Pass Benefit](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/exam-pass-benefit/): the standing 50% benefit after a pass, separate from promotional vouchers.
+- [Voucher archive](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/archive/): expired and closed offers, kept so old codes are not reused.
 
 No voucher is presented as active without current terms. Do not buy, sell, swap or transfer an exam benefit; the [community rules](https://awscertifications.github.io/AWSCertificationsWiki/community/rules/) explain the subreddit and AWS Certification Agreement position.
 
 ## Results, retakes and exam day
 
-- [What the exam is like](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-experience/) — check-in, delivery and how results arrive.
-- [Rescheduling](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-rescheduling/) — the verified limits and what rescheduling does not change.
-- [Retakes](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-retakes/) — waiting period and passed-exam restrictions.
-- [Accommodations](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-accommodations/) — what is verified, what is only community-reported, and where to check.
+- [What the exam is like](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-experience/): check-in, delivery and how results arrive.
+- [Rescheduling](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-rescheduling/): the verified limits and what rescheduling does not change.
+- [Retakes](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-retakes/): waiting period and passed-exam restrictions.
+- [Accommodations](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-accommodations/): what is verified, what is only community-reported, and where to check.
 
 The old results thread is still linked below. Its manual wait-time table was a partial snapshot, not a distribution. Use the guide for the verified result window and the official AWS page for the current rule.
 
 ## Free learning, badges and microcredentials
 
-- [Free learning](https://awscertifications.github.io/AWSCertificationsWiki/prepare/free-learning/) — free courses and learning plans, with tier changes flagged.
-- [Digital badges](https://awscertifications.github.io/AWSCertificationsWiki/prepare/digital-badges/) — knowledge badges are not certifications.
-- [Microcredentials](https://awscertifications.github.io/AWSCertificationsWiki/prepare/microcredentials/) — hands-on credentials, with the current catalogue linked.
-- [AWS Skill Builder notes](https://awscertifications.github.io/AWSCertificationsWiki/labs/aws-skill-builder/) — what is free, what is subscription-only, and what has moved.
+- [Free learning](https://awscertifications.github.io/AWSCertificationsWiki/prepare/free-learning/): free courses and learning plans, with tier changes flagged.
+- [Digital badges](https://awscertifications.github.io/AWSCertificationsWiki/prepare/digital-badges/): knowledge badges are not certifications.
+- [Microcredentials](https://awscertifications.github.io/AWSCertificationsWiki/prepare/microcredentials/): hands-on credentials, with the current catalogue linked.
+- [AWS Skill Builder notes](https://awscertifications.github.io/AWSCertificationsWiki/labs/aws-skill-builder/): what is free, what is subscription-only, and what has moved.
 
 Free access changes often. Check the current page before spending time on a path that may now be paid or retired.
 
 ## Pathways, labs, programmes and practice
 
-- [Learning pathways](https://awscertifications.github.io/AWSCertificationsWiki/pathways/) — beginner, solutions architect, developer, DevOps, data, machine learning, security, networking and cloud engineer routes.
-- [Hands-on projects](https://awscertifications.github.io/AWSCertificationsWiki/labs/projects/) and [free tier](https://awscertifications.github.io/AWSCertificationsWiki/labs/free-tier/) — build skills without confusing labs with exam questions.
-- [Practice exams](https://awscertifications.github.io/AWSCertificationsWiki/prepare/practice-exams/) and [practice exam scores](https://awscertifications.github.io/AWSCertificationsWiki/prepare/practice-exam-scores/) — use scores to find gaps, not to predict a pass.
-- [Programs](https://awscertifications.github.io/AWSCertificationsWiki/programs/) and [community resources](https://awscertifications.github.io/AWSCertificationsWiki/community/resources/) — student, community, rewards and regional programmes, with historical status labelled.
+- [Learning pathways](https://awscertifications.github.io/AWSCertificationsWiki/pathways/): beginner, solutions architect, developer, DevOps, data, machine learning, security, networking and cloud engineer routes.
+- [Hands-on projects](https://awscertifications.github.io/AWSCertificationsWiki/labs/projects/) and [free tier](https://awscertifications.github.io/AWSCertificationsWiki/labs/free-tier/): build skills without confusing labs with exam questions.
+- [Practice exams](https://awscertifications.github.io/AWSCertificationsWiki/prepare/practice-exams/) and [practice exam scores](https://awscertifications.github.io/AWSCertificationsWiki/prepare/practice-exam-scores/): use scores to find gaps, not to predict a pass.
+- [Programs](https://awscertifications.github.io/AWSCertificationsWiki/programs/) and [community resources](https://awscertifications.github.io/AWSCertificationsWiki/community/resources/): student, community, rewards and regional programmes, with historical status labelled.
 
 ## Verification and freshness
 
@@ -97,37 +97,37 @@ Community threads were reviewed on the same date. Bodies were read in full; comm
 
 The numbering follows the pinned FAQ by `u/madrasi2021`. The site link is the new index; the Reddit link is the original discussion. Count: **25 discussion links**.
 
-1. **Vouchers and discounts** — [Vouchers & exam discounts](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/) · [2026 vouchers / discounts thread](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/)
-2. **Foundational exam resources** — [Foundational certifications](https://awscertifications.github.io/AWSCertificationsWiki/certs/foundational/)
-   - Cloud Practitioner (CLF) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/)
-   - AI Practitioner (AIF) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1eazhs2/aws_certified_ai_practitioner_aif_resources/)
-3. **Associate exam resources** — [Associate certifications](https://awscertifications.github.io/AWSCertificationsWiki/certs/associate/)
-   - Solutions Architect (SAA) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/)
-   - Developer (DVA) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1db1vhf/aws_certified_developer_associate_dvac02_resources/)
-   - Data Engineer (DEA) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/195sbcj/aws_certified_data_engineer_associate_dea_deac01/)
-   - Machine Learning (MLA) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1fn0hrw/aws_certified_machine_learning_engineer_associate/)
-   - CloudOps, previously SysOps (SOA) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1ncudf1/aws_certified_cloudops_engineer_associate_soac03/)
-4. **Professional exam resources** — [Professional certifications](https://awscertifications.github.io/AWSCertificationsWiki/certs/professional/)
-   - Solutions Architect Professional (SAP) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1go5tv9/aws_certified_solutions_architect_professional/)
-   - DevOps Engineer Professional (DOP) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1hpk48l/aws_certified_devops_engineer_professional_dopc02/)
-   - Generative AI Developer Professional (AIP) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1ovzn53/aws_certified_generative_ai_developer/)
-5. **Specialty exam resources** — [Specialty certifications](https://awscertifications.github.io/AWSCertificationsWiki/certs/specialty/)
-   - Security (SCS) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/)
-   - Advanced Networking (ANS) — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/)
-6. **How long results take** — [What the exam is like](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-experience/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1l1pmnr/the_how_long_does_it_take_for_exam_results_thread/)
-7. **Absolute beginners guide to skilling up for free** — [Learning pathways](https://awscertifications.github.io/AWSCertificationsWiki/pathways/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/)
-8. **Free learning and digital badges** — [Free learning](https://awscertifications.github.io/AWSCertificationsWiki/prepare/free-learning/) and [Digital badges](https://awscertifications.github.io/AWSCertificationsWiki/prepare/digital-badges/)
-   - Beginner level — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/)
-   - Intermediate level — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1d1o522/no_payment_options_to_learn_aws_with_digital/)
-   - 32 Knowledge Badges — [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1t9buyp/32_aws_knowledge_digital_badges_most_are_free/)
-9. **Emerging Talent Community rewards** — [Rewards](https://awscertifications.github.io/AWSCertificationsWiki/programs/rewards/) and [Discontinued programmes](https://awscertifications.github.io/AWSCertificationsWiki/archive/discontinued-programs/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1kx9s2q/etc_emerging_talent_community_faq_on_rewards/)
-10. **TutorialsDojo via Udemy or the official site** — [TutorialsDojo notes](https://awscertifications.github.io/AWSCertificationsWiki/prepare/tutorials-dojo/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/)
-11. **50% off another AWS exam after a pass** — [Exam Pass Benefit](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/exam-pass-benefit/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1hliosn/aws_exam_benefit_50_off_any_other_aws_exam_if_you/)
-12. **How much practice-exam percentage is enough** — [Practice exam scores](https://awscertifications.github.io/AWSCertificationsWiki/prepare/practice-exam-scores/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/)
-13. *(blank in the original — preserved as blank; no topic was invented.)*
-14. **Projects and hands-on practice** — [Projects and labs](https://awscertifications.github.io/AWSCertificationsWiki/labs/projects/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/)
-15. **Free official microcredentials** — [Microcredentials](https://awscertifications.github.io/AWSCertificationsWiki/prepare/microcredentials/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1u5rc9m/5_official_aws_microcredentials_for_free_hands_on/)
-16. **No resale or transfer of 50% exam benefit vouchers** — [Community rules](https://awscertifications.github.io/AWSCertificationsWiki/community/rules/) and [Exam Pass Benefit](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/exam-pass-benefit/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1prmdv5/no_resale_transfer_of_50_exam_benefit_vouchers_in/)
+1. **Vouchers and discounts**: [Vouchers & exam discounts](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/) · [2026 vouchers / discounts thread](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/)
+2. **Foundational exam resources**: [Foundational certifications](https://awscertifications.github.io/AWSCertificationsWiki/certs/foundational/)
+   - Cloud Practitioner (CLF): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1d1xg1p/aws_certified_cloud_practitioner_clfc02_ccp/)
+   - AI Practitioner (AIF): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1eazhs2/aws_certified_ai_practitioner_aif_resources/)
+3. **Associate exam resources**: [Associate certifications](https://awscertifications.github.io/AWSCertificationsWiki/certs/associate/)
+   - Solutions Architect (SAA): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/)
+   - Developer (DVA): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1db1vhf/aws_certified_developer_associate_dvac02_resources/)
+   - Data Engineer (DEA): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/195sbcj/aws_certified_data_engineer_associate_dea_deac01/)
+   - Machine Learning (MLA): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1fn0hrw/aws_certified_machine_learning_engineer_associate/)
+   - CloudOps, previously SysOps (SOA): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1ncudf1/aws_certified_cloudops_engineer_associate_soac03/)
+4. **Professional exam resources**: [Professional certifications](https://awscertifications.github.io/AWSCertificationsWiki/certs/professional/)
+   - Solutions Architect Professional (SAP): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1go5tv9/aws_certified_solutions_architect_professional/)
+   - DevOps Engineer Professional (DOP): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1hpk48l/aws_certified_devops_engineer_professional_dopc02/)
+   - Generative AI Developer Professional (AIP): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1ovzn53/aws_certified_generative_ai_developer/)
+5. **Specialty exam resources**: [Specialty certifications](https://awscertifications.github.io/AWSCertificationsWiki/certs/specialty/)
+   - Security (SCS): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/)
+   - Advanced Networking (ANS): [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1iqaqck/aws_certified_advanced_networking_specialty/)
+6. **How long results take**: [What the exam is like](https://awscertifications.github.io/AWSCertificationsWiki/guide/exam-experience/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1l1pmnr/the_how_long_does_it_take_for_exam_results_thread/)
+7. **Absolute beginners guide to skilling up for free**: [Learning pathways](https://awscertifications.github.io/AWSCertificationsWiki/pathways/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/)
+8. **Free learning and digital badges**: [Free learning](https://awscertifications.github.io/AWSCertificationsWiki/prepare/free-learning/) and [Digital badges](https://awscertifications.github.io/AWSCertificationsWiki/prepare/digital-badges/)
+   - Beginner level: [original discussion](https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/)
+   - Intermediate level: [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1d1o522/no_payment_options_to_learn_aws_with_digital/)
+   - 32 Knowledge Badges: [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1t9buyp/32_aws_knowledge_digital_badges_most_are_free/)
+9. **Emerging Talent Community rewards**: [Rewards](https://awscertifications.github.io/AWSCertificationsWiki/programs/rewards/) and [Discontinued programmes](https://awscertifications.github.io/AWSCertificationsWiki/archive/discontinued-programs/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1kx9s2q/etc_emerging_talent_community_faq_on_rewards/)
+10. **TutorialsDojo via Udemy or the official site**: [TutorialsDojo notes](https://awscertifications.github.io/AWSCertificationsWiki/prepare/tutorials-dojo/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1l1t7a4/jon_bonso_on_udemy_vs_tutorialsdojocom/)
+11. **50% off another AWS exam after a pass**: [Exam Pass Benefit](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/exam-pass-benefit/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1hliosn/aws_exam_benefit_50_off_any_other_aws_exam_if_you/)
+12. **How much practice-exam percentage is enough**: [Practice exam scores](https://awscertifications.github.io/AWSCertificationsWiki/prepare/practice-exam-scores/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/15n62c8/mapping_practice_exam_results_to_predicting_real/)
+13. *(blank in the original: preserved as blank; no topic was invented.)*
+14. **Projects and hands-on practice**: [Projects and labs](https://awscertifications.github.io/AWSCertificationsWiki/labs/projects/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1ogjkqf/resources_to_get_hands_on_for_passing_exams_and/)
+15. **Free official microcredentials**: [Microcredentials](https://awscertifications.github.io/AWSCertificationsWiki/prepare/microcredentials/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1u5rc9m/5_official_aws_microcredentials_for_free_hands_on/)
+16. **No resale or transfer of 50% exam benefit vouchers**: [Community rules](https://awscertifications.github.io/AWSCertificationsWiki/community/rules/) and [Exam Pass Benefit](https://awscertifications.github.io/AWSCertificationsWiki/vouchers/exam-pass-benefit/) · [original discussion](https://www.reddit.com/r/AWSCertifications/comments/1prmdv5/no_resale_transfer_of_50_exam_benefit_vouchers_in/)
 
 Some original threads were written for, or still discuss, versions that have since been retired or renamed: DVA-C02, SAP-C02, SOA-C02, SCS-C02 and MLA-C01. Do not treat those threads as current exam guides. Use the [certification archive](https://awscertifications.github.io/AWSCertificationsWiki/certs/archive/) or the [retired certifications list](https://awscertifications.github.io/AWSCertificationsWiki/archive/retired-certifications/).
 

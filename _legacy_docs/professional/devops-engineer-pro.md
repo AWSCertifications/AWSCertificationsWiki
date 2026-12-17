@@ -33,11 +33,11 @@ A comprehensive resource guide for the AWS DevOps Engineer Professional exam.
 
 ## tl;dr
 
-1. **Associate level first** — you need Developer Associate + SysOps Associate knowledge
+1. **Associate level first**: you need Developer Associate + SysOps Associate knowledge
 2. Get **one** video course:
     - **Exam-focused:** Stephane Maarek
 3. Read **whitepapers** and review **re:Invent** announcements
-4. Do **one** set of quality practice exams — TutorialsDojo or Udemy
+4. Do **one** set of quality practice exams: TutorialsDojo or Udemy
 5. Consider **exam center** and **ESL+30 min** accommodation if eligible
 
 ---
@@ -54,7 +54,7 @@ A comprehensive resource guide for the AWS DevOps Engineer Professional exam.
 
 ### Free
 
-**AWS Skill Builder — Exam Prep Course**
+**AWS Skill Builder: Exam Prep Course**
 
 Covers high-level domains but is **not** a comprehensive deep dive.
 
@@ -69,7 +69,7 @@ Covers high-level domains but is **not** a comprehensive deep dive.
 |------------|-------------|------|
 | **Stephane Maarek** | Frequently updated, exam-focused, recommended for most certification candidates. Best suited for preparing for the latest AWS certification exams. | [courses.datacumulus.com](https://courses.datacumulus.com/) |
 | **QA Learning** | Enterprise training; includes learning plan and practice exam | [QA Platform](https://platform.qa.com/learning-paths/aws-devops-engineer-professional-dop-c02-certification-preparation-for-aws-4694/) |
-| **ExamPro** | Partially complete — not yet recommended | [exampro.co](https://exampro.co) |
+| **ExamPro** | Partially complete: not yet recommended | [exampro.co](https://exampro.co) |
 
 !!! warning "Udemy Pricing"
     Never pay more than **USD 20** for any Udemy course. Prices fluctuate daily. Use the author's coupon site, open in incognito, or create a new account for the best price.
@@ -86,22 +86,22 @@ Covers high-level domains but is **not** a comprehensive deep dive.
 
 **AWS Developer Tools**
 
-- [CodeCommit](https://aws.amazon.com/codecommit/), [CodeBuild](https://aws.amazon.com/codebuild/), [CodeDeploy](https://aws.amazon.com/codedeploy/), [CodePipeline](https://aws.amazon.com/codepipeline/) — core CI/CD services
-- [CloudFormation](https://aws.amazon.com/cloudformation/) — infrastructure as code
-- [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/) — platform as a service
+- [CodeCommit](https://aws.amazon.com/codecommit/), [CodeBuild](https://aws.amazon.com/codebuild/), [CodeDeploy](https://aws.amazon.com/codedeploy/), [CodePipeline](https://aws.amazon.com/codepipeline/): core CI/CD services
+- [CloudFormation](https://aws.amazon.com/cloudformation/): infrastructure as code
+- [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/): platform as a service
 
 **Monitoring & Logging**
 
-- [CloudWatch](https://aws.amazon.com/cloudwatch/) — metrics, alarms, logs, dashboards
-- [CloudTrail](https://aws.amazon.com/cloudtrail/) — API auditing
-- [AWS Config](https://aws.amazon.com/config/) — compliance and configuration tracking
-- [Systems Manager](https://aws.amazon.com/systems-manager/) — operational management
+- [CloudWatch](https://aws.amazon.com/cloudwatch/): metrics, alarms, logs, dashboards
+- [CloudTrail](https://aws.amazon.com/cloudtrail/): API auditing
+- [AWS Config](https://aws.amazon.com/config/): compliance and configuration tracking
+- [Systems Manager](https://aws.amazon.com/systems-manager/): operational management
 
 **Security & Compliance**
 
-- [IAM](https://aws.amazon.com/iam/) — identity and access management
-- [KMS](https://aws.amazon.com/kms/) — key management and encryption
-- [Secrets Manager](https://aws.amazon.com/secrets-manager/) — secret rotation and storage
+- [IAM](https://aws.amazon.com/iam/): identity and access management
+- [KMS](https://aws.amazon.com/kms/): key management and encryption
+- [Secrets Manager](https://aws.amazon.com/secrets-manager/): secret rotation and storage
 
 **Well-Architected Framework**
 
@@ -151,7 +151,7 @@ None worth it for this exam.
 | **QA Learning** | [QA Platform](https://platform.qa.com/learning-paths/aws-devops-engineer-professional-dop-c02-certification-preparation-for-aws-4694/) | Includes learning plan + practice exam |
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam — that is a dump. Using dumps risks a ban. Stick to legitimate sources.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam, that is a dump. Using dumps risks a ban. Stick to legitimate sources.
 
 ---
 
@@ -176,17 +176,17 @@ The AWS Free Tier covers core DOP services: CodePipeline (free), CodeBuild (100 
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### Advanced DevOps Projects
 
 At the Professional level, build end-to-end pipelines that demonstrate operational excellence:
 
-- **CI/CD pipelines** — Build multi-stage pipelines with CodePipeline, CodeBuild, and CodeDeploy across multiple environments.
-- **Infrastructure as Code** — Write complex CloudFormation templates with nested stacks, StackSets, and custom resources.
-- **Configuration management** — Use Systems Manager to manage configurations, patching, and compliance at scale.
-- **Monitoring & observability** — Set up centralized logging, distributed tracing with X-Ray, and composite alarms.
-- **Security automation** — Automate security responses with Lambda, Config rules, and EventBridge.
+- **CI/CD pipelines**: Build multi-stage pipelines with CodePipeline, CodeBuild, and CodeDeploy across multiple environments.
+- **Infrastructure as Code**: Write complex CloudFormation templates with nested stacks, StackSets, and custom resources.
+- **Configuration management**: Use Systems Manager to manage configurations, patching, and compliance at scale.
+- **Monitoring & observability**: Set up centralized logging, distributed tracing with X-Ray, and composite alarms.
+- **Security automation**: Automate security responses with Lambda, Config rules, and EventBridge.
 
 ### AWS Skill Builder Labs
 
@@ -196,10 +196,10 @@ Skill Builder offers advanced DevOps labs covering CI/CD, infrastructure as code
 
 ### Third-Party Platforms
 
-- **KodeKloud** — DevOps-focused labs covering CI/CD, Terraform, Docker, and Kubernetes on AWS.
-- **Cloud Academy** — Professional-level DevOps learning paths with hands-on labs.
+- **KodeKloud**: DevOps-focused labs covering CI/CD, Terraform, Docker, and Kubernetes on AWS.
+- **Cloud Academy**: Professional-level DevOps learning paths with hands-on labs.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
@@ -218,7 +218,7 @@ Skill Builder offers advanced DevOps labs covering CI/CD, infrastructure as code
 - Read every question carefully.
 - Eliminate wrong answers first.
 - Flag difficult questions and come back to them.
-- Consider exam center over home — the exam is 3 hours long.
+- Consider exam center over home: the exam is 3 hours long.
 
 ---
 
@@ -228,7 +228,7 @@ Skill Builder offers advanced DevOps labs covering CI/CD, infrastructure as code
 No. One from each category is enough. Example: Stephane Maarek's course + TutorialsDojo.
 
 **Do I need hands-on work?**
-Yes — hands-on experience is **required** at the Professional level. Use a sandbox or your own account (with billing alarms enabled).
+Yes, hands-on experience is **required** at the Professional level. Use a sandbox or your own account (with billing alarms enabled).
 
 **Where can I find vouchers?**
 See [Vouchers & Discounts](../vouchers-discounts.md).
@@ -237,9 +237,9 @@ See [Vouchers & Discounts](../vouchers-discounts.md).
 The exam is 3 hours long. Exam center is recommended for fewer distractions.
 
 **Is ESL accommodation available?**
-Yes — ESL+30 minutes is available at exam centers. You need to select it during registration.
+Yes: ESL+30 minutes is available at exam centers. You need to select it during registration.
 
-**I skipped DVA and/or SOA — is that okay?**
+**I skipped DVA and/or SOA, is that okay?**
 No. You must learn the curriculum covered by the Developer Associate and SysOps Associate exams.
 
 **Can someone new to IT take this?**
@@ -252,15 +252,15 @@ It is the gold standard for DevOps on AWS, though the market is tough.
 Basic CLI and scripting skills are needed. AI tools can help, but you should understand the concepts.
 
 **Can I use ChatGPT / Amazon Q to learn?**
-Use them cautiously — they can give incorrect answers. Always double-check against official docs.
+Use them cautiously: they can give incorrect answers. Always double-check against official docs.
 
 **Are there books for this exam?**
 Books go out of date too quickly. Video courses are recommended instead.
 
 **Should I buy TutorialsDojo via Udemy or direct?**
-Buy direct from their site — the **review mode** lets you go question-by-question rather than taking full exams.
+Buy direct from their site, the **review mode** lets you go question-by-question rather than taking full exams.
 
-**I keep failing practice exams — is that normal?**
+**I keep failing practice exams, is that normal?**
 Yes. Video courses don't cover 100% of the curriculum. Work through incorrect answers and learn from them.
 
 **What score should I get on practice exams?**

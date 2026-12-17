@@ -25,7 +25,7 @@ A comprehensive resource guide for the AWS Certified AI Practitioner exam.
 | Cost | $100 USD |
 | Passing Score | 700 / 1000 |
 | Questions | 65 (50 scored + 15 unscored) |
-| Recommended Experience | None — foundational level |
+| Recommended Experience | None: foundational level |
 | Official Page | [AWS AI Practitioner](https://aws.amazon.com/certification/certified-ai-practitioner/) |
 
 !!! tip "Last Updated"
@@ -35,10 +35,10 @@ A comprehensive resource guide for the AWS Certified AI Practitioner exam.
 
 Everyone can benefit from learning the AI Practitioner material. Whether you should actually take the exam depends on your background:
 
-- **Complete beginners** — Yes. AIF is designed for you. It covers AI/ML concepts without assuming deep technical skills.
-- **Students** — Yes. Foundational level with no strict prerequisites.
-- **Experienced ML practitioners** — You may already know this material. Consider going directly to [ML Engineer Associate](../associate/machine-learning.md).
-- **Existing cloud professionals** — Learning the material builds AI literacy; taking the exam is optional.
+- **Complete beginners**: Yes. AIF is designed for you. It covers AI/ML concepts without assuming deep technical skills.
+- **Students**: Yes. Foundational level with no strict prerequisites.
+- **Experienced ML practitioners**: You may already know this material. Consider going directly to [ML Engineer Associate](../associate/machine-learning.md).
+- **Existing cloud professionals**: Learning the material builds AI literacy; taking the exam is optional.
 
 Learning the material is valuable regardless of whether you take the certification.
 
@@ -62,8 +62,8 @@ Learning the material is valuable regardless of whether you take the certificati
 1. Read the [Exam Guide](https://d1.awsstatic.com/training-and-certification/docs-ai-practitioner/AWS-Certified-AI-Practitioner_Exam-Guide.pdf)
 2. Do **one** video course
 3. Do **one** set of quality practice exams (not dumps)
-4. Optional — Complete [Cloud Quest: Generative AI](https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83V) for a free badge
-5. Optional — Play the [Card Clash: Generative AI Game](https://skillbuilder.aws/learn/7V665TRGMY/aws-card-clash--an-architecture-design-game/7RJQ9341Z8)
+4. Optional: Complete [Cloud Quest: Generative AI](https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83V) for a free badge
+5. Optional: Play the [Card Clash: Generative AI Game](https://skillbuilder.aws/learn/7V665TRGMY/aws-card-clash--an-architecture-design-game/7RJQ9341Z8)
 6. Check for [vouchers and discounts](../vouchers-discounts.md)
 7. Take and pass the exam!
 
@@ -84,7 +84,7 @@ Andrew also offers additional material on [ExamPro](https://www.exampro.co/aif-c
 ### Paid
 
 !!! warning "Udemy Pricing"
-    Never pay more than **USD 15–20** for any Udemy course. Prices fluctuate daily — open in incognito or use coupon codes from the author's site.
+    Never pay more than **USD 15–20** for any Udemy course. Prices fluctuate daily, open in incognito or use coupon codes from the author's site.
 
 | Instructor | Link |
 |------------|------|
@@ -92,9 +92,9 @@ Andrew also offers additional material on [ExamPro](https://www.exampro.co/aif-c
 | **Frank Kane** | [Udemy Course](https://www.udemy.com/course/aws-certified-ai-practitioner-aif-c01-hands-on-in-depth) |
 | **QA Learning** | [QA AIF Course](https://platform.qa.com/learning-paths/aws-certified-ai-practitioner-aif-c01-certification-preparation-14841/) |
 
-**AWS Skill Builder — Exam Prep Plan**
+**AWS Skill Builder: Exam Prep Plan**
 
-Covers all domain-specific learning. The new interface shows both free and paid tiers — you can do the free bits alone.
+Covers all domain-specific learning. The new interface shows both free and paid tiers, you can do the free bits alone.
 
 [Access the learning plan](https://skillbuilder.aws/learning-plan/3NRN71QZR2/exam-prep-plan-aws-certified-ai-practitioner-aifc01--english/FBV4STG94B)
 
@@ -106,12 +106,12 @@ Covers all domain-specific learning. The new interface shows both free and paid 
 ## Practice Exams
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the real exam — that is a dump. Using dumps risks a ban. Stick to legitimate sources.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the real exam, that is a dump. Using dumps risks a ban. Stick to legitimate sources.
 
 ### Free
 
 - [AWS Official 20-question set](https://skillbuilder.aws/learn/4URFGY63KV/official-practice-question-set-aws-certified-ai-practitioner--aifc01--english/FVG43Y1PAX)
-- [ExamPro — 1 free practice exam](https://www.exampro.co/aif-c01)
+- [ExamPro: 1 free practice exam](https://www.exampro.co/aif-c01)
 
 ### Paid
 
@@ -144,7 +144,7 @@ The AWS Free Tier includes services relevant to AI/ML practice, such as Amazon B
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Skill Builder Labs
 
@@ -154,10 +154,10 @@ Skill Builder offers guided AI/ML labs covering Amazon Bedrock, SageMaker, and f
 
 ### AI/ML Services to Practice
 
-- **Amazon Bedrock** — Experiment with foundation models, agents, and knowledge bases.
-- **Amazon SageMaker** — Build, train, and deploy machine learning models.
-- **AWS Lambda** — Build serverless AI workflows and data processing pipelines.
-- **Amazon Transcribe / Polly / Rekognition** — Practice with AWS AI services covered in the exam.
+- **Amazon Bedrock**: Experiment with foundation models, agents, and knowledge bases.
+- **Amazon SageMaker**: Build, train, and deploy machine learning models.
+- **AWS Lambda**: Build serverless AI workflows and data processing pipelines.
+- **Amazon Transcribe / Polly / Rekognition**: Practice with AWS AI services covered in the exam.
 
 ### AWS Cloud Quest
 
@@ -167,21 +167,21 @@ Cloud Quest: Generative AI is a free gamified learning experience that covers Be
 
 ### Additional Resources
 
-- [Card Clash: Architecture Design Game](https://skillbuilder.aws/learn/7V665TRGMY/aws-card-clash--an-architecture-design-game/7RJQ9341Z8) — Free architectural pattern game on Skill Builder
+- [Card Clash: Architecture Design Game](https://skillbuilder.aws/learn/7V665TRGMY/aws-card-clash--an-architecture-design-game/7RJQ9341Z8): Free architectural pattern game on Skill Builder
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
 ## Additional Reading
 
 - [Generative AI Learning Plan for Developers](https://skillbuilder.aws/learning-plan/5C9XQBTXBB/generative-ai-learning-plan-for-developers-includes-labs/EGATKJP13J)
-- [Amazon Bedrock — Getting Started](https://skillbuilder.aws/learn/63KTRM86DQ/amazon-bedrock-getting-started/SC2Y3HMAUE)
+- [Amazon Bedrock: Getting Started](https://skillbuilder.aws/learn/63KTRM86DQ/amazon-bedrock-getting-started/SC2Y3HMAUE)
 - [Building Generative AI Applications using Amazon Bedrock](https://explore.skillbuilder.aws/learn/course/external/view/elearning/17904/building-generative-ai-applications-using-amazon-bedrock-aws-digital-training)
 - [AI Language Service Learning Plan](https://skillbuilder.aws/learning-plan/TKSBCYM1TR/ai-language-service-learning-plan/X4RNM6NX73)
 - [Foundations of Prompt Engineering](https://skillbuilder.aws/learn/VF6H4SZ1BU/foundations-of-prompt-engineering/7U8XFUVXDT)
-- [AWS Well-Architected — Generative AI on AWS](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-on-aws/)
-- [AWS Learning Programs & Badges](../microcredentials.md) — hands-on skill validation
+- [AWS Well-Architected: Generative AI on AWS](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-on-aws/)
+- [AWS Learning Programs & Badges](../microcredentials.md): hands-on skill validation
 ### AWS Skill Builder Microcredentials
 
 Official AWS Skill Builder learning paths that include focused training, knowledge assessments, and digital badges. Useful for strengthening knowledge in specific AWS domains before or after certification preparation.
@@ -211,7 +211,7 @@ Official free temporary AWS environment for hands-on learning and certification 
 ## Community Advice
 
 - Hands-on practice with Amazon Bedrock and SageMaker helps reinforce concepts.
-- Don't memorize dumps — they risk a ban and teach nothing.
+- Don't memorize dumps: they risk a ban and teach nothing.
 - Practice exams identify weak areas; review every wrong answer.
 - Read AWS documentation for unfamiliar AI/ML services.
 
@@ -241,13 +241,13 @@ Yes. There are new question types beyond standard multiple choice.
 65 questions.
 
 **Can someone with no AI experience pass this exam?**
-Yes — this is a foundational exam. Zero experience is acceptable.
+Yes, this is a foundational exam. Zero experience is acceptable.
 
 **Should I take Cloud Practitioner first?**
 Not required. You can start directly with AI Practitioner.
 
 **Does passing AIF renew my Cloud Practitioner?**
-**No.** AIF will not renew CLF-CCP. Use the [Cloud Quest Recertify](https://explore.skillbuilder.aws/learn/course/external/view/elearning/17623/aws-cloud-quest-recertify-cloud-practitioner) game instead — it is free.
+**No.** AIF will not renew CLF-CCP. Use the [Cloud Quest Recertify](https://explore.skillbuilder.aws/learn/course/external/view/elearning/17623/aws-cloud-quest-recertify-cloud-practitioner) game instead: it is free.
 
 ---
 

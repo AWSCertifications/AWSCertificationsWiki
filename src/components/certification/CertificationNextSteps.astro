@@ -1,0 +1,45 @@
+---
+import type { CertificationProfile } from '../../data/certification-content';
+import type { ExamMeta } from '../../data/exams';
+import { getExamRoute } from '../../lib/exam-links';
+import { withBase } from '../../lib/paths';
+
+interface Props {
+  exam: ExamMeta;
+  profile: CertificationProfile;
+  relatedExams: readonly ExamMeta[];
+}
+
+const { exam, profile, relatedExams } = Astro.props;
+---
+
+<section class="cert-section" aria-labelledby="next-steps">
+  <div class="cert-section__head">
+    <h2 class="cert-section__title" id="next-steps">Continue learning</h2>
+    <span class="cert-section__kicker">Next steps</span>
+  </div>
+
+  <p class="cert-next__note">{profile.nextStep}</p>
+
+  {relatedExams.length > 0 && (
+    <ul class="cert-related">
+      {relatedExams.map((relatedExam) => (
+        <li>
+          <a class="cert-related__link" href={withBase(getExamRoute(relatedExam))}>
+            <span class="cert-related__title">{relatedExam.title}</span>
+            <span class="cert-related__meta">{relatedExam.code} · {relatedExam.tier}</span>
+            <span class="cert-related__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <p class="cert-next__links">
+    <a href={withBase('/pathways/')}>Role-based certification pathways</a>
+    <span aria-hidden="true"> · </span>
+    <a href={withBase('/prepare/microcredentials/')}>AWS microcredentials</a>
+    <span aria-hidden="true"> · </span>
+    <a href={withBase(`/certs/${exam.tier.toLowerCase()}/`)}>All {exam.tier} certifications</a>
+  </p>
+</section>

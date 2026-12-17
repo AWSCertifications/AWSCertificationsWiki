@@ -1,4 +1,4 @@
-# AGENTS.md — AWSCertificationsWiki v2
+# AGENTS.md: AWSCertificationsWiki v2
 
 Permanent project rules for every agent and every phase. Read this file before doing any work.
 
@@ -10,10 +10,10 @@ The site replaces the subreddit FAQ post's role as the central knowledge index. 
 
 ## Source-of-truth hierarchy
 
-1. **Community advice/resources** — the parent FAQ post and its 25 linked discussions. Preserve recommendations, distinctions, caveats and author context.
-2. **Official AWS facts** — AWS certification pages, exam guides, AWS blogs, Pearson VUE and named issuing providers. Use these for exam codes, lifecycle, fees, durations, domains, dates and voucher terms.
-3. **Legacy MkDocs site** — migration input and route/asset inventory. Never let it override richer or newer Reddit material.
-4. **MSFTHub** — UX/discovery reference only. Do not copy Microsoft branding, text, code, CSS or exact designs.
+1. **Community advice/resources**: the parent FAQ post and its 25 linked discussions. Preserve recommendations, distinctions, caveats and author context.
+2. **Official AWS facts**: AWS certification pages, exam guides, AWS blogs, Pearson VUE and named issuing providers. Use these for exam codes, lifecycle, fees, durations, domains, dates and voucher terms.
+3. **Legacy MkDocs site**: migration input and route/asset inventory. Never let it override richer or newer Reddit material.
+4. **MSFTHub**: UX/discovery reference only. Do not copy Microsoft branding, text, code, CSS or exact designs.
 
 Never blur community recommendations, official AWS facts and third-party claims.
 

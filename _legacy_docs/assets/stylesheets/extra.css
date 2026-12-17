@@ -130,7 +130,7 @@
   margin: 1rem 0;
 }
 
-/* Certification header card — badge + meta */
+/* Certification header card: badge + meta */
 .cert-header {
   display: flex;
   flex-wrap: wrap;

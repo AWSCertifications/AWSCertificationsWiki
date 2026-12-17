@@ -37,7 +37,7 @@ A comprehensive resource guide for the AWS Solutions Architect Associate exam.
     - **Free:** Andrew Brown's YouTube course
     - **Exam-focused:** Stephane Maarek on Udemy
 2. Read **whitepapers** (especially WAF) and review re:Invent announcements
-3. Do **one** set of quality practice exams — TutorialsDojo or Stephane Maarek
+3. Do **one** set of quality practice exams: TutorialsDojo or Stephane Maarek
 4. Take and pass the exam!
 
 ---
@@ -54,9 +54,9 @@ A comprehensive resource guide for the AWS Solutions Architect Associate exam.
 
 ### Free
 
-**AWS Skill Builder — Exam Prep Course**
+**AWS Skill Builder: Exam Prep Course**
 
-Covers high-level domains but is **not** a comprehensive deep dive. The learning plan includes both free and paid items — you can take just the free ones.
+Covers high-level domains but is **not** a comprehensive deep dive. The learning plan includes both free and paid items, you can take just the free ones.
 
 [Search Skill Builder for SAA](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=free&category=learning_plan)
 
@@ -92,7 +92,7 @@ Andrew also has additional content on [ExamPro](https://exampro.co).
 
 ## Additional Material
 
-**WAF — Well-Architected Framework**
+**WAF: Well-Architected Framework**
 
 - [AWS WAF Overview](https://aws.amazon.com/architecture/well-architected/)
 - Read the **Reliability** and **Cost Optimization** whitepapers from [AWS Whitepapers](https://aws.amazon.com/whitepapers/)
@@ -100,7 +100,7 @@ Andrew also has additional content on [ExamPro](https://exampro.co).
 **Cheat Sheets (for revision only)**
 
 - [TutorialsDojo Cheat Sheets](https://tutorialsdojo.com/aws-cheat-sheets/)
-- [Neil Davis — Digital Cloud Cheat Sheets](https://digitalcloud.training/category/aws-cheat-sheets/aws-solutions-architect-associate/)
+- [Neil Davis: Digital Cloud Cheat Sheets](https://digitalcloud.training/category/aws-cheat-sheets/aws-solutions-architect-associate/)
 
 ### AWS Skill Builder Microcredentials
 
@@ -132,8 +132,8 @@ Official free temporary AWS environment for hands-on learning and certification 
 
 ### Free
 
-- [AWS Official Practice Questions — 20 free questions](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=free&searchText=%22official+practice+question+set%22)
-- [ExamPro — 1 free practice exam](https://exampro.co)
+- [AWS Official Practice Questions: 20 free questions](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=free&searchText=%22official+practice+question+set%22)
+- [ExamPro: 1 free practice exam](https://exampro.co)
 
 ### Paid
 
@@ -148,11 +148,11 @@ Official free temporary AWS environment for hands-on learning and certification 
 | **QA Learn** | [QA Platform](https://platform.qa.com/learning-paths/aws-solutions-architect-associate-saa-c03-certification-preparation-for-aws-1-7446/) | Includes learning plan + practice exam |
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam — that is a dump. Using dumps risks a ban. Stick to legitimate sources.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam, that is a dump. Using dumps risks a ban. Stick to legitimate sources.
 
 ### Not Recommended
 
-A Cloud Guru / Pluralsight — their courses have fallen behind. If you have free access via work, use their sandbox/labs but do not rely on their courses or practice exams.
+A Cloud Guru / Pluralsight, their courses have fallen behind. If you have free access via work, use their sandbox/labs but do not rely on their courses or practice exams.
 
 ---
 
@@ -183,7 +183,7 @@ The AWS Free Tier covers core SAA services: EC2 (750 hours/month), S3 (5 GB), RD
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Builder Labs
 
@@ -199,16 +199,16 @@ Skill Builder offers additional guided labs focused on architectural patterns in
 
 ### Architecture Projects
 
-- **Cloud Resume Challenge** — Build a serverless resume website using S3, Lambda, DynamoDB, API Gateway, and CloudFront. A popular community project that covers many SAA concepts.
-- **KodeKloud** — AWS architecture scenarios with hands-on labs covering VPC design, EC2 auto scaling, load balancing, and hybrid networking.
+- **Cloud Resume Challenge**: Build a serverless resume website using S3, Lambda, DynamoDB, API Gateway, and CloudFront. A popular community project that covers many SAA concepts.
+- **KodeKloud**: AWS architecture scenarios with hands-on labs covering VPC design, EC2 auto scaling, load balancing, and hybrid networking.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
 ## Community Advice
 
-- Hands-on practice matters. Don't just watch videos — build things.
+- Hands-on practice matters. Don't just watch videos: build things.
 - Don't memorize dumps.
 - Practice exams identify weak areas; review every wrong answer.
 - Read AWS documentation for unfamiliar services.
@@ -231,7 +231,7 @@ Skill Builder offers additional guided labs focused on architectural patterns in
 No. One from each category is enough. Example: Stephane Maarek's course + TutorialsDojo.
 
 **Do I need hands-on work?**
-Yes — hands-on experience is strongly recommended at the Associate level. Use a sandbox or your own account (with billing alarms enabled).
+Yes, hands-on experience is strongly recommended at the Associate level. Use a sandbox or your own account (with billing alarms enabled).
 
 **Where can I find vouchers?**
 See [Vouchers & Discounts](../vouchers-discounts.md).
@@ -242,7 +242,7 @@ You risk a ban. Not worth it.
 **Can I pass with only free resources?**
 Possible, but spending on quality practice exams is strongly recommended.
 
-**I skipped CCP — is that okay?**
+**I skipped CCP, is that okay?**
 Yes. Almost all SAA courses teach from scratch.
 
 **Can someone new to IT take this?**
@@ -252,13 +252,13 @@ Yes, but be prepared to invest significant time.
 No coding is required, but basic scripting and AWS CLI knowledge are very helpful.
 
 **Can I use ChatGPT / Amazon Q to learn?**
-Use them cautiously — they can give incorrect answers. Always double-check against official docs.
+Use them cautiously: they can give incorrect answers. Always double-check against official docs.
 
 **Should I buy TutorialsDojo via Udemy or direct?**
-Buy direct from their site — the **review mode** lets you go question-by-question rather than taking full exams.
+Buy direct from their site, the **review mode** lets you go question-by-question rather than taking full exams.
 
 **Why are practice exams harder than the video course?**
-Video courses don't cover 100% of the curriculum. That's normal — work through incorrect answers and learn from them.
+Video courses don't cover 100% of the curriculum. That's normal, work through incorrect answers and learn from them.
 
 **What score should I get on practice exams?**
 There is no magic number. High 80s is good, but the **learning** from reviewing incorrect answers matters more than the score.

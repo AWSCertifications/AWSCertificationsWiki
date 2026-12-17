@@ -64,4 +64,4 @@ Resources that are **free to use** but typically require an **active AWS account
 
 ---
 
-> **Tip:** The AWS Free Tier is **limited** — it provides 12 months of free usage for select services, plus some always-free offers. Always monitor your billing dashboard to avoid unexpected charges when experimenting beyond Free Tier limits.
+> **Tip:** The AWS Free Tier is **limited**: it provides 12 months of free usage for select services, plus some always-free offers. Always monitor your billing dashboard to avoid unexpected charges when experimenting beyond Free Tier limits.

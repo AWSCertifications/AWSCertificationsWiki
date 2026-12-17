@@ -5,6 +5,7 @@ description: An attributed community study, practice and exam-day strategy for A
 
 import { Aside } from '@astrojs/starlight/components';
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 There is no official AWS study schedule, and no single thread can tell you how many hours you personally need. The practical advice on this page comes from eight r/AWSCertifications discussions. It is a set of individual routines and disagreements, not AWS policy, a universal plan or a pass guarantee.
 
@@ -117,6 +118,8 @@ No single percentage is a universal threshold. The <a href={withBase('/prepare/p
 
 ## Sources and attribution
 
+<SourceAttribution label="View sources and verification">
+
 Official:
 
 - [AWS Certification exam guides index](https://docs.aws.amazon.com/aws-certification/latest/examguides/): current guides for each exam. Checked 2026-12-05.
@@ -138,3 +141,5 @@ Community:
 Community views are not official AWS guidance. These threads describe individual approaches; they do not establish a study schedule, a pass rate or a provider guarantee. Thread dates and comment attribution were cross-checked on 2026-12-05. A thread listed as a question means the contribution came from its replies.
 
 Last reviewed: 5 December 2026.
+
+</SourceAttribution>

@@ -23,7 +23,7 @@ body:
     id: resource
     attributes:
       label: Resource name and URL
-      placeholder: Example course — https://example.com/course
+      placeholder: Example course: https://example.com/course
     validations:
       required: true
 
@@ -81,7 +81,7 @@ body:
     attributes:
       label: Source or official listing URL
       description: A page that documents the resource and its access terms. Community recommendations need their original thread. Include the access date.
-      placeholder: https://... — checked 2026-12-04
+      placeholder: https://..., checked 2026-12-04
     validations:
       required: true
 

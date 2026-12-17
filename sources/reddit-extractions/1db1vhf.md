@@ -58,24 +58,24 @@ This is a master resource guide for the AWS Certified Developer - Associate exam
 
 **Official AWS resources**
 
-- **AWS Certified Developer - Associate** — https://aws.amazon.com/certification/certified-developer-associate/ — free — official certification page; confirm which exam code it currently serves.
-- **AWS Certified Developer - Associate Exam Guide** — https://d1.awsstatic.com/training-and-certification/docs-dev-associate/AWS-Certified-Developer-Associate_Exam-Guide.pdf — free — scope reference for DVA-C02; confirm whether a newer guide exists.
-- **Skillbuilder Developer Learning Plan** — https://skillbuilder.aws/learning-plan/2MB11RS27E/developer-learning-plan-includes-labs/BT3ARXRZY3 — free and subscription tiers — broader developer learning, not exam-specific.
-- **Skillbuilder Exam Prep Plan: AWS Certified Developer - Associate (DVA-C02)** — https://skillbuilder.aws/learning-plan/ZWHYYQBTUK/exam-prep-plan-aws-certified-developer--associate-dvac02--english/NG34SRVV2G — free and subscription tiers — high-level domain coverage; the author says to skip subscription items unless already subscribed.
+- **AWS Certified Developer - Associate**: https://aws.amazon.com/certification/certified-developer-associate/ (free): official certification page; confirm which exam code it currently serves.
+- **AWS Certified Developer - Associate Exam Guide**: https://d1.awsstatic.com/training-and-certification/docs-dev-associate/AWS-Certified-Developer-Associate_Exam-Guide.pdf (free): scope reference for DVA-C02; confirm whether a newer guide exists.
+- **Skillbuilder Developer Learning Plan**: https://skillbuilder.aws/learning-plan/2MB11RS27E/developer-learning-plan-includes-labs/BT3ARXRZY3 (free and subscription tiers): broader developer learning, not exam-specific.
+- **Skillbuilder Exam Prep Plan: AWS Certified Developer - Associate (DVA-C02)**: https://skillbuilder.aws/learning-plan/ZWHYYQBTUK/exam-prep-plan-aws-certified-developer--associate-dvac02--english/NG34SRVV2G (free and subscription tiers): high-level domain coverage; the author says to skip subscription items unless already subscribed.
 
 **Community and third-party resources**
 
-- **Andrew Brown's DVA-C02 course on freeCodeCamp** — https://youtu.be/TTcyhhH2FWE — free — the latest 2024 version at the time of writing; the author warns that an older version can rank higher in search.
-- **Adrian Cantrill's courses** — https://learn.cantrill.io/ — paid — deeper and broader than the exam; the author presents it as the choice for durable AWS knowledge.
-- **Stephane Maarek's DVA course via DataCumulus** — https://courses.datacumulus.com/ — paid — the author recommends the author's own site for the best available coupon.
-- **Neal Davis's DVA course on Udemy** — https://www.udemy.com/course/aws-certified-developer-associate-exam-training/ — paid — an alternative to Stephane Maarek's course.
-- **Exampro** — http://Exampro.co — free and paid — Andrew Brown's site with additional material beyond YouTube.
-- **QA Learning DVA course** — https://platform.qa.com/learning-paths/aws-developer-associate-dva-c02-certification-preparation-1-9403/ — paid — learning path with a practice exam; previously branded Cloud Academy.
-- **TutorialsDojo practice exams** — https://tutorialsdojo.com/ — paid — the author's preferred practice provider, with explanations and review mode.
-- **TutorialsDojo FAQ on exam modes** — https://portal.tutorialsdojo.com/faqs/ — free — explains differences between buying directly and through Udemy.
-- **Neal Davis DVA practice exams on Udemy** — https://www.udemy.com/course/aws-developer-associate-practice-exams/ — paid — alternative practice set.
-- **Whizlabs DVA practice exams** — https://www.whizlabs.com/aws-developer-associate/ — paid — listed without a personal endorsement from the author.
-- **Cloud Academy DVA learning path** — https://cloudacademy.com/learning-paths/aws-developer-associate-dva-c02-certification-preparation-1-9403/ — paid — older-brand URL retained alongside the QA link; redirect status is not verified.
+- **Andrew Brown's DVA-C02 course on freeCodeCamp**: https://youtu.be/TTcyhhH2FWE (free): the latest 2024 version at the time of writing; the author warns that an older version can rank higher in search.
+- **Adrian Cantrill's courses**: https://learn.cantrill.io/ (paid): deeper and broader than the exam; the author presents it as the choice for durable AWS knowledge.
+- **Stephane Maarek's DVA course via DataCumulus**: https://courses.datacumulus.com/ (paid): the author recommends the author's own site for the best available coupon.
+- **Neal Davis's DVA course on Udemy**: https://www.udemy.com/course/aws-certified-developer-associate-exam-training/ (paid): an alternative to Stephane Maarek's course.
+- **Exampro**: http://Exampro.co (free and paid): Andrew Brown's site with additional material beyond YouTube.
+- **QA Learning DVA course**: https://platform.qa.com/learning-paths/aws-developer-associate-dva-c02-certification-preparation-1-9403/ (paid): learning path with a practice exam; previously branded Cloud Academy.
+- **TutorialsDojo practice exams**: https://tutorialsdojo.com/ (paid): the author's preferred practice provider, with explanations and review mode.
+- **TutorialsDojo FAQ on exam modes**: https://portal.tutorialsdojo.com/faqs/ (free): explains differences between buying directly and through Udemy.
+- **Neal Davis DVA practice exams on Udemy**: https://www.udemy.com/course/aws-developer-associate-practice-exams/ (paid): alternative practice set.
+- **Whizlabs DVA practice exams**: https://www.whizlabs.com/aws-developer-associate/ (paid): listed without a personal endorsement from the author.
+- **Cloud Academy DVA learning path**: https://cloudacademy.com/learning-paths/aws-developer-associate-dva-c02-certification-preparation-1-9403/ (paid): older-brand URL retained alongside the QA link; redirect status is not verified.
 
 ## Community experiences
 

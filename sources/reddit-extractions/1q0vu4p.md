@@ -57,37 +57,37 @@ Status labels reflect the position at the post's last edit and at retrieval. No 
 
 ### Official AWS and program offers
 
-- **AWS Certified AI Practitioner to Cloud Practitioner promotion (AIF2CLOUD)** — https://www.pearsonvue.com/us/en/aws/aif2cloud.html — official Pearson VUE promotion — **expired by retrieval date; active at the 2026-06-14 edit**. Terms recorded: register with promo code `AIF2CLOUD` for 50% off the AIF exam; take and pass AIF by `2026-09-30`; then register for the CLF exam free and take and pass it before `2026-11-30`. Described as limited-time. Both deadlines have passed as of `2026-12-02`.
-- **AWS bulk voucher page** — https://aws.amazon.com/certification/bulk-voucher/ — official — the author states AWS lists only Pearson VUE here, contrary to commercial sites claiming to be official voucher sellers.
-- **AWS Academy** — https://aws.amazon.com/training/awsacademy/ — official, institution-dependent — available to students at member institutions; access requires the institution's internal program administrator. No direct discount amount is stated.
-- **AWS Academy member institution list** — https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/training/approved/pdfs/aws-academy/academy-member-list.pdf — official PDF — used to check whether a university participates.
-- **AWS Partner Network directory** — https://partners.amazonaws.com/ — official — used to check whether an employer is an AWS Partner; partner certification discounts are employer-dependent and governed by separate terms.
-- **AWS exam pass benefit** — no direct official URL in the post; the author links a community explainer: https://www.reddit.com/r/AWSCertifications/comments/1hliosn/aws_exam_benefit_50_off_any_other_aws_exam_if_you/ — official program per the author — pass an AWS exam and receive 50% off the next one, including Professional and Specialty. Verify current terms with AWS.
-- **AWS microcredentials (free)** — https://aws.amazon.com/blogs/training-and-certification/microcredentials-from-aws-are-now-free-heres-why-that-matters/ — official AWS blog, free — added in an April 2026 comment; microcredentials no longer require a Skill Builder subscription. See the separate microcredentials extraction for detail.
+- **AWS Certified AI Practitioner to Cloud Practitioner promotion (AIF2CLOUD)**: https://www.pearsonvue.com/us/en/aws/aif2cloud.html (official Pearson VUE promotion): **expired by retrieval date; active at the 2026-06-14 edit**. Terms recorded: register with promo code `AIF2CLOUD` for 50% off the AIF exam; take and pass AIF by `2026-09-30`; then register for the CLF exam free and take and pass it before `2026-11-30`. Described as limited-time. Both deadlines have passed as of `2026-12-02`.
+- **AWS bulk voucher page**: https://aws.amazon.com/certification/bulk-voucher/ (official): the author states AWS lists only Pearson VUE here, contrary to commercial sites claiming to be official voucher sellers.
+- **AWS Academy**: https://aws.amazon.com/training/awsacademy/ (official, institution-dependent): available to students at member institutions; access requires the institution's internal program administrator. No direct discount amount is stated.
+- **AWS Academy member institution list**: https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/training/approved/pdfs/aws-academy/academy-member-list.pdf (official PDF): used to check whether a university participates.
+- **AWS Partner Network directory**: https://partners.amazonaws.com/ (official): used to check whether an employer is an AWS Partner; partner certification discounts are employer-dependent and governed by separate terms.
+- **AWS exam pass benefit**: no direct official URL in the post; the author links a community explainer: https://www.reddit.com/r/AWSCertifications/comments/1hliosn/aws_exam_benefit_50_off_any_other_aws_exam_if_you/; official program per the author; pass an AWS exam and receive 50% off the next one, including Professional and Specialty. Verify current terms with AWS.
+- **AWS microcredentials (free)**: https://aws.amazon.com/blogs/training-and-certification/microcredentials-from-aws-are-now-free-heres-why-that-matters/ (official AWS blog, free): added in an April 2026 comment; microcredentials no longer require a Skill Builder subscription. See the separate microcredentials extraction for detail.
 
 ### Third-party and community-reported offers
 
-- **Udemy certification vouchers, 10% discount** — https://www.udemy.com/all-certification-vouchers/ — third-party, paid — **unverified and region-limited per commenter reports**. The author notes vouchers are usually non-refundable, carry an expiry window for cancellation or rebooking, and do not stack with offers such as the retake promotion.
-- **Udemy voucher plus retake** — https://www.reddit.com/r/AWSCertifications/comments/1s2opg9/udemy_voucher_retake_option/ — third-party, paid — pay roughly 10% more than a standard exam for a free retake. The author argues this costs more than a single exam and is not a true discount.
-- **Professional/Specialty 50% voucher** — https://www.reddit.com/r/AWSCertifications/comments/1smk973/50_off_official_aws_exam_voucher_professional/ — community-reported, exact seller and terms not captured — reported by `u/ayoubchat11` in April 2026 and re-posted by the author with attribution. **Requires verification before any use.**
-- **LinkedIn post by Ivan Kopas on free AWS microcredentials** — https://www.linkedin.com/posts/ikopas_free-aws-cloudcomputing-share-7453149780123500546-R2zV — third-party social post, free to view — promotional commentary, not an authoritative source; the accompanying AWS blog is preferable.
+- **Udemy certification vouchers, 10% discount**: https://www.udemy.com/all-certification-vouchers/ (third-party, paid): **unverified and region-limited per commenter reports**. The author notes vouchers are usually non-refundable, carry an expiry window for cancellation or rebooking, and do not stack with offers such as the retake promotion.
+- **Udemy voucher plus retake**: https://www.reddit.com/r/AWSCertifications/comments/1s2opg9/udemy_voucher_retake_option/ (third-party, paid): pay roughly 10% more than a standard exam for a free retake. The author argues this costs more than a single exam and is not a true discount.
+- **Professional/Specialty 50% voucher**: https://www.reddit.com/r/AWSCertifications/comments/1smk973/50_off_official_aws_exam_voucher_professional/ (community-reported, exact seller and terms not captured): reported by `u/ayoubchat11` in April 2026 and re-posted by the author with attribution. **Requires verification before any use.**
+- **LinkedIn post by Ivan Kopas on free AWS microcredentials**: https://www.linkedin.com/posts/ikopas_free-aws-cloudcomputing-share-7453149780123500546-R2zV (third-party social post, free to view): promotional commentary, not an authoritative source; the accompanying AWS blog is preferable.
 
 ### Expired offers retained for history
 
-- **25% off any exam plus a free retake** — no URL captured — **expired**. Initial attempt had to be completed by `2026-02-15`; a failed first attempt required the free retake to be completed by `2026-03-31`. Could not be combined with other coupons or vouchers.
-- **Pearson VUE 20% off AWS exam vouchers** — no URL captured — **expired `2025-12-31`**. The author initially kept it listed because a timezone difference made it appear live briefly on 2026-01-01, then moved it to expired after readers reported the page showed no discount.
+- **25% off any exam plus a free retake**: no URL captured; **expired**. Initial attempt had to be completed by `2026-02-15`; a failed first attempt required the free retake to be completed by `2026-03-31`. Could not be combined with other coupons or vouchers.
+- **Pearson VUE 20% off AWS exam vouchers**: no URL captured; **expired `2025-12-31`**. The author initially kept it listed because a timezone difference made it appear live briefly on 2026-01-01, then moved it to expired after readers reported the page showed no discount.
 
 ### Programs with no active 2026 offer
 
-- **Emerging Talent Community (ETC)** — no active 2026 voucher reported. The author said in January 2026 that nothing was active and pointed to the pinned FAQ. A commenter later noted confusion over an ETC expiry date, which was 2025, not `2026-08-31`.
-- **Free digital badges for beginners and intermediate learners** — https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/ and https://www.reddit.com/r/AWSCertifications/comments/1d1o522/no_payment_options_to_learn_aws_with_digital/ — free learning paths, not certifications — the author compares the Cloud Essentials path to CLF preparation and the Architecting badge to SAA-level learning.
+- **Emerging Talent Community (ETC)**: no active 2026 voucher reported. The author said in January 2026 that nothing was active and pointed to the pinned FAQ. A commenter later noted confusion over an ETC expiry date, which was 2025, not `2026-08-31`.
+- **Free digital badges for beginners and intermediate learners**: https://www.reddit.com/r/AWSCertifications/comments/199nbun/no_payment_options_to_learn_aws_with_digital/ and https://www.reddit.com/r/AWSCertifications/comments/1d1o522/no_payment_options_to_learn_aws_with_digital/: free learning paths, not certifications; the author compares the Cloud Essentials path to CLF preparation and the Architecting badge to SAA-level learning.
 
 ### Community cross-references (Reddit, not counted as external links)
 
-- **2023 voucher thread** — https://www.reddit.com/r/AWSCertifications/comments/11yccgh/aws_exam_vouchers_discounts_or_other_related/
-- **2024 voucher thread** — https://www.reddit.com/r/AWSCertifications/comments/18woit6/2024_aws_vouchers_exam_discounts_other/
-- **2025 voucher thread** — https://www.reddit.com/r/AWSCertifications/comments/1hlhj0k/2025_aws_vouchers_exam_discounts_coupons_other/
-- **AWS Partner certification discounts discussion** — https://www.reddit.com/r/AWSCertifications/comments/1scx0wp/amazon_web_services_aws_partner_certification/
+- **2023 voucher thread**: https://www.reddit.com/r/AWSCertifications/comments/11yccgh/aws_exam_vouchers_discounts_or_other_related/
+- **2024 voucher thread**: https://www.reddit.com/r/AWSCertifications/comments/18woit6/2024_aws_vouchers_exam_discounts_other/
+- **2025 voucher thread**: https://www.reddit.com/r/AWSCertifications/comments/1hlhj0k/2025_aws_vouchers_exam_discounts_coupons_other/
+- **AWS Partner certification discounts discussion**: https://www.reddit.com/r/AWSCertifications/comments/1scx0wp/amazon_web_services_aws_partner_certification/
 
 ## Community experiences
 

@@ -1,0 +1,76 @@
+---
+import { type ExamMeta } from '../../data/exams';
+import { publicValue } from '../../data/evidence';
+
+interface Props {
+  exam: ExamMeta;
+}
+
+const { exam } = Astro.props;
+
+const formatUsd = (value: number): string =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(value);
+
+const durationMinutes = publicValue(exam.durationMinutes);
+const questionCount = publicValue(exam.questionCount);
+const feeUsd = publicValue(exam.feeUsd);
+const passingScore = publicValue(exam.passingScore);
+
+const metrics = [
+  {
+    label: 'Duration',
+    value: durationMinutes === null ? null : `${durationMinutes} min`,
+  },
+  {
+    label: 'Questions',
+    value: questionCount === null ? null : String(questionCount),
+  },
+  {
+    label: 'Exam fee',
+    value: feeUsd === null ? null : `${formatUsd(feeUsd)} USD`,
+  },
+  {
+    label: 'Passing score',
+    value: passingScore === null ? null : `${passingScore} / 1000`,
+  },
+].filter((metric): metric is { label: string; value: string } => metric.value !== null);
+
+const questionNote =
+  exam.questionCount.notes && /\d+ questions are presented; \d+ questions affect the score/.test(exam.questionCount.notes)
+    ? exam.questionCount.notes.match(/\d+ questions are presented; \d+ questions affect the score/)?.[0]
+    : null;
+const lifecycle = publicValue(exam.lifecycle);
+---
+
+<section class="cert-section" aria-labelledby="exam-snapshot">
+  <div class="cert-section__head">
+    <h2 class="cert-section__title" id="exam-snapshot">Exam snapshot</h2>
+    <span class="cert-section__kicker">Official values only</span>
+  </div>
+
+  {metrics.length > 0 ? (
+    <dl class="cert-metrics">
+      {metrics.map((metric) => (
+        <div class="cert-metric">
+          <dt>{metric.label}</dt>
+          <dd>{metric.value}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : (
+    <p class="cert-section__pending">Official exam details are not recorded for this version.</p>
+  )}
+
+  {(questionNote || lifecycle === 'beta') && (
+    <p class="cert-section__note">
+      {questionNote && `${questionNote}.`}
+      {questionNote && lifecycle === 'beta' ? ' ' : ''}
+      {lifecycle === 'beta' && 'Values reflect the current beta exam; standard-format fee and duration may differ.'}
+    </p>
+  )}
+</section>

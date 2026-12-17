@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This wiki is **community-maintained** by the [r/AWSCertifications](https://reddit.com/r/AWSCertifications) community. Anyone can contribute — whether you're fixing a typo, adding a new resource, or updating an exam guide.
+This wiki is **community-maintained** by the [r/AWSCertifications](https://reddit.com/r/AWSCertifications) community. Anyone can contribute: whether you're fixing a typo, adding a new resource, or updating an exam guide.
 
 ## Ways to Contribute
 
@@ -85,7 +85,7 @@ pip install mkdocs-material
 mkdocs serve
 ```
 
-This starts a live-reloading server at `http://127.0.0.1:8000` — changes you make to markdown files will appear automatically.
+This starts a live-reloading server at `http://127.0.0.1:8000`: changes you make to markdown files will appear automatically.
 
 4. Build the static site:
 
@@ -106,7 +106,7 @@ The `--strict` flag treats warnings as errors, ensuring a clean build. Output go
 ## Style Guide
 
 - Use Material theme admonitions: `!!! tip`, `!!! warning`, `!!! note`, `!!! info`, `!!! danger`
-- Use `[]()` markdown links with descriptive text — never raw URLs
+- Use `[]()` markdown links with descriptive text: never raw URLs
 - Prefer internal wiki links (e.g. `[Vouchers](vouchers-discounts.md)`) over external Reddit links when a wiki page exists
 - Keep pages focused and avoid duplicating content from other pages
 - Add a "Related Pages" section at the bottom of major guide pages
@@ -126,5 +126,5 @@ The `--strict` flag treats warnings as errors, ensuring a clean build. Output go
 
 ## See Also
 
-- [CONTRIBUTING.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTING.md) — quick reference on GitHub
-- [Community Rules](subreddit-rules.md) — code of conduct for contributors
+- [CONTRIBUTING.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTING.md): quick reference on GitHub
+- [Community Rules](subreddit-rules.md): code of conduct for contributors

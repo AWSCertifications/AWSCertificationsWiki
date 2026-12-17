@@ -1,0 +1,23 @@
+---
+import type { CertificationProfile } from '../../data/certification-content';
+import { getPublicLifecycle, type ExamMeta } from '../../data/exams';
+import ExamStatusBanner from '../ExamStatusBanner.astro';
+
+interface Props {
+  exam: ExamMeta;
+  profile: CertificationProfile;
+}
+
+const { exam, profile } = Astro.props;
+const lifecycle = getPublicLifecycle(exam);
+---
+
+{lifecycle === 'current' ? (
+  exam.lifecycle.notes && <p class="cert-lifecycle-note">{exam.lifecycle.notes}</p>
+) : (
+  profile.lifecycleNotice && (
+    <div class="cert-status-region">
+      <ExamStatusBanner exam={exam} notice={profile.lifecycleNotice} />
+    </div>
+  )
+)}

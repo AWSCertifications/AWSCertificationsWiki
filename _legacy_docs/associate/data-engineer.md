@@ -38,7 +38,7 @@ A comprehensive resource guide for the AWS Data Engineer Associate exam.
     - **Exam-focused:** Stephane Maarek / Frank Kane on Udemy
     - **Free basics:** AWS Skill Builder fundamentals courses
 3. Take the Skill Builder exam prep course
-4. Do **one** set of quality practice exams — TutorialsDojo or Stephane Maarek
+4. Do **one** set of quality practice exams: TutorialsDojo or Stephane Maarek
 5. Review exam feedback from those who passed
 6. Take and pass the exam!
 
@@ -87,7 +87,7 @@ AWS recommends 2–3 years of experience in data engineering and at least 1–2 
 
 ### Free
 
-**AWS Skill Builder — Fundamentals of Data Analytics**
+**AWS Skill Builder: Fundamentals of Data Analytics**
 
 | Part | Link |
 |------|------|
@@ -105,12 +105,12 @@ A great free introduction to AWS. Watch his videos to build general AWS familiar
 
 | Instructor | Description | Link |
 |------------|-------------|------|
-| **Stephane Maarek / Frank Kane** | Frequently updated, exam-focused, recommended for most certification candidates. Best suited for preparing for the latest AWS certification exams. | [courses.datacumulus.com](https://courses.datacumulus.com/) — never pay more than $15 |
+| **Stephane Maarek / Frank Kane** | Frequently updated, exam-focused, recommended for most certification candidates. Best suited for preparing for the latest AWS certification exams. | [courses.datacumulus.com](https://courses.datacumulus.com/): never pay more than $15 |
 | **QA Learn (Cloud Academy)** | Enterprise training; good foundational material with labs. Free if you have enterprise access | [QA Learn DEA course](https://platform.qa.com/learning-paths/aws-certified-data-engineer-associate-dea-c01-certification-preparation-for-aws-1-12529/) |
 
 !!! tip "Which course to choose?"
     - **Stephane Maarek / Frank Kane** is the most popular and exam-focused option on Udemy
-    - **QA Learn** is excellent if you have free access — enterprise-grade content with regular updates and hands-on labs
+    - **QA Learn** is excellent if you have free access: enterprise-grade content with regular updates and hands-on labs
     - **Adrian Cantrill** has not confirmed if he will cover DEA
 
 ---
@@ -173,12 +173,12 @@ AWS Skill Builder offers two exam prep courses that cover exam domains at a high
 | **AWS Official Pretest** | [Official Pretest](https://explore.skillbuilder.aws/learn/course/external/view/elearning/18609/exam-prep-official-pretest-aws-certified-data-engineer-associate-dea-c01-english) | |
 | **TutorialsDojo Full** | [TutorialsDojo DEA-C01](https://portal.tutorialsdojo.com/courses/aws-certified-data-engineer-associate-practice-exam-dea-c01/) | |
 | **Neal Davis / Digital Cloud Training** | 150 practice questions | [Udemy](https://www.udemy.com/course/aws-certified-data-engineer-associate-practice-exams-dea) |
-| **Stephane Maarek** | 4 full practice exams (65 questions each) | [courses.datacumulus.com](https://courses.datacumulus.com/) — open in incognito for best price |
+| **Stephane Maarek** | 4 full practice exams (65 questions each) | [courses.datacumulus.com](https://courses.datacumulus.com/): open in incognito for best price |
 | **Thomas Hass** | Community contributed | [Udemy](https://www.udemy.com/course/practice-exams-aws-certified-data-engineer-associate/) |
 | **Paweł Krakowiak** | Community contributed | [Udemy](https://www.udemy.com/course/aws-certified-data-engineer-associate-dea-c01-exams/) |
 
 !!! tip "How to score on practice exams"
-    Aim for **high 70s to 80s** on practice exams before booking the real exam. Review every wrong answer thoroughly. There is no single "magic number" — focus on understanding *why* answers are correct.
+    Aim for **high 70s to 80s** on practice exams before booking the real exam. Review every wrong answer thoroughly. There is no single "magic number", focus on understanding *why* answers are correct.
 
 ---
 
@@ -221,7 +221,7 @@ The AWS Free Tier covers key DEA services: AWS Glue (1 million objects/month), S
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Skill Builder Labs
 
@@ -237,20 +237,20 @@ Builder Labs include step-by-step environments covering Glue ETL jobs, Kinesis d
 
 ### Data Engineering Services to Practice
 
-- **AWS Glue** — Build crawlers, ETL jobs, Glue Studio visual pipelines, and DataBrew recipes.
-- **Amazon Athena** — Query data lakes with standard SQL using S3 and Glue Data Catalog.
-- **Amazon EMR** — Run Spark and Hadoop clusters for large-scale data processing.
-- **Amazon Redshift** — Set up data warehouses, spectrum queries, and materialized views.
-- **Amazon Kinesis** — Stream data with Data Streams, transform with Data Firehose, and analyze with Data Analytics.
-- **AWS Lake Formation** — Set up data lakes with fine-grained access control.
+- **AWS Glue**: Build crawlers, ETL jobs, Glue Studio visual pipelines, and DataBrew recipes.
+- **Amazon Athena**: Query data lakes with standard SQL using S3 and Glue Data Catalog.
+- **Amazon EMR**: Run Spark and Hadoop clusters for large-scale data processing.
+- **Amazon Redshift**: Set up data warehouses, spectrum queries, and materialized views.
+- **Amazon Kinesis**: Stream data with Data Streams, transform with Data Firehose, and analyze with Data Analytics.
+- **AWS Lake Formation**: Set up data lakes with fine-grained access control.
 
 ### Third-Party Platforms
 
-- **KodeKloud** — Data engineering scenarios covering Glue and EMR lab exercises.
-- **Cloud Academy** — Structured data engineering learning paths with hands-on labs.
-- **A Cloud Guru / Pluralsight** — Includes data-focused AWS sandboxes. Best if you have free access through work.
+- **KodeKloud**: Data engineering scenarios covering Glue and EMR lab exercises.
+- **Cloud Academy**: Structured data engineering learning paths with hands-on labs.
+- **A Cloud Guru / Pluralsight**: Includes data-focused AWS sandboxes. Best if you have free access through work.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
@@ -260,7 +260,7 @@ Builder Labs include step-by-step environments covering Glue ETL jobs, Kinesis d
 - Don't memorize dumps.
 - Practice exams identify weak areas; review every wrong answer.
 - Read AWS documentation for unfamiliar services.
-- AWS Glue and its ecosystem are heavily tested — prioritize them.
+- AWS Glue and its ecosystem are heavily tested: prioritize them.
 
 ---
 
@@ -288,7 +288,7 @@ Most people report **3–4 weeks** if they have some AWS/data background, or **3
 The old DAS course was a specialty-level exam. DEA is associate-level and narrower in scope, with heavy emphasis on Glue. You should use DEA-specific material.
 
 **Can I use the 50% exam benefit voucher?**
-Yes — if you pass any AWS exam, you can use the 50% off voucher toward DEA-C01.
+Yes, if you pass any AWS exam, you can use the 50% off voucher toward DEA-C01.
 
 **Does DEA require coding?**
 You should be comfortable with Python and SQL. Programming concepts are explicitly listed in Domain 1 (Task 1.4). Understanding pandas, PySpark, and basic scripting is helpful.
@@ -300,12 +300,12 @@ You should be comfortable with Python and SQL. Programming concepts are explicit
 Community members who passed have shared their experiences:
 
 - [Passed DEA with 1 year of experience](https://www.reddit.com/r/AWSCertifications/comments/1gghtrn/pass_aws_certified_data_engineer_with_1_year_of/)
-- [Passed DEA-C01 — no data engineering background](https://www.reddit.com/r/AWSCertifications/comments/1f79sf5/passed_the_deac01_exam_no/)
-- [Passed DEA Associate — today!](https://www.reddit.com/r/AWSCertifications/comments/1ehpcga/passed_aws_certified_data_engineer_associate_today/)
+- [Passed DEA-C01: no data engineering background](https://www.reddit.com/r/AWSCertifications/comments/1f79sf5/passed_the_deac01_exam_no/)
+- [Passed DEA Associate: today!](https://www.reddit.com/r/AWSCertifications/comments/1ehpcga/passed_aws_certified_data_engineer_associate_today/)
 - [Data Engineering certification checked and done](https://www.reddit.com/r/AWSCertifications/comments/1eemr38/aws_data_engineering_certification_checked_and/)
 - [Passed Data Engineer Associate](https://www.reddit.com/r/AWSCertifications/comments/1bktd5j/passed_data_engineer_associate/)
 - [Beta vs GA exam comparison](https://www.reddit.com/r/AWSCertifications/s/3abPsy4q0s)
-- [Scored 930 in DEA — tier list and tips](https://medium.com/@MichaelCCC/how-i-scored-930-in-aws-data-engineer-associate-certification-dea-c01-ad5f2c50f727)
+- [Scored 930 in DEA: tier list and tips](https://medium.com/@MichaelCCC/how-i-scored-930-in-aws-data-engineer-associate-certification-dea-c01-ad5f2c50f727)
 
 !!! tip "Review exam feedback"
     Reading posts from those who passed is one of the best ways to gauge difficulty, identify important topics, and refine your study plan.
@@ -316,10 +316,10 @@ Community members who passed have shared their experiences:
 
 The recommended study plan:
 
-1. **Read the official exam guide** — understand all domains and task statements
-2. **Take a video course** — Stephane Maarek on Udemy or QA Learn
+1. **Read the official exam guide**: understand all domains and task statements
+2. **Take a video course**: Stephane Maarek on Udemy or QA Learn
 3. **Take the Skill Builder exam prep course** (free version is sufficient)
-4. **Do practice exams** — TutorialsDojo + one additional set
+4. **Do practice exams**: TutorialsDojo + one additional set
 5. **Review weak areas** using AWS documentation
 6. **Read exam feedback** from others who passed
 7. **Book and pass the exam**

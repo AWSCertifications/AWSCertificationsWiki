@@ -1,5 +1,20 @@
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+import {
+  CERTIFICATION_PROFILES,
+  validateCertificationProfiles,
+} from '../src/data/certification-content.ts';
+import {
+  CERTIFICATION_RESOURCES,
+  validateCertificationResources,
+} from '../src/data/certification-resources.ts';
+import {
+  RESOURCE_PROVIDERS,
+  validateResourceProviders,
+} from '../src/data/resource-providers.ts';
 import {
   CHANGELOG,
   type ChangelogCategory,
@@ -113,7 +128,7 @@ const REQUIRED_RETIRED_CODES = [
 ] as const;
 
 /** Ledger generation date; callers must not silently use the build date. */
-const VOUCHER_REFERENCE_ISO = '2026-12-06';
+const VOUCHER_REFERENCE_ISO = '2026-12-16';
 const VOUCHER_REFERENCE_DATE = new Date(`${VOUCHER_REFERENCE_ISO}T00:00:00.000Z`);
 
 const isOneOf = <T extends string>(value: string, allowed: readonly T[]): value is T =>
@@ -573,8 +588,45 @@ const validateChangelogEntry = (entry: ChangelogEntry, errors: string[]): void =
   }
 };
 
+const EM_DASH_EXTENSIONS = new Set([
+  'md', 'mdx', 'astro', 'ts', 'tsx', 'js', 'mjs', 'cjs', 'json', 'css', 'scss',
+  'html', 'yml', 'yaml', 'txt', 'sh', 'py',
+]);
+const EM_DASH_SKIP_DIRS = new Set(['node_modules', 'dist', '.astro', '.git', 'public']);
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+
+const findEmDashes = (): string[] => {
+  const matches: string[] = [];
+  const walk = (dir: string): void => {
+    for (const entry of readdirSync(dir)) {
+      const full = join(dir, entry);
+      const stats = statSync(full);
+      if (stats.isDirectory()) {
+        if (!EM_DASH_SKIP_DIRS.has(entry)) walk(full);
+        continue;
+      }
+      const ext = entry.includes('.') ? entry.slice(entry.lastIndexOf('.') + 1).toLowerCase() : '';
+      if (!EM_DASH_EXTENSIONS.has(ext)) continue;
+      if (full === join(repoRoot, 'pnpm-lock.yaml')) continue;
+      const content = readFileSync(full, 'utf8');
+      if (!content.includes('\u2014')) continue;
+      const relative = full.slice(repoRoot.length).replace(/\\/g, '/');
+      const lines = content.split(/\r?\n/);
+      lines.forEach((line, index) => {
+        if (line.includes('\u2014')) matches.push(`${relative}:${index + 1}`);
+      });
+    }
+  };
+  walk(repoRoot);
+  return matches;
+};
+
 const validateCatalog = (): string[] => {
   const errors: string[] = [];
+
+  for (const match of findEmDashes()) {
+    push(errors, `em dash (U+2014) found in ${match}`);
+  }
 
   const sourceIds = new Set<string>();
   for (const source of EVIDENCE_SOURCES) {
@@ -598,6 +650,29 @@ const validateCatalog = (): string[] => {
   }
   for (const exam of EXAMS) validateExam(exam, `exam ${exam.code}`, errors);
   for (const exam of RETIRED_EXAMS) validateExam(exam, `retired ${exam.code}`, errors);
+
+  validateResourceProviders(errors);
+  validateCertificationResources(errors);
+  validateCertificationProfiles(
+    EXAMS.map((exam) => exam.code),
+    RETIRED_EXAMS.map((exam) => exam.code),
+    new Map(
+      [...EXAMS, ...RETIRED_EXAMS].map((exam) => [
+        exam.code,
+        exam.domains.map((domain) => domain.name),
+      ])
+    ),
+    errors
+  );
+  for (const profile of CERTIFICATION_PROFILES) {
+    for (const evidenceId of profile.versionChanges?.evidenceIds ?? []) {
+      if (!getEvidence(evidenceId)) {
+        errors.push(
+          `certification profile ${profile.code}: unknown versionChanges evidence id ${evidenceId}`
+        );
+      }
+    }
+  }
 
   checkUniqueRecords(
     VOUCHERS.map((voucher) => ({ id: voucher.id, code: voucher.id, slug: voucher.id })),
@@ -825,17 +900,20 @@ const main = (): void => {
     `${VOUCHERS.length} vouchers (${voucherBuckets.active.length} active, ${voucherBuckets.redemption.length} redemption-open, ${voucherBuckets.expired.length} expired/closed)`,
     `${CHANGELOG.length} changelog entries`,
     `${EVIDENCE_SOURCES.length} evidence sources`,
+    `${RESOURCE_PROVIDERS.length} resource providers`,
+    `${CERTIFICATION_RESOURCES.length} certification resources`,
+    `${CERTIFICATION_PROFILES.length} certification profiles`,
   ].join(', ');
 
   if (errors.length > 0) {
-    console.error(`validate: FAILED — ${counts}`);
+    console.error(`validate: FAILED: ${counts}`);
     for (const error of errors.slice(0, 25)) console.error(`  - ${error}`);
     if (errors.length > 25) console.error(`  ... and ${errors.length - 25} more`);
     process.exitCode = 1;
     return;
   }
 
-  console.log(`validate: OK — ${counts}`);
+  console.log(`validate: OK: ${counts}`);
 
   if (process.argv.includes('--self-test')) {
     try {

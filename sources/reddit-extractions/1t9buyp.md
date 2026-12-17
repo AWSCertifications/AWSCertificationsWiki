@@ -54,17 +54,17 @@ The author argues that AWS Skill Builder digital badges are an underused free ro
 
 Official AWS resources:
 
-- **Credly: AWS customer learning programs badge collection** — https://www.credly.com/organizations/amazon-web-services/collections/customer-learning-programs/badge_templates — free to browse — the author's recommended starting point for discovering the current badge list.
-- **AWS Well-Architected Proficient badge** — https://www.credly.com/org/amazon-web-services/badge/well-architected-proficient — free assessment per author — example of clicking through earning criteria to the course.
-- **AWS Skill Builder: Well-Architected Foundations assessment** — https://skillbuilder.aws/learn/U89MJTNSM8/aws-wellarchitected-foundations/RCY5NFM8R9 — free per author — the destination reached from the Well-Architected badge's earning criteria.
+- **Credly: AWS customer learning programs badge collection**: https://www.credly.com/organizations/amazon-web-services/collections/customer-learning-programs/badge_templates (free to browse): the author's recommended starting point for discovering the current badge list.
+- **AWS Well-Architected Proficient badge**: https://www.credly.com/org/amazon-web-services/badge/well-architected-proficient (free assessment per author): example of clicking through earning criteria to the course.
+- **AWS Skill Builder: Well-Architected Foundations assessment**: https://skillbuilder.aws/learn/U89MJTNSM8/aws-wellarchitected-foundations/RCY5NFM8R9 (free per author): the destination reached from the Well-Architected badge's earning criteria.
 
 Badges listed in the author's ranked comment:
 
-- **AWS Knowledge: Cloud Essentials training badge** — https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-cloud-essentials-training-badge — free per author — recommended for everyone starting AWS, compared by the author to Cloud Practitioner level.
-- **AWS Knowledge: Serverless training badge** — https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-serverless-training-badge — free per author — described as good coverage of serverless solutions.
-- **AWS Knowledge: Security Champion training badge** — https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-security-champion-training-badge — free per author — named in the "Good" group; the brief truncates the rationale.
-- **AWS Knowledge: Amazon ECS training badge** — https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-amazon-ecs-training-badge — free per author — listed in the ranked comment; no rationale survived truncation.
-- **AWS Knowledge: Amazon EKS training badge** — https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-amazon-eks-training-badge — free per author — listed in the ranked comment; no rationale survived truncation.
+- **AWS Knowledge: Cloud Essentials training badge**: https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-cloud-essentials-training-badge (free per author): recommended for everyone starting AWS, compared by the author to Cloud Practitioner level.
+- **AWS Knowledge: Serverless training badge**: https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-serverless-training-badge (free per author): described as good coverage of serverless solutions.
+- **AWS Knowledge: Security Champion training badge**: https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-security-champion-training-badge (free per author): named in the "Good" group; the brief truncates the rationale.
+- **AWS Knowledge: Amazon ECS training badge**: https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-amazon-ecs-training-badge (free per author): listed in the ranked comment; no rationale survived truncation.
+- **AWS Knowledge: Amazon EKS training badge**: https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-amazon-eks-training-badge (free per author): listed in the ranked comment; no rationale survived truncation.
 
 ## Community experiences
 

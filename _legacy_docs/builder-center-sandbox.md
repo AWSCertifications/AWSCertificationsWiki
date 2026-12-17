@@ -10,7 +10,7 @@
 
 **AWS Builder Center Sandbox**
 
-Official free temporary AWS environment for hands-on learning, workshops, and certification practice — no billing or credit card required.
+Official free temporary AWS environment for hands-on learning, workshops, and certification practice, no billing or credit card required.
 
 </div>
 
@@ -38,11 +38,11 @@ Unlike the AWS Free Tier (which runs on your own account), the Builder Center Sa
 
 | Feature | Description |
 |---------|-------------|
-| **Cost** | Completely free — no AWS account or credit card required |
+| **Cost** | Completely free: no AWS account or credit card required |
 | **Session Duration** | Currently up to 8 hours per session |
 | **Account Type** | Temporary, pre-configured AWS environment |
-| **Cleanup** | Automatic — environment is torn down after the session ends |
-| **Risk** | Zero — no possibility of accidental AWS charges |
+| **Cleanup** | Automatic: environment is torn down after the session ends |
+| **Risk** | Zero: no possibility of accidental AWS charges |
 | **Access** | Through supported [AWS Builder Center](https://aws.amazon.com/builder-center/) workshops |
 | **Purpose** | Learning, experimentation, and certification practice |
 
@@ -172,7 +172,7 @@ New workshops are added regularly. Check the [Builder Center](https://aws.amazon
 ## Frequently Asked Questions
 
 **Is the Builder Center Sandbox really free?**
-Yes — completely free. No AWS account, credit card, or payment method is required.
+Yes, completely free. No AWS account, credit card, or payment method is required.
 
 **Who can use the Builder Center Sandbox?**
 Anyone with access to the [AWS Builder Center](https://aws.amazon.com/builder-center/). There are no eligibility restrictions.
@@ -196,7 +196,7 @@ You may start a new session if availability allows, subject to usage limits.
 Yes, AWS applies reasonable weekly limits to ensure fair access.
 
 **Can I use it for exam practice?**
-Yes — it is ideal for certification practice, especially for hands-on exam scenarios.
+Yes, it is ideal for certification practice, especially for hands-on exam scenarios.
 
 **What services are available?**
 Available services depend on the specific workshop. Most core AWS services are supported.
@@ -208,7 +208,7 @@ Pre-installed tools depend on the workshop. Some workshops include a browser-bas
 No. Each session provides a fresh, isolated environment. Export any work before the session ends.
 
 **Can I access the sandbox from anywhere?**
-Yes — access is through your browser via the AWS Builder Center.
+Yes, access is through your browser via the AWS Builder Center.
 
 **How is this different from AWS Free Tier?**
 The Free Tier runs on your own account and requires a credit card. The Builder Center Sandbox provides a temporary account with no billing risk.

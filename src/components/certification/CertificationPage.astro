@@ -1,0 +1,68 @@
+---
+import CertificationDomains from './CertificationDomains.astro';
+import CertificationHero from './CertificationHero.astro';
+import CertificationHistoricalContext from './CertificationHistoricalContext.astro';
+import CertificationNextSteps from './CertificationNextSteps.astro';
+import CertificationPreparation from './CertificationPreparation.astro';
+import CertificationResourceTabs from './CertificationResourceTabs.astro';
+import CertificationSnapshot from './CertificationSnapshot.astro';
+import CertificationSources from './CertificationSources.astro';
+import CertificationStatus from './CertificationStatus.astro';
+import '../../styles/certification.css';
+import { getCertificationProfile } from '../../data/certification-content';
+import {
+  getCertificationResourcesByCategory,
+  getCertificationResources,
+} from '../../data/certification-resources';
+import { publicValue } from '../../data/evidence';
+import { getExamByCode, type ExamMeta } from '../../data/exams';
+import { isArchivedExam } from '../../lib/exam-links';
+
+interface ThreadSource {
+  id: string;
+  author: string;
+  commentsReviewed?: number;
+  commentsAvailable?: number;
+}
+
+interface Props {
+  code: string;
+  related?: readonly string[];
+  threads?: readonly ThreadSource[];
+}
+
+const { code, related = [], threads = [] } = Astro.props;
+const exam = getExamByCode(code);
+if (!exam) {
+  throw new Error(
+    `CertificationPage: no exam found for code "${code}". Add the record to src/data/exams.ts first.`
+  );
+}
+const profile = getCertificationProfile(exam.code);
+const archived = isArchivedExam(exam);
+const hasDomains = exam.domains.some((domain) => publicValue(domain.weight) !== null);
+const resourceGroups = archived ? [] : getCertificationResourcesByCategory(exam.code);
+const hasResources = !archived && getCertificationResources(exam.code).length > 0;
+
+const relatedExams = related
+  .map((relatedCode) => getExamByCode(relatedCode))
+  .filter((relatedExam): relatedExam is ExamMeta => relatedExam !== undefined);
+---
+
+<div class="cert-page" data-cert-page data-exam-code={exam.code} data-exam-tier={exam.tier}>
+  <CertificationHero exam={exam} profile={profile} />
+  <CertificationStatus exam={exam} profile={profile} />
+  <CertificationSnapshot exam={exam} />
+  {(!archived || hasDomains) && <CertificationDomains exam={exam} profile={profile} />}
+
+  {archived ? (
+    <CertificationHistoricalContext profile={profile} />
+  ) : (
+    hasResources && <CertificationResourceTabs groups={resourceGroups} />
+  )}
+
+  {!archived && <CertificationPreparation profile={profile} />}
+
+  <CertificationNextSteps exam={exam} profile={profile} relatedExams={relatedExams} />
+  <CertificationSources exam={exam} profile={profile} threads={threads} />
+</div>

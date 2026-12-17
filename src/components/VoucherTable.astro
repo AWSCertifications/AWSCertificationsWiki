@@ -1,5 +1,6 @@
 ---
 import { publicValue } from '../data/evidence';
+import SourceAttribution from './SourceAttribution.astro';
 import {
   splitVouchersByExpiry,
   VOUCHERS,
@@ -117,8 +118,8 @@ const statusFor = (voucher: VoucherEntry, bucket: VoucherGroupId): string => {
   }
   if (bucket === 'redemption') {
     return voucher.availabilityStatus === 'closed-to-new-purchases'
-      ? 'Closed — existing holders only'
-      : 'Redemption — existing holders only';
+      ? 'Closed, existing holders only'
+      : 'Redemption, existing holders only';
   }
   if (voucher.availabilityStatus === 'redemption-open') {
     return statusLabels.expired;
@@ -373,18 +374,27 @@ const headingId = `${id}-heading`;
 
                   <footer class="offer__footer">
                     {url ? (
-                      <a class="offer__source" href={url}>
-                        Official source{host ? ` · ${host}` : ''}{' '}
-                        <span aria-hidden="true">↗</span>
-                        <span class="offer__source-context"> for {voucher.title}</span>
-                      </a>
+                      <SourceAttribution class="offer__source-disclosure" label="View official source">
+                        <a class="offer__source" href={url}>
+                          Official source{host ? ` · ${host}` : ''}{' '}
+                          <span aria-hidden="true">↗</span>
+                          <span class="offer__source-context"> for {voucher.title}</span>
+                        </a>
+                        {checkedAt && (
+                          <span class="offer__checked">
+                            Checked <time datetime={checkedAt}>{formatDate(checkedAt)}</time>
+                          </span>
+                        )}
+                      </SourceAttribution>
                     ) : (
-                      <span class="offer__source offer__source--missing">Official source not recorded</span>
-                    )}
-                    {checkedAt && (
-                      <span class="offer__checked">
-                        Checked <time datetime={checkedAt}>{formatDate(checkedAt)}</time>
-                      </span>
+                      <>
+                        <span class="offer__source offer__source--missing">Official source not recorded</span>
+                        {checkedAt && (
+                          <span class="offer__checked">
+                            Checked <time datetime={checkedAt}>{formatDate(checkedAt)}</time>
+                          </span>
+                        )}
+                      </>
                     )}
                   </footer>
                 </article>
@@ -894,6 +904,19 @@ const headingId = `${id}-heading`;
     font-family: var(--font-mono, monospace);
     font-size: 0.75rem;
     line-height: 1.45;
+  }
+
+  .offer__footer :global(.source-attribution) {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+
+  .offer__footer :global(.source-attribution__body) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
   }
 
   .offer__source {

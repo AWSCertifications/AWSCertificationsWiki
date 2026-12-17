@@ -4,6 +4,7 @@ description: AWS certification exam versions that are no longer bookable, with l
 ---
 
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 This page lists exam versions that have retired or are in their final transition. They are historical records. Do not book, schedule or build a study plan around a retired exam.
 
@@ -55,6 +56,8 @@ Holders often ask whether a retired exam invalidates their credential. That is a
 
 ## Sources and verification
 
+<SourceAttribution label="View sources and verification">
+
 - [Exam dataset](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/src/data/exams.ts), `RETIRED_EXAMS` and `EXAMS`, last verified 2026-12-02. It supplied the exam codes, retirement dates, successor statements and the ANS-C01 last test date.
 - Official AWS announcements cited in that data for the DVA, SAP, SOA, SCS and MLA transitions.
 - The individual archived guide pages linked above for each exam's historical context.
@@ -62,3 +65,5 @@ Holders often ask whether a retired exam invalidates their credential. That is a
 No Reddit thread was used as a source for the dates on this page. Where the data records an unresolved historical detail, the archived guide says so rather than filling the gap.
 
 Last reviewed: 2026-12-04.
+
+</SourceAttribution>

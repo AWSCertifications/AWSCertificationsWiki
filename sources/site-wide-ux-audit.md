@@ -1,4 +1,4 @@
-# Site-wide UX audit — 2026-12-03
+# Site-wide UX audit: 2026-12-03
 
 Scope: all 77 public content routes, the 30 legacy redirect pages, the 404 page and the 90 Markdown endpoints. Tested at 320, 390, 768, 1024, 1280 and 1440 CSS px in light and dark. Internal links were crawled from the built HTML; external links were checked with Lychee 0.24.2; WCAG 2.1 A/AA was checked with axe-core on every content route at 390 light and 1440 dark, plus key pages at every width.
 
@@ -89,7 +89,7 @@ Scope: all 77 public content routes, the 30 legacy redirect pages, the 404 page 
 | `/updates/` | Updates | Full verified changelog; retired entries stay on this page, not the home cap. | 0 broken. | Pass. | None | Pass |
 | `/vouchers/` | Vouchers | Q2 redemption status and exact copy; flat offer records; table scrolls. | 0 broken; Q2 source 200. | Pass. | Fixed | Pass |
 | `/vouchers/active/` | Vouchers | Prose measure capped; tables scroll with hint. | 0 broken. | Pass. | Global fix | Pass |
-| `/vouchers/archive/` | Vouchers | Q2 status `REDEMPTION — EXISTING HOLDERS ONLY`; no “Dated 30 Jun 2026” deadline. | 0 broken. | Pass. | Fixed | Pass |
+| `/vouchers/archive/` | Vouchers | Q2 status `REDEMPTION: EXISTING HOLDERS ONLY`; no “Dated 30 Jun 2026” deadline. | 0 broken. | Pass. | Fixed | Pass |
 | `/vouchers/eligibility/` | Vouchers | Prose measure capped; tables scroll with hint. | 0 broken. | Pass. | Global fix | Pass |
 | `/vouchers/exam-pass-benefit/` | Vouchers | Prose measure capped; tables scroll with hint. | 0 broken. | Pass. | Global fix | Pass |
 | `/404.html` | Error page | Standalone page restored an H1 and the `_top` skip target. | 0 broken. | Pass. | Fixed | Pass |
@@ -100,7 +100,7 @@ Scope: all 77 public content routes, the 30 legacy redirect pages, the 404 page 
 - Rebuilt the home hero: sans heading, latest-verified pill above the headline, solid amber primary CTA, no bottom-only border, full desktop width.
 - Added the 13-exam directory with code, name, tier, verified lifecycle, internal link and All/Business/Foundational/Associate/Professional/Specialty counts.
 - Added Discord to header, home Community, Community page, footer and Getting Started, with the verified URL, exact label, community-run disclaimer, and `target=_blank rel=noopener noreferrer`.
-- Corrected Q2 2026 voucher to `REDEMPTION — EXISTING HOLDERS ONLY`, added the exact purchase/exam/retake copy and removed the misleading `Dated 30 Jun 2026` redemption framing.
+- Corrected Q2 2026 voucher to `REDEMPTION: EXISTING HOLDERS ONLY`, added the exact purchase/exam/retake copy and removed the misleading `Dated 30 Jun 2026` redemption framing.
 - Capped documentation prose at 72ch; made tables keyboard-focusable, labelled and scrollable with a visible hint; fixed the 1024px “On this page” dropdown overflow.
 - Raised meaningful metadata/chip text to at least 0.7rem; removed the “No art” badge fallback caption; fixed footer edit-link and beta-banner contrast; labelled Markdown task-list checkboxes.
 - Repaired verified redirects: TutorialsDojo AIF/AIP course URLs, AWS awstv/video, AWS Security blog, AWS Migration Hub/transform, Digital Cloud Training CloudOps, ExamPro HTTPS, KodeKloud, AWS Workshops/Builder Center, Amazon jobs/atoz, Skill Builder DEA exam-prep and CLF question-set URLs.

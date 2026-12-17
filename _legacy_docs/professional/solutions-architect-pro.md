@@ -33,11 +33,11 @@ A comprehensive resource guide for the AWS Solutions Architect Professional exam
 
 ## tl;dr
 
-1. Get **Associate-level knowledge** first — see the [Solutions Architect Associate guide](../associate/solutions-architect.md)
+1. Get **Associate-level knowledge** first: see the [Solutions Architect Associate guide](../associate/solutions-architect.md)
 2. Get **one** video course:
     - **Exam-focused:** Stephane Maarek / Neil Davis on Udemy
 3. Read **whitepapers** (especially WAF), review re:Invent announcements
-4. Do **one** set of quality practice exams — TutorialsDojo or Stephane Maarek
+4. Do **one** set of quality practice exams: TutorialsDojo or Stephane Maarek
 5. Consider exam center vs home, and ESL+30 min extension
 6. Take and pass the exam!
 
@@ -58,7 +58,7 @@ A comprehensive resource guide for the AWS Solutions Architect Professional exam
 
 ### Free
 
-**AWS Skill Builder — Free Exam Prep**
+**AWS Skill Builder: Free Exam Prep**
 
 Covers high-level domains but is **not** a comprehensive deep dive.
 
@@ -95,15 +95,15 @@ Approximately **70 hours** of free content.
 
 ## Additional Material
 
-**WAF — Well-Architected Framework**
+**WAF: Well-Architected Framework**
 
 - [AWS WAF Overview](https://aws.amazon.com/architecture/well-architected/)
-- Deep-dive into each WAF pillar — SkillBuilder course and official docs
+- Deep-dive into each WAF pillar: SkillBuilder course and official docs
 - Read the **Reliability**, **Cost Optimization**, and **Security** whitepapers from [AWS Whitepapers](https://aws.amazon.com/whitepapers/)
 
 **Migration & Modernization**
 
-- [AWS Migration Hub](https://aws.amazon.com/migration-hub/) — review migration approaches and strategies
+- [AWS Migration Hub](https://aws.amazon.com/migration-hub/): review migration approaches and strategies
 
 **Advanced Networking (not essential but useful)**
 
@@ -152,7 +152,7 @@ Official free temporary AWS environment for hands-on learning and certification 
 | **QA Learning** | [QA Platform](https://platform.qa.com/) | Includes learning plan + practice exam |
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam — that is a dump. Using dumps risks a ban. Stick to legitimate sources.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam, that is a dump. Using dumps risks a ban. Stick to legitimate sources.
 
 ---
 
@@ -177,16 +177,16 @@ The AWS Free Tier covers services relevant to SAP scenarios: EC2 (750 hours/mont
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### Advanced Architecture Labs
 
 At the Professional level, focus on production-style projects that demonstrate enterprise-scale design patterns:
 
-- **Multi-account strategies** — Practice with AWS Organizations, SCPs, and delegated administration using a sandbox account.
-- **Hybrid networking** — Configure VPN connections, Direct Connect gateways, and Transit Gateway with route tables.
-- **Migration scenarios** — Use AWS Migration Hub, DMS, and MGN to simulate large-scale migrations.
-- **Disaster recovery** — Implement cross-region replication, Route 53 failover, and Aurora Global Database.
+- **Multi-account strategies**: Practice with AWS Organizations, SCPs, and delegated administration using a sandbox account.
+- **Hybrid networking**: Configure VPN connections, Direct Connect gateways, and Transit Gateway with route tables.
+- **Migration scenarios**: Use AWS Migration Hub, DMS, and MGN to simulate large-scale migrations.
+- **Disaster recovery**: Implement cross-region replication, Route 53 failover, and Aurora Global Database.
 
 ### AWS Skill Builder Labs
 
@@ -196,10 +196,10 @@ Skill Builder offers advanced labs covering Organizations, Control Tower, migrat
 
 ### Third-Party Platforms
 
-- **KodeKloud** — Advanced AWS architecture scenarios covering multi-region deployments and hybrid cloud.
-- **Cloud Academy** — Enterprise-focused AWS architecture labs for Professional-level scenarios.
+- **KodeKloud**: Advanced AWS architecture scenarios covering multi-region deployments and hybrid cloud.
+- **Cloud Academy**: Enterprise-focused AWS architecture labs for Professional-level scenarios.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
@@ -218,7 +218,7 @@ Skill Builder offers advanced labs covering Organizations, Control Tower, migrat
 - Read every question carefully.
 - Eliminate wrong answers first.
 - Flag difficult questions and come back to them.
-- Consider exam center over home — you can move around during the 3-hour exam.
+- Consider exam center over home: you can move around during the 3-hour exam.
 
 ---
 
@@ -228,19 +228,19 @@ Skill Builder offers advanced labs covering Organizations, Control Tower, migrat
 No. One from each category is enough. Example: Stephane Maarek's course + TutorialsDojo.
 
 **Do I need hands-on work?**
-Yes — hands-on experience is strongly recommended at the Professional level. Cross-account and organization patterns are difficult to practice in sandboxes.
+Yes, hands-on experience is strongly recommended at the Professional level. Cross-account and organization patterns are difficult to practice in sandboxes.
 
 **Where can I find vouchers?**
 See [Vouchers & Discounts](../vouchers-discounts.md).
 
 **Home vs exam center?**
-Exam center is recommended — you can move around during the 3-hour exam.
+Exam center is recommended, you can move around during the 3-hour exam.
 
 **Can I get ESL accommodation?**
 ESL+30 minutes is available via the Certmetrics portal before booking.
 
-**I skipped SA Associate — is that okay?**
-You must learn the curriculum — courses at this level assume Associate-level knowledge.
+**I skipped SA Associate, is that okay?**
+You must learn the curriculum, courses at this level assume Associate-level knowledge.
 
 **Can someone new to IT take this?**
 No. Professional level requires IT/AWS background.
@@ -252,16 +252,16 @@ SA Pro is the gold standard but does not guarantee a job.
 Basic CLI/scripting is very helpful. Use AI tools like CoPilot.
 
 **Can I use ChatGPT / Amazon Q to learn?**
-Use them cautiously — they can give incorrect answers. Always double-check against official docs.
+Use them cautiously: they can give incorrect answers. Always double-check against official docs.
 
 **Are there books for this exam?**
 Books go out of date too quickly. Video courses are recommended instead.
 
 **Should I buy TutorialsDojo via Udemy or direct?**
-Buy direct from their site — the **review mode** lets you go question-by-question rather than taking full exams.
+Buy direct from their site, the **review mode** lets you go question-by-question rather than taking full exams.
 
 **Why are practice exams harder than the video course?**
-That's normal — work through incorrect answers and learn from them.
+That's normal, work through incorrect answers and learn from them.
 
 **What score should I get on practice exams?**
 There is no magic number. High 80s is good, but the **learning** from reviewing incorrect answers matters more than the score.

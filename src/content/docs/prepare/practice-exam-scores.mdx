@@ -5,6 +5,7 @@ description: How to interpret AWS practice exam scores as diagnostic signals, no
 
 import { Aside } from '@astrojs/starlight/components';
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 Practice exam scores are diagnostic. They tell you where your knowledge or technique broke down. They do not tell you whether you will pass the real exam.
 
@@ -118,6 +119,8 @@ AWS exam guides publish a minimum scaled passing score for each exam. That is no
 
 ## Sources and attribution
 
+<SourceAttribution label="View sources and verification">
+
 Official:
 
 - [CLF-C02 exam guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html): 50 scored and 15 unscored questions, scaled score 100-1,000, minimum 700, compensatory model. Checked 2026-12-05.
@@ -135,3 +138,5 @@ Community:
 Community views are not official AWS guidance. The score bands are informal observations, not data, policy or a pass guarantee. This page does not reproduce question-bank content and does not recommend dumps.
 
 Last reviewed: 5 December 2026.
+
+</SourceAttribution>

@@ -42,26 +42,26 @@ When applying, you select a specialty category aligned with your existing contri
 
 ### Technical Benefits
 
-- **AWS Credits** — $500–$1,000 in AWS credits for hands-on experimentation and content creation
-- **Certification Vouchers** — 100% coverage for Foundational, Associate, or Professional/Specialty exams (one per year)
-- **Early Access** — Preview new AWS services and features before public release
-- **Direct Access** — Engage with AWS service teams and subject matter experts
-- **Exclusive Webinars** — Deep-dive technical sessions with AWS product managers
-- **Beta Testing** — Opportunities to test and provide feedback on new services
+- **AWS Credits**: $500–$1,000 in AWS credits for hands-on experimentation and content creation
+- **Certification Vouchers**: 100% coverage for Foundational, Associate, or Professional/Specialty exams (one per year)
+- **Early Access**: Preview new AWS services and features before public release
+- **Direct Access**: Engage with AWS service teams and subject matter experts
+- **Exclusive Webinars**: Deep-dive technical sessions with AWS product managers
+- **Beta Testing**: Opportunities to test and provide feedback on new services
 
 ### Professional Benefits
 
-- **Content Creation Support** — Best practices for blogging, video creation, and community engagement
-- **Speaking Opportunities** — CFP support and speaking slots at AWS events
-- **Career Growth** — Increased visibility and credibility in the cloud community
-- **Recognition** — Listing in the [official AWS Community Builders Directory](https://aws.amazon.com/developer/community/community-builders/)
+- **Content Creation Support**: Best practices for blogging, video creation, and community engagement
+- **Speaking Opportunities**: CFP support and speaking slots at AWS events
+- **Career Growth**: Increased visibility and credibility in the cloud community
+- **Recognition**: Listing in the [official AWS Community Builders Directory](https://aws.amazon.com/developer/community/community-builders/)
 
 ### Community Benefits
 
-- **Global Network** — Connect with thousands of builders worldwide
-- **Private Slack Workspace** — Collaborate, ask questions, share knowledge
-- **Mentorship** — Guidance from experienced builders and AWS Heroes
-- **Event Perks** — Discount passes for AWS Summits and re:Invent
+- **Global Network**: Connect with thousands of builders worldwide
+- **Private Slack Workspace**: Collaborate, ask questions, share knowledge
+- **Mentorship**: Guidance from experienced builders and AWS Heroes
+- **Event Perks**: Discount passes for AWS Summits and re:Invent
 
 ### Additional Perks
 
@@ -90,19 +90,19 @@ When applying, you select a specialty category aligned with your existing contri
 
 ### How to Apply
 
-1. **Prepare your content** — Gather 3 examples of your best AWS-related content (blog posts, videos, talks, open-source repos, social media threads)
-2. **Choose your category** — Select the category that matches your existing contributions
-3. **Write your application** — Use the STAR method (Situation, Task, Action, Result) to describe your impact
-4. **Submit** — Complete the application form before the deadline
+1. **Prepare your content**: Gather 3 examples of your best AWS-related content (blog posts, videos, talks, open-source repos, social media threads)
+2. **Choose your category**: Select the category that matches your existing contributions
+3. **Write your application**: Use the STAR method (Situation, Task, Action, Result) to describe your impact
+4. **Submit**: Complete the application form before the deadline
 
 ### Tips for a Strong Application
 
-- **Quality over quantity** — Submit your 3 best pieces of content, not everything you've created
-- **Show impact** — Explain how your content helped others (views, engagement, testimonials)
-- **Be specific** — Demonstrate depth in your chosen category with concrete examples
-- **Tell your story** — Share who you are, why you contribute, and your passion for helping others
-- **Proofread** — Typos and unclear writing hurt your chances
-- **Start early** — Begin preparing weeks before applications open
+- **Quality over quantity**: Submit your 3 best pieces of content, not everything you've created
+- **Show impact**: Explain how your content helped others (views, engagement, testimonials)
+- **Be specific**: Demonstrate depth in your chosen category with concrete examples
+- **Tell your story**: Share who you are, why you contribute, and your passion for helping others
+- **Proofread**: Typos and unclear writing hurt your chances
+- **Start early**: Begin preparing weeks before applications open
 
 ---
 
@@ -124,7 +124,7 @@ AWS evaluates applicants based on:
 
 ### Who can apply?
 
-The program is open to anyone **18+** who creates technical content about AWS. You don't need to be an expert — passion and active contribution matter more.
+The program is open to anyone **18+** who creates technical content about AWS. You don't need to be an expert, passion and active contribution matter more.
 
 ### Do I need to be a senior professional?
 
@@ -136,7 +136,7 @@ Yes. If you're not accepted, review the feedback, continue creating content, and
 
 ### Is the program free?
 
-Yes — there is no cost to join. AWS Community Builders is entirely free for members.
+Yes, there is no cost to join. AWS Community Builders is entirely free for members.
 
 ### How long does membership last?
 

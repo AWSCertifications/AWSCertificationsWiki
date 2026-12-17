@@ -16,8 +16,8 @@ host_request_interval = "200ms"
 # 2xx is healthy. 429 is still reported so throttling is visible, not hidden.
 accept = ["200..=204"]
 
-# .lycheeignore excludes hosts that block automated clients (Reddit, O'Reilly
-# and a few bot-protected course/badge sites) plus one exact AWS Certification
-# documentation root URL that returns 403 to automated clients. It is
-# deliberately not used to hide AWS-owned domains broadly: official AWS links
-# stay checkable.
+# .lycheeignore excludes hosts that block automated clients (Reddit, Reddit
+# Help, Udemy, About Udemy, O'Reilly and a few bot-protected course/badge
+# sites), plus one exact AWS Certification documentation root URL that returns
+# 403 to automated clients. It is deliberately not used to hide AWS-owned
+# domains broadly: official AWS links stay checkable.

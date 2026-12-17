@@ -1,7 +1,9 @@
 ---
 title: Exam benefits
-description: What an AWS certification pass earns — the 50% discount, digital badges and recertification — and where the detailed rules live.
+description: What an AWS certification pass earns (the 50% discount, digital badges and recertification) and where the detailed rules live.
 ---
+
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 Passing an AWS Certification exam produces more than a score report. The main benefits are a discount toward another exam, a digital badge and a recertification path. This page is the overview; the canonical rules for the discount live on the [Exam Pass Benefit page](../../vouchers/exam-pass-benefit/).
 
@@ -23,17 +25,17 @@ The [Exam Pass Benefit page](../../vouchers/exam-pass-benefit/) covers eligibili
 
 AWS issues certification digital badges through Credly. The badge is a verifiable record that shows the issuer and issue date; it is not a separate certification and does not replace the certification account.
 
-- [AWS Certification Digital Badges](https://aws.amazon.com/certification/certification-digital-badges/) — official badge programme.
-- [AWS Training Badges](https://aws.amazon.com/training/badges/) — training badges, which are not certifications.
+- [AWS Certification Digital Badges](https://aws.amazon.com/certification/certification-digital-badges/): official badge programme.
+- [AWS Training Badges](https://aws.amazon.com/training/badges/): training badges, which are not certifications.
 
 Badge delivery can lag the exam result. A missing badge email does not by itself mean the exam failed; check the certification account and Credly directly.
 
 ## Recertification
 
-AWS certification credentials are issued with a three-year validity, and the expiry is shown in your certification account. The [AWS Recertification page](https://aws.amazon.com/certification/recertification/) lists two different routes:
+AWS certification credentials are issued with a three-year validity, and the expiry is shown in your certification account. The [AWS Recertification page](https://aws.amazon.com/certification/recertification/) lists two different routes, and they add different periods:
 
-- **Renew by exam** — pass the latest version of the certification exam, or another qualifying exam named for that certification. This adds **three years** from the completion date.
-- **Maintain on AWS Skill Builder** — complete the maintenance activities for an eligible certification. This adds **one year** from the completion date and requires a paid Skill Builder subscription.
+- **Renew by exam (or eligible Cloud Quest activity)**: pass the latest version of the certification exam, or another qualifying exam named for that certification. Cloud Practitioner also accepts any Associate or any Professional exam, or the free Cloud Quest activity. The certification must be active, and the renewal adds **three years** from the completion date (the date the exam or activity is completed).
+- **Maintain on AWS Skill Builder**: complete the maintenance activities for an eligible certification. The certification must be active and **within 90 days of expiration**, and it requires an active **paid AWS Skill Builder subscription** (Monthly, Annual or Team). Maintenance adds **one year** from the completion date.
 
 The routes are not interchangeable. Maintenance does not add three years, and an exam pass does not require a Skill Builder subscription.
 
@@ -44,23 +46,25 @@ AWS states that maintenance requires:
 - an **active certification** that is **within 90 days of expiration**; and
 - an **active paid AWS Skill Builder subscription** (Monthly, Annual or Team).
 
-Eligibility is certification-specific. The table below reflects the options published on 2026-12-04. AWS can change the list, so confirm the current row before relying on it.
+Eligibility is certification-specific. The table below reflects the options published on **16 December 2026**. AWS can change the list, so confirm the current row before relying on it.
 
-| Certification | Three-year renewal options | Skill Builder maintenance (1 year) |
+| Certification | Three-year renewal options | Skill Builder maintenance (1 year, paid) |
 | --- | --- | --- |
 | AI Business Strategist (AIB-C01) | Pass the latest AIB-C01. | Not listed |
 | Cloud Practitioner (CLF-C02) | Complete the free Cloud Quest: Recertify Cloud Practitioner activity, pass the latest CLF-C02, pass any Associate exam, or pass any Professional exam. | Not listed |
 | AI Practitioner (AIF-C01) | Pass the latest AIF-C01, the latest Machine Learning Engineer - Associate, or the latest Generative AI Developer - Professional. | Not listed |
-| Solutions Architect - Associate (SAA-C03) | Pass the latest SAA-C03 or the latest Solutions Architect - Professional. | Eligible |
-| Developer - Associate (DVA-C03) | Pass the latest DVA-C03 or the latest DevOps Engineer - Professional. | Eligible |
-| CloudOps Engineer - Associate (SOA-C03) | Pass the latest SOA-C03 or the latest DevOps Engineer - Professional. | Eligible |
-| Data Engineer - Associate (DEA-C01) | Pass the latest DEA-C01 or the latest Generative AI Developer - Professional. | Eligible |
-| Machine Learning Engineer - Associate (MLA-C02) | Pass the latest MLA-C02 or the latest Generative AI Developer - Professional. | Eligible |
-| Solutions Architect - Professional (SAP-C03) | Pass the latest SAP-C03. | Eligible |
-| DevOps Engineer - Professional (DOP-C02) | Pass the latest DOP-C02. | Eligible |
+| Solutions Architect - Associate (SAA-C03) | Pass the latest SAA-C03 or the latest Solutions Architect - Professional. | Listed |
+| Developer - Associate (DVA-C03) | Pass the latest DVA-C03 or the latest DevOps Engineer - Professional. | Listed |
+| CloudOps Engineer - Associate (SOA-C03) | Pass the latest SOA-C03 or the latest DevOps Engineer - Professional. | Listed |
+| Data Engineer - Associate (DEA-C01) | Pass the latest DEA-C01 or the latest Generative AI Developer - Professional. | Listed |
+| Machine Learning Engineer - Associate (MLA-C02) | Pass the latest MLA-C02 or the latest Generative AI Developer - Professional. | Listed |
+| Solutions Architect - Professional (SAP-C03) | Pass the latest SAP-C03. | Listed |
+| DevOps Engineer - Professional (DOP-C02) | Pass the latest DOP-C02. | Listed |
 | Generative AI Developer - Professional (AIP-C01) | Pass the latest AIP-C01. | Not listed |
-| Security - Specialty (SCS-C03) | Pass the latest SCS-C03. | Eligible |
-| Advanced Networking - Specialty (ANS-C01) | Pass the latest ANS-C01 before the exam retires on 2026-12-31. | Eligible |
+| Security - Specialty (SCS-C03) | Pass the latest SCS-C03. | Listed |
+| Advanced Networking - Specialty (ANS-C01) | Pass the latest ANS-C01 before the exam retires on 2026-12-31. | Listed |
+
+**Not listed** means the certification is not listed as an available Skill Builder maintenance option on the official AWS Recertification page checked on 16 December 2026. It is not a statement that maintenance will never be added. Cloud Quest for Cloud Practitioner is a separate free activity, not Skill Builder maintenance.
 
 ### Free Cloud Quest recertification for Cloud Practitioner
 
@@ -92,11 +96,13 @@ Community views are not official AWS guidance. Verify the benefit and its expiry
 
 ## Sources and attribution
 
+<SourceAttribution label="View sources and verification">
+
 Official:
 
-- [AWS Recertification](https://aws.amazon.com/certification/recertification/) — three-year renewal, one-year Skill Builder maintenance, eligibility, and the certification-by-certification options.
-- [AWS Skill Builder: Maintenance of Certification](https://skillbuilder.aws/certification/recertification) — maintenance activities entry point.
-- [AWS Cloud Quest: Recertify Cloud Practitioner](https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW) — free Cloud Practitioner recertification activity.
+- [AWS Recertification](https://aws.amazon.com/certification/recertification/): three-year renewal, one-year Skill Builder maintenance, eligibility, and the certification-by-certification options. Checked 2026-12-16.
+- [AWS Skill Builder: Maintenance of Certification](https://skillbuilder.aws/certification/recertification): maintenance activities entry point.
+- [AWS Cloud Quest: Recertify Cloud Practitioner](https://skillbuilder.aws/learn/WWVDFJCJVB/aws-cloud-quest-recertify-cloud-practitioner/8CK11R6JYW): free Cloud Practitioner recertification activity.
 - [Benefits for AWS Certified Individuals](https://aws.amazon.com/certification/benefits/).
 - [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/).
 - [AWS Certification Digital Badges](https://aws.amazon.com/certification/certification-digital-badges/).
@@ -105,4 +111,6 @@ Official:
 
 Community: [AWS Exam Benefit: 50% off any other AWS exam if you pass any AWS Exam](https://www.reddit.com/r/AWSCertifications/comments/1hliosn/aws_exam_benefit_50_off_any_other_aws_exam_if_you/) by `u/madrasi2021`, 24 December 2024. Six of 11 comments were reviewed; the portal path and three-year claim are community reports, not official confirmation.
 
-Last verified: 4 December 2026.
+Last verified: 16 December 2026.
+
+</SourceAttribution>

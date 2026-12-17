@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06",
-  "phase": "2C voucher follow-up",
-  "referenceDate": "2026-12-06",
+  "generatedAt": "2026-12-16",
+  "phase": "2C voucher follow-up with 2026-12-16 maintenance review",
+  "referenceDate": "2026-12-16",
   "purpose": "Official AWS facts for the 13 candidate exams, six retired/transition records, dated voucher offers, built-in beta pricing, conditional rewards, paid third-party bundles, reimbursements and free recertification. Community claims are kept separate and never promote a fact to verified.",
   "policy": [
     "A fact is verified only when an AWS-owned or Pearson VUE source with a real URL states it directly.",
@@ -26,30 +26,30 @@
       "publisher": "AWS",
       "title": "AWS Certification FAQs",
       "url": "https://aws.amazon.com/certification/faqs/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "States the 14-calendar-day retake wait, the two-year wait after passing, results within five business days, benefits within five business days, the 50% benefit location, Pearson VUE and Xvoucher as team-voucher sellers, and the GI Bill reimbursement route."
+      "notes": "Checked 2026-12-16. States the 14-calendar-day retake wait, the two-year wait after passing, results within five business days, benefits within five business days, the 50% benefit location, Xvoucher and Pearson VUE as team-voucher sellers, and the GI Bill reimbursement route. Microcredential FAQ: credentials are valid for 12 months; renewal can start 9 months after passing; an expired credential can be retaken after the 25-day wait following a failed attempt; passed microcredentials appear in CertMetrics under Exam History, then Microcredentials; Credly emails a badge on passing."
     },
     {
       "id": "aws-before-testing",
       "publisher": "AWS",
       "title": "AWS Certification: Before Testing policies",
       "url": "https://aws.amazon.com/certification/policies/before-testing/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Current USD price table by tier, beta-exam policy, cancellation and rescheduling limits (up to 24 hours before, twice per appointment), and the rule that voucher expiration dates cannot be extended."
+      "notes": "Checked 2026-12-16. Current USD price table by tier (Business/Foundational $100, Associate $150, Professional/Specialty $300); exam-cancellation and rescheduling limits (up to 24 hours before, twice per appointment), beta-exam policy (one attempt; pass earns a three-year certification), and the rule that voucher expiration dates cannot be extended."
     },
     {
       "id": "aws-certification-benefits",
       "publisher": "AWS",
       "title": "Benefits for AWS Certified Individuals",
       "url": "https://aws.amazon.com/certification/benefits/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-standing-benefit",
-      "notes": "Standing 50% exam discount voucher toward recertification or any other AWS Certification exam; account-bound; not a dated public offer and no fixed expiry is stated."
+      "notes": "Checked 2026-12-16. Standing 50% exam discount voucher toward recertification or any other AWS Certification exam; account-bound; not a dated public offer and no fixed expiry is stated."
     },
     {
       "id": "aws-bulk-voucher",
@@ -66,40 +66,40 @@
       "publisher": "AWS",
       "title": "Voucher Campaigns Terms and Conditions",
       "url": "https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Publishes the Q2 2026 Professional/Specialty voucher-with-free-retake terms (purchase closed 2026-06-30 16:00 UTC; initial exam to 2026-12-31; retake to 2027-04-30; 14-day wait) and the expired AIF2CLOUD terms."
+      "notes": "Checked 2026-12-16. Publishes Q2 2026 Professional/Specialty voucher-with-free-retake terms (purchase before 2026-06-30 16:00 UTC; initial exam by 2026-12-31; failed first attempt retake by 2027-04-30; 14-day wait; 18+; excluded countries) and expired AIF2CLOUD terms (AIF-C01 by 2026-09-30; free CLF-C02 attempt by 2026-11-30)."
     },
     {
       "id": "pearsonvue-aif2cloud",
       "publisher": "Pearson VUE",
       "title": "AWS AI & Cloud Foundational Certifications: 50% off AIF-C01 and free CLF-C02",
       "url": "https://www.pearsonvue.com/us/en/aws/aif2cloud.html",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-expired",
-      "notes": "Promo code AIF2CLOUD; AIF-C01 had to be passed by 2026-09-30 and CLF-C02 taken by 2026-11-30. The page may still display the expired terms."
+      "notes": "Checked 2026-12-16. Promo code AIF2CLOUD; AIF-C01 had to be passed by 2026-09-30 and CLF-C02 taken by 2026-11-30. The page still displays the expired terms, but both deadlines have passed."
     },
     {
       "id": "aws-apcr-terms",
       "publisher": "AWS",
       "title": "AWS Partner Certification Readiness (APCR) 2026 terms and conditions",
       "url": "https://pages.awscloud.com/GLOBAL_TRAINCERT_LN_Terms-and-conditions-APCR.html",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-active",
-      "notes": "2026 partner-employee programme: 18+, AWS Partner employee, more than 50% of the self-paced plan, more than one live session, one voucher per participant while supplies last, 30-day use, unused vouchers may be revoked, excludes listed countries, ends 2026-12-31 at 5:00 PM PDT. The terms do not state a voucher amount or exam-level restriction."
+      "notes": "Checked 2026-12-16. 2026 partner-employee programme: 18+, AWS Partner employee, more than 50% of the self-paced plan, more than one live session, one voucher per participant while supplies last, 30-day use, unused vouchers may be revoked, excludes listed countries, ends 2026-12-31 at 5:00 PM PDT. The terms do not state a voucher amount or exam-level restriction."
     },
     {
       "id": "aws-reinvent-2026-faq",
       "publisher": "AWS",
       "title": "AWS re:Invent 2026 FAQ: AWS Certification",
       "url": "https://aws.amazon.com/events/reinvent/faqs/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-redemption-only",
-      "notes": "Event ran 2026-11-30 to 2026-12-04. In-person registrants receive one 50% discount voucher; virtual attendees are excluded; exam appointment can be for any day before 2027-01-31; voucher expires 2027-01-31 at 11:59 PM PDT; one per individual; cannot combine; exams were not delivered onsite."
+      "notes": "Checked 2026-12-16. Event ran 2026-11-30 to 2026-12-04. In-person registrants receive one 50% discount voucher; virtual attendees are excluded; exam appointment can be for any day before 2027-01-31; voucher expires 2027-01-31 at 11:59 PM PDT; one per individual; cannot combine; exams were not delivered onsite."
     },
     {
       "id": "aws-apcr-voucher-faq",
@@ -116,30 +116,30 @@
       "publisher": "AWS",
       "title": "AWS Partner Certification Readiness training schedule",
       "url": "https://aws.amazon.com/partners/training/certification/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Lists the November 2026 Solutions Architect and AI Business Strategist cohorts; the voucher FAQ supplies the December distribution dates."
+      "notes": "Checked 2026-12-16. Lists the November 2026 Solutions Architect and AI Business Strategist cohorts; the voucher FAQ supplies the December distribution dates."
     },
     {
       "id": "pearsonvue-global-retake-2026",
       "publisher": "Pearson VUE",
       "title": "Pearson VUE Global Retake 2026: redeem your free retake",
       "url": "https://www.pearsonvue.com/us/en/test-takers/free-retake.html",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-redemption-only",
-      "notes": "Opt-in and first attempt completed 2026-09-29 through 2026-11-17; free retake 2027-01-04 through 2027-04-07; one retake per participating programme; AWS excludes ANS, MLA, SAP, DVA and beta exams; cannot combine with vouchers; AWS participants received 50% off the first scheduled exam."
+      "notes": "Checked 2026-12-16. Opt-in and first attempt completed 2026-09-29 through 2026-11-17; free retake 2027-01-04 through 2027-04-07; one retake per participating programme; AWS excludes ANS, MLA, SAP, DVA and beta exams; cannot combine with vouchers; AWS participants received 50% off the first scheduled exam."
     },
     {
       "id": "aws-student-rewards-faq",
       "publisher": "AWS",
       "title": "AWS Builder Center FAQ: Student Rewards",
       "url": "https://builder.aws.com/faq#student-rewards",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "11-month verification; 12-month Skill Builder welcome reward; 12-month credit validity; one $100 Foundational voucher; code issued within eight business days of claiming; redeemable for six months from claim; single-use; no replacement for a failed attempt; non-transferable; $5 referral capped at $25; country exclusions. One answer names Cloud Practitioner and another names Cloud Practitioner or AI Practitioner."
+      "notes": "Checked 2026-12-16. 11-month verification; 12-month Skill Builder welcome reward; 12-month credit validity; one $100 Foundational voucher; code issued within eight business days of claiming; redeemable for six months from claim; single-use; no replacement for a failed attempt; non-transferable; $5 referral credit capped at $25 and five eligible referrals. General exclusions: China, Cuba, Iran, North Korea, Syria, Crimea, Tunisia and Donetsk/Luhansk; Hong Kong and Taiwan are not in this list. Referral rewards have additional exclusions and only count referrals linked from 2026-11-20. Voucher-scope conflict remains: two answers name Cloud Practitioner; one names Cloud Practitioner or AI Practitioner."
     },
     {
       "id": "aws-academy-faq",
@@ -156,10 +156,10 @@
       "publisher": "AWS",
       "title": "AWS Builder Center: Student Rewards",
       "url": "https://builder.aws.com/student-rewards",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Verified students receive 12 months of Skill Builder, $10 at 7 badges, $20 at 14 badges and a $100 AWS Certification voucher at 21 badges; SheerID verification."
+      "notes": "Checked 2026-12-16. Verified students receive 12 months of Skill Builder, $10 at 7 badges, $20 at 14 badges and a $100 AWS Certification voucher at 21 badges; SheerID verification; about five minutes to start; $5 referral credit per verified peer."
     },
     {
       "id": "aws-veterans-reimbursement",
@@ -216,30 +216,30 @@
       "publisher": "Udemy",
       "title": "Udemy: AWS certification vouchers with 10% savings for US learners",
       "url": "https://about.udemy.com/udemy-news/udemy-accelerates-career-journeys-with-in-demand-aws-certification-vouchers",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-third-party",
-      "notes": "Udemy announcement that US learners receive 10% savings on AWS exam vouchers; this is a third-party seller, not an AWS public discount."
+      "notes": "Checked 2026-12-16 (live in a browser; returns 403 to Lychee automated clients). Udemy announcement that US learners receive 10% savings on AWS exam vouchers; this is a third-party seller, not an AWS public discount."
     },
     {
       "id": "aws-educate-learner-faq",
       "publisher": "AWS Educate",
-      "title": "AWS Educate learner FAQs: Emerging Talent Community",
+      "title": "AWS Educate learner FAQs: Emerging Talent Community and Job Board retirement",
       "url": "https://www.awseducate.com/registration/s/learner-faqs?language=en_US",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
-      "retrievalStatus": "verified-transition",
-      "notes": "ETC retires on 2026-12-09; activity, points and rewards do not transfer to AWS Builder Center; rewards can be requested until 12AM UTC on 2026-12-09."
+      "retrievalStatus": "verified-retired",
+      "notes": "Checked 2026-12-16. FAQ states the ETC was retired on 2026-12-09 in favour of AWS Builder Center and the AWS Educate Job Board retired on 2026-12-09. Earlier FAQ checked 2026-12-05 said activity, points and rewards do not transfer and reward requests closed at 12AM UTC on 2026-12-09. Public AWS Educate and AWS Academy pages still mention ETC or Job Board; treat those references as stale."
     },
     {
       "id": "builder-aws-get-certified-cee",
       "publisher": "AWS",
       "title": "AWS AI Get Certified Challenge for Central and Eastern Europe",
       "url": "https://builder.aws.com/content/3Er1Y5Olh0D4EuNKiyDAQbpyzQk/join-the-aws-ai-and-ml-get-certified-challenge-for-central-and-eastern-europe",
-      "retrievedAt": "2026-12-02",
+      "retrievedAt": "2026-12-16",
       "publishedAt": "2026-06-15",
       "retrievalStatus": "verified-closed",
-      "notes": "Applications closed; registration deadline recorded as 2026-08-25. Programme offered a 50% voucher to eligible participants."
+      "notes": "Checked 2026-12-16. Applications closed 2026-08-25 5:00 PM CEST. Limited to first 5,000 eligible participants, 18+ developers residing in listed Central/Eastern European countries. Complete learning period and score at least 80% on exam pre-test to receive 3 months premium Skill Builder access and a 50% discount voucher for one of AIF-C01, Machine Learning Engineer - Associate or AIP-C01 (standard USD 100/150/300; discounted USD 50/75/150). Voucher must be used on or before 2027-01-30; not valid for beta exams; cannot combine; one per customer/account. Learning period September-November 2026; certification registration and exams November-December 2026."
     },
     {
       "id": "aws-september-2026-offerings",
@@ -306,60 +306,80 @@
       "publisher": "AWS",
       "title": "AWS Certified AI Business Strategist (beta exam)",
       "url": "https://aws.amazon.com/certification/certified-ai-business-strategist/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-beta",
-      "notes": "Beta exam: 170 minutes, 85 questions, USD 50 beta price, standard price USD 100; English and Japanese; no published beta closing date; early-adopter badge for earning the certification by 2027-02-15, not a beta closing date."
+      "notes": "Checked 2026-12-16; page still labels the exam beta. Beta exam: 170 minutes, 85 questions, USD 50 beta price, standard price USD 100; English and Japanese; no published beta end date; early-adopter badge for earning the certification by 2027-02-15, which is not a beta closing date; no coding or AWS implementation experience required; six months alongside AI initiatives recommended. The page says the exam does not assess AWS services knowledge."
     },
     {
       "id": "aib-c01-exam-guide",
       "publisher": "AWS",
       "title": "AWS Certified AI Business Strategist (AIB-C01) exam guide",
       "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html",
-      "retrievedAt": "2026-12-02",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Standard-format guide: 130 minutes, minimum passing score 700, four domains weighted 24/28/24/24."
+      "notes": "Checked 2026-12-16. Standard-format guide: 130 minutes, minimum passing score 700, four domains weighted 24/28/24/24. Requires no coding or hands-on AWS implementation experience; recommends six months alongside AI initiatives."
     },
     {
       "id": "clf-c02-official-page",
       "publisher": "AWS",
       "title": "AWS Certified Cloud Practitioner official page",
       "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
-      "retrievedAt": "2026-12-02",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "90 minutes, 65 questions, USD 100, Foundational. Italian and German exam versions retire after 2026-12-31."
+      "notes": "Checked 2026-12-16: 90 minutes, 65 questions; multiple choice or multiple response; USD 100, Foundational; Italian and German versions retire after 2026-12-31. Lists the four-step Skill Builder preparation sequence, Official Practice Question Set, Official Pretest, Official Practice Exam, Cloud Quest, AWS Builder Labs and AWS Escape Room."
     },
     {
       "id": "clf-c02-exam-guide",
       "publisher": "AWS",
       "title": "AWS Certified Cloud Practitioner (CLF-C02) exam guide",
       "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
-      "retrievedAt": "2026-12-02",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "50 scored questions, minimum passing score 700, domains 24/30/34/12."
+      "notes": "Checked 2026-12-16: current guide version 1.3; 65 questions (50 scored, 15 unscored); minimum passing score 700; domains 24/30/34/12; response types are multiple choice and multiple response only; unanswered questions are scored incorrect with no guessing penalty. Out-of-scope job tasks include coding, designing cloud architecture, troubleshooting, implementation, and load and performance testing. Names the Well-Architected Framework as an objective; Cloud Adoption Framework is not an explicit objective."
+    },
+    {
+      "id": "clf-c02-exam-guide-revisions",
+      "publisher": "AWS",
+      "title": "AWS Certified Cloud Practitioner (CLF-C02) exam guide revisions",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified",
+      "notes": "Checked 2026-12-16: change history lists versions 1.0 (2026-06-24), 1.1 (2026-08-28), 1.2 (2026-09-24) and 1.3 (2026-10-29). Version 1.3 removes eight services from the out-of-scope list: Amazon Elastic Transcoder, AWS Elemental MediaStore, Amazon Lookout for Metrics, Amazon Lumberyard, Amazon Monitron, AWS Panorama, AWS RoboMaker and Amazon WorkDocs. No domain or weight changes are recorded."
     },
     {
       "id": "aif-c01-official-page",
       "publisher": "AWS",
       "title": "AWS Certified AI Practitioner official page",
       "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
-      "retrievedAt": "2026-12-04",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "90 minutes, 65 questions, USD 100, Foundational. Italian and German exam versions retired after 2026-10-15; the exam itself remains current."
+      "notes": "Checked 2026-12-16: 90 minutes, 65 questions, USD 100, Foundational; the exam remains current. Italian and German exam versions retired after 2026-10-15. The page lists the four-step Skill Builder preparation sequence, Official Practice Question Set, Official Pretest, Official Practice Exam, AWS SimuLearn and AWS Escape Room."
     },
     {
       "id": "aif-c01-exam-guide",
       "publisher": "AWS",
       "title": "AWS Certified AI Practitioner (AIF-C01) exam guide",
       "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
-      "retrievedAt": "2026-12-02",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "50 scored questions, minimum passing score 700, domains 20/24/28/14/14."
+      "notes": "Checked 2026-12-16: exam guide version 1.2; 50 scored and 15 unscored questions; minimum passing score 700; domains 20/24/28/14/14. The current response-types section lists multiple choice and multiple response; no ordering or matching format is shown on the guide at retrieval."
+    },
+    {
+      "id": "aif-c01-exam-guide-revisions",
+      "publisher": "AWS",
+      "title": "AWS Certified AI Practitioner (AIF-C01) exam guide revisions",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified",
+      "notes": "Checked 2026-12-16: change history lists versions 1.0 (2026-03-26), 1.1 (2026-04-30) and 1.2 (2026-10-29). Version 1.2 removes six services from the out-of-scope list: Amazon Elastic Transcoder, AWS Elemental MediaStore, AWS IoT 1-Click, AWS IoT Analytics, AWS IoT Events and Amazon Nimble Studio. The revision page records no new objectives for version 1.2."
     },
     {
       "id": "saa-c03-official-page",
@@ -456,10 +476,10 @@
       "publisher": "AWS",
       "title": "AWS Certified Machine Learning Engineer - Associate official page",
       "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-beta",
-      "notes": "Comparison table: MLA-C02 beta is 170 minutes, 85 questions, USD 75, English only, GA TBD; MLA-C01 current is 130 minutes, 65 questions, USD 150. Beta registration opened 2026-09-01 and delivery began 2026-09-29; no beta end date is published."
+      "notes": "Checked 2026-12-16. Comparison table: MLA-C02 beta is 170 minutes, 85 questions, USD 75, English only, general availability TBD; MLA-C01 current is 130 minutes, 65 questions, USD 150. Beta registration opened 2026-09-01 and delivery began 2026-09-29; no beta end date is published. The page labels the updated beta code MLA-C02 in prose and once as ME1-C02 in the table; the wiki uses MLA-C02 as published in the exam guide and other AWS pages."
     },
     {
       "id": "mla-c02-exam-guide",
@@ -556,10 +576,10 @@
       "publisher": "AWS",
       "title": "AWS Certified Advanced Networking - Specialty page",
       "url": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
-      "retrievedAt": "2026-12-04",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified-retiring",
-      "notes": "Retiring: last day to take the exam is 2026-12-31. AWS names no replacement certification and points to Skill Builder training."
+      "notes": "Checked 2026-12-16. Retiring: last day to take the exam is 2026-12-31. Certifications earned before retirement remain active for the standard three-year period; new certifications will not be issued after retirement. AWS names no replacement certification and points to Skill Builder networking training."
     },
     {
       "id": "ans-c01-exam-guide",
@@ -616,10 +636,10 @@
       "publisher": "AWS",
       "title": "AWS Recertification",
       "url": "https://aws.amazon.com/certification/recertification/",
-      "retrievedAt": "2026-12-06",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Three-year exam renewal; one-year Skill Builder maintenance for eligible certifications; active certification and 90-day window; paid subscription requirement for maintenance; per-certification options; free Cloud Quest CLF recertification with a six-month window and three-year extension. The page lists Cloud Quest as free and does not state a paid subscription requirement for it."
+      "notes": "Checked 2026-12-16. Renewal adds three years from completion; Skill Builder maintenance adds one year from completion and requires an active certification within 90 days of expiration plus an active paid Skill Builder subscription (Monthly, Annual or Team). Listed Skill Builder maintenance: SAA-C03, DVA-C03, SOA-C03, DEA-C01, MLA-C02, SAP-C03, DOP-C02, SCS-C03, ANS-C01. Not listed: AIB-C01, CLF-C02, AIF-C01, AIP-C01. CLF-C02 may use free Cloud Quest: Recertify Cloud Practitioner within six months of expiry for a three-year extension, with no paid subscription requirement stated."
     },
     {
       "id": "skillbuilder-recertification",
@@ -666,10 +686,10 @@
       "publisher": "AWS",
       "title": "AWS Skill Builder microcredentials catalogue",
       "url": "https://skillbuilder.aws/certification/microcredentials",
-      "retrievedAt": "2026-12-04",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Current catalogue entry point; the live catalogue is authoritative for the number of credentials."
+      "notes": "Checked 2026-12-16: catalogue page lists 10 microcredentials. Describes timed hands-on assessments in a live AWS-provisioned environment with no hints and no pausing, a Preview Experience practice environment, and a 25-day wait before re-attempting after a failed real assessment. Listed durations for current entries were about 1 hour 40 minutes to 2 hours 20 minutes; individual pages control. Agentic AI listing says prior-version passes remain valid and can be verified on CertMetrics and/or Credly."
     },
     {
       "id": "aws-microcredentials-free-2026-04-23",
@@ -716,30 +736,40 @@
       "publisher": "AWS",
       "title": "AWS AI Business Strategist Learning Plan",
       "url": "https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN",
-      "retrievedAt": "2026-12-04",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Thirteen digital modules mapped to the four AIB-C01 exam domains; free account sign-in required."
+      "notes": "Checked 2026-12-16: 13 trainings, total duration 14 hours 30 minutes, last updated 2026-08-28; sign up or sign in to enroll. Mapped to the four AIB-C01 domains; no plan-level subscription warning displayed; item-level access can vary."
     },
     {
       "id": "skillbuilder-aib-c01-exam-prep-plan",
       "publisher": "AWS",
       "title": "Exam Prep Plan: AWS Certified AI Business Strategist (AIB-C01 - English)",
       "url": "https://skillbuilder.aws/learning-plan/B8J6KKJ45C/exam-prep-plan--aws-certified-ai-business-strategist-aibc01--english/KQ8WMK8CTE",
-      "retrievedAt": "2026-12-04",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "Four-step plan; some trainings require a paid Skill Builder subscription."
+      "notes": "Checked 2026-12-16: 14 trainings, 11 hours 20 minutes, last updated 2026-10-06; four-step plan that states some trainings require a subscription; description lists domain review videos, practice assessments with more than 100 exam-style questions, hands-on labs and 65 flashcards."
     },
     {
       "id": "skillbuilder-aib-c01-practice-question-set",
       "publisher": "AWS",
       "title": "Official Practice Question Set: AWS Certified AI Business Strategist (AIB-C01 - English)",
       "url": "https://skillbuilder.aws/learn/NN5MQE4G3M/official-practice-question-set-aws-certified-ai-business-strategist-aibc01--english/9TUSJ7NJ7N",
-      "retrievedAt": "2026-12-04",
+      "retrievedAt": "2026-12-16",
       "publishedAt": null,
       "retrievalStatus": "verified",
-      "notes": "20 AWS-authored practice questions."
+      "notes": "Checked 2026-12-16: 20 AWS-authored questions, listed duration 30 minutes, Access Free, sign in to enroll, last updated 2026-09-01; detailed feedback and recommended resources; repeatable with questions reordered; not the full Official Practice Exam."
+    },
+    {
+      "id": "skillbuilder-aib-c01-official-pretest",
+      "publisher": "AWS",
+      "title": "Official Pretest: AWS Certified AI Business Strategist (AIB-C01 - English)",
+      "url": "https://skillbuilder.aws/learn/4RWJPR43TB/official-pretest-aws-certified-ai-business-strategist-aibc01--english/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-subscription",
+      "notes": "Checked 2026-12-16: 45 questions, 90-minute time limit, Access Subscription Needed, last updated 2026-10-06; scaled exam-style pass/fail scoring, answer feedback with recommended resources, repeatable with same questions reordered. Page boilerplate says same number of questions and allowed time as the certification exam, which conflicts with the 85-question/170-minute beta format."
     },
     {
       "id": "skillbuilder-dva-c03-exam-prep-plan",
@@ -790,6 +820,276 @@
       "publishedAt": null,
       "retrievalStatus": "verified",
       "notes": "Current in-scope list; does not add the five services removed from the out-of-scope list."
+    },
+    {
+      "id": "builder-center-new-badges-2026-12-11",
+      "publisher": "AWS Builder Center",
+      "title": "Six New Badges Are Here: More Ways to Learn, Build, and Connect",
+      "url": "https://builder.aws.com/content/3NIfCDpnEaBjtDb173bJmrpjd9J/six-new-badges-are-here-more-ways-to-learn-build-and-connect",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": "2026-12-11",
+      "retrievalStatus": "verified",
+      "notes": "Published 2026-12-11, last modified 2026-12-12. Six new badges: 45-Day Login Streak, Read 20 Articles, First Mobile Login, 45-Day Like Streak, First Vote on Featured Poll, 4 Votes in 4 Weeks. Six retired badges: 7-day, 30-day and 90-day comment streaks, 10 likes on 5 articles, 10 likes on 5 comments, replies on 10 comments. Earned badges, including retired ones, remain; already earned rewards remain; in-progress retired-badge progress ended and does not carry over."
+    },
+    {
+      "id": "builder-center-badges-faq",
+      "publisher": "AWS Builder Center",
+      "title": "AWS Builder Center FAQ: Badges",
+      "url": "https://builder.aws.com/faq#badges",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified",
+      "notes": "Confirmed retired list, retention rules and existing progress (a 45-day login streak or following 50+ builders triggers automatic badge placement; article reading progress of 10 or fewer counts toward Read 20 Articles; mobile app users log in). Badges recognise participation and community engagement, not AWS certifications or skill-based validation. Daily streaks use UTC days; weekly streaks Monday-Sunday UTC."
+    },
+    {
+      "id": "dow-skillbridge-official",
+      "publisher": "U.S. Department of War",
+      "title": "DoW SkillBridge (official program site)",
+      "url": "https://www.skillbridge.mil/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified",
+      "notes": "Official SkillBridge site at the new hostname; prior www.dodskillbridge.defense.gov no longer resolves. Describes transition training for service members within 180 days of discharge, command approval, authorized providers and MOU data."
+    },
+    {
+      "id": "reddithelp-modmail",
+      "publisher": "Reddit",
+      "title": "Reddit Help: What is mod mail and how do I send a message?",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/210896606-What-s-mod-mail-and-how-do-I-send-a-message",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-browser-only",
+      "notes": "Official Reddit Help article updated 2026-10-05; loaded in a browser 2026-12-16; returns 403 to Lychee automated client."
+    },
+    {
+      "id": "reddithelp-automoderator",
+      "publisher": "Reddit",
+      "title": "Reddit Help: Full automoderator documentation",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/52866343172500-Full-automoderator-documentation",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-browser-only",
+      "notes": "Official Reddit Help article updated 2026-09-30; loaded in a browser 2026-12-16; returns 403 to Lychee automated client."
+    },
+    {
+      "id": "clf-c02-skillbuilder-exam-prep-hub",
+      "publisher": "AWS",
+      "title": "Exam Prep: AWS Certified Cloud Practitioner ? AWS Skill Builder",
+      "url": "https://skillbuilder.aws/category/exam-prep/cloud-practitioner-foundational-CLF-C02",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified",
+      "notes": "Checked 2026-12-16 in browser: official CLF-C02 exam-prep hub with a four-step plan and Exam Prep Plan (32h 20m, 19 activities). Lists the 30-minute free Official Practice Question Set, 13-hour updated AWS Cloud Practitioner Essentials, subscription-gated Official Pretest and Official Practice Exam (1h 30m each), domain reviews and free or subscription activities."
+    },
+    {
+      "id": "clf-c02-skillbuilder-cloud-practitioner-essentials",
+      "publisher": "AWS",
+      "title": "AWS Cloud Practitioner Essentials ? AWS Skill Builder",
+      "url": "https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified",
+      "notes": "Checked 2026-12-16 in browser: exact course listing shows AWS Cloud Practitioner Essentials, 13 hours, Access Free, last updated 2026-12-09, marked UPDATED; sign up or sign in to enroll. No subscription label is shown on this course."
+    },
+    {
+      "id": "clf-c02-skillbuilder-question-set",
+      "publisher": "AWS",
+      "title": "Official Practice Question Set: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/E4W52ZKK6P/exam-prep-official-question-set-aws-certified-cloud-practitioner-clf-c02-english/RJSZKD3MG3",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified",
+      "notes": "Checked 2026-12-16 in browser: 20 questions, 30 minutes, Access Free, last updated 2026-07-18; aligns with CLF-C02; detailed feedback and recommended resources; repeatable with questions in a new order. Page explicitly directs candidates to the full-length Official Pretest or Official Practice Exam for an exam-length assessment."
+    },
+    {
+      "id": "clf-c02-skillbuilder-pretest",
+      "publisher": "AWS",
+      "title": "Official Pretest: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/X19D6YZ5HY/official-pretest-aws-certified-cloud-practitioner-clfc02-english/GAGEDKHMET",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-subscription",
+      "notes": "Checked 2026-12-16 in browser: 65 questions, 90-minute time limit, Access Subscription Needed, last updated 2026-07-18; page asks users to get a Skill Builder subscription. Provides overall and per-domain scores plus answer feedback and recommended resources; repeatable with questions reordered. Part of the official four-step CLF-C02 preparation sequence."
+    },
+    {
+      "id": "clf-c02-skillbuilder-practice-exam",
+      "publisher": "AWS",
+      "title": "Official Practice Exam: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/JSJ5VBDBRG/official-practice-exam-aws-certified-cloud-practitioner-clfc02-english/FHCY1FNYXJ",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-subscription",
+      "notes": "Checked 2026-12-16 in browser: 65 questions, 90-minute time limit, Access Subscription Needed, last updated 2026-07-18; subscription page displayed monthly/annual plans. Same question count, allowed time and scaled scoring method as the certification exam, with pass/fail result and answer feedback; repeatable with questions reordered."
+    },
+    {
+      "id": "clf-c02-well-architected-framework",
+      "publisher": "AWS",
+      "title": "AWS Well-Architected Framework ? AWS Documentation",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": "2026-11-16",
+      "retrievalStatus": "verified",
+      "notes": "Checked 2026-12-16 in browser: welcome.html resolves to framework.html; official framework overview last updated 2026-11-16 covering pillars, design principles and reliable, secure, efficient, cost-effective and sustainable workloads. The CLF-C02 exam guide names the Well-Architected Framework; this is reading, not a full course."
+    },
+    {
+      "id": "clf-c02-freecodecamp-2026",
+      "publisher": "freeCodeCamp.org",
+      "title": "AWS Certified Cloud Practitioner Certification Course 2026 (CLF-C02) - Pass the Exam! ? freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=7HKot-brXFE",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": "2026-05-14",
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: title and channel freeCodeCamp.org confirmed; upload date 2026-05-14; runtime 49,587 seconds (about 13h 46m; published chapters end at 13:31:27). Description credits Andrew Brown of ExamPro and links ExamPro practice resources. Free."
+    },
+    {
+      "id": "clf-c02-maarek-udemy-course",
+      "publisher": "Udemy / Stephane Maarek",
+      "title": "[NEW] Ultimate AWS Certified Cloud Practitioner CLF-C02 2027 ? Udemy",
+      "url": "https://www.udemy.com/course/aws-certified-cloud-practitioner-new/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 via direct page fetcher (Playwright returned 403 Cloudflare): created by Stephane Maarek; last updated 12/2026; 23 sections, 276 lectures, 14h 23m total length; one full practice exam with explanations and 300+ downloadable PDF slides; paid. Ratings, learner counts and promotional prices are omitted from the card. Separate product from the Maarek/Singh practice-exam listing."
+    },
+    {
+      "id": "clf-c02-neal-davis-udemy-course",
+      "publisher": "Udemy / Digital Cloud Training",
+      "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Training ? Udemy",
+      "url": "https://www.udemy.com/course/aws-certified-cloud-practitioner-training-course/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": "2026-12-04",
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 via direct page fetcher (Playwright returned 403 Cloudflare): created by Neal Davis and Digital Cloud Training; live page says last updated 12/2026 and datePublished 2026-12-04; 19 sections, 202 lectures, 14h 54m total length; one 65-question timed practice test, 120 unique quiz questions, hands-on demonstrations; paid. No update-date caveat or rating copied to the card."
+    },
+    {
+      "id": "clf-c02-coursera-essentials",
+      "publisher": "Coursera / Amazon Web Services",
+      "title": "AWS Cloud Practitioner Essentials ? Coursera",
+      "url": "https://www.coursera.org/learn/aws-cloud-practitioner-essentials",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: offered by Amazon Web Services; 13 modules; 4.8 rating and 2,100 reviews displayed at audit; page says content was recently updated; 4 weeks at 10 hours per week; instructors Rudy Chetty and Morgan Willis. Join for Free, Enroll now, paid certificate option, subscription trial prompt and financial aid are shown, so access is Freemium with conditions varying by route."
+    },
+    {
+      "id": "clf-c02-kodekloud-course",
+      "publisher": "KodeKloud",
+      "title": "AWS Certified Cloud Practitioner (CLF-C02) ? KodeKloud",
+      "url": "https://kodekloud.com/courses/aws-cloud-practitioner-clf-c02",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: page shows 8 modules, 105 lessons, 15.00 hours of video, course certificate, quizzes, demos and interactive exercises/labs; structured JSON-LD marks isAccessibleForFree false. Course CTAs point to KodeKloud pricing/subscribe; no free-trial offer was displayed on the course page, so the card uses Subscription. Card states optional labs do not make implementation an exam requirement."
+    },
+    {
+      "id": "clf-c02-kodekloud-coursera",
+      "publisher": "Coursera / KodeKloud",
+      "title": "AWS Cloud Practitioner (CLF-C02) ? Coursera (offered by KodeKloud)",
+      "url": "https://www.coursera.org/learn/aws-cloud-practitioner-clf-c02",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: offered by KodeKloud; instructors Michael Forrester and Sanjeev; 7 modules and 8 assignments; about 2 weeks at 10 hours per week; videos, demos, quizzes and exercises; Join for Free, Enroll now, paid certificate, subscription trial prompt and financial aid shown. Distinct Coursera platform edition and access route from the KodeKloud subscription course."
+    },
+    {
+      "id": "clf-c02-pluralsight-path",
+      "publisher": "Pluralsight",
+      "title": "AWS Certified Cloud Practitioner (CLF-C02) ? Pluralsight path",
+      "url": "https://www.pluralsight.com/paths/aws-certified-cloud-practitioner-clf-c02",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: path covers the four CLF-C02 domains; 5 courses, 6 labs, 17h 44m and a practice exam. Course dates show four courses from March 2024 and one from April 2025; labs date from 2026. Access is through Pluralsight business/individual plans, so the card uses Subscription and notes that some lessons date from 2024."
+    },
+    {
+      "id": "clf-c02-tutorialsdojo-cheatsheets",
+      "publisher": "Tutorials Dojo",
+      "title": "AWS Cheat Sheets ? Overview ? Tutorials Dojo",
+      "url": "https://tutorialsdojo.com/aws-cheat-sheets-overview/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: AWS Overview cheat-sheet page covering global infrastructure, pricing, design principles, disaster recovery, Well-Architected Framework, AWS CAF, support plans and shared responsibility. Linked from the CLF-C02 sample-questions page as AWS Overview Cheat Sheets; retained as a free revision reference rather than a course."
+    },
+    {
+      "id": "clf-c02-dct-cheatsheets",
+      "publisher": "Digital Cloud Training",
+      "title": "AWS Cloud Practitioner | Cheat Sheets ? Digital Cloud Training",
+      "url": "https://digitalcloud.training/category/aws-cheat-sheets/aws-cloud-practitioner/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: page states it is a collection of cheat sheets relevant to the AWS Cloud Practitioner and AWS Certified Cloud Practitioner, covering analytics, monitoring/logging, CDN/DNS, cloud concepts, storage, security, networking, IAM, global infrastructure, databases, compute, billing/pricing, support and architecture. Free revision reference."
+    },
+    {
+      "id": "clf-c02-tutorialsdojo-practice-exams",
+      "publisher": "Tutorials Dojo",
+      "title": "AWS Certified Cloud Practitioner Practice Exams CLF-C02 2026 ? Tutorials Dojo",
+      "url": "https://portal.tutorialsdojo.com/courses/aws-certified-cloud-practitioner-practice-exams/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: paid direct course; course includes 1 randomized test, 7 timed-mode, 7 review-mode, 4 section-based tests, 19 quizzes, interactive flashcards and unlimited access for 1 year; explanations and references; updated to CLF-C02. Promotional price, sale countdown and rating/review counts are omitted from the card."
+    },
+    {
+      "id": "clf-c02-tutorialsdojo-sample-questions",
+      "publisher": "Tutorials Dojo",
+      "title": "AWS Certified Cloud Practitioner CLF-C02 Sample Exam Questions ? Tutorials Dojo",
+      "url": "https://tutorialsdojo.com/aws-certified-cloud-practitioner-clf-c02-sample-exam-questions/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: 10 free CLF-C02 sample questions, last updated 2026-04-23; opening an answer shows an explanation and reference links to official AWS documentation. Page directs readers to the separate paid Tutorials Dojo practice-exam course for more questions. Free and separate from the paid bank."
+    },
+    {
+      "id": "clf-c02-maarek-singh-practice-exams",
+      "publisher": "Udemy / Stephane Maarek and Abhishek Singh",
+      "title": "6 Practice Exams | AWS Certified Cloud Practitioner CLF-C02 ? Udemy",
+      "url": "https://www.udemy.com/course/practice-exams-aws-certified-cloud-practitioner/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 via direct page fetcher (Playwright returned 403 Cloudflare): created by Stephane Maarek and Abhishek Singh; last updated 11/2026; 390 questions across six 65-question practice tests with detailed explanations; paid Udemy. Rating and review figures are omitted. Separate listing from the Maarek video course."
+    },
+    {
+      "id": "clf-c02-exampro-practice",
+      "publisher": "ExamPro",
+      "title": "ExamPro AWS Certified Cloud Practitioner Practice Exams ? ExamPro",
+      "url": "https://www.exampro.co/clf-c02",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 in browser: product page titled AWS Certified Cloud Practitioner (CLF-C02) states the course includes six practice exams, 235 flashcards, 265 lectures, 14 hours of video, follow-alongs and one year of access. Offers a free practice exam and free video previews alongside paid course and subscription options. Exact free-exam question count is not stated, so the card claims free practice access only. Separate from the freeCodeCamp video."
+    },
+    {
+      "id": "clf-c02-neal-davis-practice-exams",
+      "publisher": "Udemy / Digital Cloud Training",
+      "title": "AWS Certified Cloud Practitioner Practice Exams CLF-C02 ? Udemy",
+      "url": "https://www.udemy.com/course/aws-certified-cloud-practitioner-practice-exams-c/",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-provider",
+      "notes": "Checked 2026-12-16 via direct page fetcher (Playwright returned 403 Cloudflare): standalone practice-exam product from Neal Davis / Digital Cloud Training, separate from his video course; last updated 11/2026; six timed tests (listing shows 65+64+65+65+65+65 = 389 questions while the description says 390); detailed explanations, reference links, randomized questions; paid. Card reports six timed tests without repeating the conflicting total."
+    },
+    {
+      "id": "clf-c02-skillbuilder-cloud-quest",
+      "publisher": "AWS",
+      "title": "AWS Cloud Quest: Cloud Practitioner ? AWS Skill Builder",
+      "url": "https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified",
+      "notes": "Checked 2026-12-16 in browser: 12 hours, Access Free, last updated 2024-06-05; description states 12 FREE hands-on assignments, role-based gamified learning with virtual customers, instructional videos, architecture diagrams, quizzes and live-environment solution building. The page did not verify a Credly badge or completion credential, so no badge claim is published."
+    },
+    {
+      "id": "clf-c02-skillbuilder-escape-room",
+      "publisher": "AWS",
+      "title": "AWS Escape Room: Exam Prep for AWS Certified Cloud Practitioner (CLF-C02) with Free Demo ? AWS Skill Builder",
+      "url": "https://skillbuilder.aws/learn/5GRU5D1264/aws-escape-room-exam-prep-for-aws-certified-cloud-practitioner-clfc02/GR8M397UAU",
+      "retrievedAt": "2026-12-16",
+      "publishedAt": null,
+      "retrievalStatus": "verified-subscription",
+      "notes": "Checked 2026-12-16 in browser: Access Subscription Needed; live title includes with Free Demo and description identifies the free version as a sample/demo while full access requires a subscription. Overview duration shows 5 hours while the description calls the game 2 to 3 hours, so the card makes no duration claim. Covers CLF-C02 puzzles, exam-style questions and hands-on lab exercises; Freemium reflects the verified demo plus subscription distinction."
     }
   ],
   "communitySources": [
@@ -1011,7 +1311,7 @@
       "title": "AWS Certified Cloud Practitioner",
       "tier": "Foundational",
       "slug": "cloud-practitioner",
-      "lastVerified": "2026-12-02",
+      "lastVerified": "2026-12-16",
       "facts": {
         "lifecycle": {
           "value": "current",
@@ -1035,7 +1335,7 @@
             "clf-c02-official-page",
             "clf-c02-exam-guide"
           ],
-          "notes": "65 questions are presented; 50 questions affect the score."
+          "notes": "65 questions are presented; 50 questions are scored and 15 are unscored."
         },
         "feeUsd": {
           "value": 100,
@@ -1049,7 +1349,8 @@
           "status": "verified",
           "evidence": [
             "clf-c02-exam-guide"
-          ]
+          ],
+          "notes": "Minimum passing score is 700."
         },
         "officialPageUrl": {
           "value": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
@@ -2892,7 +3193,7 @@
       "title": "AWS Partner Certification Readiness (APCR) 2026 voucher",
       "status": "active",
       "discountLabel": "Conditional certification exam voucher (amount not guaranteed in the 2026 terms)",
-      "eligibility": "Employees of an AWS Partner registered with the AWS Partner Network. Register for an APCR programme, complete more than 50% of the assigned self-paced learning plan, and attend more than one live session. One voucher per participant while supplies last.",
+      "eligibility": "Employees aged 18+ of an AWS Partner registered with the AWS Partner Network. AWS employees, immediate family members and household members are not eligible. Register for an APCR programme, complete more than 50% of the assigned self-paced learning plan, and attend more than one live session. One voucher per participant while supplies last.",
       "countryOrRegion": "Global excluding Argentina, Brazil, France, Germany, Italy, Mexico, Quebec, Russia, Spain, Cuba, Iran, North Korea, Syria, and the Crimea region",
       "examLevels": [],
       "startsAt": "2026-01-01",
@@ -2949,8 +3250,8 @@
       "id": "cee-ai-get-certified-2026",
       "title": "AWS AI Get Certified Challenge for Central and Eastern Europe",
       "status": "closed-to-new-purchases",
-      "discountLabel": "50% off one AWS AI/ML certification exam for eligible participants",
-      "eligibility": "Developers residing in the listed Central and Eastern European countries who registered by the deadline, completed the learning programme, and passed the pre-assessment. One voucher per person.",
+      "discountLabel": "50% off one eligible AI/ML certification exam (AIF-C01, Machine Learning Engineer - Associate, or AIP-C01) for eligible participants",
+      "eligibility": "Developers aged 18+ residing in the listed Central and Eastern European countries who registered by 2026-08-25, completed the learning period, and scored at least 80% on the exam pre-test. One voucher per customer and account, limited to the first 5,000 eligible participants and while supplies last. Registration is closed.",
       "countryOrRegion": "Albania, Armenia, Azerbaijan, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Greece, Hungary, Kosovo, Malta, Moldova, Mongolia, Montenegro, North Macedonia, Romania, Serbia, Slovakia, Slovenia, and Ukraine",
       "examLevels": [
         "Foundational",
@@ -2958,7 +3259,7 @@
         "Professional"
       ],
       "startsAt": "2026-06-30",
-      "expiresAt": "2026-08-25",
+      "expiresAt": "2027-01-30",
       "participationDeadline": "2026-08-25",
       "participationDeadlineLabel": "Registration closed",
       "officialSourceUrl": "https://builder.aws.com/content/3Er1Y5Olh0D4EuNKiyDAQbpyzQk/join-the-aws-ai-and-ml-get-certified-challenge-for-central-and-eastern-europe",
@@ -2966,7 +3267,9 @@
       "sourceIds": [
         "builder-aws-get-certified-cee"
       ],
-      "notes": "Applications closed on 2026-08-25; the AWS page says registration had been expected to close on 15 August but records 25 August as the deadline. Registered participants may still receive a voucher after the December 2026 pre-assessment. No new registrations are accepted."
+      "notes": "Checked 2026-12-16. Registration opened 2026-06-30 and closed 2026-08-25 at 5:00 PM CEST. Limited to the first 5,000 eligible participants, one benefit per customer and account while supplies last. Registrants complete the September-November 2026 learning period and score at least 80% on the applicable exam pre-test to receive 3 months of premium Skill Builder access and a 50% discount voucher for one of AIF-C01, Machine Learning Engineer - Associate, or AIP-C01 (standard USD 100/150/300; discounted USD 50/75/150). Voucher must be used on or before 2027-01-30, cannot be used for beta exams, and may not be combined with other offers. Certification registration and exams were scheduled for November-December 2026. No new registrations; no replacement programme is stated.",
+      "eligibleAudience": "Registered participants in the Central and Eastern Europe challenge who completed the learning programme and scored at least 80% on the pre-test. Registration is closed.",
+      "geographicRestrictions": "Limited to residents of the listed Central and Eastern European countries and excludes residents located in Argentina, Brazil, France, Germany, Italy, Mexico, Quebec, Russia, Cuba, Iran, North Korea, Syria and the Crimea region."
     }
   ],
   "discrepancies": [
@@ -3002,7 +3305,7 @@
       "sources": [
         "builder-aws-get-certified-cee"
       ],
-      "resolution": "The AWS Builder Center page records 25 August 2026 as the registration deadline and says applications are closed. The legacy page says 15 August 2026. The official date is used."
+      "resolution": "The AWS Builder Center page records 25 August 2026 as the registration deadline and says applications are closed. The legacy page says 15 August 2026. The official date is used. The same official page records a voucher use-by date of 2027-01-30, a 5,000 participant cap and an 80% pre-test threshold."
     },
     {
       "id": "ans-c01-retirement-date",
@@ -3112,7 +3415,7 @@
         "aws-student-rewards-faq",
         "aws-student-rewards-page"
       ],
-      "resolution": "One FAQ answer names AWS Certified Cloud Practitioner; another names Cloud Practitioner or AI Practitioner. The page records both and asks the student to confirm the scope in the rewards dashboard."
+      "resolution": "Two FAQ answers name AWS Certified Cloud Practitioner; one names Cloud Practitioner or AI Practitioner. The conflict remained unresolved on 2026-12-16. The page records both and asks the student to confirm the scope in the rewards dashboard."
     },
     {
       "id": "exam-pass-expiry-and-beta",
@@ -3148,11 +3451,11 @@
     {
       "id": "etc-transition-date",
       "field": "ETC retirement",
-      "status": "resolved-scheduled",
+      "status": "resolved-retired",
       "sources": [
         "aws-educate-learner-faq"
       ],
-      "resolution": "ETC retires 2026-12-09; points and rewards do not transfer to AWS Builder Center. On 2026-12-06 the transition is pending, not complete."
+      "resolution": "The AWS Educate learner FAQ states the ETC and Job Board were retired on 2026-12-09 in favour of AWS Builder Center. ETC points and rewards did not transfer. The retirement is complete as of 2026-12-16."
     },
     {
       "id": "cloud-quest-recert-free",
@@ -3174,7 +3477,35 @@
         "aws-microcredentials-agentic-2026-09-29",
         "skillbuilder-microcredentials-catalogue"
       ],
-      "resolution": "AWS announcements through 2026-09-29 name ten microcredentials: the four from April, MLOps, the three data-analytics credentials, and the two agentic-AI credentials. The live catalogue remains authoritative and may list more."
+      "resolution": "AWS announcements through 2026-09-29 name ten microcredentials. The live catalogue checked on 2026-12-16 also listed ten; the catalogue remains authoritative. AWS Certification FAQs state a 12-month validity, renewal from 9 months after passing, and a 25-day re-attempt wait after a failed attempt."
+    },
+    {
+      "id": "recertification-maintenance-list",
+      "field": "Skill Builder maintenance eligibility",
+      "status": "resolved-official-list",
+      "sources": [
+        "aws-recertification-page"
+      ],
+      "resolution": "AWS Recertification checked 2026-12-16 lists Skill Builder maintenance for SAA-C03, DVA-C03, SOA-C03, DEA-C01, MLA-C02, SAP-C03, DOP-C02, SCS-C03 and ANS-C01. AIB-C01, CLF-C02, AIF-C01 and AIP-C01 do not list it. The earlier audit concern about DEA-C01, MLA-C02, SCS-C03 and ANS-C01 is resolved by the live page listing all four."
+    },
+    {
+      "id": "builder-center-badge-refresh-2026-12-11",
+      "field": "Builder Center badges",
+      "status": "resolved-change-announced",
+      "sources": [
+        "builder-center-new-badges-2026-12-11",
+        "builder-center-badges-faq"
+      ],
+      "resolution": "AWS Builder Center announced six new badges and retired six on 2026-12-11. Earned badges and rewards remain; in-progress retired-badge progress ended. Student Rewards 7/14/21 milestones are unchanged."
+    },
+    {
+      "id": "educate-academy-stale-etc-copy",
+      "field": "ETC references on AWS Educate and AWS Academy pages",
+      "status": "unresolved-official-page-conflict",
+      "sources": [
+        "aws-educate-learner-faq"
+      ],
+      "resolution": "The AWS Educate learner FAQ says ETC and the Job Board retired on 2026-12-09, while the AWS Educate marketing page, AWS Academy page and AWS Academy FAQ still list Job Board or ETC access/rewards. The wiki treats the learner FAQ as current status and labels the other page copy stale."
     }
   ],
   "summary": {
@@ -3185,18 +3516,18 @@
     "retiredOrTransitionRecords": 6,
     "retiredLifecycleAndRetirementVerified": 6,
     "activeVouchers": 1,
-    "redemptionVouchers": 2,
-    "expiredOrClosedVouchers": 2,
-    "officialSources": 78,
+    "redemptionVouchers": 3,
+    "expiredOrClosedVouchers": 1,
+    "officialSources": 108,
     "communitySources": 12,
-    "resolvedDiscrepancies": 11,
-    "unresolvedDiscrepancies": 9,
+    "resolvedDiscrepancies": 13,
+    "unresolvedDiscrepancies": 10,
     "partiallyResolvedDiscrepancies": 1,
-    "note": "All 13 candidates have verified lifecycle, duration, question count, fee, passing score, official page, official guide and domain weights. Release dates remain pending where AWS has not stated one. No pending or conflicted value is public. The 2026-12-06 voucher follow-up split actual vouchers from beta pricing, conditional rewards, paid retake bundles, reimbursements and free recertification."
+    "note": "All 13 candidates have verified lifecycle, duration, question count, fee, passing score, official page, official guide and domain weights. Release dates remain pending where AWS has not stated one. No pending or conflicted value is public. The 2026-12-16 maintenance review refreshed recertification options, Builder Center badges, Student Rewards, ETC retirement, voucher windows (including the CEE redemption window), microcredentials and link-check evidence."
   },
   "maintenanceReview": {
-    "reviewedAt": "2026-12-06",
-    "scope": "Rechecked every live voucher route; reclassified re:Invent as redemption-only; added APCR voucher FAQ and cohort dates, Student Rewards, AWS Academy, Pearson VUE Global Retake, Udemy, ETC, Cloud Quest and military reimbursement evidence.",
-    "note": "The 2026-12-02 exam facts not listed here remain the Phase 2C baseline. Voucher and benefit facts use 2026-12-06. APCR's 100%/50% description is recorded as supply-dependent because the 2026 terms do not state an amount."
+    "reviewedAt": "2026-12-16",
+    "scope": "Rechecked AWS Recertification, Builder Center badge announcement and FAQ, Student Rewards FAQ/page, AWS Educate learner FAQ, voucher campaign terms, re:Invent FAQ, Pearson VUE Global Retake, APCR terms, CEE challenge page, AIB-C01, MLA-C02, ANS-C01, AWS Certification FAQs/benefits/before-testing policies, microcredentials catalogue, DoW SkillBridge, Reddit Help and About Udemy.",
+    "note": "The 2026-12-02 exam facts and 2026-12-06 voucher records not listed here remain the baseline. APCR voucher FAQ distribution details were last checked 2026-12-06; Udemy product-page terms were last checked 2026-12-06. Official AWS pages still conflict on Student Rewards voucher scope and on stale ETC references."
   }
 }

@@ -5,8 +5,9 @@ description: AWS training badges and certification badges explained, including h
 
 import { Aside } from '@astrojs/starlight/components';
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
-AWS uses "badge" for two different credentials. Training badges recognise learning and an assessment. Certification badges are issued after you pass a proctored AWS certification exam. They are not interchangeable.
+AWS uses "badge" in three different contexts. Training badges recognise learning and an assessment. Certification badges are issued after you pass a proctored AWS certification exam. AWS Builder Center community badges recognise participation and community engagement; they are not certifications or skill-based validations. They are not interchangeable.
 
 ## Training badges
 
@@ -40,6 +41,19 @@ Most badges are free to earn. Some require membership in a specific programme or
   A May 2026 community post said there were 32 AWS Knowledge badges. The author had already seen earlier badges removed and admitted that not every badge was checked for free status. Earlier threads in the same series said 10 or 11 AWS Educate badges. None of those numbers is the current total. Use the live catalogue.
 </Aside>
 
+## AWS Builder Center community badges
+
+Builder Center also awards community badges for participation and engagement, such as profile setup, reading articles, voting in featured polls, publishing, commenting and streaks. AWS states these badges are **not AWS certifications or skill-based validations**. They are separate from AWS Training badges and from Credly certification badges, although Student Rewards uses Builder Center badge milestones to unlock its rewards.
+
+On **11 December 2026** AWS Builder Center announced six new badges and retired six:
+
+- **New badges:** 45-Day Login Streak, Read 20 Articles, First Mobile Login, 45-Day Like Streak, First Vote on Featured Poll, and 4 Votes in 4 Weeks. See <a href={withBase('/programs/students/')}>Programs for students</a> for the badge-by-badge qualifying actions published in the announcement.
+- **Retired badges:** the 7-day, 30-day and 90-day comment streaks, 10 likes on 5 articles, 10 likes on 5 comments, and replies on 10 comments.
+- **What stays:** badges already earned stay on the profile, including retired badges (now marked retired). For a verified student, rewards already earned also stay in place. Retired badges can no longer be earned.
+- **Progress rules:** in-progress progress on retired badges ended and does not carry over. The FAQ says some existing activity counts toward new badges: a 45-day login streak (or following 50+ builders) triggers an automatic badge, existing article reading progress of 10 or fewer counts toward Read 20 Articles, and mobile app users can open the app and log in for First Mobile Login. Daily streaks use UTC days; weekly streaks run Monday-Sunday UTC.
+
+See <a href={withBase('/programs/students/')}>Programs for students</a> and <a href={withBase('/programs/rewards/')}>Rewards, credits and vouchers</a> for the Student Rewards milestones, which were unchanged.
+
 ## Certification badges
 
 AWS Certification badges are issued after you pass a proctored AWS certification exam. Appointments are delivered through Pearson VUE at a test centre or online. The badge is a recognition of the certification, not a separate credential.
@@ -60,10 +74,10 @@ Skill Builder microcredentials are timed, hands-on assessments in a provisioned 
 | Awarded for | Learning plus an assessment | Passing a proctored AWS exam | Passing a timed hands-on lab assessment |
 | Proctored | No | Yes, through Pearson VUE | No |
 | Certification status | No | Yes | No |
-| Validity | Badge-specific | Three years | Check the individual credential; no universal rule is stated |
+| Validity | Badge-specific | Three years | 12 months; renew from 9 months after passing |
 | Cost | Mostly free; varies | Paid exam | Free per AWS announcements through 2026-09-29 |
 
-See <a href={withBase('/prepare/microcredentials/')}>Microcredentials</a> for the ten credentials AWS named through 2026-09-29 and the live catalogue caveat.
+See <a href={withBase('/prepare/microcredentials/')}>Microcredentials</a> for the ten credentials AWS named through 2026-09-29 and the live catalogue caveat. The catalogue checked on 2026-12-16 listed ten credentials and states a 25-day wait before re-attempting after a failed assessment.
 
 ## What badges are good for
 
@@ -88,18 +102,22 @@ See <a href={withBase('/prepare/microcredentials/')}>Microcredentials</a> for th
 
 ## Emerging Talent Community is historical
 
-The Emerging Talent Community (ETC) was an invite-only community associated with AWS Educate. At its peak, its rewards catalogue included exam vouchers and AWS credits. Those voucher and credit rewards are historical and were reported as withdrawn in 2025. ETC retires on **9 December 2026**, and points and rewards do not transfer to Builder Center.
+The Emerging Talent Community (ETC) was an invite-only community associated with AWS Educate. At its peak, its rewards catalogue included exam vouchers and AWS credits. Those voucher and credit rewards are historical and were reported as withdrawn in 2025. ETC and the AWS Educate Job Board were **retired on 9 December 2026**, and points and rewards did not transfer to Builder Center.
 
 ETC membership is not a current voucher route. See <a href={withBase('/programs/students/')}>Programs for students</a> and <a href={withBase('/programs/rewards/')}>Rewards, credits and vouchers</a> for current routes.
 
 ## Sources and attribution
 
+<SourceAttribution label="View sources and verification">
+
 Official:
 
 - [AWS Training Badges](https://aws.amazon.com/training/badges/): badge families, free-to-earn status, 80% assessment threshold, Credly and Skills Profile. Checked 2026-12-05.
 - [AWS Certification Digital Badges](https://aws.amazon.com/certification/certification-digital-badges/): certification badge issuance, Credly, three-year validity and recertification. Checked 2026-12-05.
-- [AWS Certified AI Business Strategist](https://aws.amazon.com/certification/certified-ai-business-strategist/): Early Adopter badge deadline of 15 February 2027. Checked 2026-12-05.
+- [AWS Certified AI Business Strategist](https://aws.amazon.com/certification/certified-ai-business-strategist/): Early Adopter badge deadline of 15 February 2027 and beta status. Checked 2026-12-16.
 - [Microcredentials from AWS are now free](https://aws.amazon.com/blogs/training-and-certification/microcredentials-from-aws-are-now-free-heres-why-that-matters/): free hands-on assessments. Published 2026-04-23; checked 2026-12-05.
+- [Six New Badges Are Here: More Ways to Learn, Build, and Connect](https://builder.aws.com/content/3NIfCDpnEaBjtDb173bJmrpjd9J/six-new-badges-are-here-more-ways-to-learn-build-and-connect) and the [Builder Center Badges FAQ](https://builder.aws.com/faq#badges): Builder Center community badges, the six new and six retired badges, retention and progress rules. Checked 2026-12-16.
+- [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US): ETC and Job Board retired on 9 December 2026. Checked 2026-12-16.
 
 Community:
 
@@ -108,4 +126,6 @@ Community:
 
 Community views are not official AWS guidance. Badge counts, free status and assessment rules change; the live Credly and Skill Builder pages control.
 
-Last reviewed: 5 December 2026.
+Last reviewed: 5 December 2026; Builder Center community badge changes, microcredential note, AIB-C01 status and ETC retirement updated 16 December 2026.
+
+</SourceAttribution>

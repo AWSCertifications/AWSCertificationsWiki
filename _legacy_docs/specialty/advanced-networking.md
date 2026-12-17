@@ -28,7 +28,7 @@ A comprehensive resource guide for the AWS Certified Advanced Networking Special
 | Recommended Experience | 2+ years networking on AWS, CCNA/CCNP-level knowledge |
 | Official Page | [AWS Advanced Networking Specialty](https://aws.amazon.com/certification/certified-advanced-networking-specialty/) |
 
-!!! danger "Exam Retirement — August 25, 2026"
+!!! danger "Exam Retirement. August 25, 2026"
     The ANS-C01 exam is being **retired**. The last day to take the exam is **August 25, 2026**. Certifications earned prior to retirement remain active for 3 years. New certifications will not be issued after the retirement date.
 
 !!! tip "Last Updated"
@@ -36,9 +36,9 @@ A comprehensive resource guide for the AWS Certified Advanced Networking Special
 
 ## tl;dr
 
-1. **Video course** — Stephane Maarek for exam focus
+1. **Video course**: Stephane Maarek for exam focus
 2. Read **3 specific AWS whitepapers** (listed below)
-3. **Practice exams** — TutorialsDojo, Stephane Maarek, or Neil Davis
+3. **Practice exams**: TutorialsDojo, Stephane Maarek, or Neil Davis
 4. Take and pass the exam!
 
 !!! warning "Networking Background Required"
@@ -58,7 +58,7 @@ A comprehensive resource guide for the AWS Certified Advanced Networking Special
 
 ### Free
 
-**AWS Skill Builder — Free Exam Prep**
+**AWS Skill Builder: Free Exam Prep**
 
 Includes both free and subscription content. Start with the free materials.
 
@@ -95,8 +95,8 @@ These **3 AWS whitepapers** are highly recommended reading:
 
 ### Additional Resources
 
-- **Networking Core digital badge** — learning pathway on Skill Builder
-- **Advanced Designs on VPC** — re:Invent 2024 video
+- **Networking Core digital badge**: learning pathway on Skill Builder
+- **Advanced Designs on VPC**: re:Invent 2024 video
 - Community posts with links to useful study materials
 
 ### AWS Skill Builder Microcredentials
@@ -129,7 +129,7 @@ Official free temporary AWS environment for hands-on learning and certification 
 
 ### Free
 
-- [AWS Official Practice Questions — 20 free questions on Skill Builder](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Advanced+Networking+-+Specialty&price=free&searchText=%22official+practice+question+set%22)
+- [AWS Official Practice Questions: 20 free questions on Skill Builder](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Advanced+Networking+-+Specialty&price=free&searchText=%22official+practice+question+set%22)
 
 !!! note
     The free 20-question set is **not indicative** of the full exam.
@@ -143,7 +143,7 @@ Official free temporary AWS environment for hands-on learning and certification 
 | **Neil Davis** | [Udemy](https://www.udemy.com/course/aws-certified-advanced-networking-specialty/) | |
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam — that is a dump. High risk of a ban. Not worth it.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam, that is a dump. High risk of a ban. Not worth it.
 
 ---
 
@@ -168,7 +168,7 @@ The AWS Free Tier covers networking services: VPC (free), Route 53 (50 hosted zo
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Builder Labs
 
@@ -184,19 +184,19 @@ Skill Builder offers additional networking labs covering Transit Gateway, Direct
 
 ### Networking Services to Practice
 
-- **Amazon VPC** — Design multi-tier VPCs with public/private subnets, NAT gateways, VPC endpoints, and peering.
-- **AWS Transit Gateway** — Connect multiple VPCs and on-premises networks with centralized routing.
-- **Amazon Route 53** — Configure routing policies (geolocation, latency, failover), private hosted zones, and DNS resolution.
-- **AWS Direct Connect** — Understand virtual interfaces, link aggregation, and failover configurations.
-- **AWS Network Firewall** — Build stateful firewall rules and intrusion prevention policies.
-- **Elastic Load Balancing** — Configure cross-zone load balancing, connection draining, and stickiness.
+- **Amazon VPC**: Design multi-tier VPCs with public/private subnets, NAT gateways, VPC endpoints, and peering.
+- **AWS Transit Gateway**: Connect multiple VPCs and on-premises networks with centralized routing.
+- **Amazon Route 53**: Configure routing policies (geolocation, latency, failover), private hosted zones, and DNS resolution.
+- **AWS Direct Connect**: Understand virtual interfaces, link aggregation, and failover configurations.
+- **AWS Network Firewall**: Build stateful firewall rules and intrusion prevention policies.
+- **Elastic Load Balancing**: Configure cross-zone load balancing, connection draining, and stickiness.
 
 ### Third-Party Platforms
 
-- **KodeKloud** — Advanced networking labs covering VPC design, VPN, and hybrid connectivity scenarios.
-- **Cloud Academy** — Structured networking deep-dives with hands-on labs.
+- **KodeKloud**: Advanced networking labs covering VPC design, VPN, and hybrid connectivity scenarios.
+- **Cloud Academy**: Structured networking deep-dives with hands-on labs.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
@@ -244,7 +244,7 @@ Books are largely out of date. A Sybex guide exists but video courses are recomm
 **Should I buy TutorialsDojo via Udemy?**
 Not available. Buy direct from their site.
 
-**I failed my practice exams — is that normal?**
+**I failed my practice exams, is that normal?**
 Yes. Review incorrect answers and learn from them.
 
 **What score should I get on practice exams?**

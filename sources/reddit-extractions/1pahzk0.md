@@ -56,31 +56,31 @@ A community resource index for the then-new SCS-C03 version of the Security - Sp
 
 Official AWS resources:
 
-- **AWS Certified Security - Specialty exam guide (SCS-C03)** — https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/pdfs/docs-security-spec/AWS-Certified-Security-Specialty_Exam-Guide-03.pdf — free — primary scope document; author's first step.
-- **AWS certification page for Security Specialty** — https://aws.amazon.com/certification/certified-security-specialty/ — free — exam logistics and registration entry point.
-- **AWS Skill Builder SCS-C03 Exam Prep** — https://skillbuilder.aws/category/exam-prep/security-specialty-scs-c03 — mixed free/paid — the only AWS material the author found tracking the new guide at time of writing; free tier has a small practice set, subscription tier is described as more useful.
-- **AWS Security Fundamentals (Second Edition)** — https://skillbuilder.aws/learn/S2N5PM41ZK/aws-security-fundamentals-second-edition/E71QQGTCRZ — free — background course found by filtering Skill Builder for free Security-domain content.
-- **AWS Security blog** — https://aws.amazon.com/blogs/security — free — author suggests reading one post at a time and noting referenced services.
-- **AWS Ramp-Up Guide: Security, Identity, and Compliance** — https://d1.awsstatic.com/training-and-certification/ramp-up_guides/Ramp-Up_Guide_Security.pdf — free — structured reading list; not exam-version specific.
-- **IAM Deep Dive (re:Inforce 2022 video)** — https://aws.amazon.com/awstv/watch/ddf9d60cbf2/ — free — just under an hour; author calls it a strong IAM primer despite its age.
-- **IAM Policy Ninja (video)** — https://www.youtube.com/watch?v=YQsK4MtsELU — free — older talk, refreshed periodically; fundamentals still apply.
+- **AWS Certified Security - Specialty exam guide (SCS-C03)**: https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/pdfs/docs-security-spec/AWS-Certified-Security-Specialty_Exam-Guide-03.pdf (free): primary scope document; author's first step.
+- **AWS certification page for Security Specialty**: https://aws.amazon.com/certification/certified-security-specialty/ (free): exam logistics and registration entry point.
+- **AWS Skill Builder SCS-C03 Exam Prep**: https://skillbuilder.aws/category/exam-prep/security-specialty-scs-c03 (mixed free/paid): the only AWS material the author found tracking the new guide at time of writing; free tier has a small practice set, subscription tier is described as more useful.
+- **AWS Security Fundamentals (Second Edition)**: https://skillbuilder.aws/learn/S2N5PM41ZK/aws-security-fundamentals-second-edition/E71QQGTCRZ (free): background course found by filtering Skill Builder for free Security-domain content.
+- **AWS Security blog**: https://aws.amazon.com/blogs/security (free): author suggests reading one post at a time and noting referenced services.
+- **AWS Ramp-Up Guide: Security, Identity, and Compliance**: https://d1.awsstatic.com/training-and-certification/ramp-up_guides/Ramp-Up_Guide_Security.pdf (free): structured reading list; not exam-version specific.
+- **IAM Deep Dive (re:Inforce 2022 video)**: https://aws.amazon.com/awstv/watch/ddf9d60cbf2/ (free): just under an hour; author calls it a strong IAM primer despite its age.
+- **IAM Policy Ninja (video)**: https://www.youtube.com/watch?v=YQsK4MtsELU (free): older talk, refreshed periodically; fundamentals still apply.
 
 Community and third-party resources:
 
-- **Stéphane Maarek Security Specialty course (via Datacumulus)** — https://courses.datacumulus.com/ — paid — author notes the title says SCS-C03 but coverage of new domains (specifically AI guardrails) was not confirmed; buy through the author's site for coupons.
-- **Neal Davis Security Specialty course (Udemy)** — https://www.udemy.com/course/aws-certified-security-specialty-course/ — paid — author's spot check found no Bedrock/GenAI coverage and a practice exam still labelled SCS-C01.
-- **Adrian Cantrill courses** — https://learn.cantrill.io/ — paid — included for depth, with an explicit caveat that as of 2025-11-30 the security course did not appear to cover SCS-C03 domains; author also notes polarizing community feedback about update promises and asks readers not to argue about it in the thread.
-- **ExamPro (Andrew Brown) Security course** — https://exampro.co — paid — author does not recommend it at time of writing because the course is self-labelled partially complete / early access.
-- **QA learning platform (formerly Cloud Academy) SCS-C03 path** — https://platform.qa.com/learning-paths/aws-certified-security-specialty-scs-c03-certification-preparation-1-17323/ — paid — author treats the presence of a Bedrock Guardrails lab as evidence the new domains were added.
-- **Tutorials Dojo SCS-C03 practice exams** — https://portal.tutorialsdojo.com/courses/aws-certified-security-specialty-practice-exams-scs-c03/ — paid — author's top independent practice recommendation; notes the reviewer was still being migrated from C02 content and that purchases expire after one year (author claim).
-- **Neal Davis SCS-C03 practice exams (Udemy)** — https://www.udemy.com/course/aws-certified-security-specialty-practice-exams-course/ — paid — alternative practice set.
-- **Whizlabs** — https://www.whizlabs.com — paid — author has not used it personally; noted mainly for practice tests plus sandbox.
-- **Cybr SCS-C03 YouTube playlist** — https://youtu.be/b6UiR1qx8Po?list=PL23mME9Pa0zXbHXIeT-p5GBbbelDW6A-a — free — recommended by a commenter who passed SCS-C03 with 844 and called it current for C03.
-- **AWS certification exam guides PDF (Security Specialty domain 3 anchor)** — https://docs.aws.amazon.com/pdfs/aws-certification/latest/examguides/aws-certification-exam-guides.pdf#security-specialty-03-domain3 — free — commenter's citation for official domain structure.
-- **AWS YouTube channel linked by commenter** — https://www.youtube.com/channel/UCGWZY-0pONnKmF98dhZy9CQ — free — offered without specific course context; low signal, verify before publishing.
-- **Cross-reference: SCS-C02 vs SCS-C03 differences post** — https://www.reddit.com/r/AWSCertifications/comments/1paggfr/ai_generated_differences_between_scsc02_scsc03/ — free — AI-generated comparison, i.e. a starting point only, not an official scope statement.
-- **Cross-reference: free AWS Security Champion badge post** — https://www.reddit.com/r/AWSCertifications/comments/1lapmfl/free_aws_security_champion_badge_think_security/ — free — optional morale/learning step.
-- **Cross-reference: 2025 vouchers and discounts thread** — https://www.reddit.com/r/AWSCertifications/comments/1hlhj0k/2025_aws_vouchers_exam_discounts_coupons_other/ — mixed — pricing thread; title is year-stamped and needs checking.
+- **Stéphane Maarek Security Specialty course (via Datacumulus)**: https://courses.datacumulus.com/ (paid): author notes the title says SCS-C03 but coverage of new domains (specifically AI guardrails) was not confirmed; buy through the author's site for coupons.
+- **Neal Davis Security Specialty course (Udemy)**: https://www.udemy.com/course/aws-certified-security-specialty-course/ (paid): author's spot check found no Bedrock/GenAI coverage and a practice exam still labelled SCS-C01.
+- **Adrian Cantrill courses**: https://learn.cantrill.io/ (paid): included for depth, with an explicit caveat that as of 2025-11-30 the security course did not appear to cover SCS-C03 domains; author also notes polarizing community feedback about update promises and asks readers not to argue about it in the thread.
+- **ExamPro (Andrew Brown) Security course**: https://exampro.co (paid): author does not recommend it at time of writing because the course is self-labelled partially complete / early access.
+- **QA learning platform (formerly Cloud Academy) SCS-C03 path**: https://platform.qa.com/learning-paths/aws-certified-security-specialty-scs-c03-certification-preparation-1-17323/ (paid): author treats the presence of a Bedrock Guardrails lab as evidence the new domains were added.
+- **Tutorials Dojo SCS-C03 practice exams**: https://portal.tutorialsdojo.com/courses/aws-certified-security-specialty-practice-exams-scs-c03/ (paid): author's top independent practice recommendation; notes the reviewer was still being migrated from C02 content and that purchases expire after one year (author claim).
+- **Neal Davis SCS-C03 practice exams (Udemy)**: https://www.udemy.com/course/aws-certified-security-specialty-practice-exams-course/ (paid): alternative practice set.
+- **Whizlabs**: https://www.whizlabs.com (paid): author has not used it personally; noted mainly for practice tests plus sandbox.
+- **Cybr SCS-C03 YouTube playlist**: https://youtu.be/b6UiR1qx8Po?list=PL23mME9Pa0zXbHXIeT-p5GBbbelDW6A-a (free): recommended by a commenter who passed SCS-C03 with 844 and called it current for C03.
+- **AWS certification exam guides PDF (Security Specialty domain 3 anchor)**: https://docs.aws.amazon.com/pdfs/aws-certification/latest/examguides/aws-certification-exam-guides.pdf#security-specialty-03-domain3 (free): commenter's citation for official domain structure.
+- **AWS YouTube channel linked by commenter**: https://www.youtube.com/channel/UCGWZY-0pONnKmF98dhZy9CQ (free): offered without specific course context; low signal, verify before publishing.
+- **Cross-reference: SCS-C02 vs SCS-C03 differences post**: https://www.reddit.com/r/AWSCertifications/comments/1paggfr/ai_generated_differences_between_scsc02_scsc03/ (free): AI-generated comparison, i.e. a starting point only, not an official scope statement.
+- **Cross-reference: free AWS Security Champion badge post**: https://www.reddit.com/r/AWSCertifications/comments/1lapmfl/free_aws_security_champion_badge_think_security/ (free): optional morale/learning step.
+- **Cross-reference: 2025 vouchers and discounts thread**: https://www.reddit.com/r/AWSCertifications/comments/1hlhj0k/2025_aws_vouchers_exam_discounts_coupons_other/ (mixed): pricing thread; title is year-stamped and needs checking.
 
 ## Community experiences
 
@@ -91,9 +91,9 @@ Community and third-party resources:
 
 ## Useful comments and corrections
 
-- `u/Whatalife321` (2026-02-21, score 4) — https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/o6ivuk9/ — supplies the only post-launch pass report in the thread and adds Cybr as a free video option.
-- `u/Few-Engineering-4135` (2026-01-08) — https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/nyd8d9q/ — useful corrective nuance: domain restructuring plus GenAI security scope, with a link to the official exam-guide PDF. Argues against discarding C02 material wholesale.
-- `u/mayaprac` (2026-01-08) — https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/nyds9q3/ — Whizlabs practice tests and labs as a post-course option.
+- `u/Whatalife321` (2026-02-21, score 4), https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/o6ivuk9/: supplies the only post-launch pass report in the thread and adds Cybr as a free video option.
+- `u/Few-Engineering-4135` (2026-01-08), https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/nyd8d9q/: useful corrective nuance: domain restructuring plus GenAI security scope, with a link to the official exam-guide PDF. Argues against discarding C02 material wholesale.
+- `u/mayaprac` (2026-01-08), https://www.reddit.com/r/AWSCertifications/comments/1pahzk0/aws_certified_security_specialty_scsc03_resources/nyds9q3/: Whizlabs practice tests and labs as a post-course option.
 - No comment disputes the post's core pathway or its dump warning.
 
 ## Outdated information

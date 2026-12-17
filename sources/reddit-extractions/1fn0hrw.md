@@ -56,26 +56,26 @@ A recurring community resource guide for the AWS Certified Machine Learning Engi
 
 **Official AWS resources**
 
-- **AWS Certified Machine Learning Engineer – Associate certification page** — https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/ — free — official exam details and registration entry point.
-- **Official exam guide (PDF)** — https://d1.awsstatic.com/training-and-certification/docs-machine-learning-engineer-associate/AWS-Certified-Machine-Learning-Engineer-Associate_Exam-Guide.pdf — free — the author's first recommended read.
-- **SkillBuilder learning plans and exam prep search** — https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Machine+Learning+Engineer+-+Associate&category=learning_plan — mixed free/paid — returns the ML Engineer Associate learning plan (mostly subscription, includes labs) and the exam prep plan (more free content, domain-by-domain outline).
-- **Free 20-question official practice set** — https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Machine+Learning+Engineer+-+Associate&price=free&searchText=%22practice+question%22 — free — sample questions only.
-- **Official paid practice exam (full 65 questions)** — https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Machine+Learning+Engineer+-+Associate&searchText=%22pretest%22&price=subscription_needed — paid subscription tier — full-length official practice test.
-- **AWS certification retirements and launches blog** — https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/ — free — cited for the broader reduction of specialty certifications, not as proof of MLA or MLS retirement.
+- **AWS Certified Machine Learning Engineer – Associate certification page**: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/ (free): official exam details and registration entry point.
+- **Official exam guide (PDF)**: https://d1.awsstatic.com/training-and-certification/docs-machine-learning-engineer-associate/AWS-Certified-Machine-Learning-Engineer-Associate_Exam-Guide.pdf (free): the author's first recommended read.
+- **SkillBuilder learning plans and exam prep search**: https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Machine+Learning+Engineer+-+Associate&category=learning_plan (mixed free/paid): returns the ML Engineer Associate learning plan (mostly subscription, includes labs) and the exam prep plan (more free content, domain-by-domain outline).
+- **Free 20-question official practice set**: https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Machine+Learning+Engineer+-+Associate&price=free&searchText=%22practice+question%22 (free): sample questions only.
+- **Official paid practice exam (full 65 questions)**: https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Machine+Learning+Engineer+-+Associate&searchText=%22pretest%22&price=subscription_needed (paid subscription tier): full-length official practice test.
+- **AWS certification retirements and launches blog**: https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/ (free): cited for the broader reduction of specialty certifications, not as proof of MLA or MLS retirement.
 
 **Community and third-party resources**
 
-- **Stephane Maarek MLA-C01 course on Udemy** — https://www.udemy.com/course/aws-certified-machine-learning-engineer-associate-mla-c01 — paid — the main recommended video course; coupon links in the post are time-limited.
-- **Stephane Maarek coupon hub** — https://courses.datacumulus.com/ — free to browse — author's own site for current Udemy coupon codes.
-- **QA Learning MLA-C01 certification preparation path** — https://platform.qa.com/learning-paths/aws-certified-machine-learning-engineer-associate-mla-c01-certification-preparation-14842/ — paid, potentially free through employer enterprise learning — formerly Cloud Academy; flagged as preview while the exam was in beta.
-- **Stephane Maarek MLA practice exams on Udemy** — https://www.udemy.com/course/practice-exams-aws-certified-machine-learning-engineer-associate/ — paid — coupon links may expire.
-- **TutorialsDojo free MLA sampler (20 questions)** — https://portal.tutorialsdojo.com/courses/free-aws-certified-machine-learning-engineer-associate-practice-exams-mla-c01-sampler/ — free — sample set.
-- **TutorialsDojo full MLA practice exams** — https://portal.tutorialsdojo.com/courses/aws-certified-machine-learning-engineer-associate-practice-exams-mla-c01-2024/ — paid — URL retains a 2024 edition label; confirm the current edition.
-- **Community MLA-C01 notes by u/cgreciano** — https://psychedelic-cuticle-e74.notion.site/AWS-Machine-Learning-Engineer-Associate-MLA-C01-19686c7395e780e1bab0eac37d0401a0 — free — popular but explicitly described as complementary, not a sole source.
-- **Christian Graciano's site** — https://www.christiangreciano.com/ — mixed free/paid — additional paid material and donation links from the notes author.
-- **SYBEX MLA-C01 study guide (Amazon listing)** — https://a.co/d/3Q9fBN0 — paid — book by a community member; short links can rot and editions age quickly.
-- **Same book on O'Reilly** — https://www.oreilly.com/library/view/aws-certified-machine/9781394319954/ — paid subscription or purchase — alternative access route posted by the author.
-- **Community-authored MLA practice tests on Udemy** — https://www.udemy.com/course/aws-certified-ml-engineer-associate-practice-exams/ — paid, with time-limited free coupons — self-promotional post by the test author; quality unverified.
+- **Stephane Maarek MLA-C01 course on Udemy**: https://www.udemy.com/course/aws-certified-machine-learning-engineer-associate-mla-c01 (paid): the main recommended video course; coupon links in the post are time-limited.
+- **Stephane Maarek coupon hub**: https://courses.datacumulus.com/ (free to browse): author's own site for current Udemy coupon codes.
+- **QA Learning MLA-C01 certification preparation path**: https://platform.qa.com/learning-paths/aws-certified-machine-learning-engineer-associate-mla-c01-certification-preparation-14842/ (paid, potentially free through employer enterprise learning): formerly Cloud Academy; flagged as preview while the exam was in beta.
+- **Stephane Maarek MLA practice exams on Udemy**: https://www.udemy.com/course/practice-exams-aws-certified-machine-learning-engineer-associate/ (paid): coupon links may expire.
+- **TutorialsDojo free MLA sampler (20 questions)**: https://portal.tutorialsdojo.com/courses/free-aws-certified-machine-learning-engineer-associate-practice-exams-mla-c01-sampler/ (free): sample set.
+- **TutorialsDojo full MLA practice exams**: https://portal.tutorialsdojo.com/courses/aws-certified-machine-learning-engineer-associate-practice-exams-mla-c01-2024/ (paid): URL retains a 2024 edition label; confirm the current edition.
+- **Community MLA-C01 notes by u/cgreciano**: https://psychedelic-cuticle-e74.notion.site/AWS-Machine-Learning-Engineer-Associate-MLA-C01-19686c7395e780e1bab0eac37d0401a0 (free): popular but explicitly described as complementary, not a sole source.
+- **Christian Graciano's site**: https://www.christiangreciano.com/ (mixed free/paid): additional paid material and donation links from the notes author.
+- **SYBEX MLA-C01 study guide (Amazon listing)**: https://a.co/d/3Q9fBN0 (paid): book by a community member; short links can rot and editions age quickly.
+- **Same book on O'Reilly**: https://www.oreilly.com/library/view/aws-certified-machine/9781394319954/ (paid subscription or purchase): alternative access route posted by the author.
+- **Community-authored MLA practice tests on Udemy**: https://www.udemy.com/course/aws-certified-ml-engineer-associate-practice-exams/ (paid, with time-limited free coupons): self-promotional post by the test author; quality unverified.
 
 ## Community experiences
 

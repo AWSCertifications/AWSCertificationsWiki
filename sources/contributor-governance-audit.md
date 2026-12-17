@@ -1,4 +1,4 @@
-# Contributor governance audit — Council of Testers
+# Contributor governance audit: Council of Testers
 
 Date: 2026-12-04
 Branch: `docs/aib-c01-resource-follow-up`
@@ -168,32 +168,32 @@ require a real roster and a settings change that this task did not authorise.
 
 ## Files changed
 
-- `.github/ISSUE_TEMPLATE/exam-prep-resource.yml` — renamed/reworked as a
+- `.github/ISSUE_TEMPLATE/exam-prep-resource.yml`: renamed/reworked as a
   suggestion form for Council review; added conflict-of-interest and disclosure
   fields; kept compatibility, attribution, access, source and checklist fields.
-- `.github/ISSUE_TEMPLATE/voucher-promotion.yml` — states the form is open to
+- `.github/ISSUE_TEMPLATE/voucher-promotion.yml`: states the form is open to
   all, requires public official terms/evidence and adds the no-resale/transfer
   acknowledgement.
-- `.github/ISSUE_TEMPLATE/incorrect-certification.yml` — states anyone may
+- `.github/ISSUE_TEMPLATE/incorrect-certification.yml`: states anyone may
   report a correction and that the form does not bypass the evidence rule.
-- `.github/ISSUE_TEMPLATE/documentation-improvement.yml` — states Council
+- `.github/ISSUE_TEMPLATE/documentation-improvement.yml`: states Council
   membership is not required and routes listing-substance changes to Council.
-- `.github/ISSUE_TEMPLATE/broken-link.yml` — states anyone may report and that a
+- `.github/ISSUE_TEMPLATE/broken-link.yml`: states anyone may report and that a
   listing link fix goes through Council.
-- `.github/PULL_REQUEST_TEMPLATE.md` — added the resource-governance section,
+- `.github/PULL_REQUEST_TEMPLATE.md`: added the resource-governance section,
   including preparer/reviewer handles, second-review, conflict, exam-version and
   access/price/compatibility checks; unrelated changes are exempt.
-- `src/content/docs/community/contributing.mdx` — added the permission matrix,
+- `src/content/docs/community/contributing.mdx`: added the permission matrix,
   Council membership and workflow, conflict-of-interest rules, and review
   checklist item; preserved the existing evidence, writing and review rules.
-- `src/content/docs/community/index.mdx` — added the two-path summary and links.
-- `src/content/docs/community/resources.mdx` — added the suggestion-versus-
+- `src/content/docs/community/index.mdx`: added the two-path summary and links.
+- `src/content/docs/community/resources.mdx`: added the suggestion-versus-
   publication note and membership/COI pointer.
-- `CONTRIBUTING.md` — added the short general/Council, suggestion/publication,
+- `CONTRIBUTING.md`: added the short general/Council, suggestion/publication,
   moderator-membership and maintainer-merge summary.
-- `README.md` — added the same summary and updated the contribution-template
+- `README.md`: added the same summary and updated the contribution-template
   feature description.
-- `sources/contributor-governance-audit.md` — this record.
+- `sources/contributor-governance-audit.md`: this record.
 
 ## Verification
 
@@ -201,7 +201,7 @@ Node `v24.23.0`, pnpm `10.34.9`:
 
 - issue-form YAML parse and shape check: all five forms passed; the resource form
   has 12 body items, unique IDs and required labels;
-- `pnpm validate`: OK — 13 candidate exams, 6 retired/transition records, 5
+- `pnpm validate`: OK: 13 candidate exams, 6 retired/transition records, 5
   vouchers, 8 changelog entries, 103 evidence sources;
 - `pnpm check`: 0 errors, 0 warnings, 0 hints;
 - `pnpm test:paths`: 11 assertions passed;

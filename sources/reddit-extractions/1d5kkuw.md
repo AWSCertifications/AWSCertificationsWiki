@@ -56,29 +56,29 @@ This is a master preparation guide for the AWS Certified Solutions Architect - A
 
 **Official AWS resources**
 
-- **AWS Certified Solutions Architect - Associate** — https://aws.amazon.com/certification/certified-solutions-architect-associate/ — free — official certification page and exam-details hub.
-- **AWS Certified Solutions Architect - Associate Exam Guide** — https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Exam-Guide.pdf — free — scope and domain reference; confirm the current version.
-- **Skillbuilder SAA exam-prep learning plans (free filter)** — https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=free&category=learning_plan — free — high-level domain coverage, not a comprehensive course; the search result needs a logged-in session.
-- **AWS Official Practice Questions - free 20-question set** — https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=free&searchText=%22official+practice+question+set%22 — free — a short official sample that the author considers of limited value.
-- **Skillbuilder official practice exams (subscription filter)** — https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=subscription_needed&searchText=%22official+practice+exam%22 — paid — official practice content behind a subscription.
-- **AWS Well-Architected Framework** — https://aws.amazon.com/architecture/well-architected/ — free — the author expects a reasonable understanding of the pillars.
-- **AWS whitepapers** — https://aws.amazon.com/whitepapers/ — free — the author specifically found reliability and cost-optimisation papers useful.
+- **AWS Certified Solutions Architect - Associate**: https://aws.amazon.com/certification/certified-solutions-architect-associate/ (free): official certification page and exam-details hub.
+- **AWS Certified Solutions Architect - Associate Exam Guide**: https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Exam-Guide.pdf (free): scope and domain reference; confirm the current version.
+- **Skillbuilder SAA exam-prep learning plans (free filter)**: https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=free&category=learning_plan (free): high-level domain coverage, not a comprehensive course; the search result needs a logged-in session.
+- **AWS Official Practice Questions - free 20-question set**: https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=free&searchText=%22official+practice+question+set%22 (free): a short official sample that the author considers of limited value.
+- **Skillbuilder official practice exams (subscription filter)**: https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Solutions+Architect+-+Associate&price=subscription_needed&searchText=%22official+practice+exam%22 (paid): official practice content behind a subscription.
+- **AWS Well-Architected Framework**: https://aws.amazon.com/architecture/well-architected/ (free): the author expects a reasonable understanding of the pillars.
+- **AWS whitepapers**: https://aws.amazon.com/whitepapers/ (free): the author specifically found reliability and cost-optimisation papers useful.
 
 **Community and third-party resources**
 
-- **Andrew Brown's 2024 SAA course on freeCodeCamp** — https://youtu.be/c3Cn4xYfxJY — free — roughly 50 hours according to the post; the main free video option.
-- **Adrian Cantrill's courses** — https://learn.cantrill.io/ — paid — deeper than exam requirements and widely praised by the community; longer and more expensive than exam-only courses.
-- **Stephane Maarek's SAA course via DataCumulus** — https://courses.datacumulus.com/ — paid — the author recommends going through Stephane's site for the best available coupon.
-- **Neal Davis's SAA course on Udemy** — https://www.udemy.com/course/aws-certified-solutions-architect-associate-hands-on/ — paid — an alternative to Stephane Maarek's course.
-- **QA Learning SAA course** — https://platform.qa.com/learning-paths/aws-solutions-architect-associate-saa-c03-certification-preparation-for-aws-1-7446/ — paid — learning path with a practice exam at the end.
-- **Exampro** — http://exampro.co — free and paid — Andrew Brown's site with additional material and practice exams.
-- **TutorialsDojo AWS cheat sheets** — https://tutorialsdojo.com/aws-cheat-sheets/ — free — revision aid.
-- **Digital Cloud Training SAA cheat sheets** — https://digitalcloud.training/category/aws-cheat-sheets/aws-solutions-architect-associate/ — free — revision aid from Neal Davis's company.
-- **TutorialsDojo practice exams** — https://tutorialsdojo.com/ — paid — the author's preferred practice provider; he values the explanations and review workflow.
-- **TutorialsDojo FAQ on exam modes** — https://portal.tutorialsdojo.com/faqs/ — free — explains differences between the direct site and Udemy versions, including review mode.
-- **Whizlabs SAA practice exams** — https://www.whizlabs.com/aws-solutions-architect-associate/ — paid — listed without a personal endorsement from the author.
-- **Community exam experience by u/Street_Weather_4316** — https://docs.google.com/document/d/1Mx3w9HBcA2IdC2jopkk5nX0fN63DdlXs3_AGbyrCVb4/ — free — a recent community pass report covering exam pattern, mistakes and resources.
-- **SAA notes by u/Rocco_Jerry** — https://github.com/vikas9dev/AWS — free — shorthand notes and a service-mapping revision aid shared in January 2026.
+- **Andrew Brown's 2024 SAA course on freeCodeCamp**: https://youtu.be/c3Cn4xYfxJY (free): roughly 50 hours according to the post; the main free video option.
+- **Adrian Cantrill's courses**: https://learn.cantrill.io/ (paid): deeper than exam requirements and widely praised by the community; longer and more expensive than exam-only courses.
+- **Stephane Maarek's SAA course via DataCumulus**: https://courses.datacumulus.com/ (paid): the author recommends going through Stephane's site for the best available coupon.
+- **Neal Davis's SAA course on Udemy**: https://www.udemy.com/course/aws-certified-solutions-architect-associate-hands-on/ (paid): an alternative to Stephane Maarek's course.
+- **QA Learning SAA course**: https://platform.qa.com/learning-paths/aws-solutions-architect-associate-saa-c03-certification-preparation-for-aws-1-7446/ (paid): learning path with a practice exam at the end.
+- **Exampro**: http://exampro.co (free and paid): Andrew Brown's site with additional material and practice exams.
+- **TutorialsDojo AWS cheat sheets**: https://tutorialsdojo.com/aws-cheat-sheets/ (free): revision aid.
+- **Digital Cloud Training SAA cheat sheets**: https://digitalcloud.training/category/aws-cheat-sheets/aws-solutions-architect-associate/ (free): revision aid from Neal Davis's company.
+- **TutorialsDojo practice exams**: https://tutorialsdojo.com/ (paid): the author's preferred practice provider; he values the explanations and review workflow.
+- **TutorialsDojo FAQ on exam modes**: https://portal.tutorialsdojo.com/faqs/ (free): explains differences between the direct site and Udemy versions, including review mode.
+- **Whizlabs SAA practice exams**: https://www.whizlabs.com/aws-solutions-architect-associate/ (paid): listed without a personal endorsement from the author.
+- **Community exam experience by u/Street_Weather_4316**: https://docs.google.com/document/d/1Mx3w9HBcA2IdC2jopkk5nX0fN63DdlXs3_AGbyrCVb4/ (free): a recent community pass report covering exam pattern, mistakes and resources.
+- **SAA notes by u/Rocco_Jerry**: https://github.com/vikas9dev/AWS (free): shorthand notes and a service-mapping revision aid shared in January 2026.
 
 ## Community experiences
 

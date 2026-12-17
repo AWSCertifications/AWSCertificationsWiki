@@ -8,10 +8,10 @@ AWS Skill Builder Microcredentials are official [AWS Skill Builder](https://skil
 
 Key characteristics:
 
-- **Topic-focused** — Each microcredential covers a specific AWS domain (security, networking, serverless, etc.)
-- **Hands-on assessment** — Pass a practical task in the AWS console, not a multiple-choice exam
-- **Digital badge** — Earn an AWS digital badge upon completion
-- **Complement certifications** — Microcredentials are not replacements for AWS Certifications. They are narrower in scope and focus on specific hands-on tasks rather than broad architectural knowledge.
+- **Topic-focused**: Each microcredential covers a specific AWS domain (security, networking, serverless, etc.)
+- **Hands-on assessment**: Pass a practical task in the AWS console, not a multiple-choice exam
+- **Digital badge**: Earn an AWS digital badge upon completion
+- **Complement certifications**: Microcredentials are not replacements for AWS Certifications. They are narrower in scope and focus on specific hands-on tasks rather than broad architectural knowledge.
 
 [Learn more](https://skillbuilder.aws/certification/microcredentials)
 
@@ -21,10 +21,10 @@ AWS Customer Learning Programs are official AWS learning programs focused on ind
 
 Key characteristics:
 
-- **Service-specific** — Focus on individual AWS services, products, and solution areas
-- **Credly badge** — Earn a Credly digital badge that can be shared on LinkedIn and social platforms
-- **Practical knowledge** — Designed to build hands-on familiarity with specific AWS services
-- **Not certifications** — These programs complement AWS Certifications but are not certifications themselves
+- **Service-specific**: Focus on individual AWS services, products, and solution areas
+- **Credly badge**: Earn a Credly digital badge that can be shared on LinkedIn and social platforms
+- **Practical knowledge**: Designed to build hands-on familiarity with specific AWS services
+- **Not certifications**: These programs complement AWS Certifications but are not certifications themselves
 
 AWS currently offers 30+ Customer Learning Program badges and continues expanding the collection.
 
@@ -32,16 +32,16 @@ AWS currently offers 30+ Customer Learning Program badges and continues expandin
 
 ## AWS SimuLearn Learning Plan Badges
 
-AWS SimuLearn Learning Plan Badges are official AWS credentials that validate practical cloud skills through interactive simulations. Unlike multiple-choice exams, SimuLearn immerses you in realistic scenarios — including AI-powered customer conversations, architecture design, hands-on building in live AWS environments, and automated solution validation.
+AWS SimuLearn Learning Plan Badges are official AWS credentials that validate practical cloud skills through interactive simulations. Unlike multiple-choice exams, SimuLearn immerses you in realistic scenarios, including AI-powered customer conversations, architecture design, hands-on building in live AWS environments, and automated solution validation.
 
 SimuLearn Learning Plan Badges are **separate** from AWS Certifications, AWS Skill Builder Microcredentials, and AWS Customer Learning Programs. They represent a different approach to skill validation.
 
 Key characteristics:
 
-- **Interactive simulations** — Engage with virtual customers, design architectures, and build solutions in real AWS environments
-- **End-to-end validation** — Complete all assignments in a learning plan to earn the badge
-- **AWS digital badge** — Verifiable credential issued through Credly
-- **Certification preparation** — Excellent hands-on practice before taking AWS Certification exams
+- **Interactive simulations**: Engage with virtual customers, design architectures, and build solutions in real AWS environments
+- **End-to-end validation**: Complete all assignments in a learning plan to earn the badge
+- **AWS digital badge**: Verifiable credential issued through Credly
+- **Certification preparation**: Excellent hands-on practice before taking AWS Certification exams
 
 ### Availability
 
@@ -77,7 +77,7 @@ No. Microcredentials are not AWS Certifications. They are narrower in scope, foc
 
 **Should I complete Microcredentials before taking an AWS Certification?**
 
-Microcredentials can be a useful stepping stone, especially if you are new to AWS. They provide hands-on practice that reinforces concepts covered in certification exams. However, they are not a prerequisite — you can pursue certifications directly.
+Microcredentials can be a useful stepping stone, especially if you are new to AWS. They provide hands-on practice that reinforces concepts covered in certification exams. However, they are not a prerequisite, you can pursue certifications directly.
 
 **Do employers value Microcredentials?**
 
@@ -128,5 +128,5 @@ No. SimuLearn badges complement AWS Certifications by validating practical cloud
 
 ## See Also
 
-- [Digital Badges](digital-badges.md) — AWS Knowledge Badges, another free credential option
-- [Free Learning](free-learning.md) — more free AWS resources and labs
+- [Digital Badges](digital-badges.md): AWS Knowledge Badges, another free credential option
+- [Free Learning](free-learning.md): more free AWS resources and labs

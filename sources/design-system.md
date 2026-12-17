@@ -1,8 +1,8 @@
-# AWS Certifications Wiki — reference-led design system (historical)
+# AWS Certifications Wiki: reference-led design system (historical)
 
 > **Superseded by the repository-root `DESIGN.md` (2026-12-03).** Keep this file as the
-> record of the first reference-led pass. Where it disagrees with `DESIGN.md` — for
-> example the blue brand tile, voucher red warning or card shadows — `DESIGN.md` wins.
+> record of the first reference-led pass. Where it disagrees with `DESIGN.md`: for
+> example the blue brand tile, voucher red warning or card shadows, `DESIGN.md` wins.
 
 Version 2.0 · 3 December 2026 · supersedes the AWS Credential Atlas system
 
@@ -83,7 +83,7 @@ Homepage shell overrides the page floor to `#e5e5e5`.
 | Changed | `#ede9fe` / `#5b21b6` | `#4c1d95` / `#ddd6fe` |
 | Retired / neutral | `#e5e5e5` / `#525252` | `#404040` / `#d4d4d4` |
 
-Chips are 10.4px (0.65rem), 700 weight, 4px radius, 2–6px padding. They are used for lifecycle, offer status and category only—not every metadata value.
+Chips are 10.4px (0.65rem), 700 weight, 4px radius, 2–6px padding. They are used for lifecycle, offer status and category only, not every metadata value.
 
 ## 3. Typography
 

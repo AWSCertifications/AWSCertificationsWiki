@@ -10,7 +10,7 @@
 | Provider | Official AWS | Free/Paid | Guided Learning | Hands-on | Digital Badge | Best For |
 |----------|-------------|-----------|-----------------|----------|--------------|----------|
 | **AWS Free Tier** | ✅ | ✅ Free | ❌ | ❌ | ❌ | Experimenting with real AWS services at no cost |
-| **AWS Builder Center Sandbox** | ✅ | ✅ Free | ✅ | ✅ | ❌ | Official free sandbox — no account or billing required |
+| **AWS Builder Center Sandbox** | ✅ | ✅ Free | ✅ | ✅ | ❌ | Official free sandbox: no account or billing required |
 | **AWS Skill Builder Labs** | ✅ | ✅ 1 free/month | ✅ | ✅ | ❌ | Official guided labs aligned with exam objectives |
 | **AWS Builder Labs** | ✅ | ✅ Free tier includes labs | ✅ | ✅ | ❌ | Browser-based step-by-step environments |
 | **AWS Cloud Quest** | ✅ | ✅ 2 quests free | ✅ | ✅ | ✅ | Gamified learning for beginners |
@@ -28,15 +28,15 @@
 
 | Resource | Notes |
 |----------|-------|
-| [AWS Builder Center Sandbox](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/) | Official free sandbox — temporary AWS environment, no account required |
+| [AWS Builder Center Sandbox](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/) | Official free sandbox: temporary AWS environment, no account required |
 | [AWS Builder Labs](https://skillbuilder.aws) | Free on Skill Builder; build various components step-by-step |
 | [AWS Workshops](https://workshops.aws) | Free, but requires an AWS account |
 | AWS Immersion Day Workshops | Covers core AWS services; often run by AWS teams |
 | [Well-Architected Labs](https://www.wellarchitectedlabs.com) | Deep-dive into the Well-Architected Framework |
 | AWS Documentation Tutorials | Search for **"tutorial"** in the [official docs](https://docs.aws.amazon.com) |
 | [Cloud Resume Challenge](https://cloudresumechallenge.dev) | Popular project; nominal fee to host |
-| **Andrew Brown** — [YouTube](https://youtube.com) / [ExamPro](https://exampro.co) | Very hands-on courses |
-| **Andrew Brown** — FREE AWS Project Bootcamp | Full project-based bootcamp |
+| **Andrew Brown**: [YouTube](https://youtube.com) / [ExamPro](https://exampro.co) | Very hands-on courses |
+| **Andrew Brown**: FREE AWS Project Bootcamp | Full project-based bootcamp |
 | [Cloud Quest](https://explore.skillbuilder.aws) | Cloud Practitioner and Generative AI quests are free on Skill Builder |
 | [CardClash](https://skillbuilder.aws) | Architectural pattern game on Skill Builder |
 | [TechWithLucy](https://youtube.com) | Hands-on lab walkthroughs on YouTube |
@@ -57,13 +57,13 @@
 | [A Cloud Guru](https://acloudguru.com) | Sandbox available if access is free through work |
 
 !!! note "Free Trials"
-    Some paid platforms offer free trials — check before committing.
+    Some paid platforms offer free trials, check before committing.
 
 ---
 
 ## AWS Builder Center Sandbox
 
-The [AWS Builder Center Sandbox](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/) is an official, free, temporary AWS environment designed for hands-on learning and certification practice — **no AWS account or credit card required**.
+The [AWS Builder Center Sandbox](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/) is an official, free, temporary AWS environment designed for hands-on learning and certification practice: **no AWS account or credit card required**.
 
 ### How It Works
 
@@ -99,7 +99,7 @@ The [AWS Builder Center Sandbox](https://aws.amazon.com/about-aws/whats-new/2026
 
 | Resource | Notes |
 |----------|-------|
-| [Linux Foundation — Intro to Linux](https://training.linuxfoundation.org) | Free intro course; foundational for AWS operations |
+| [Linux Foundation: Intro to Linux](https://training.linuxfoundation.org) | Free intro course; foundational for AWS operations |
 | [Google Cloud Shell](https://cloud.google.com/shell) | Free shell in browser; good for cross-cloud practice |
 | [Docker Playground](https://labs.play-with-docker.com) | Free Docker environments |
 | [James Spurin's DiveInto](https://diveinto.io) | DevOps / Ansible playgrounds |

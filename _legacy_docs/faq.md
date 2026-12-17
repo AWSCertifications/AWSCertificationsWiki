@@ -18,12 +18,12 @@ Welcome to the r/AWSCertifications FAQ. Browse the topics below to find answers 
 
 -   :material-cart: __Tutorials Dojo__
     ---
-    Udemy vs direct purchase — which is better?
+    Udemy vs direct purchase, which is better?
     [:octicons-arrow-right-24: View](tutorialsdojo.md)
 
 -   :material-badge-account: __Digital Badges__
     ---
-    Earn AWS Knowledge Badges — free, fast, and shareable.
+    Earn AWS Knowledge Badges, free, fast, and shareable.
     [:octicons-arrow-right-24: View](digital-badges.md)
 
 -   :material-microscope: __AWS Learning Programs & Badges__
@@ -48,7 +48,7 @@ Welcome to the r/AWSCertifications FAQ. Browse the topics below to find answers 
 
 -   :material-cloud: __AWS Builder Center Sandbox__
     ---
-    Official free sandbox — temporary AWS environment, no billing required.
+    Official free sandbox, temporary AWS environment, no billing required.
     [:octicons-arrow-right-24: Learn more](builder-center-sandbox.md)
 
 -   :material-scale-balance: __Community Rules__

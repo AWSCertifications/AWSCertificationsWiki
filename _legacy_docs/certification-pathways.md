@@ -279,7 +279,7 @@ Educator or trainer delivering AWS training content.
 
 **Timeline:** Ongoing
 
-**Related:** All pathways — trainers benefit from breadth over depth
+**Related:** All pathways, trainers benefit from breadth over depth
 
 ### Consultant
 
@@ -346,7 +346,7 @@ One well-chosen certification is more valuable than many poorly-prepared ones. M
 
 ### Do certifications expire?
 
-Yes — all AWS certifications are valid for **3 years**. Passing a higher-level certification renews active certifications below it.
+Yes, all AWS certifications are valid for **3 years**. Passing a higher-level certification renews active certifications below it.
 
 ### Where can I find exam vouchers?
 

@@ -6,12 +6,12 @@ Scope: official AWS, AWS Skill Builder, AWS Builder Center, Credly and Pearson V
 
 Status values:
 
-- `current` — live and still describes the current exam, programme or policy.
-- `redirected-current` — old URL redirects to a current official destination; the old URL should not be republished.
-- `historical` — live but describes a retired version; keep only with a historical label.
-- `retired` — official destination explicitly marks the credential or badge retired.
-- `broken` — HTTP 404 or a Skill Builder redirect to a search/root page with a not-found banner.
-- `login-required` — the page resolves, but the resource catalogue or content is behind AWS Skill Builder sign-in/JS and could not be verified as the specific resource.
+- `current`: live and still describes the current exam, programme or policy.
+- `redirected-current`: old URL redirects to a current official destination; the old URL should not be republished.
+- `historical`: live but describes a retired version; keep only with a historical label.
+- `retired`: official destination explicitly marks the credential or badge retired.
+- `broken`: HTTP 404 or a Skill Builder redirect to a search/root page with a not-found banner.
+- `login-required`: the page resolves, but the resource catalogue or content is behind AWS Skill Builder sign-in/JS and could not be verified as the specific resource.
 
 ## Exam pages and guides
 

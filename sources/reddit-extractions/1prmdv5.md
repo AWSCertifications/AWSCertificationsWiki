@@ -49,7 +49,7 @@ A moderator-style policy notice stating that posts or comments offering the 50% 
 
 ## Recommended learning resources
 
-- **AWS Certification Agreement** — https://aws.amazon.com/certification/certification-agreement/ — free — official terms cited as the basis for the subreddit rule, specifically the benefits section governing non-transferability and consequences of misuse.
+- **AWS Certification Agreement**: https://aws.amazon.com/certification/certification-agreement/ (free): official terms cited as the basis for the subreddit rule, specifically the benefits section governing non-transferability and consequences of misuse.
 
 ## Community experiences
 

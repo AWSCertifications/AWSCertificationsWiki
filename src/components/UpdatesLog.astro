@@ -1,5 +1,6 @@
 ---
 import { CHANGELOG, getVerifiedChangelog, type ChangelogCategory } from '../data/changelog';
+import SourceAttribution from './SourceAttribution.astro';
 
 const entries = getVerifiedChangelog(CHANGELOG);
 
@@ -35,8 +36,11 @@ const categoryLabels: Record<ChangelogCategory, string> = {
       <h2>{entry.title}</h2>
       <p>{entry.summary}</p>
       {entry.evidence.some((source) => source.url && /^https?:\/\//i.test(source.url)) && (
-        <div class="updates-log__sources">
-          <span>Sources</span>
+        <SourceAttribution
+          class="updates-log__sources"
+          label="View sources"
+          count={entry.evidence.filter((source) => source.url && /^https?:\/\//i.test(source.url)).length}
+        >
           <ul>
             {entry.evidence
               .filter((source) => source.url && /^https?:\/\//i.test(source.url))
@@ -48,7 +52,7 @@ const categoryLabels: Record<ChangelogCategory, string> = {
                 </li>
               ))}
           </ul>
-        </div>
+        </SourceAttribution>
       )}
     </li>
   ))}
@@ -102,21 +106,10 @@ const categoryLabels: Record<ChangelogCategory, string> = {
   }
 
   .updates-log__sources {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.65rem;
     margin-top: 0.65rem;
     color: var(--atlas-ink-muted);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     line-height: 1.5;
-  }
-
-  .updates-log__sources > span {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
   }
 
   .updates-log__sources ul {
@@ -126,6 +119,10 @@ const categoryLabels: Record<ChangelogCategory, string> = {
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .updates-log__sources li {
+    margin: 0;
   }
 
   .updates-log__sources a {
