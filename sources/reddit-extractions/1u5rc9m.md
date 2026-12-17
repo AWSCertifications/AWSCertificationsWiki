@@ -50,9 +50,9 @@ A short announcement that AWS Skill Builder offers five official microcredential
 
 ## Recommended learning resources
 
-- **AWS Skill Builder microcredentials catalog** — https://skillbuilder.aws/certification/microcredentials — free at the time of posting — official entry point; the post says the link contains everything needed, including the current list.
-- **Credly badge example (Serverless microcredential)** — https://www.credly.com/earner/earned/badge/c7344970-82ad-41b8-8d61-ba62162bdc5c — free to view — shared by a commenter who completed the Serverless assessment; confirms badges are issued through Credly.
-- **AWS Training digital badges** — https://aws.amazon.com/training/badges/ — free — related but distinct program for service-specific knowledge badges; a commenter reports earning DynamoDB, EKS, Compute, and Storage badges alongside an SAA certification.
+- **AWS Skill Builder microcredentials catalog**: https://skillbuilder.aws/certification/microcredentials (free at the time of posting): official entry point; the post says the link contains everything needed, including the current list.
+- **Credly badge example (Serverless microcredential)**: https://www.credly.com/earner/earned/badge/c7344970-82ad-41b8-8d61-ba62162bdc5c (free to view): shared by a commenter who completed the Serverless assessment; confirms badges are issued through Credly.
+- **AWS Training digital badges**: https://aws.amazon.com/training/badges/ (free): related but distinct program for service-specific knowledge badges; a commenter reports earning DynamoDB, EKS, Compute, and Storage badges alongside an SAA certification.
 
 ## Community experiences
 

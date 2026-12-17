@@ -1,0 +1,160 @@
+---
+import {
+  RESOURCE_CATEGORY_LABELS,
+  type CertificationResource,
+  type ResourceCategory,
+} from '../../data/certification-resources';
+import CertificationResourceCard from './CertificationResourceCard.astro';
+
+interface Props {
+  groups: Array<{ category: ResourceCategory; resources: CertificationResource[] }>;
+}
+
+const { groups } = Astro.props;
+const firstCategory = groups[0]?.category ?? 'official';
+
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const formatDate = (value: string): string => {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
+};
+const dates = [...new Set(groups.flatMap((group) => group.resources.map((resource) => resource.verifiedAt)))].sort();
+const dateParts = (value: string) => {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return { day: value, month: '', year: '' };
+  return {
+    day: new Intl.DateTimeFormat('en-GB', { day: 'numeric', timeZone: 'UTC' }).format(date),
+    month: new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' }).format(date),
+    year: new Intl.DateTimeFormat('en-GB', { year: 'numeric', timeZone: 'UTC' }).format(date),
+  };
+};
+const reviewDateLabel = (() => {
+  if (dates.length === 0) return '';
+  if (dates.length === 1) return formatDate(dates[0]);
+  const min = dateParts(dates[0]);
+  const max = dateParts(dates[dates.length - 1]);
+  if (min.year === max.year && min.month === max.month) {
+    return `${min.day}–${max.day} ${max.month} ${max.year}`;
+  }
+  if (min.year === max.year) {
+    return `${min.day} ${min.month} – ${max.day} ${max.month} ${max.year}`;
+  }
+  return `${formatDate(dates[0])} – ${formatDate(dates[dates.length - 1])}`;
+})();
+const reviewLabel = dates.length === 0 ? '' : `Resource listings reviewed ${reviewDateLabel}.`;
+---
+
+<section class="cert-section" aria-labelledby="study-resources">
+  <div class="cert-section__head">
+    <h2 class="cert-section__title" id="study-resources">Study resources</h2>
+    <span class="cert-section__kicker">Verified recommendations</span>
+  </div>
+
+  {groups.length > 0 ? (
+    <>
+      <p class="cert-section__note cert-resources__review">
+        {reviewLabel} Official exam facts are verified separately in Sources.
+      </p>
+      <div class="cert-tabs" data-cert-tabs>
+        <div class="cert-tabs__list" role="tablist" aria-label="Study resource categories">
+          {groups.map((group) => (
+            <button
+              type="button"
+              class="cert-tabs__tab"
+              role="tab"
+              id={`cert-tab-${group.category}`}
+              aria-controls={`cert-panel-${group.category}`}
+              aria-selected={group.category === firstCategory ? 'true' : 'false'}
+              tabindex={group.category === firstCategory ? '0' : '-1'}
+              data-cert-tab={group.category}
+            >
+              {RESOURCE_CATEGORY_LABELS[group.category]}
+              <span class="cert-tabs__count" aria-hidden="true">{group.resources.length}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="cert-tabs__panels">
+          {groups.map((group) => (
+            <div
+              class="cert-tabs__panel"
+              role="tabpanel"
+              id={`cert-panel-${group.category}`}
+              aria-labelledby={`cert-tab-${group.category}`}
+              data-cert-panel={group.category}
+              tabindex="0"
+            >
+              <ul class="cert-resources">
+                {group.resources.map((resource) => (
+                  <CertificationResourceCard resource={resource} />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <noscript>
+          <p class="cert-section__note">
+            All resource categories are shown above; JavaScript adds tab switching.
+          </p>
+        </noscript>
+      </div>
+    </>
+  ) : (
+    <p class="cert-section__pending">No verified study resources are recorded for this exam yet.</p>
+  )}
+</section>
+
+<script>
+  const setupTabs = (root: HTMLElement) => {
+    if (root.dataset.tabsReady === 'true') return;
+    root.dataset.tabsReady = 'true';
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cert-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-cert-panel]'));
+    if (tabs.length === 0) return;
+
+    const activate = (index: number, moveFocus = false) => {
+      const next = tabs[index];
+      if (!next) return;
+      tabs.forEach((tab, tabIndex) => {
+        const selected = tabIndex === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      const selectedId = next.dataset.certTab;
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.certPanel !== selectedId;
+      });
+      if (moveFocus) next.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', (event) => {
+        const { key } = event;
+        let nextIndex: number | null = null;
+        if (key === 'ArrowRight' || key === 'ArrowDown') nextIndex = (index + 1) % tabs.length;
+        else if (key === 'ArrowLeft' || key === 'ArrowUp') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (key === 'Home') nextIndex = 0;
+        else if (key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        activate(nextIndex, true);
+      });
+    });
+
+    const initialIndex = Math.max(
+      0,
+      tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true')
+    );
+    activate(initialIndex);
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-cert-tabs]').forEach(setupTabs);
+</script>

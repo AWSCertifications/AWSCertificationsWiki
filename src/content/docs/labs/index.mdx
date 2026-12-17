@@ -5,6 +5,7 @@ description: Choose between AWS-funded sandboxes, Skill Builder, AWS Educate and
 
 import { Aside } from '@astrojs/starlight/components';
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 Reading about AWS and operating AWS are different skills. Scenario questions ask you to choose between services under constraints; a lab makes those constraints concrete. The community hands-on guide puts it simply: reading and video alone leave a gap that shows up in scenario questions.
 
@@ -73,6 +74,8 @@ The full checklist is on [Free tier](./free-tier/). The short version:
 
 ## Sources and attribution
 
+<SourceAttribution label="View sources and verification">
+
 - [AWS Builder Center Sandbox announcement](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/) and the [Builder Center workshops FAQ](https://builder.aws.com/faq#workshops): official; checked 2026-12-05 for the 8-hour session, one-active and one-per-week limits, Sunday reset, 15-minute typical provisioning, up to one hour for complex environments, automatic cleanup and personal-account-free access.
 - [AWS Skill Builder](https://aws.amazon.com/training/digital/) and the [Team subscription](https://aws.amazon.com/training/digital/team-subscription/): official; checked 2026-12-05 for the $29 monthly, $449 annual and $449 per-seat annual prices. Recheck checkout before paying.
 - [AWS Free Tier](https://aws.amazon.com/free/), the [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs/) and [Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html): official; checked 2026-12-05 for credits, the six-month plan, Always Free services, account closure and 90-day retention.
@@ -83,3 +86,5 @@ The full checklist is on [Free tier](./free-tier/). The short version:
 Community views are not official AWS guidance. Free and paid status, prices and AWS usage charges change; check the provider, the item label and your own billing dashboard.
 
 Last verified: 5 December 2026.
+
+</SourceAttribution>

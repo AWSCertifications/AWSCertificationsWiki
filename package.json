@@ -15,7 +15,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test:paths": "node scripts/test-paths.ts",
-    "validate": "tsx scripts/validate-catalog.ts",
+    "validate": "tsx scripts/validate-catalog.ts && tsx scripts/test-certification.ts",
+    "test:certification": "tsx scripts/test-certification.ts",
     "test:bookmarks": "node scripts/test-bookmarks.ts"
   },
   "dependencies": {

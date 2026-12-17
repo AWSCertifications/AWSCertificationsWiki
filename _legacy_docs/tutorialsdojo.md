@@ -1,12 +1,12 @@
-# TutorialsDojo (Jon Bonso) — Udemy vs TutorialsDojo.com
+# TutorialsDojo (Jon Bonso): Udemy vs TutorialsDojo.com
 
-> Source: [Reddit — u/madrasi2021](https://www.reddit.com/r/AWSCertifications/comments/xyz)
+> Source: [Reddit, u/madrasi2021](https://www.reddit.com/r/AWSCertifications/comments/xyz)
 
 ---
 
 ## Overview
 
-Jon Bonso's Tutorials Dojo practice exams are widely considered the gold standard for AWS certification prep. However, where you buy them — **Udemy** vs **TutorialsDojo.com** — makes a difference.
+Jon Bonso's Tutorials Dojo practice exams are widely considered the gold standard for AWS certification prep. However, where you buy them (**Udemy** vs **TutorialsDojo.com**) makes a difference.
 
 ---
 
@@ -30,30 +30,30 @@ Jon Bonso's Tutorials Dojo practice exams are widely considered the gold standar
 ### Udemy
 
 !!! tip "Pros"
-    - **Purchase Price Parity** — Significantly cheaper in countries like India (~$5 USD).
-    - **Lifetime Access** — Buy once, access forever, even if content updates later.
-    - **Review Mode** — Recently added, parity with the TD website experience.
-    - **Free via Libraries** — Some US public libraries offer free Udemy access.
+    - **Purchase Price Parity**: Significantly cheaper in countries like India (~$5 USD).
+    - **Lifetime Access**: Buy once, access forever, even if content updates later.
+    - **Review Mode**: Recently added, parity with the TD website experience.
+    - **Free via Libraries**: Some US public libraries offer free Udemy access.
 
 !!! warning "Cons"
-    - **Slower Updates** — New questions and fixes take longer to appear.
-    - **No Labs / Videos / eBooks** — Only practice exams; supplementary materials are not included.
-    - **Lower Author Margin** — Udemy takes a large cut of each sale.
+    - **Slower Updates**: New questions and fixes take longer to appear.
+    - **No Labs / Videos / eBooks**: Only practice exams; supplementary materials are not included.
+    - **Lower Author Margin**: Udemy takes a large cut of each sale.
 
 ### TutorialsDojo.com
 
 !!! tip "Pros"
-    - **Faster Updates** — Questions are refreshed immediately.
-    - **Review Mode** — Polished, bite-sized question-by-question learning.
-    - **Hands-on Labs** — AWS Sandbox environment + 100+ guided labs.
-    - **Video Course** — Full exam-specific lecture series included.
-    - **eBooks & Cheat Sheets** — Downloadable study materials.
-    - **100+ Free Courses** — Additional free content on the platform.
-    - **Better Author Support** — More money goes directly to the creator.
+    - **Faster Updates**: Questions are refreshed immediately.
+    - **Review Mode**: Polished, bite-sized question-by-question learning.
+    - **Hands-on Labs**: AWS Sandbox environment + 100+ guided labs.
+    - **Video Course**: Full exam-specific lecture series included.
+    - **eBooks & Cheat Sheets**: Downloadable study materials.
+    - **100+ Free Courses**: Additional free content on the platform.
+    - **Better Author Support**: More money goes directly to the creator.
 
 !!! warning "Cons"
-    - **1-Year Access Only** — No lifetime purchase; access expires after 12 months.
-    - **Higher Upfront Cost** — No PPP pricing; price is the same globally.
+    - **1-Year Access Only**: No lifetime purchase; access expires after 12 months.
+    - **Higher Upfront Cost**: No PPP pricing; price is the same globally.
 
 ---
 

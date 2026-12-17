@@ -105,7 +105,7 @@ AWS has kept the high-level domain structure but expanded the exam content to in
 
 | Instructor | Description | Link |
 |------------|-------------|------|
-| **Stephane Maarek** | Frequently updated, exam-focused, recommended for most certification candidates. Best suited for preparing for the latest AWS certification exams. | [courses.datacumulus.com](https://courses.datacumulus.com/) — never pay more than $15 |
+| **Stephane Maarek** | Frequently updated, exam-focused, recommended for most certification candidates. Best suited for preparing for the latest AWS certification exams. | [courses.datacumulus.com](https://courses.datacumulus.com/): never pay more than $15 |
 | **QA Learn (Cloud Academy)** | Enterprise training; course marked preview during beta | [QA MLA Course](https://platform.qa.com/learning-paths/aws-certified-machine-learning-engineer-associate-mla-c01-certification-preparation-14842/) |
 
 !!! tip "Course note"
@@ -134,7 +134,7 @@ The [Skill Builder search for MLA](https://skillbuilder.aws/search?page=1&examCe
 | **TutorialsDojo Full** | Full practice exam set | [TutorialsDojo MLA](https://portal.tutorialsdojo.com/courses/aws-certified-machine-learning-engineer-associate-practice-exams-mla-c01-2024/) |
 
 !!! warning "TutorialsDojo QA concerns"
-    Some users report that TutorialsDojo MLA exams contain errors and unclear questions. Consider using Stephane Maarek's practice exams as an alternative — they are reported to be error-free but more challenging.
+    Some users report that TutorialsDojo MLA exams contain errors and unclear questions. Consider using Stephane Maarek's practice exams as an alternative: they are reported to be error-free but more challenging.
 
 ---
 
@@ -142,7 +142,7 @@ The [Skill Builder search for MLA](https://skillbuilder.aws/search?page=1&examCe
 
 | Title | Link |
 |-------|------|
-| **AWS Certified Machine Learning Engineer Associate (SYBEX)** | [Amazon](https://a.co/d/3Q9fBN0) — also available on [O'Reilly](https://www.oreilly.com/library/view/aws-certified-machine/9781394319954/) |
+| **AWS Certified Machine Learning Engineer Associate (SYBEX)** | [Amazon](https://a.co/d/3Q9fBN0): also available on [O'Reilly](https://www.oreilly.com/library/view/aws-certified-machine/9781394319954/) |
 
 !!! tip "Physical books can get outdated"
     AWS releases new features frequently. Use books as a base reference and always check official AWS docs/blogs for updates.
@@ -170,7 +170,7 @@ The AWS Free Tier includes SageMaker (2 months free, 250 hours/month of Studio),
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Skill Builder Labs
 
@@ -186,23 +186,23 @@ Builder Labs include step-by-step ML environments covering SageMaker notebook in
 
 ### ML/AI Services to Practice
 
-- **Amazon SageMaker** — Build, train, tune, and deploy ML models using Studio, Canvas, and Autopilot.
-- **Amazon Bedrock** — Experiment with foundation models, knowledge bases, agents, and guardrails.
-- **AWS Lambda** — Build ML inference pipelines and data preprocessing workflows.
-- **Amazon Comprehend / Rekognition / Transcribe** — Practice with AWS AI services covered in the exam.
+- **Amazon SageMaker**: Build, train, tune, and deploy ML models using Studio, Canvas, and Autopilot.
+- **Amazon Bedrock**: Experiment with foundation models, knowledge bases, agents, and guardrails.
+- **AWS Lambda**: Build ML inference pipelines and data preprocessing workflows.
+- **Amazon Comprehend / Rekognition / Transcribe**: Practice with AWS AI services covered in the exam.
 
 ### Microcredentials
 
 The AWS Machine Learning microcredential includes a hands-on assessment that validates practical ML skills. [Learn more](../microcredentials.md)
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
 ## Additional Reading
 
-- [Community Notes](https://psychedelic-cuticle-e7d.notion.site/AWS-Machine-Learning-Engineer-Associate-MLA-C01-19686c7395e780e1bab0eac37d0401a0) from u/cgreciano — popular with the community. Use them as a **supplement**, not your only source.
-- [AWS Well-Architected — Machine Learning Lens](https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/)
+- [Community Notes](https://psychedelic-cuticle-e7d.notion.site/AWS-Machine-Learning-Engineer-Associate-MLA-C01-19686c7395e780e1bab0eac37d0401a0) from u/cgreciano: popular with the community. Use them as a **supplement**, not your only source.
+- [AWS Well-Architected: Machine Learning Lens](https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/)
 ### AWS Skill Builder Microcredentials
 
 Official AWS Skill Builder learning paths that include focused training, knowledge assessments, and digital badges. Useful for strengthening knowledge in specific AWS domains before or after certification preparation.
@@ -258,7 +258,7 @@ This exam includes [new question types](https://www.reddit.com/r/AWSCertificatio
 ## FAQ
 
 **Is this exam still in beta?**
-No — the MLA-C01 exam is now **generally available (GA)**. The beta code was ME1-C01.
+No, the MLA-C01 exam is now **generally available (GA)**. The beta code was ME1-C01.
 
 **Where can I find vouchers?**
 See the [Vouchers & Discounts](../vouchers-discounts.md) page.
@@ -296,12 +296,12 @@ The **50% off exam benefit** (from passing any other AWS exam) does work for MLA
 
 Recommended study plan:
 
-1. **Read the exam guide** — know the domains and scope
-2. **Take a video course** — Stephane Maarek on Udemy
-3. **Complete Skill Builder exam prep** — free plan covers each domain
-4. **Do practice exams** — focus on understanding *why* answers are correct
+1. **Read the exam guide**: know the domains and scope
+2. **Take a video course**: Stephane Maarek on Udemy
+3. **Complete Skill Builder exam prep**: free plan covers each domain
+4. **Do practice exams**: focus on understanding *why* answers are correct
 5. **Review weak areas** using AWS documentation and blog posts
-6. **Pass the exam** — expect results within 5 days
+6. **Pass the exam**: expect results within 5 days
 
 ---
 

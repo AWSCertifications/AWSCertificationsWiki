@@ -57,20 +57,20 @@ A resource guide for the AWS Certified DevOps Engineer – Professional exam, mo
 
 **Official AWS resources**
 
-- **AWS Certified DevOps Engineer – Professional certification page** — https://aws.amazon.com/certification/certified-devops-engineer-professional/ — free — official exam details.
-- **DevOps Pro exam guide (PDF)** — https://d1.awsstatic.com/training-and-certification/docs-devops-pro/AWS-Certified-DevOps-Engineer-Professional_Exam-Guide.pdf — free — defines in-scope topics.
-- **Free SkillBuilder exam prep course (DOP-C02)** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/16352/exam-prep-standard-course-aws-certified-devops-engineer-professional-dop-c02-english — free — introduction to domains and preparation resources; not sufficient alone.
-- **SkillBuilder enhanced exam prep (DOP-C02)** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/16512/exam-prep-enhanced-course-aws-certified-devops-engineer-professional-dop-c02-english — paid subscription — adds exam-style questions, flashcards, labs and the official practice exam.
-- **"AWS Official Practice exam" link in the guide** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/14048/aws-certified-solutions-architect-professional-official-practice-exam-sap-c02-english — paid subscription — labelled as the DevOps practice exam but resolves to the SAP-C02 exam; do not reuse as-is.
+- **AWS Certified DevOps Engineer – Professional certification page**: https://aws.amazon.com/certification/certified-devops-engineer-professional/ (free): official exam details.
+- **DevOps Pro exam guide (PDF)**: https://d1.awsstatic.com/training-and-certification/docs-devops-pro/AWS-Certified-DevOps-Engineer-Professional_Exam-Guide.pdf (free): defines in-scope topics.
+- **Free SkillBuilder exam prep course (DOP-C02)**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/16352/exam-prep-standard-course-aws-certified-devops-engineer-professional-dop-c02-english (free): introduction to domains and preparation resources; not sufficient alone.
+- **SkillBuilder enhanced exam prep (DOP-C02)**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/16512/exam-prep-enhanced-course-aws-certified-devops-engineer-professional-dop-c02-english (paid subscription): adds exam-style questions, flashcards, labs and the official practice exam.
+- **"AWS Official Practice exam" link in the guide**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/14048/aws-certified-solutions-architect-professional-official-practice-exam-sap-c02-english (paid subscription): labelled as the DevOps practice exam but resolves to the SAP-C02 exam; do not reuse as-is.
 
 **Community and third-party resources**
 
-- **Adrian Cantrill courses** — https://learn.cantrill.io/ — paid — deep coverage beyond exam scope; the community favourite for practical learning.
-- **Stephane Maarek coupon hub** — https://courses.datacumulus.com/ — free to browse — author's site for current DevOps Pro coupons.
-- **QA Learning DevOps Pro path** — https://platform.qa.com/learning-paths/aws-devops-engineer-professional-dop-c02-certification-preparation-for-aws-1-9637/ — paid — learning plan plus end-of-path practice exam; formerly Cloud Academy.
-- **ExamPro DevOps Pro course** — https://www.exampro.co/aws-exam-devops-engineer-professional — paid — the author declines to recommend it because it describes itself as only partially complete.
-- **TutorialsDojo practice exams** — https://portal.tutorialsdojo.com/ — paid — the author's preferred independent question bank and an AWS Authorized Training Partner.
-- **Neal Davis DevOps Pro practice exams on Udemy** — https://www.udemy.com/course/aws-certified-devops-engineer-professional-practice-exams-course — paid — practice-only; the guide notes it could not find a Neil Davis video course for DOP-C02 at publication.
+- **Adrian Cantrill courses**: https://learn.cantrill.io/ (paid): deep coverage beyond exam scope; the community favourite for practical learning.
+- **Stephane Maarek coupon hub**: https://courses.datacumulus.com/ (free to browse): author's site for current DevOps Pro coupons.
+- **QA Learning DevOps Pro path**: https://platform.qa.com/learning-paths/aws-devops-engineer-professional-dop-c02-certification-preparation-for-aws-1-9637/ (paid): learning plan plus end-of-path practice exam; formerly Cloud Academy.
+- **ExamPro DevOps Pro course**: https://www.exampro.co/aws-exam-devops-engineer-professional (paid): the author declines to recommend it because it describes itself as only partially complete.
+- **TutorialsDojo practice exams**: https://portal.tutorialsdojo.com/ (paid): the author's preferred independent question bank and an AWS Authorized Training Partner.
+- **Neal Davis DevOps Pro practice exams on Udemy**: https://www.udemy.com/course/aws-certified-devops-engineer-professional-practice-exams-course (paid): practice-only; the guide notes it could not find a Neil Davis video course for DOP-C02 at publication.
 
 ## Community experiences
 

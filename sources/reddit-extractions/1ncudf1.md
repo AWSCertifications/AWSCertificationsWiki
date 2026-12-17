@@ -58,27 +58,27 @@ A resource guide published immediately after AWS renamed and re-versioned the Sy
 
 **Official AWS resources**
 
-- **AWS blog on the Operations certification update and rename** — https://aws.amazon.com/blogs/training-and-certification/exam-update-and-new-name-for-operations-certification/ — free — primary explanation of the SOA-C02 to SOA-C03 change.
-- **AWS Certified CloudOps Engineer – Associate certification page** — https://aws.amazon.com/certification/certified-cloudops-engineer-associate/ — free — official exam details and booking entry point.
-- **Official CloudOps Engineer exam guide (PDF)** — https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/pdfs/docs-cloudops-associate/AWS-Certified-CloudOps-Engineer-Associate_Exam-Guide.pdf — free — includes the appendix of in-scope services.
-- **AWS CloudOps Engineer curriculum overview** — https://skillbuilder.aws/learn/6S13G6FCZA/aws-cloudops-engineer-curriculum-overview/U6HXMFG5R8 — free — ten-minute introduction; the author's suggested starting point.
-- **Exam Prep Plan (SOA-C03)** — https://skillbuilder.aws/learning-plan/S427S3T7B5/exam-prep-plan-aws-certified-cloudops-engineer--associate-soac03--english/D46WYPBKRS — mixed free/paid — domain content free, practice questions and simulations in the subscription tier; an outline rather than a full course.
-- **CloudOps Engineer Learning Plan with labs** — https://skillbuilder.aws/learning-plan/BZJS8KQ916/aws-cloudops-engineer-learning-plan-includes-labs/8ZFKBMAMFH — paid subscription — roughly 85 hours with labs; author had not reviewed it and could not vouch for quality.
-- **Official 20-question practice set (SOA-C03)** — https://skillbuilder.aws/learn/P9D6ZEQPZD/official-practice-question-set-aws-certified--cloudops-engineer--associate-soac03--english/GSPTRV2VHG — free — small official sample.
-- **Official pretest (SOA-C03)** — https://skillbuilder.aws/learn/MSQ77TVTZK/official-pretest-aws-certified--cloudops-engineer--associate-soac03--english/9UZZ6GYDKF — paid subscription — full official practice test.
+- **AWS blog on the Operations certification update and rename**: https://aws.amazon.com/blogs/training-and-certification/exam-update-and-new-name-for-operations-certification/ (free): primary explanation of the SOA-C02 to SOA-C03 change.
+- **AWS Certified CloudOps Engineer – Associate certification page**: https://aws.amazon.com/certification/certified-cloudops-engineer-associate/ (free): official exam details and booking entry point.
+- **Official CloudOps Engineer exam guide (PDF)**: https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/pdfs/docs-cloudops-associate/AWS-Certified-CloudOps-Engineer-Associate_Exam-Guide.pdf (free): includes the appendix of in-scope services.
+- **AWS CloudOps Engineer curriculum overview**: https://skillbuilder.aws/learn/6S13G6FCZA/aws-cloudops-engineer-curriculum-overview/U6HXMFG5R8 (free): ten-minute introduction; the author's suggested starting point.
+- **Exam Prep Plan (SOA-C03)**: https://skillbuilder.aws/learning-plan/S427S3T7B5/exam-prep-plan-aws-certified-cloudops-engineer--associate-soac03--english/D46WYPBKRS (mixed free/paid): domain content free, practice questions and simulations in the subscription tier; an outline rather than a full course.
+- **CloudOps Engineer Learning Plan with labs**: https://skillbuilder.aws/learning-plan/BZJS8KQ916/aws-cloudops-engineer-learning-plan-includes-labs/8ZFKBMAMFH (paid subscription): roughly 85 hours with labs; author had not reviewed it and could not vouch for quality.
+- **Official 20-question practice set (SOA-C03)**: https://skillbuilder.aws/learn/P9D6ZEQPZD/official-practice-question-set-aws-certified--cloudops-engineer--associate-soac03--english/GSPTRV2VHG (free): small official sample.
+- **Official pretest (SOA-C03)**: https://skillbuilder.aws/learn/MSQ77TVTZK/official-pretest-aws-certified--cloudops-engineer--associate-soac03--english/9UZZ6GYDKF (paid subscription): full official practice test.
 
 **Community and third-party resources**
 
-- **Andrew Brown / ExamPro free SOA-C03 course on freeCodeCamp** — https://youtu.be/5JTBS09e7ew — free — full video course published for the new code.
-- **ExamPro SOA-C03 page** — https://www.exampro.co/soa-c03 — mixed free/paid — one free practice exam after sign-up; Andrew Brown is described as an AWS community hero.
-- **Adrian Cantrill courses** — https://learn.cantrill.io/ — paid — deep, longer-than-exam courses; at publication the author said Cantrill had not updated for SOA-C03.
-- **Stephane Maarek coupon hub** — https://courses.datacumulus.com/ — free to browse — use incognito mode for the best displayed coupon; at publication the SOA course had not been updated.
-- **Neil Davis / Digital Cloud Training SysOps course on Udemy** — https://www.udemy.com/course/aws-certified-sysops-administrator-associate-training/ — paid — still titled for SysOps at publication and not yet updated for SOA-C03.
-- **QA Learning SOA-C03 certification preparation path** — https://platform.qa.com/learning-paths/aws-cloudops-engineer-associate-soa-c03-certification-preparation-for-aws-16964/ — paid — formerly Cloud Academy; positioned as a new SOA-C03 path.
-- **TutorialsDojo CloudOps Engineer practice exams** — https://portal.tutorialsdojo.com/courses/aws-certified-cloudops-engineer-associate-practice-exams/ — paid — author's preferred independent question bank; TD is an AWS Authorized Training Partner and the listing claims SOA-C03 coverage.
-- **Neal Davis / Digital Cloud SOA practice exams on Udemy** — https://www.udemy.com/course/aws-certified-sysops-administrator-associate-aws-practice-exams/ — paid — older SysOps-branded question set.
-- **TutorialsDojo FAQ on exam modes** — https://portal.tutorialsdojo.com/faqs/ — free — explains why buying direct gives review mode versus Udemy.
-- **Udemy SOA-C03 practice test (comment recommendation)** — https://www.udemy.com/course/aws-certified-cloudops-engineer-soa-co3-practice-test/ — paid — posted by a commenter with promotional framing; quality and currency unverified.
+- **Andrew Brown / ExamPro free SOA-C03 course on freeCodeCamp**: https://youtu.be/5JTBS09e7ew (free): full video course published for the new code.
+- **ExamPro SOA-C03 page**: https://www.exampro.co/soa-c03 (mixed free/paid): one free practice exam after sign-up; Andrew Brown is described as an AWS community hero.
+- **Adrian Cantrill courses**: https://learn.cantrill.io/ (paid): deep, longer-than-exam courses; at publication the author said Cantrill had not updated for SOA-C03.
+- **Stephane Maarek coupon hub**: https://courses.datacumulus.com/ (free to browse): use incognito mode for the best displayed coupon; at publication the SOA course had not been updated.
+- **Neil Davis / Digital Cloud Training SysOps course on Udemy**: https://www.udemy.com/course/aws-certified-sysops-administrator-associate-training/ (paid): still titled for SysOps at publication and not yet updated for SOA-C03.
+- **QA Learning SOA-C03 certification preparation path**: https://platform.qa.com/learning-paths/aws-cloudops-engineer-associate-soa-c03-certification-preparation-for-aws-16964/ (paid): formerly Cloud Academy; positioned as a new SOA-C03 path.
+- **TutorialsDojo CloudOps Engineer practice exams**: https://portal.tutorialsdojo.com/courses/aws-certified-cloudops-engineer-associate-practice-exams/ (paid): author's preferred independent question bank; TD is an AWS Authorized Training Partner and the listing claims SOA-C03 coverage.
+- **Neal Davis / Digital Cloud SOA practice exams on Udemy**: https://www.udemy.com/course/aws-certified-sysops-administrator-associate-aws-practice-exams/ (paid): older SysOps-branded question set.
+- **TutorialsDojo FAQ on exam modes**: https://portal.tutorialsdojo.com/faqs/ (free): explains why buying direct gives review mode versus Udemy.
+- **Udemy SOA-C03 practice test (comment recommendation)**: https://www.udemy.com/course/aws-certified-cloudops-engineer-soa-co3-practice-test/ (paid): posted by a commenter with promotional framing; quality and currency unverified.
 
 ## Community experiences
 

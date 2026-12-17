@@ -1,11 +1,11 @@
-# Phase 4 QA Report — AWSCertificationsWiki v2
+# Phase 4 QA Report: AWSCertificationsWiki v2
 
 - Date: 2026-12-02
 - Branch: `v2-astro-starlight`
 - Repository: `repository root`
 - Runtime: Node `v24.23.0`, pnpm `10.34.9`
 - Base path: `/AWSCertificationsWiki`
-- Verdict: **local release gate passes; one content blocker remains** — five broken relative links in `src/content/docs/guide/` return 404. No commit, push, merge, deployment or Reddit publication was performed.
+- Verdict: **local release gate passes; one content blocker remains**: five broken relative links in `src/content/docs/guide/` return 404. No commit, push, merge, deployment or Reddit publication was performed.
 
 ## 1. Complete gate
 
@@ -14,7 +14,7 @@ Commands were run in order with Node 24 first on `PATH`.
 | Command | Result |
 | --- | --- |
 | `pnpm install --frozen-lockfile` | Passed. Lockfile up to date, already up to date, done in 2.4 s. Warning only: pnpm ignored the `esbuild@0.28.2` build script. |
-| `pnpm validate` | Passed: `validate: OK — 13 candidate exams, 6 retired/transition records, 5 vouchers (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries, 59 evidence sources` |
+| `pnpm validate` | Passed: `validate: OK: 13 candidate exams, 6 retired/transition records, 5 vouchers (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries, 59 evidence sources` |
 | `pnpm check` | Passed: 33 files, 0 errors, 0 warnings, 0 hints |
 | `pnpm test:paths` | Passed: `withBase tests passed (11 assertions)` |
 | `pnpm test:bookmarks` | Passed: `bookmark tests passed (71 assertions)` |
@@ -104,7 +104,7 @@ Command:
 lychee --config .lychee.toml --no-progress --format markdown --output <temp>/lychee-report.md 'src/content/docs/**/*.mdx' README.md
 ```
 
-### Initial run — 2 errors
+### Initial run: 2 errors
 
 | Link | Result | Location |
 | --- | --- | --- |
@@ -147,21 +147,21 @@ Lychee's redirect hint about 29 redirected URLs is informational; no links were 
 
 Fresh browser captures at the Phase 3 dimensions, overwriting the Phase 4 files:
 
-- `sources/phase4-screenshots/desktop-light.png` — 1440×900, 75,383 bytes
-- `sources/phase4-screenshots/desktop-dark.png` — 1440×900, 76,132 bytes
-- `sources/phase4-screenshots/mobile-light.png` — 390×844, 46,044 bytes
-- `sources/phase4-screenshots/mobile-dark.png` — 390×844, 46,577 bytes
+- `sources/phase4-screenshots/desktop-light.png`: 1440×900, 75,383 bytes
+- `sources/phase4-screenshots/desktop-dark.png`: 1440×900, 76,132 bytes
+- `sources/phase4-screenshots/mobile-light.png`: 390×844, 46,044 bytes
+- `sources/phase4-screenshots/mobile-dark.png`: 390×844, 46,577 bytes
 
 All four show the rendered home page in the expected theme. The preview server was stopped after QA (`astro preview stop`, PID 38164).
 
 ## 7. Files changed by this QA pass
 
-- `src/content/docs/certs/foundational/ai-practitioner.mdx` — one URL replaced with the verified official Generative AI Lens URL
-- `.lycheeignore` — exact-root AWS Certification documentation exemption, documented
-- `.lychee.toml` — comment updated to describe the narrow exemption accurately
-- `sources/phase4-screenshots/*.png` — four fresh screenshots
-- `RELEASE_CHECKLIST.md` — release checklist (new)
-- `sources/phase4-qa.md` — this report (new)
+- `src/content/docs/certs/foundational/ai-practitioner.mdx`: one URL replaced with the verified official Generative AI Lens URL
+- `.lycheeignore`: exact-root AWS Certification documentation exemption, documented
+- `.lychee.toml`: comment updated to describe the narrow exemption accurately
+- `sources/phase4-screenshots/*.png`: four fresh screenshots
+- `RELEASE_CHECKLIST.md`: release checklist (new)
+- `sources/phase4-qa.md`: this report (new)
 
 No data, components, other page content, workflows, README, `_legacy_docs/`, extraction files or manifests were edited.
 

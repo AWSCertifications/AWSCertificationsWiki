@@ -17,7 +17,7 @@ There are anecdotal reports of longer wait times on weekends, though this is not
 
 AWS states results are posted within **5 business days** (excluding holidays and weekends).
 
-### Which arrives first — the Credly badge or the AWS pass email?
+### Which arrives first: the Credly badge or the AWS pass email?
 
 It varies. Sometimes the Credly badge arrives first, sometimes the AWS pass email. There is no consistent pattern.
 
@@ -29,7 +29,7 @@ No. Smashing refresh on CertMetrics does not make results arrive faster.
 
 Going for a walk or sleeping seems to help it arrive faster.
 
-### My exam still shows as "Upcoming Appointments" in CertMetrics — is this normal?
+### My exam still shows as "Upcoming Appointments" in CertMetrics: is this normal?
 
 Yes. The exam will continue to show as an upcoming appointment until results are posted.
 

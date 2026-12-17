@@ -38,7 +38,7 @@ A comprehensive resource guide for the AWS Generative AI Developer Professional 
     - **Most popular:** Frank Kane & Stephane Maarek on Udemy
     - **Alternative:** TutorialsDojo video course (also on LinkedIn Learning)
     - **Labs included:** AWS Skill Builder AIP Learning Plan (paid)
-3. Do **one** set of quality practice exams — TutorialsDojo or Frank Kane on Udemy
+3. Do **one** set of quality practice exams: TutorialsDojo or Frank Kane on Udemy
 4. Review the [GenAI Architecture Overviews](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-on-aws/) on AWS Docs
 5. Take and pass the exam!
 
@@ -47,7 +47,7 @@ A comprehensive resource guide for the AWS Generative AI Developer Professional 
 ## Exam Details
 
 - **Exam code:** AIP-C01
-- **Official page:** [AWS Certified Generative AI Developer — Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/)
+- **Official page:** [AWS Certified Generative AI Developer: Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/)
 - **Exam guide:** [AIP-C01 Exam Guide (AWS Docs)](https://docs.aws.amazon.com/aip-exam-guide/latest/index.html)
 - **Cost:** $300 USD (plus applicable taxes)
 - **Duration:** 3 hours
@@ -62,9 +62,9 @@ A comprehensive resource guide for the AWS Generative AI Developer Professional 
 
 ### Free
 
-**AWS Skill Builder — Domain Review Courses**
+**AWS Skill Builder: Domain Review Courses**
 
-These are revision-focused courses organised by domain. Pair them with a paid video course — they are **not** full courses on their own.
+These are revision-focused courses organised by domain. Pair them with a paid video course: they are **not** full courses on their own.
 
 - [Domain 1 Review](https://skillbuilder.aws/review/domain1-aip)
 - [Domain 2 Review](https://skillbuilder.aws/review/domain2-aip)
@@ -81,7 +81,7 @@ These are revision-focused courses organised by domain. Pair them with a paid vi
 |-----------------------|-------------|------|
 | **Frank Kane & Stephane Maarek** | Frequently updated, exam-focused, recommended for most certification candidates. Best suited for preparing for the latest AWS certification exams. | [Udemy Course](https://www.udemy.com/course/aws-certified-generative-ai-developer-professional/) |
 | **TutorialsDojo (TD)** | Video course from an AWS Authorised Training Partner. Also available via LinkedIn Learning | [tutorialsdojo.com](https://tutorialsdojo.com) |
-| **AWS Skill Builder — AIP Learning Plan** | Official AWS learning plan including labs, practice materials, and digital badges. Pay for at least 1 month | [Skill Builder](https://skillbuilder.aws) |
+| **AWS Skill Builder: AIP Learning Plan** | Official AWS learning plan including labs, practice materials, and digital badges. Pay for at least 1 month | [Skill Builder](https://skillbuilder.aws) |
 
 !!! warning "Udemy Pricing"
     Never pay more than **USD 20** for any Udemy course. Prices fluctuate daily. Use the author's coupon site, open in incognito, or create a new account for the best price.
@@ -90,14 +90,14 @@ These are revision-focused courses organised by domain. Pair them with a paid vi
 
 ## Additional Material
 
-**AWS Well-Architected — Generative AI on AWS**
+**AWS Well-Architected: Generative AI on AWS**
 
 - [Architecture Overviews of GenAI Solutions on AWS](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-on-aws/)
 - Covers prompt engineering, RAG, agents, guardrails, and model selection patterns
 
 **Agentic AI Micro Credential**
 
-If you subscribe to Skill Builder, consider the [Agentic AI Micro Credential](../microcredentials.md) — a hands-on, non-proctored assessment that covers many AIP curriculum areas and awards a digital badge.
+If you subscribe to Skill Builder, consider the [Agentic AI Micro Credential](../microcredentials.md): a hands-on, non-proctored assessment that covers many AIP curriculum areas and awards a digital badge.
 
 ### AWS Skill Builder Microcredentials
 
@@ -129,8 +129,8 @@ Official free temporary AWS environment for hands-on learning and certification 
 
 ### Free
 
-- [AWS Official Practice Questions — 20 free questions](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Generative+AI+Developer+-+Professional&price=free&searchText=%22official+practice+question+set%22)
-- [TutorialsDojo — 30-question Sampler](https://tutorialsdojo.com)
+- [AWS Official Practice Questions: 20 free questions](https://skillbuilder.aws/search?page=1&examCertificationName=AWS+Certified+Generative+AI+Developer+-+Professional&price=free&searchText=%22official+practice+question+set%22)
+- [TutorialsDojo: 30-question Sampler](https://tutorialsdojo.com)
 
 ### Paid
 
@@ -143,7 +143,7 @@ Official free temporary AWS environment for hands-on learning and certification 
 | **ExamPro (Andrew Brown)** | [exampro.co](https://exampro.co) | Minimal community feedback |
 
 !!! danger "Avoid Dumps"
-    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam — that is a dump. Using dumps risks a ban. Stick to legitimate sources.
+    If someone offers the exact list of AWS questions or guarantees the question bank matches the exam, that is a dump. Using dumps risks a ban. Stick to legitimate sources.
 
 ---
 
@@ -168,7 +168,7 @@ The AWS Free Tier covers Bedrock (free tier model inference), SageMaker (2 month
 Official announcement:
 https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/
 
-[AWS Builder Center Sandbox](../builder-center-sandbox.md) — more details about the Builder Center Sandbox program.
+[AWS Builder Center Sandbox](../builder-center-sandbox.md): more details about the Builder Center Sandbox program.
 
 ### AWS Skill Builder Labs
 
@@ -178,12 +178,12 @@ Skill Builder offers labs for Bedrock, agents, knowledge bases, and prompt engin
 
 ### GenAI Services to Practice
 
-- **Amazon Bedrock** — Experiment with foundation models, create agents with action groups, and build knowledge bases for RAG.
-- **Bedrock Agents** — Build AI agents that execute multi-step tasks using Lambda functions and knowledge bases.
-- **Bedrock Knowledge Bases** — Implement Retrieval-Augmented Generation (RAG) with vector stores and S3 data sources.
-- **Prompt engineering** — Practice prompt design, few-shot prompting, and model configuration for different use cases.
-- **Amazon SageMaker** — Fine-tune models and deploy custom generative AI solutions.
-- **AWS Lambda** — Build serverless workflows for AI agent orchestration.
+- **Amazon Bedrock**: Experiment with foundation models, create agents with action groups, and build knowledge bases for RAG.
+- **Bedrock Agents**: Build AI agents that execute multi-step tasks using Lambda functions and knowledge bases.
+- **Bedrock Knowledge Bases**: Implement Retrieval-Augmented Generation (RAG) with vector stores and S3 data sources.
+- **Prompt engineering**: Practice prompt design, few-shot prompting, and model configuration for different use cases.
+- **Amazon SageMaker**: Fine-tune models and deploy custom generative AI solutions.
+- **AWS Lambda**: Build serverless workflows for AI agent orchestration.
 
 ### Microcredentials
 
@@ -191,9 +191,9 @@ The Agentic AI Microcredential includes a hands-on assessment covering many AIP 
 
 ### Third-Party Platforms
 
-- **KodeKloud** — AI/ML scenarios covering Bedrock and SageMaker integrations.
+- **KodeKloud**: AI/ML scenarios covering Bedrock and SageMaker integrations.
 
-[Projects & Hands-on](../projects-hands-on.md) — more practice resources and comparison of platforms.
+[Projects & Hands-on](../projects-hands-on.md): more practice resources and comparison of platforms.
 
 ---
 
@@ -203,7 +203,7 @@ The Agentic AI Microcredential includes a hands-on assessment covering many AIP 
 - Don't memorize dumps.
 - Practice exams identify weak areas; review every wrong answer.
 - Read AWS documentation for unfamiliar services.
-- The GenAI domain moves fast — stay current with AWS announcements.
+- The GenAI domain moves fast: stay current with AWS announcements.
 
 ---
 
@@ -213,7 +213,7 @@ The Agentic AI Microcredential includes a hands-on assessment covering many AIP 
 - Read every question carefully.
 - Eliminate wrong answers first.
 - Flag difficult questions and come back to them.
-- Consider exam center over home — the exam is 3 hours long.
+- Consider exam center over home: the exam is 3 hours long.
 
 ---
 
@@ -236,13 +236,13 @@ Passing AIP extends any **active** (not expired) certification you hold in:
 Yes. If you have passed any AWS exam within the last 3 years, the 50% benefit works with AIP. Some have reported booking for ~$75 + taxes.
 
 **Do I need hands-on experience?**
-Yes — this is a Professional-level exam. Hands-on experience with Amazon Bedrock, SageMaker, Lambda, and GenAI patterns (RAG, agents, guardrails, fine-tuning) is essential.
+Yes, this is a Professional-level exam. Hands-on experience with Amazon Bedrock, SageMaker, Lambda, and GenAI patterns (RAG, agents, guardrails, fine-tuning) is essential.
 
 **How fast does the content change?**
 The GenAI domain moves fast. AWS service changes can appear in the exam **3 months** after release (compared to 6 months for other exams).
 
 **Can I get extra time for English as a second language?**
-Yes — you can get a **30-minute extension** if English is not your first language. This must be arranged **before** booking the exam.
+Yes, you can get a **30-minute extension** if English is not your first language. This must be arranged **before** booking the exam.
 
 **What score should I get on practice exams?**
 There is no magic number. High 80s is good, but the **learning** from reviewing incorrect answers matters more than the score.
@@ -254,7 +254,7 @@ No. Everyone gets a different exam from a large question pool. Study everything 
 See [Vouchers & Discounts](../vouchers-discounts.md).
 
 **Can I use ChatGPT / Amazon Q to learn?**
-Use them cautiously — they can give incorrect answers. Always double-check against official AWS docs.
+Use them cautiously: they can give incorrect answers. Always double-check against official AWS docs.
 
 ---
 

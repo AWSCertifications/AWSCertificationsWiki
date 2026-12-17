@@ -4,6 +4,7 @@ description: Which AWS certification discount routes exist, who qualifies, and w
 ---
 
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 AWS certification discounts are not one programme. The route you can use depends on whether you have already passed an exam, who employs you, which event you attended, which institution you study with, your military status, or whether you are willing to buy a paid third-party bundle. This page maps those routes and keeps conditional eligibility separate from a guaranteed award.
 
@@ -11,19 +12,19 @@ Nothing here is a public code. Each route is controlled by its issuer.
 
 ## Routes at a glance
 
-| Route | Who it is for | What it provides | Status on 6 December 2026 |
+| Route | Who it is for | What it provides | Status on 16 December 2026 |
 | --- | --- | --- | --- |
 | [Exam Pass Benefit](../exam-pass-benefit/) | Anyone who passes an AWS Certification exam | 50% discount voucher toward another exam or recertification | Standing benefit; account-bound |
 | [APCR 2026](#apcr-2026) | Employees of AWS Partner Network organisations | Conditional discounted voucher after cohort requirements | Active while supplies last; ends 31 December 2026 |
 | [AWS re:Invent 2026](#event-attendance) | In-person attendees who registered for the 2026 event | 50% off one AWS Certification exam | Event ended 4 December; existing attendees only |
-| [AWS Student Rewards](#aws-student-rewards) | Verified higher-education students 18+ | Skill Builder, AWS credits and a $100 Foundational voucher at 21 badges | Ongoing; milestone-based |
+| [AWS Student Rewards](#aws-student-rewards) | Verified higher-education students 18+ | Skill Builder, AWS credits and a $100 Foundational voucher at 21 badges | Ongoing; milestone-based; badge rules updated 11 December 2026 |
 | [AWS Academy](#aws-academy) | Member institutions, their educators and students | Institution-requested student voucher; 100% educator vouchers | Ongoing; institution-controlled |
 | [Employer or team purchase](#employer-team-and-bulk-purchase) | Organisations funding certification | Team vouchers bought through Pearson VUE or Xvoucher | Ongoing; not a personal transfer |
 | [US military and veterans](#us-military-and-veterans) | Eligible veterans, service members, spouses | GI Bill reimbursement, O2O exam funding, SpouseWorks or training | Route-specific; not an AWS voucher |
 | [Paid third-party bundles](#paid-third-party-bundles) | Anyone willing to pay a reseller | Udemy voucher, optionally with paid retake assurance | Ongoing; not an AWS free retake |
-| [Pearson VUE Global Retake 2026](#pearson-vue-global-retake-2026) | Existing opt-ins who failed a first attempt | One free retake in 2027 | Opt-in closed; redemption only |
-| [ETC](#emerging-talent-community-transition) | Existing Emerging Talent Community members | Historical points and rewards | Retiring 9 December 2026; no transfer |
-| [Regional challenges](#closed-routes) | Residents of listed countries | Campaign voucher after programme milestones | Closed |
+| [Pearson VUE Global Retake 2026](#pearson-vue-global-retake-2026) | Existing opt-ins who failed a first attempt | One free retake in 2027 | Opt-in closed; redemption only, 4 January-7 April 2027 |
+| [ETC](#emerging-talent-community-historical) | Former Emerging Talent Community members | Historical points and rewards | Retired 9 December 2026; no transfer |
+| [CEE AI Get Certified Challenge](#closed-routes) | Residents of listed Central and Eastern European countries | 50% voucher after programme milestones | Registration closed 25 August 2026; eligible vouchers usable to 30 January 2027 |
 
 ## Exam Pass Benefit
 
@@ -44,6 +45,7 @@ The AWS Partner Certification Readiness (APCR) programme is the route most often
 Other APCR limits from the published terms:
 
 - The programme runs from 1 January 2026 to 31 December 2026, ending at 5:00 PM PDT.
+- Participants must be 18+. AWS employees, their immediate family members and members of their household are not eligible.
 - Argentina, Brazil, France, Germany, Italy, Mexico, Quebec, Russia, Spain, Cuba, Iran, North Korea, Syria and the Crimea region are excluded.
 - One voucher per participant applies regardless of how many APCR programmes you join.
 - The registration email, live-attendance email and AWS Skill Builder email must match. Mismatched emails can prevent verification.
@@ -80,7 +82,9 @@ AWS Student Rewards is a Builder Center programme for verified higher-education 
 - Verified student status is valid for **11 months**. Earned rewards remain usable under their original terms, but new rewards stop accruing until verification is renewed.
 - Rewards are non-transferable. Credits must go to the student's own AWS account; the voucher is issued to the student identified during verification.
 
-**Exam-scope conflict.** One Student Rewards FAQ answer says the voucher is redeemable toward **AWS Certified Cloud Practitioner**. Another says **Cloud Practitioner or AI Practitioner**. The programme page and launch material call it a Foundational certification voucher. Confirm the current scope in the rewards dashboard when you claim.
+- **Builder Center badge changes (11 December 2026).** AWS Builder Center added six badges (45-Day Login Streak, Read 20 Articles, First Mobile Login, 45-Day Like Streak, First Vote on Featured Poll, 4 Votes in 4 Weeks) and retired six (7-day, 30-day and 90-day comment streaks, 10 likes on 5 articles, 10 likes on 5 comments, replies on 10 comments). Earned badges, including retired ones, stay on the profile, and already earned rewards remain. In-progress progress on retired badges ended and does not carry over. The 7/14/21 Student Rewards milestones are unchanged.
+- **Eligibility exclusions.** The FAQ checked on 2026-12-16 lists China, Cuba, Iran, North Korea, Syria, the Crimea region of Ukraine, Tunisia, and the Donetsk and Luhansk regions of Ukraine. Hong Kong and Taiwan are not in the current FAQ list. Referral credits have additional exclusions (Brazil, Thailand, Malaysia, Italy, Argentina, Mexico, Germany, Spain, Poland, France, China, Cuba, Iran, North Korea, Syria, Crimea, Tunisia, Donetsk and Luhansk) and only referrals linked on or after 2026-11-20 count.
+- **Exam-scope conflict.** Two Student Rewards FAQ answers say the voucher is redeemable toward **AWS Certified Cloud Practitioner**. A third says **Cloud Practitioner or AI Practitioner**. The programme page and launch material call it a Foundational certification voucher. The conflict remained unresolved on 2026-12-16; confirm the current scope in the rewards dashboard when you claim.
 
 **ETC separation.** ETC membership, points or progress do not create Student Rewards eligibility. Student Rewards has its own 18+, enrolment, SheerID and badge requirements.
 
@@ -170,31 +174,31 @@ Pearson VUE's Global Retake promotion closed to new opt-ins on **17 November 202
 
 Existing opt-ins should check their Pearson VUE account and confirmation email. There is no new opt-in route.
 
-## Emerging Talent Community transition
+## Emerging Talent Community (historical)
 
-The Emerging Talent Community (ETC) retires on **9 December 2026**. On 6 December 2026 it is in its final transition window, not already retired.
+The Emerging Talent Community (ETC) and the AWS Educate Job Board were **retired on 9 December 2026** in favour of AWS Builder Center. ETC is no longer a current reward route.
 
-- Existing eligible members can continue to earn points and request ETC rewards until **12AM UTC on 9 December 2026**.
-- ETC activity, progress, points and rewards do **not** transfer to AWS Builder Center or Student Rewards.
+- The earlier official learner FAQ allowed existing eligible members to earn points and request ETC rewards until **12AM UTC on 9 December 2026**; that deadline has passed.
+- ETC activity, progress, points and rewards did **not** transfer to AWS Builder Center or Student Rewards.
 - Student Rewards is a separate programme with its own verification and badge rules.
 - The ETC's historical voucher and credit rewards were withdrawn in 2025; this page does not present them as current.
 
-See the [ETC rewards archive](../../archive/etc-rewards/) for the dated record.
+The public AWS Educate and AWS Academy pages still contain some Job Board or ETC references; the learner FAQ is the current status source. See the [ETC rewards archive](../../archive/etc-rewards/) for the dated record.
 
 ## Closed routes
 
 The following routes are closed to new applicants and are kept only so old advice can be checked:
 
-- **AIF2CLOUD** — 50% off AIF-C01 and a free CLF-C02 attempt after passing. AIF-C01 had to be passed by 30 September 2026; CLF-C02 had to be taken by 30 November 2026. Both deadlines have passed.
-- **Q2 2026 Professional/Specialty voucher with free retake** — purchases closed 30 June 2026 at 16:00 UTC. Existing holders can take the initial exam through 31 December 2026 and an eligible failed first attempt through 30 April 2027.
-- **AWS AI Get Certified Challenge for Central and Eastern Europe** — registrations closed 25 August 2026. Registered participants who complete the programme may still receive a voucher after the December 2026 pre-assessment; there is no new application route.
-- **Pearson VUE Global Retake 2026** — opt-in closed 17 November 2026; only the 2027 retake window remains.
+- **AIF2CLOUD**: 50% off AIF-C01 and a free CLF-C02 attempt after passing. AIF-C01 had to be passed by 30 September 2026; CLF-C02 had to be taken by 30 November 2026. Both deadlines have passed.
+- **Q2 2026 Professional/Specialty voucher with free retake**: purchases closed 30 June 2026 at 16:00 UTC. Existing holders can take the initial exam through 31 December 2026 and an eligible failed first attempt through 30 April 2027.
+- **AWS AI Get Certified Challenge for Central and Eastern Europe**: registration closed 25 August 2026. Registered participants who complete the learning period and score at least 80% on the pre-test can receive a 50% voucher for one of AIF-C01, Machine Learning Engineer - Associate or AIP-C01; it must be used on or before **30 January 2027**, is not valid for beta exams and cannot be combined with other offers. Limited to the first 5,000 eligible participants. No new application route.
+- **Pearson VUE Global Retake 2026**: opt-in closed 17 November 2026; only the 4 January-7 April 2027 retake window remains.
 
 ## Eligibility checklist
 
 Before assuming you qualify:
 
-1. Confirm the **issuer** of the offer — AWS, Pearson VUE, your employer, your institution, a government agency or a third party.
+1. Confirm the **issuer** of the offer: AWS, Pearson VUE, your employer, your institution, a government agency or a third party.
 2. Confirm the **audience**: employee, student, event attendee, resident of a listed country, veteran, or anyone who passed an exam.
 3. Confirm the **conditions**: training completion, live-session attendance, badge milestone, pre-assessment, purchase deadline or event registration.
 4. Confirm the **geography** and any exclusions.
@@ -204,24 +208,29 @@ Before assuming you qualify:
 
 ## Sources
 
+<SourceAttribution label="View sources and verification">
+
 Official:
 
-- [APCR 2026 terms and conditions](https://pages.awscloud.com/GLOBAL_TRAINCERT_LN_Terms-and-conditions-APCR.html) — eligibility, exclusions, one-voucher limit, 30-day use.
-- [APCR voucher FAQ](https://events.ringcentral.com/canvas/org/O21ecmfda3XwvnOVWG5rBbcXU/page/aws-partner-certification-readiness-voucher-faq) — 100%/50% supply description, exam-specific vouchers, distribution dates.
-- [AWS Partner Certification Readiness training](https://aws.amazon.com/partners/training/certification/) — cohort schedule.
-- [Benefits for AWS Certified Individuals](https://aws.amazon.com/certification/benefits/) — 50% benefit.
-- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/) — retake rules, benefit timing, team-voucher sellers and GI Bill answer.
-- [AWS re:Invent 2026 FAQ](https://aws.amazon.com/events/reinvent/faqs/) — in-person attendee voucher.
-- [AWS Academy](https://aws.amazon.com/training/awsacademy/) and [AWS Academy FAQ](https://aws.amazon.com/training/awsacademy/faq) — institution, educator and student voucher rules.
-- [AWS Student Rewards](https://builder.aws.com/student-rewards) and [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards) — SheerID, milestones, voucher limits and the Cloud Practitioner/AI Practitioner conflict.
-- [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US) — ETC retirement and no-transfer rule.
-- [AWS Certification exam reimbursement for US veterans](https://aws.amazon.com/certification/veterans-reimbursement/) — GI Bill route.
-- [VA licensing and certification tests](https://www.va.gov/education/about-gi-bill-benefits/how-to-use-benefits/licensing-and-certification-tests/) — $2,000 test cap and VA Form 22-0803.
-- [IVMF Onward to Opportunity FAQ](https://ivmf.syracuse.edu/programs/o2o/faq) — one exam fee, eligibility and retake rule.
-- [SpouseWorks Scholarship](https://militaryonesource.mil/benefits/spouseworks-scholarship) — Military OneSource scholarship terms; the page blocked automated fetch, so confirm current terms in the portal.
-- [Pearson VUE Global Retake 2026](https://www.pearsonvue.com/us/en/test-takers/free-retake.html) — dates and AWS exclusions.
-- [Udemy certification exam vouchers](https://www.udemy.com/all-certification-vouchers/), [AWS Cloud Practitioner voucher](https://www.udemy.com/certification-vouchers/aws-certified-cloud-practitioner) and the [US 10% announcement](https://about.udemy.com/udemy-news/udemy-accelerates-career-journeys-with-in-demand-aws-certification-vouchers) — savings claim, coupon exclusion, nine-month validity and Second Chance terms.
+- [APCR 2026 terms and conditions](https://pages.awscloud.com/GLOBAL_TRAINCERT_LN_Terms-and-conditions-APCR.html): eligibility, exclusions, one-voucher limit, 30-day use; checked 2026-12-16.
+- [APCR voucher FAQ](https://events.ringcentral.com/canvas/org/O21ecmfda3XwvnOVWG5rBbcXU/page/aws-partner-certification-readiness-voucher-faq): 100%/50% supply description, exam-specific vouchers, distribution dates; last checked 2026-12-06, not re-fetched 2026-12-16.
+- [AWS Partner Certification Readiness training](https://aws.amazon.com/partners/training/certification/): cohort schedule; checked 2026-12-16.
+- [Benefits for AWS Certified Individuals](https://aws.amazon.com/certification/benefits/): 50% benefit; checked 2026-12-16.
+- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/): retake rules, benefit timing, team-voucher sellers and GI Bill answer; checked 2026-12-16.
+- [AWS re:Invent 2026 FAQ](https://aws.amazon.com/events/reinvent/faqs/): in-person attendee voucher; checked 2026-12-16.
+- [AWS Academy](https://aws.amazon.com/training/awsacademy/) and [AWS Academy FAQ](https://aws.amazon.com/training/awsacademy/faq): institution, educator and student voucher rules; checked 2026-12-16. The FAQ still mentions the retired ETC.
+- [AWS Student Rewards](https://builder.aws.com/student-rewards), [Student Rewards FAQ](https://builder.aws.com/faq#student-rewards), [Builder Center badge announcement](https://builder.aws.com/content/3NIfCDpnEaBjtDb173bJmrpjd9J/six-new-badges-are-here-more-ways-to-learn-build-and-connect) and [Badges FAQ](https://builder.aws.com/faq#badges): SheerID, milestones, voucher limits, badge changes and the Cloud Practitioner/AI Practitioner conflict; checked 2026-12-16.
+- [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US): ETC and Job Board retired 2026-12-09; checked 2026-12-16.
+- [AWS AI Get Certified Challenge for Central and Eastern Europe](https://builder.aws.com/content/3Er1Y5Olh0D4EuNKiyDAQbpyzQk/join-the-aws-ai-and-ml-get-certified-challenge-for-central-and-eastern-europe): closed registration, pre-test threshold and 2027-01-30 voucher use-by; checked 2026-12-16.
+- [AWS Certification exam reimbursement for US veterans](https://aws.amazon.com/certification/veterans-reimbursement/): GI Bill route; checked 2026-12-06.
+- [VA licensing and certification tests](https://www.va.gov/education/about-gi-bill-benefits/how-to-use-benefits/licensing-and-certification-tests/): $2,000 test cap and VA Form 22-0803; checked 2026-12-06.
+- [IVMF Onward to Opportunity FAQ](https://ivmf.syracuse.edu/programs/o2o/faq): one exam fee, eligibility and retake rule; checked 2026-12-06.
+- [SpouseWorks Scholarship](https://militaryonesource.mil/benefits/spouseworks-scholarship): Military OneSource scholarship terms; the page blocked automated fetch on 2026-12-05, so confirm current terms in the portal.
+- [Pearson VUE Global Retake 2026](https://www.pearsonvue.com/us/en/test-takers/free-retake.html): dates and AWS exclusions; checked 2026-12-16.
+- [Udemy certification exam vouchers](https://www.udemy.com/all-certification-vouchers/), [AWS Cloud Practitioner voucher](https://www.udemy.com/certification-vouchers/aws-certified-cloud-practitioner) and the [US 10% announcement](https://about.udemy.com/udemy-news/udemy-accelerates-career-journeys-with-in-demand-aws-certification-vouchers): savings claim, coupon exclusion, nine-month validity and Second Chance terms; product pages checked 2026-12-06, announcement page live in a browser 2026-12-16.
 
 Community context: [2026 vouchers and discounts thread](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/) by `u/madrasi2021`, 1 January 2026, last edited 14 June 2026. The extraction reviewed 30 of 117 comments; community views are not official AWS guidance.
 
-Last verified: 6 December 2026.
+Last verified: 16 December 2026 for voucher status, Student Rewards, badge changes and ETC retirement; other source dates are noted above.
+
+</SourceAttribution>

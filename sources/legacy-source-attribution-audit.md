@@ -115,10 +115,10 @@ Pages with a legacy mention but no bare path and no change:
 
 ## Live checks performed on 2026-12-04
 
-- `https://aws.amazon.com/certification/certification-agreement/` — agreement last updated 2026-07-17; sections 1.6, 1.7, 2.1, 2.2(g), 2.4 and 2.5 read.
-- `https://aws.amazon.com/blogs/training-and-certification/protecting-aws-certification-value-through-security-measures/` — AWS Exam Security, 25 June 2025.
-- `https://www.reddit.com/r/AWSCertifications/` — subreddit reachable.
-- `https://www.reddit.com/r/AWSCertifications/about/rules/` — redirected to a moderator view that did not render the rule list. `https://old.reddit.com/r/AWSCertifications/about/rules/` rendered the live rules; the eight general topics and the dump rule were read.
+- `https://aws.amazon.com/certification/certification-agreement/`: agreement last updated 2026-07-17; sections 1.6, 1.7, 2.1, 2.2(g), 2.4 and 2.5 read.
+- `https://aws.amazon.com/blogs/training-and-certification/protecting-aws-certification-value-through-security-measures/`: AWS Exam Security, 25 June 2025.
+- `https://www.reddit.com/r/AWSCertifications/`: subreddit reachable.
+- `https://www.reddit.com/r/AWSCertifications/about/rules/`: redirected to a moderator view that did not render the rule list. `https://old.reddit.com/r/AWSCertifications/about/rules/` rendered the live rules; the eight general topics and the dump rule were read.
 - `https://aws.amazon.com/training/restart/` and `https://aws.amazon.com/training/restart/how-to-apply/`.
 - `https://aws.amazon.com/education/awseducate/`.
 - `https://aws.amazon.com/training/awsacademy/`.
@@ -128,12 +128,12 @@ Pages with a legacy mention but no bare path and no change:
 - `https://atoz.amazon/en-us/jobs/career-programs/military`.
 - `https://atoz.amazon/en-us/jobs/career-programs/rekindle`.
 - `https://atoz.amazon/en-us/jobs/career-programs/university/women-of-the-world`.
-- `https://builder.aws.com/community/community-builders` — waitlist visible; FAQ answers were collapsed and not read.
+- `https://builder.aws.com/community/community-builders`: waitlist visible; FAQ answers were collapsed and not read.
 - `https://aws.amazon.com/free/` and `https://aws.amazon.com/aws-cost-management/aws-budgets/`.
 - `https://aws.amazon.com/about-aws/whats-new/2026/07/aws-builder-center-sandbox/` and `https://builder.aws.com/workshops`.
-- `https://aws.amazon.com/builder-center/` — returned 404.
-- `https://aws.amazon.com/cloud-institute/` — returned 404.
-- All nine GitHub `_legacy_docs` links and the linked GitHub repository files/directories — HTTP HEAD returned 200.
+- `https://aws.amazon.com/builder-center/`: returned 404.
+- `https://aws.amazon.com/cloud-institute/`: returned 404.
+- All nine GitHub `_legacy_docs` links and the linked GitHub repository files/directories. HTTP HEAD returned 200.
 
 ## Unavailable or unverified
 
@@ -152,7 +152,7 @@ Run with Node.js 24.23.0 and pnpm 10.34.9:
 
 | Command | Result |
 | --- | --- |
-| `pnpm validate` | `validate: OK — 13 candidate exams, 6 retired/transition records, 5 vouchers (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries, 103 evidence sources` |
+| `pnpm validate` | `validate: OK: 13 candidate exams, 6 retired/transition records, 5 vouchers (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries, 103 evidence sources` |
 | `pnpm check` | 39 files checked, 0 errors, 0 warnings, 0 hints |
 | `pnpm test:paths` | `withBase tests passed (11 assertions)` |
 | `pnpm test:bookmarks` | `bookmark tests passed (71 assertions)` |

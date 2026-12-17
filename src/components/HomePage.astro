@@ -138,7 +138,7 @@ const offerEntries = [...voucherBuckets.active, ...voucherBuckets.redemption];
 
 const offerStatus = (voucher: VoucherEntry): { label: string; tone: OfferTone } => {
   if (voucherBuckets.redemption.some((entry) => entry.id === voucher.id)) {
-    return { label: 'Redemption — existing holders only', tone: 'redemption' };
+    return { label: 'Redemption, existing holders only', tone: 'redemption' };
   }
   return voucher.awardBasis === 'conditional'
     ? { label: 'Conditional', tone: 'conditional' }

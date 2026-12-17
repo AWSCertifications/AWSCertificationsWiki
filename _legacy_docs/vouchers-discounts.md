@@ -3,7 +3,7 @@
 For those looking to lower the burden of exam costs, this page tracks known AWS certification vouchers, exam discounts, promotions, and certification-related benefits.
 
 !!! tip "Last Updated"
-    This page was last updated on **14 June 2026**. Promotions change frequently — check terms and expiration dates.
+    This page was last updated on **14 June 2026**. Promotions change frequently, check terms and expiration dates.
 
 ## Current Promotions
 
@@ -63,7 +63,7 @@ New Builder Challenges are announced periodically on [AWS Builder Center](builde
 
 **Promo Code:** `AIF2CLOUD`
 
-[Official Details — Pearson Vue](https://www.pearsonvue.com/us/en/aws/aif2cloud.html)
+[Official Details: Pearson Vue](https://www.pearsonvue.com/us/en/aws/aif2cloud.html)
 
 1. Register for **AWS Certified AI Practitioner** using promo code `AIF2CLOUD`
 2. Pass the exam before **30 September 2026**
@@ -104,8 +104,8 @@ Udemy offers AWS certification exam vouchers at approximately **10% off** the st
 - [Udemy Certification Vouchers](https://www.udemy.com/all-certification-vouchers/)
 
 !!! warning
-    - Vouchers are **non-refundable** — only buy when you are committed to taking the exam soon
-    - Vouchers expire — check the expiration date before purchasing
+    - Vouchers are **non-refundable**: only buy when you are committed to taking the exam soon
+    - Vouchers expire: check the expiration date before purchasing
     - Vouchers cannot be combined with other offers
     - Availability varies by country
 
@@ -113,7 +113,7 @@ Udemy offers AWS certification exam vouchers at approximately **10% off** the st
 
 ### Retake Protection Option
 
-When purchasing via Udemy, you can pay approximately **10% more** for a **retake option** — if you fail your first attempt, you get a second attempt at no additional cost.
+When purchasing via Udemy, you can pay approximately **10% more** for a **retake option**: if you fail your first attempt, you get a second attempt at no additional cost.
 
 **How it works:**
 
@@ -122,7 +122,7 @@ When purchasing via Udemy, you can pay approximately **10% more** for a **retake
 3. If you pass on the first attempt, you still get the [50% Exam Pass Benefit](exam-benefits.md) for your next exam
 
 !!! tip
-    Buy the voucher closer to your exam date — vouchers are non-refundable and you cannot afford to let them expire.
+    Buy the voucher closer to your exam date, vouchers are non-refundable and you cannot afford to let them expire.
 
 **Retake policy:** You must wait **14 calendar days** before retaking a failed exam ([AWS retake policy](https://aws.amazon.com/certification/faqs/)).
 
@@ -147,23 +147,23 @@ Pass **any** AWS certification exam and receive a **50% discount** on your next 
 
 | Question | Answer |
 |----------|--------|
-| Does this apply to any AWS exam? | Yes — any exam you pass qualifies |
+| Does this apply to any AWS exam? | Yes, any exam you pass qualifies |
 | What if I fail? | No benefit if you fail |
 | Where do I find my voucher? | Go to [aws.training](https://aws.training) → Certification → Sign in → Expand "BENEFITS" → Certification benefits |
-| When does the voucher expire? | **3 years** — as long as your certification is active |
+| When does the voucher expire? | **3 years**: as long as your certification is active |
 | Does a BETA exam count? | Yes |
-| Can I use a Practitioner voucher for a Professional exam? | Yes — valid for any AWS exam |
-| Can I stack it with another discount? | No — only one voucher per exam booking |
+| Can I use a Practitioner voucher for a Professional exam? | Yes, valid for any AWS exam |
+| Can I stack it with another discount? | No, only one voucher per exam booking |
 | Can I sell or transfer it? | **No.** Benefits are non-transferable. Violating terms may invalidate your exam results |
-| Can I re-use it if I fail? | No — single use only |
-| Can I re-use it if I cancel the exam? | Yes — as long as the benefit has not expired |
+| Can I re-use it if I fail? | No, single use only |
+| Can I re-use it if I cancel the exam? | Yes, as long as the benefit has not expired |
 | What if my certification expires? | The benefit expires with it |
 
 See also: [Exam Benefits](exam-benefits.md)
 
 ---
 
-### AWS Partner Network — Certification Readiness (APCR)
+### AWS Partner Network: Certification Readiness (APCR)
 
 If your employer is an **AWS Partner**, you may qualify for a discounted certification exam voucher through the **AWS Partner Certification Readiness (APCR)** program.
 
@@ -184,7 +184,7 @@ Limited to **one voucher per participant**. Terms and conditions apply.
 [Find AWS Partners](https://partners.amazonaws.com/)
 
 !!! tip
-    If your employer is an AWS Partner, check internally for certification assistance programs — many Partners sponsor certification attempts for employees.
+    If your employer is an AWS Partner, check internally for certification assistance programs, many Partners sponsor certification attempts for employees.
 
 ---
 
@@ -219,8 +219,8 @@ Limited to **one voucher per participant**. Terms and conditions apply.
 
 If cost is a barrier, there are free ways to learn AWS and earn digital badges (these are **not** certifications, but provide structured learning paths).
 
-- [Free Learning](free-learning.md) — beginner and intermediate resources
-- [Digital Badges](digital-badges.md) — earn badges through AWS Skill Builder
+- [Free Learning](free-learning.md): beginner and intermediate resources
+- [Digital Badges](digital-badges.md): earn badges through AWS Skill Builder
 
 ---
 
@@ -239,7 +239,7 @@ If cost is a barrier, there are free ways to learn AWS and earn digital badges (
     - Read voucher terms and conditions carefully before purchasing
     - Voucher resale, transfer, exchange, or sharing may violate program terms
     - Check country restrictions and expiration dates
-    - Promotions change frequently — check back for updates
+    - Promotions change frequently: check back for updates
 
 ---
 

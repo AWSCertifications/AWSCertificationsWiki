@@ -168,11 +168,11 @@ No prior technical experience or coding knowledge is required.
 
 Since AWS Cloud Institute is concluding, consider these alternatives:
 
-- [AWS Skill Builder](https://skillbuilder.aws/) — 900+ free and paid digital courses
-- [AWS re/Start](programs-similar-skills-to-jobs.md#aws-restart) — free cohort-based workforce training
-- [AWS Educate](programs-similar-skills-to-jobs.md#aws-educate) — free self-paced learning for students
-- [AWS AI & ML Scholars](programs-similar-skills-to-jobs.md#aws-ai-ml-scholars) — free AI training with Udacity Nanodegree
-- [Free Learning Resources](free-learning.md) — community-curated free learning options
+- [AWS Skill Builder](https://skillbuilder.aws/): 900+ free and paid digital courses
+- [AWS re/Start](programs-similar-skills-to-jobs.md#aws-restart): free cohort-based workforce training
+- [AWS Educate](programs-similar-skills-to-jobs.md#aws-educate): free self-paced learning for students
+- [AWS AI & ML Scholars](programs-similar-skills-to-jobs.md#aws-ai-ml-scholars): free AI training with Udacity Nanodegree
+- [Free Learning Resources](free-learning.md): community-curated free learning options
 
 ---
 

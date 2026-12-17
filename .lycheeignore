@@ -6,6 +6,12 @@
 # networks. The book page exists, but it cannot be checked reliably from CI.
 ^https?://(www\.)?oreilly\.com/
 
+# Reddit Help and About Udemy article pages load in a normal browser but return
+# HTTP 403 to Lychee's automated client. Scope these entries to the exact
+# article paths used by the documentation rather than ignoring either host.
+^https?://support\.reddithelp\.com/hc/en-us/articles/(210896606|52866343172500)-
+^https?://about\.udemy\.com/udemy-news/udemy-accelerates-career-journeys-with-in-demand-aws-certification-vouchers/?$
+
 # AWS Certification documentation root returns 403 to automated clients
 # (Lychee, curl and Playwright in both headless and headed modes) while serving
 # the official page to normal browsers. Scope this exemption to that exact root

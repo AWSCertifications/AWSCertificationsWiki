@@ -1,0 +1,23 @@
+---
+import type { CertificationProfile } from '../../data/certification-content';
+
+interface Props {
+  profile: CertificationProfile;
+}
+
+const { profile } = Astro.props;
+---
+
+{profile.historicalContext && profile.historicalContext.length > 0 && (
+  <section class="cert-section" aria-labelledby="historical-context">
+    <div class="cert-section__head">
+      <h2 class="cert-section__title" id="historical-context">Historical context</h2>
+      <span class="cert-section__kicker">Archived version</span>
+    </div>
+    <ul class="cert-historical__list">
+      {profile.historicalContext.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+)}

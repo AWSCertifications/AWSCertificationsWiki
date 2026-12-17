@@ -1,0 +1,37 @@
+---
+import {
+  RESOURCE_ACCESS_LABELS,
+  isOfficialAwsResource,
+  type CertificationResource,
+} from '../../data/certification-resources';
+import { getResourceProvider } from '../../data/resource-providers';
+
+interface Props {
+  resource: CertificationResource;
+}
+
+const { resource } = Astro.props;
+const provider = getResourceProvider(resource.providerId);
+const officialAws = isOfficialAwsResource(resource);
+const accessLabel = RESOURCE_ACCESS_LABELS[resource.access];
+---
+
+<li class="cert-resource" data-resource-id={resource.id} data-resource-type={resource.type}>
+  <a class="cert-resource__card" href={resource.url}>
+    <span class="cert-resource__head">
+      <span class="cert-resource__title">
+        {resource.title}
+        <span class="cert-resource__external" aria-hidden="true">↗</span>
+      </span>
+      <span class="cert-resource__badges">
+        {officialAws && <span class="cert-label cert-label--official">Official AWS</span>}
+        <span class="cert-label">{accessLabel}</span>
+      </span>
+    </span>
+    <span class="cert-resource__meta">
+      <span class="cert-resource__provider">{provider?.name ?? resource.providerId}</span>
+      <span class="cert-resource__summary">{resource.summary}</span>
+      {resource.note && <span class="cert-resource__note">{resource.note}</span>}
+    </span>
+  </a>
+</li>

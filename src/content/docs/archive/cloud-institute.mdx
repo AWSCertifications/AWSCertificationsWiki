@@ -4,6 +4,7 @@ description: A dated record of the concluded AWS Cloud Institute program, record
 ---
 
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 AWS Cloud Institute was a structured, virtual training program that took learners from non-technical backgrounds toward entry-level cloud developer roles. The archived legacy wiki recorded that the program **concluded on 30 June 2026**, with Q2 2026 as the final cohort, and that applications for that cohort were no longer being accepted. The former AWS Cloud Institute main URL returned 404 when checked on 2026-12-04, so the closure date is a historical record, not a live AWS confirmation.
 
@@ -118,6 +119,8 @@ A redirect to Skill Builder does not indicate a reopened program. No Cloud Insti
 
 ## Sources and verification
 
+<SourceAttribution label="View sources and verification">
+
 - [archived AWS Cloud Institute page](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/aws-cloud-institute.md): historical migration reference reviewed 2026-12-02. It supplied the closure notice, eligibility, curriculum, tuition, grants and outcome claims.
 - [AWS Skill Builder](https://skillbuilder.aws/): checked 2026-12-04; no live Cloud Institute terms page was found.
 - Certification lifecycle context: the wiki's verified exam data and the <a href={withBase('/certs/archive/')}>retired certification archive</a>.
@@ -125,3 +128,5 @@ A redirect to Skill Builder does not indicate a reopened program. No Cloud Insti
 No Reddit thread was used as a source for this page. The closure status comes from the archived legacy page's warning notice and was not independently confirmed by a live AWS page. Do not treat the tuition, grant or outcome figures as current offers.
 
 Last reviewed: 2026-12-05.
+
+</SourceAttribution>

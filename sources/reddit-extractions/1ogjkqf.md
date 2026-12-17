@@ -53,37 +53,37 @@ A consolidated list of hands-on practice options for AWS certification candidate
 
 ### Official AWS resources
 
-- **AWS Builder Labs** — https://aws.amazon.com/training/digital/aws-builder-labs/ — mixed free and paid — guided builds with a sandbox; larger architecture labs are more likely to be paid.
-- **AWS Skill Builder "Lab tutorial" search** — https://skillbuilder.aws/search?searchText=%22Lab+tutorial%22&page=1&typeId=aws_builder_lab — free — direct entry point to the free lab tutorials.
-- **AWS Workshops** — https://workshops.aws/ — free to access, AWS account required — broad service workshops; AWS usage costs not addressed.
-- **General Immersion Day** — https://catalog.workshops.aws/general-immersionday/en-US — free to access, AWS account required — recommended for coverage of core AWS services.
-- **Well-Architected Labs** — https://wellarchitectedlabs.com/ — free to access, AWS account required — some labs were temporarily unavailable for revision when the post was written.
-- **AWS documentation tutorial search** — https://docs.aws.amazon.com/search/doc-search.html?searchPath=documentation&searchQuery=tutorial — free — service-level tutorials found by searching a service's documentation for "tutorial".
-- **AWS Certification prep page** — https://aws.amazon.com/certification/certification-prep/?utm_source=chatgpt.com — free and paid — comment addition covering Skill Builder, exam prep courses, practice labs, practice question sets, and Cloud Quest. The `utm_source=chatgpt.com` parameter suggests the link was copied from an AI response; use the clean URL.
-- **AWS exam readiness courses announcement** — https://aws.amazon.com/blogs/apn/announcing-7-new-exam-readiness-courses-for-aws-certifications/?utm_source=chatgpt.com — cost not stated — comment addition; verify the courses and their current availability. Link also carries a ChatGPT referral parameter.
+- **AWS Builder Labs**: https://aws.amazon.com/training/digital/aws-builder-labs/ (mixed free and paid): guided builds with a sandbox; larger architecture labs are more likely to be paid.
+- **AWS Skill Builder "Lab tutorial" search**: https://skillbuilder.aws/search?searchText=%22Lab+tutorial%22&page=1&typeId=aws_builder_lab (free): direct entry point to the free lab tutorials.
+- **AWS Workshops**: https://workshops.aws/ (free to access, AWS account required): broad service workshops; AWS usage costs not addressed.
+- **General Immersion Day**: https://catalog.workshops.aws/general-immersionday/en-US (free to access, AWS account required): recommended for coverage of core AWS services.
+- **Well-Architected Labs**: https://wellarchitectedlabs.com/ (free to access, AWS account required): some labs were temporarily unavailable for revision when the post was written.
+- **AWS documentation tutorial search**: https://docs.aws.amazon.com/search/doc-search.html?searchPath=documentation&searchQuery=tutorial (free): service-level tutorials found by searching a service's documentation for "tutorial".
+- **AWS Certification prep page**: https://aws.amazon.com/certification/certification-prep/?utm_source=chatgpt.com (free and paid): comment addition covering Skill Builder, exam prep courses, practice labs, practice question sets, and Cloud Quest. The `utm_source=chatgpt.com` parameter suggests the link was copied from an AI response; use the clean URL.
+- **AWS exam readiness courses announcement**: https://aws.amazon.com/blogs/apn/announcing-7-new-exam-readiness-courses-for-aws-certifications/?utm_source=chatgpt.com (cost not stated): comment addition; verify the courses and their current availability. Link also carries a ChatGPT referral parameter.
 
 ### Community and third-party resources
 
-- **More Than Certified in Terraform** — https://www.morethancertified.com/course/mtc-terraform — paid — author's pick for seeing how services are deployed with Terraform, which he describes as widely used in industry.
-- **KodeKloud Engineer** — https://engineer.kodekloud.com/curriculum — paid — simulated junior Linux sysadmin progression with selectable paths; author calls it unusual and useful for operational skills.
-- **ExamPro** — https://www.exampro.co/ — free courses plus paid offerings — home of Andrew Brown's hands-on, "develop with me" style courses; author says the courses are free on YouTube or ExamPro.
-- **AWS Project Bootcamp (CPB-001)** — https://www.exampro.co/aws-cpb-001 — free — specific call-out as a free, project-based bootcamp.
-- **Cloud Resume Challenge** — https://cloudresumechallenge.dev/ — paid, nominal fee — popular project challenge; author recommends it after free options are exhausted.
-- **Cloud Resume Challenge, AWS version** — https://cloudresumechallenge.dev/docs/the-challenge/aws/ — paid, nominal fee — AWS-specific challenge path added in a comment.
-- **Tech with Lucy (YouTube)** — https://www.youtube.com/@TechwithLucy/ — free — comment addition for cloud project content.
-- **Pyodide console** — https://pyodide.org/en/stable/console.html — free — browser-based Python console; AWS-adjacent rather than AWS-specific.
-- **Introduction to Linux (Linux Foundation)** — https://training.linuxfoundation.org/training/introduction-to-linux/ — free, per the comment — AWS-adjacent Linux fundamentals; verify current enrollment terms.
-- **Google Cloud Shell** — https://shell.cloud.google.com/ — free tier — AWS-adjacent shell environment for practice.
-- **Play with Docker** — https://www.docker.com/play-with-docker/ — free — AWS-adjacent container playground.
-- **Dive into playgrounds** — https://diveinto.com/playgrounds — cost not verified — AWS-adjacent practice environment; confirm before recommending.
-- **Skilr** — http://Skilr.com — cost and legitimacy unverified — appears only in a low-confidence comment; do not publish without checking.
+- **More Than Certified in Terraform**: https://www.morethancertified.com/course/mtc-terraform (paid): author's pick for seeing how services are deployed with Terraform, which he describes as widely used in industry.
+- **KodeKloud Engineer**: https://engineer.kodekloud.com/curriculum (paid): simulated junior Linux sysadmin progression with selectable paths; author calls it unusual and useful for operational skills.
+- **ExamPro**: https://www.exampro.co/ (free courses plus paid offerings): home of Andrew Brown's hands-on, "develop with me" style courses; author says the courses are free on YouTube or ExamPro.
+- **AWS Project Bootcamp (CPB-001)**: https://www.exampro.co/aws-cpb-001 (free): specific call-out as a free, project-based bootcamp.
+- **Cloud Resume Challenge**: https://cloudresumechallenge.dev/ (paid, nominal fee): popular project challenge; author recommends it after free options are exhausted.
+- **Cloud Resume Challenge, AWS version**: https://cloudresumechallenge.dev/docs/the-challenge/aws/ (paid, nominal fee): AWS-specific challenge path added in a comment.
+- **Tech with Lucy (YouTube)**: https://www.youtube.com/@TechwithLucy/ (free): comment addition for cloud project content.
+- **Pyodide console**: https://pyodide.org/en/stable/console.html (free): browser-based Python console; AWS-adjacent rather than AWS-specific.
+- **Introduction to Linux (Linux Foundation)**: https://training.linuxfoundation.org/training/introduction-to-linux/ (free, per the comment): AWS-adjacent Linux fundamentals; verify current enrollment terms.
+- **Google Cloud Shell**: https://shell.cloud.google.com/ (free tier): AWS-adjacent shell environment for practice.
+- **Play with Docker**: https://www.docker.com/play-with-docker/ (free): AWS-adjacent container playground.
+- **Dive into playgrounds**: https://diveinto.com/playgrounds (cost not verified): AWS-adjacent practice environment; confirm before recommending.
+- **Skilr**: http://Skilr.com (cost and legitimacy unverified): appears only in a low-confidence comment; do not publish without checking.
 
 ### Community cross-references (Reddit, not counted as external links)
 
-- **10 basic free labs for Cloud Practitioner** — https://www.reddit.com/r/AWSCertifications/comments/1mj962d/10_basic_free_labs_for_cloud_practitioner/
-- **How to build great cloud projects** — https://www.reddit.com/r/AWSCertifications/comments/1kpck35/heres_how_you_can_build_great_cloud_projects_my/
-- **Six projects built after passing an AWS exam** — https://www.reddit.com/r/AWSCertifications/comments/1jhphxr/6_projects_i_built_after_passing_my_aws_exam/
-- **u/magicboyy24** — https://www.reddit.com/user/magicboyy24/ — project examples referenced by a commenter.
+- **10 basic free labs for Cloud Practitioner**: https://www.reddit.com/r/AWSCertifications/comments/1mj962d/10_basic_free_labs_for_cloud_practitioner/
+- **How to build great cloud projects**: https://www.reddit.com/r/AWSCertifications/comments/1kpck35/heres_how_you_can_build_great_cloud_projects_my/
+- **Six projects built after passing an AWS exam**: https://www.reddit.com/r/AWSCertifications/comments/1jhphxr/6_projects_i_built_after_passing_my_aws_exam/
+- **u/magicboyy24**: https://www.reddit.com/user/magicboyy24/. project examples referenced by a commenter.
 
 ## Community experiences
 

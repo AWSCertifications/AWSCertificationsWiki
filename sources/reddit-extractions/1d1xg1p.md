@@ -56,35 +56,35 @@ This is a master resource guide for newcomers who repeatedly ask where to begin 
 
 **Official AWS resources**
 
-- **AWS Certified Cloud Practitioner** — https://aws.amazon.com/certification/certified-cloud-practitioner/ — free — official certification page and exam-details hub.
-- **Cloud Practitioner Exam Guide v1.2 (September 2025)** — https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/pdfs/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf — free — the author's first stop for in-scope and out-of-scope topics; the version is dated and needs confirmation.
-- **AWS Cloud Practitioner Essentials** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/134/aws-cloud-practitioner-essentials — free in the brief; access terms need rechecking — introductory Skillbuilder course that the author says is not sufficient on its own.
-- **Introduction to the AWS Cloud Adoption Framework (CAF)** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/189/introduction-to-the-aws-cloud-adoption-framework-caf — free — additional CAF training.
-- **AWS Cloud Adoption Framework** — https://aws.amazon.com/cloud-adoption-framework/ — free — official CAF overview, ebook and infographic links.
-- **AWS Well-Architected Framework** — https://aws.amazon.com/architecture/well-architected/ — free — the author recommends knowing the pillars at a high level rather than memorising every detail.
-- **AWS Well-Architected Foundations** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/108/aws-well-architected-foundations — free — additional WAF training.
-- **Exam Prep Official Question Set: AWS Certified Cloud Practitioner (CLF-C02)** — https://explore.skillbuilder.aws/learn/courses/14050/exam-prep-official-question-set-aws-certified-cloud-practitioner-clf-c02-english — free — 20 official questions; the author considers the set of limited value.
-- **AWS Certified Cloud Practitioner Official Practice Exam (CLF-C02)** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/14637/aws-certified-cloud-practitioner-official-practice-exam-clf-c02-english — paid — the former free trial had already been removed according to the author.
-- **AWS Cloud Quest: Cloud Practitioner** — https://explore.skillbuilder.aws/learn/course/internal/view/elearning/11458/aws-cloud-quest-cloud-practitioner — free — gamified hands-on labs with a digital badge; not enough by itself.
-- **Exam Prep Standard Course: AWS Certified Cloud Practitioner (CLF-C02)** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/16434/exam-prep-standard-course-aws-certified-cloud-practitioner-clf-c02-english — cost not stated — domain overview and sample questions rather than basic AWS teaching.
+- **AWS Certified Cloud Practitioner**: https://aws.amazon.com/certification/certified-cloud-practitioner/ (free): official certification page and exam-details hub.
+- **Cloud Practitioner Exam Guide v1.2 (September 2025)**: https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/pdfs/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf (free): the author's first stop for in-scope and out-of-scope topics; the version is dated and needs confirmation.
+- **AWS Cloud Practitioner Essentials**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/134/aws-cloud-practitioner-essentials (free in the brief; access terms need rechecking): introductory Skillbuilder course that the author says is not sufficient on its own.
+- **Introduction to the AWS Cloud Adoption Framework (CAF)**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/189/introduction-to-the-aws-cloud-adoption-framework-caf (free): additional CAF training.
+- **AWS Cloud Adoption Framework**: https://aws.amazon.com/cloud-adoption-framework/ (free): official CAF overview, ebook and infographic links.
+- **AWS Well-Architected Framework**: https://aws.amazon.com/architecture/well-architected/ (free): the author recommends knowing the pillars at a high level rather than memorising every detail.
+- **AWS Well-Architected Foundations**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/108/aws-well-architected-foundations (free): additional WAF training.
+- **Exam Prep Official Question Set: AWS Certified Cloud Practitioner (CLF-C02)**: https://explore.skillbuilder.aws/learn/courses/14050/exam-prep-official-question-set-aws-certified-cloud-practitioner-clf-c02-english (free): 20 official questions; the author considers the set of limited value.
+- **AWS Certified Cloud Practitioner Official Practice Exam (CLF-C02)**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/14637/aws-certified-cloud-practitioner-official-practice-exam-clf-c02-english (paid): the former free trial had already been removed according to the author.
+- **AWS Cloud Quest: Cloud Practitioner**: https://explore.skillbuilder.aws/learn/course/internal/view/elearning/11458/aws-cloud-quest-cloud-practitioner (free): gamified hands-on labs with a digital badge; not enough by itself.
+- **Exam Prep Standard Course: AWS Certified Cloud Practitioner (CLF-C02)**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/16434/exam-prep-standard-course-aws-certified-cloud-practitioner-clf-c02-english (cost not stated): domain overview and sample questions rather than basic AWS teaching.
 
 **Community and third-party resources**
 
-- **Andrew Brown's 2024 Cloud Practitioner course on freeCodeCamp** — https://youtu.be/NhDYbskXRgc — free — the author's preferred video course and a faster alternative to Cloud Practitioner Essentials.
-- **Exampro** — http://exampro.co — free and paid — Andrew Brown's site, with material beyond the free YouTube course and one free practice exam.
-- **Stephane Maarek's Cloud Practitioner course via DataCumulus** — https://courses.datacumulus.com/ — paid — the author recommends using the author's own site for the best available coupon.
-- **Neal Davis's Cloud Practitioner course on Udemy** — https://www.udemy.com/course/aws-certified-cloud-practitioner-training-course/ — paid — an alternative to Stephane Maarek's course; one course is sufficient.
-- **TutorialsDojo CLF-C02 exam guide** — https://tutorialsdojo.com/aws-cloud-practitioner-clf-c02-exam-guide/ — free — a deeper vendor-written overview that also introduces TutorialsDojo products.
-- **TutorialsDojo AWS cheat sheets** — https://tutorialsdojo.com/aws-cheat-sheets-overview/ — free — revision aid, not primary study material.
-- **Digital Cloud Training CLF cheat sheets** — https://digitalcloud.training/category/aws-cheat-sheets/aws-cloud-practitioner/ — free — revision aid from Neal Davis's company.
-- **TutorialsDojo practice exams** — https://tutorialsdojo.com/ — paid — highly recommended by the author for explanations and review mode.
-- **Neal Davis CLF practice exams on Udemy** — https://www.udemy.com/course/aws-certified-cloud-practitioner-practice-exams-c/ — paid — alternative practice set.
-- **Whizlabs CLF practice exams** — https://www.whizlabs.com/aws-certified-cloud-practitioner/ — paid — listed without a personal endorsement from the author.
-- **CLF-C02 notes by u/cgreciano** — https://psychedelic-cuticle-e74.notion.site/AWS-Cloud-Practitioner-CLF-C02-1cb86c7395e78094a7cfff1bcec54c81 — free — popular community notes, intended as a supplement rather than a sole source.
-- **Christian Graciano's website** — https://www.christiangreciano.com/ — free — additional notes and donation links mentioned alongside the Notion notes.
-- **Community exam-day notes by u/BluebirdBorn4471** — https://docs.google.com/document/d/1Pe7ZYBbdxP3bX88O-02vDHG9Nkk8llD-AUIGCVfnRvw/ — free — one commenter's exam tips, frequently asked topics and mistakes.
-- **GitHub CLF practice-question set** — https://github.com/samihanazrul/AWS-Certified-Cloud-Practitioner-CCP-practice-question-set — free — a commenter's interactive repository of practice questions; quality and answer accuracy are unverified.
-- **Techcoo CLF practice papers** — https://www.techcoo.co/dopaper/aws — free — one commenter reported passing using this resource alone; that is an anecdote, not an endorsement.
+- **Andrew Brown's 2024 Cloud Practitioner course on freeCodeCamp**: https://youtu.be/NhDYbskXRgc (free): the author's preferred video course and a faster alternative to Cloud Practitioner Essentials.
+- **Exampro**: http://exampro.co (free and paid): Andrew Brown's site, with material beyond the free YouTube course and one free practice exam.
+- **Stephane Maarek's Cloud Practitioner course via DataCumulus**: https://courses.datacumulus.com/ (paid): the author recommends using the author's own site for the best available coupon.
+- **Neal Davis's Cloud Practitioner course on Udemy**: https://www.udemy.com/course/aws-certified-cloud-practitioner-training-course/ (paid): an alternative to Stephane Maarek's course; one course is sufficient.
+- **TutorialsDojo CLF-C02 exam guide**: https://tutorialsdojo.com/aws-cloud-practitioner-clf-c02-exam-guide/ (free): a deeper vendor-written overview that also introduces TutorialsDojo products.
+- **TutorialsDojo AWS cheat sheets**: https://tutorialsdojo.com/aws-cheat-sheets-overview/ (free): revision aid, not primary study material.
+- **Digital Cloud Training CLF cheat sheets**: https://digitalcloud.training/category/aws-cheat-sheets/aws-cloud-practitioner/ (free): revision aid from Neal Davis's company.
+- **TutorialsDojo practice exams**: https://tutorialsdojo.com/ (paid): highly recommended by the author for explanations and review mode.
+- **Neal Davis CLF practice exams on Udemy**: https://www.udemy.com/course/aws-certified-cloud-practitioner-practice-exams-c/ (paid): alternative practice set.
+- **Whizlabs CLF practice exams**: https://www.whizlabs.com/aws-certified-cloud-practitioner/ (paid): listed without a personal endorsement from the author.
+- **CLF-C02 notes by u/cgreciano**: https://psychedelic-cuticle-e74.notion.site/AWS-Cloud-Practitioner-CLF-C02-1cb86c7395e78094a7cfff1bcec54c81 (free): popular community notes, intended as a supplement rather than a sole source.
+- **Christian Graciano's website**: https://www.christiangreciano.com/ (free): additional notes and donation links mentioned alongside the Notion notes.
+- **Community exam-day notes by u/BluebirdBorn4471**: https://docs.google.com/document/d/1Pe7ZYBbdxP3bX88O-02vDHG9Nkk8llD-AUIGCVfnRvw/ (free): one commenter's exam tips, frequently asked topics and mistakes.
+- **GitHub CLF practice-question set**: https://github.com/samihanazrul/AWS-Certified-Cloud-Practitioner-CCP-practice-question-set (free): a commenter's interactive repository of practice questions; quality and answer accuracy are unverified.
+- **Techcoo CLF practice papers**: https://www.techcoo.co/dopaper/aws (free): one commenter reported passing using this resource alone; that is an anecdote, not an endorsement.
 
 ## Community experiences
 

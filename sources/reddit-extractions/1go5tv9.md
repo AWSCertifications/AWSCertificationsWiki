@@ -58,32 +58,32 @@ A long-form study guide for the AWS Certified Solutions Architect – Profession
 
 **Official AWS resources**
 
-- **AWS Certified Solutions Architect – Professional certification page** — https://aws.amazon.com/certification/certified-solutions-architect-professional/ — free — official exam details.
-- **SA Pro exam guide (current docs page)** — https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.html — free — the author treats this as the maintained version of the guide.
-- **SA Pro exam guide (older PDF)** — https://d1.awsstatic.com/training-and-certification/docs-sa-pro/AWS-Certified-Solutions-Architect-Professional_Exam-Guide.pdf — free — retained for reference; the docs page is preferred.
-- **Free SkillBuilder exam prep course** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/14951/exam-prep-aws-certified-solutions-architect-professional-sap-c02 — free — comprehensive introduction to domains and preparation resources; not sufficient alone.
-- **SkillBuilder exam prep with practice material** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/14953/exam-prep-aws-certified-solutions-architect-professional-sap-c02-with-practice-material — paid subscription — adds exam-style questions, flashcards, labs and the official practice exam; the author notes the free trial appears to have been removed.
-- **AWS whitepapers** — https://aws.amazon.com/whitepapers/ — free — starting point is the Well-Architected set.
-- **AWS Well-Architected Foundations course** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/108/aws-well-architected-foundations — free — pillar depth.
-- **Well-Architected documentation** — https://aws.amazon.com/architecture/well-architected/ — free — reference for the pillars.
-- **Approach to Mainframe Migration and Modernization** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/14759/approach-to-mainframe-migration-and-modernization — free — migration/modernization coverage.
-- **AWS Migration Hub Primer** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/14473/aws-migration-hub-primer — free — tooling context.
-- **AWS Networking Practical Approaches** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/10448/aws-networking-practical-approaches — free — optional advanced networking.
-- **AWS official SA Pro practice exam** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/14048/aws-certified-solutions-architect-professional-official-practice-exam-sap-c02-english — paid subscription — official question set.
-- **AWS Cloud Quest: Solutions Architect** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/15580/aws-cloud-quest-solutions-architect — paid — gamified hands-on learning, explicitly not free.
+- **AWS Certified Solutions Architect – Professional certification page**: https://aws.amazon.com/certification/certified-solutions-architect-professional/ (free): official exam details.
+- **SA Pro exam guide (current docs page)**: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.html (free): the author treats this as the maintained version of the guide.
+- **SA Pro exam guide (older PDF)**: https://d1.awsstatic.com/training-and-certification/docs-sa-pro/AWS-Certified-Solutions-Architect-Professional_Exam-Guide.pdf (free): retained for reference; the docs page is preferred.
+- **Free SkillBuilder exam prep course**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/14951/exam-prep-aws-certified-solutions-architect-professional-sap-c02 (free): comprehensive introduction to domains and preparation resources; not sufficient alone.
+- **SkillBuilder exam prep with practice material**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/14953/exam-prep-aws-certified-solutions-architect-professional-sap-c02-with-practice-material (paid subscription): adds exam-style questions, flashcards, labs and the official practice exam; the author notes the free trial appears to have been removed.
+- **AWS whitepapers**: https://aws.amazon.com/whitepapers/ (free): starting point is the Well-Architected set.
+- **AWS Well-Architected Foundations course**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/108/aws-well-architected-foundations (free): pillar depth.
+- **Well-Architected documentation**: https://aws.amazon.com/architecture/well-architected/ (free): reference for the pillars.
+- **Approach to Mainframe Migration and Modernization**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/14759/approach-to-mainframe-migration-and-modernization (free): migration/modernization coverage.
+- **AWS Migration Hub Primer**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/14473/aws-migration-hub-primer (free): tooling context.
+- **AWS Networking Practical Approaches**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/10448/aws-networking-practical-approaches (free): optional advanced networking.
+- **AWS official SA Pro practice exam**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/14048/aws-certified-solutions-architect-professional-official-practice-exam-sap-c02-english (paid subscription): official question set.
+- **AWS Cloud Quest: Solutions Architect**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/15580/aws-cloud-quest-solutions-architect (paid): gamified hands-on learning, explicitly not free.
 
 **Community and third-party resources**
 
-- **Andrew Brown SA Pro course on freeCodeCamp** — https://youtu.be/hyEw7dQ9-JE — free — roughly 70 hours of training.
-- **Adrian Cantrill courses** — https://learn.cantrill.io/ — paid — deep coverage beyond exam scope; community favourite for practical learning.
-- **Stephane Maarek coupon hub** — https://courses.datacumulus.com/ — free to browse — the guide text says "Solutions Architect Associate", an apparent typo for the Professional course; confirm which course the coupon resolves to.
-- **Neil Davis / Digital Cloud SA Pro course on Udemy** — https://www.udemy.com/course/aws-certified-solutions-architect-professional-training/ — paid — exam-focused alternative.
-- **QA/Cloud Academy learning path linked in the guide** — https://cloudacademy.com/learning-paths/aws-solutions-architect-associate-saa-c03-certification-preparation-for-aws-1-7446/ — paid — link targets an SAA-C03 associate path, not SA Pro; verify before reuse.
-- **ExamPro SA Pro course** — https://www.exampro.co/aws-exam-solutions-architect-professional — paid — the author declines to recommend it because the course describes itself as only partially complete.
-- **TutorialsDojo practice exams** — https://portal.tutorialsdojo.com/ — paid — the author's preferred independent question bank and an AWS Authorized Training Partner.
-- **Neal Davis SA Pro practice exams on Udemy** — https://www.udemy.com/course/aws-certified-solutions-architect-professional-aws-practice-exams/ — paid — alternative question set.
-- **QA Learn SA Pro course** — https://platform.qa.com/learning-paths/aws-solutions-architect-professional-sap-c02-certification-preparation-1-8278/ — paid — learning plan plus end-of-path practice exam.
-- **TutorialsDojo exam-mode FAQ** — https://portal.tutorialsdojo.com/faqs/ — free — explains differences between buying direct and via Udemy.
+- **Andrew Brown SA Pro course on freeCodeCamp**: https://youtu.be/hyEw7dQ9-JE (free): roughly 70 hours of training.
+- **Adrian Cantrill courses**: https://learn.cantrill.io/ (paid): deep coverage beyond exam scope; community favourite for practical learning.
+- **Stephane Maarek coupon hub**: https://courses.datacumulus.com/ (free to browse): the guide text says "Solutions Architect Associate", an apparent typo for the Professional course; confirm which course the coupon resolves to.
+- **Neil Davis / Digital Cloud SA Pro course on Udemy**: https://www.udemy.com/course/aws-certified-solutions-architect-professional-training/ (paid): exam-focused alternative.
+- **QA/Cloud Academy learning path linked in the guide**: https://cloudacademy.com/learning-paths/aws-solutions-architect-associate-saa-c03-certification-preparation-for-aws-1-7446/ (paid): link targets an SAA-C03 associate path, not SA Pro; verify before reuse.
+- **ExamPro SA Pro course**: https://www.exampro.co/aws-exam-solutions-architect-professional (paid): the author declines to recommend it because the course describes itself as only partially complete.
+- **TutorialsDojo practice exams**: https://portal.tutorialsdojo.com/ (paid): the author's preferred independent question bank and an AWS Authorized Training Partner.
+- **Neal Davis SA Pro practice exams on Udemy**: https://www.udemy.com/course/aws-certified-solutions-architect-professional-aws-practice-exams/ (paid): alternative question set.
+- **QA Learn SA Pro course**: https://platform.qa.com/learning-paths/aws-solutions-architect-professional-sap-c02-certification-preparation-1-8278/ (paid): learning plan plus end-of-path practice exam.
+- **TutorialsDojo exam-mode FAQ**: https://portal.tutorialsdojo.com/faqs/ (free): explains differences between buying direct and via Udemy.
 
 ## Community experiences
 

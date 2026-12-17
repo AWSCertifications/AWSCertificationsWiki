@@ -56,29 +56,29 @@ This guide collects preparation options for the AWS Certified AI Practitioner ex
 
 **Official AWS resources**
 
-- **AWS Certified AI Practitioner** — https://aws.amazon.com/certification/certified-ai-practitioner/ — free — official certification page.
-- **AWS Certified AI Practitioner Exam Guide** — https://d1.awsstatic.com/training-and-certification/docs-ai-practitioner/AWS-Certified-AI-Practitioner_Exam-Guide.pdf — free — the author's first resource for scope; confirm the current guide version.
-- **Exam Prep Plan: AWS Certified AI Practitioner (AIF-C01)** — https://skillbuilder.aws/learning-plan/3NRN71QZR2/exam-prep-plan-aws-certified-ai-practitioner-aifc01--english/FBV4STG94B — free and paid tiers — domain-specific learning plan; the author says to use the free items and skip paid simullearn or pretest products if not needed.
-- **Official Practice Question Set: AWS Certified AI Practitioner (AIF-C01)** — https://skillbuilder.aws/learn/4URFGY63KV/official-practice-question-set-aws-certified-ai-practitioner--aifc01--english/FVG43Y1PAX — free — 20 official questions.
-- **Official Practice Exam: AWS Certified AI Practitioner (AIF-C01)** — https://skillbuilder.aws/learn/PWGBM4E8ZM/official-practice-exam-aws-certified-ai-practitioner-aifc01--english/B1MF12M4GE — paid — official paid-tier practice exam.
-- **AWS Cloud Quest: Generative AI Practitioner** — https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83V — free — gamified learning with a completion badge.
-- **AWS Card Clash: An Architecture Design Game** — https://skillbuilder.aws/learn/7V665TRGMY/aws-card-clash--an-architecture-design-game/7RJQ9341Z8 — free — game for understanding how generative-AI services fit together.
-- **Generative AI Learning Plan for Developers** — https://skillbuilder.aws/learning-plan/5C9XQBTXBB/generative-ai-learning-plan-for-developers-includes-labs/EGATKJP13J — free — optional developer-oriented learning plan.
-- **Amazon Bedrock - Getting Started** — https://skillbuilder.aws/learn/63KTRM86DQ/amazon-bedrock-getting-started/SC2Y3HMAUE — free — optional Bedrock introduction.
-- **Building Generative AI Applications using Amazon Bedrock** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/17904/building-generative-ai-applications-using-amazon-bedrock-aws-digital-training — free — optional digital training.
-- **AI Language Service Learning Plan** — https://skillbuilder.aws/learning-plan/TKSBCYM1TR/ai-language-service-learning-plan/X4RNM6NX73 — free — optional AI language-services plan.
-- **Foundations of Prompt Engineering** — https://skillbuilder.aws/learn/VF6H4SZ1BU/foundations-of-prompt-engineering/7U8XFUVXDT — free — optional prompt-engineering course.
+- **AWS Certified AI Practitioner**: https://aws.amazon.com/certification/certified-ai-practitioner/ (free): official certification page.
+- **AWS Certified AI Practitioner Exam Guide**: https://d1.awsstatic.com/training-and-certification/docs-ai-practitioner/AWS-Certified-AI-Practitioner_Exam-Guide.pdf (free): the author's first resource for scope; confirm the current guide version.
+- **Exam Prep Plan: AWS Certified AI Practitioner (AIF-C01)**: https://skillbuilder.aws/learning-plan/3NRN71QZR2/exam-prep-plan-aws-certified-ai-practitioner-aifc01--english/FBV4STG94B (free and paid tiers): domain-specific learning plan; the author says to use the free items and skip paid simullearn or pretest products if not needed.
+- **Official Practice Question Set: AWS Certified AI Practitioner (AIF-C01)**: https://skillbuilder.aws/learn/4URFGY63KV/official-practice-question-set-aws-certified-ai-practitioner--aifc01--english/FVG43Y1PAX (free): 20 official questions.
+- **Official Practice Exam: AWS Certified AI Practitioner (AIF-C01)**: https://skillbuilder.aws/learn/PWGBM4E8ZM/official-practice-exam-aws-certified-ai-practitioner-aifc01--english/B1MF12M4GE (paid): official paid-tier practice exam.
+- **AWS Cloud Quest: Generative AI Practitioner**: https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83V (free): gamified learning with a completion badge.
+- **AWS Card Clash: An Architecture Design Game**: https://skillbuilder.aws/learn/7V665TRGMY/aws-card-clash--an-architecture-design-game/7RJQ9341Z8 (free): game for understanding how generative-AI services fit together.
+- **Generative AI Learning Plan for Developers**: https://skillbuilder.aws/learning-plan/5C9XQBTXBB/generative-ai-learning-plan-for-developers-includes-labs/EGATKJP13J (free): optional developer-oriented learning plan.
+- **Amazon Bedrock - Getting Started**: https://skillbuilder.aws/learn/63KTRM86DQ/amazon-bedrock-getting-started/SC2Y3HMAUE (free): optional Bedrock introduction.
+- **Building Generative AI Applications using Amazon Bedrock**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/17904/building-generative-ai-applications-using-amazon-bedrock-aws-digital-training (free): optional digital training.
+- **AI Language Service Learning Plan**: https://skillbuilder.aws/learning-plan/TKSBCYM1TR/ai-language-service-learning-plan/X4RNM6NX73 (free): optional AI language-services plan.
+- **Foundations of Prompt Engineering**: https://skillbuilder.aws/learn/VF6H4SZ1BU/foundations-of-prompt-engineering/7U8XFUVXDT (free): optional prompt-engineering course.
 
 **Community and third-party resources**
 
-- **Andrew Brown's AIF course on freeCodeCamp** — https://youtu.be/WZeZZ8_W-M4 — free — roughly 15 hours according to the post; the main free video recommendation.
-- **Stephane Maarek's AIF course via DataCumulus** — https://courses.datacumulus.com/ — paid — the author recommends using the embedded coupon links and notes that the course was recently revised.
-- **Frank Kane's AIF course on Udemy** — https://www.udemy.com/course/aws-certified-ai-practitioner-aif-c01-hands-on-in-depth — paid — the author advises waiting for a deep discount and never paying more than USD 15 equivalent.
-- **QA AIF course** — https://platform.qa.com/learning-paths/aws-certified-ai-practitioner-aif-c01-certification-preparation-14841/ — cost not stated — instructor-led-style learning path added to the guide.
-- **Exampro AIF practice exam** — https://www.exampro.co/aif-c01 — free and paid — one practice exam is available through Andrew Brown's course; additional material is commercial.
-- **TutorialsDojo AIF practice exams** — https://portal.tutorialsdojo.com/courses/aws-certified-ai-practitioner-practice-exams-aif-c01-2024/ — paid — highly recommended by the author; a commenter describes a diagnostic, two full sets and a bonus set with flashcards.
-- **AWS practice quiz and flashcards at awspracticenow** — https://awspracticenow.s3.us-east-1.amazonaws.com/index.html — free — a commenter's 35-question quiz, 65-question quiz and flashcards; independent and unverified.
-- **Amazon Q learning plan** — https://explore.skillbuilder.aws/learn/learning_plan/view/2207/plan — free — added from a 2024 comment because the commenter expected Amazon Q to be important; the old Skillbuilder URL needs checking.
+- **Andrew Brown's AIF course on freeCodeCamp**: https://youtu.be/WZeZZ8_W-M4 (free): roughly 15 hours according to the post; the main free video recommendation.
+- **Stephane Maarek's AIF course via DataCumulus**: https://courses.datacumulus.com/ (paid): the author recommends using the embedded coupon links and notes that the course was recently revised.
+- **Frank Kane's AIF course on Udemy**: https://www.udemy.com/course/aws-certified-ai-practitioner-aif-c01-hands-on-in-depth (paid): the author advises waiting for a deep discount and never paying more than USD 15 equivalent.
+- **QA AIF course**: https://platform.qa.com/learning-paths/aws-certified-ai-practitioner-aif-c01-certification-preparation-14841/ (cost not stated): instructor-led-style learning path added to the guide.
+- **Exampro AIF practice exam**: https://www.exampro.co/aif-c01 (free and paid): one practice exam is available through Andrew Brown's course; additional material is commercial.
+- **TutorialsDojo AIF practice exams**: https://portal.tutorialsdojo.com/courses/aws-certified-ai-practitioner-practice-exams-aif-c01-2024/ (paid): highly recommended by the author; a commenter describes a diagnostic, two full sets and a bonus set with flashcards.
+- **AWS practice quiz and flashcards at awspracticenow**: https://awspracticenow.s3.us-east-1.amazonaws.com/index.html (free): a commenter's 35-question quiz, 65-question quiz and flashcards; independent and unverified.
+- **Amazon Q learning plan**: https://explore.skillbuilder.aws/learn/learning_plan/view/2207/plan (free): added from a 2024 comment because the commenter expected Amazon Q to be important; the old Skillbuilder URL needs checking.
 
 ## Community experiences
 

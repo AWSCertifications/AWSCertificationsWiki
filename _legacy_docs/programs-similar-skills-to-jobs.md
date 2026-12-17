@@ -69,7 +69,7 @@ A paid apprenticeship program for **military veterans and their spouses** transi
 | Detail | Info |
 |--------|------|
 | **Eligibility** | Military veterans, transitioning service members, spouses |
-| **Experience required** | None — non-technical backgrounds welcome |
+| **Experience required** | None: non-technical backgrounds welcome |
 | **Format** | Paid training + 12 months on-the-job training |
 | **Outcomes** | Full-time roles at Amazon |
 | **Results** | 1,000+ apprentices, 90% completion rate |
@@ -167,10 +167,10 @@ Connects students (18+) with thousands of cloud-related jobs and internships fro
 
 Provides higher education institutions with free, ready-to-teach cloud computing curricula.
 
-- **Free curriculum** — cloud computing, AI/ML, security courses
-- **Educator enablement** — complimentary training sessions
-- **Learner Lab** — sandbox environments for hands-on practice
-- **Certification discounts** — 100% off exam fees for students
+- **Free curriculum**: cloud computing, AI/ML, security courses
+- **Educator enablement**: complimentary training sessions
+- **Learner Lab**: sandbox environments for hands-on practice
+- **Certification discounts**: 100% off exam fees for students
 
 [AWS Academy](https://aws.amazon.com/training/awsacademy/)
 
@@ -209,8 +209,8 @@ A free, cohort-based workforce development program that prepares unemployed or u
 
 **Two tracks:**
 
-- **re/Start Foundation** — for individuals with little to no tech experience
-- **re/Start Associate** — for those with non-cloud IT experience
+- **re/Start Foundation**: for individuals with little to no tech experience
+- **re/Start Associate**: for those with non-cloud IT experience
 
 [AWS re/Start](https://aws.amazon.com/training/restart/)
 
@@ -235,12 +235,12 @@ A coalition of employers, educational institutions, and government agencies work
 | Texas | Houston, Dallas partnerships |
 | Tennessee | Nashville-area institutions |
 
-**Global Presence:** 9 countries — US, Egypt, Spain, Singapore, Italy, Germany, India, Colombia, Brazil
+**Global Presence:** 9 countries. US, Egypt, Spain, Singapore, Italy, Germany, India, Colombia, Brazil
 
 **Results:** 23,000+ learners connected with 350+ employers, 1,050+ educational institutions engaged, 250,000+ learners reached worldwide
 
-[Skills to Jobs Tech Alliance — US](https://aws.amazon.com/government-education/skills-to-jobs-tech-alliance/united-states/)
-[Skills to Jobs Tech Alliance — Global](https://aws.amazon.com/government-education/skills-to-jobs-tech-alliance/)
+[Skills to Jobs Tech Alliance. US](https://aws.amazon.com/government-education/skills-to-jobs-tech-alliance/united-states/)
+[Skills to Jobs Tech Alliance. Global](https://aws.amazon.com/government-education/skills-to-jobs-tech-alliance/)
 
 ### AWS Emerging Talent Community
 
@@ -258,7 +258,7 @@ AWS works with government agencies at local, state, and federal levels to:
 - Connect learners with employers
 - Develop regional tech workforces
 
-**Workforce Development Regional Engagement** — AWS partners directly with communities where it operates to build tailored workforce programs, including training initiatives, educator professional development, and workshops for residents.
+**Workforce Development Regional Engagement**: AWS partners directly with communities where it operates to build tailored workforce programs, including training initiatives, educator professional development, and workshops for residents.
 
 [AWS Public Sector Blog](https://aws.amazon.com/blogs/publicsector/)
 [Workforce Development](https://www.aboutamazon.com/impact/empowerment/training-for-the-public)

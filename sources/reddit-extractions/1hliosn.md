@@ -58,9 +58,9 @@ Repeated questions about the post-exam discount prompted this short FAQ. It expl
 
 Official AWS resources:
 
-- **AWS Training and Certification** — https://aws.training — free — starting point the author gives for reaching the certification account.
-- **AWS Certification sign-in** — https://www.aws.training/SignIn?returnUrl=%2FCertification — free — sign-in route that redirects to Certmetrics; the URL in the post contains a stray closing brace and should be checked before publishing.
-- **Certmetrics: AWS certification benefit summary and terms** — https://www.certmetrics.com/amazon/candidate/benefit_summary.aspx — free to read — the author's cited source for non-transferability and benefit misuse terms.
+- **AWS Training and Certification**: https://aws.training (free): starting point the author gives for reaching the certification account.
+- **AWS Certification sign-in**: https://www.aws.training/SignIn?returnUrl=%2FCertification (free): sign-in route that redirects to Certmetrics; the URL in the post contains a stray closing brace and should be checked before publishing.
+- **Certmetrics: AWS certification benefit summary and terms**: https://www.certmetrics.com/amazon/candidate/benefit_summary.aspx (free to read): the author's cited source for non-transferability and benefit misuse terms.
 
 ## Community experiences
 

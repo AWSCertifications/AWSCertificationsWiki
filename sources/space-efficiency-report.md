@@ -117,7 +117,7 @@ Viewports tested: **1440, 1280, 1200, 1024, 768, 390, 320**.
 
 ```text
 pnpm validate
-validate: OK — 13 candidate exams, 6 retired/transition records, 5 vouchers (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries, 59 evidence sources
+validate: OK: 13 candidate exams, 6 retired/transition records, 5 vouchers (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries, 59 evidence sources
 
 pnpm check
 Result (39 files): 0 errors, 0 warnings, 0 hints
@@ -146,15 +146,15 @@ Root-relative asset/link leaks: 0
 
 ## Files changed
 
-- `astro.config.mjs` — registered the right-rail component override.
-- `src/components/PageTitle.astro` — suppresses the duplicate certificate H1 only.
-- `src/components/SitePageSidebar.astro` — new rail with the compact exam fact sheet, official links, related records and standard TOC.
-- `src/components/CertificationPage.astro` — compact certificate hero, status/quick-fact grids, compact sources/domains and removed duplicate inline guide nav.
-- `src/components/ExamStatusBanner.astro` — formatted lifecycle dates and tighter banner.
-- `src/styles/custom.css` — shell widths, semantic spacing tokens, responsive rail behaviour, directory-row catalogue, updates bulletin, pathway stage markers, list-measure fixes and typography/table rhythm.
-- `DESIGN.md` — layout section and change log aligned with the new shell; content/data rules unchanged.
-- `sources/space-efficiency-audit.md` — full route inventory and 1440px review record.
-- `sources/space-efficiency-screenshots/` — 1440px full-page captures for all 77 routes, responsive captures, and theme/interaction evidence.
+- `astro.config.mjs`: registered the right-rail component override.
+- `src/components/PageTitle.astro`: suppresses the duplicate certificate H1 only.
+- `src/components/SitePageSidebar.astro`: new rail with the compact exam fact sheet, official links, related records and standard TOC.
+- `src/components/CertificationPage.astro`: compact certificate hero, status/quick-fact grids, compact sources/domains and removed duplicate inline guide nav.
+- `src/components/ExamStatusBanner.astro`: formatted lifecycle dates and tighter banner.
+- `src/styles/custom.css`: shell widths, semantic spacing tokens, responsive rail behaviour, directory-row catalogue, updates bulletin, pathway stage markers, list-measure fixes and typography/table rhythm.
+- `DESIGN.md`: layout section and change log aligned with the new shell; content/data rules unchanged.
+- `sources/space-efficiency-audit.md`: full route inventory and 1440px review record.
+- `sources/space-efficiency-screenshots/`: 1440px full-page captures for all 77 routes, responsive captures, and theme/interaction evidence.
 
 ## Remaining limitations
 

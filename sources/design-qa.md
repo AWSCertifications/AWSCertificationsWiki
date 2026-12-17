@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
   Done in 1.5s using pnpm v10.34.9
 
 pnpm validate
-  validate: OK — 13 candidate exams, 6 retired/transition records, 5 vouchers
+  validate: OK: 13 candidate exams, 6 retired/transition records, 5 vouchers
   (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries,
   59 evidence sources
 
@@ -109,15 +109,15 @@ The 15px difference observed in automation is the Windows scrollbar.
 
 ## Screenshots
 
-- `reference-desktop.png`, `reference-mobile.png` — live MSFTHub.
-- `aws-before-desktop.png`, `aws-before-mobile.png` — pre-pass AWS.
+- `reference-desktop.png`, `reference-mobile.png`: live MSFTHub.
+- `aws-before-desktop.png`, `aws-before-mobile.png`: pre-pass AWS.
 - `aws-after-desktop-light.png`, `aws-after-desktop-dark.png`,
-  `aws-after-mobile-light.png`, `aws-after-mobile-dark.png` — final AWS.
-- `final-{page}-{theme}-{width}.png` — 76 current images for home, catalogue,
+  `aws-after-mobile-light.png`, `aws-after-mobile-dark.png`: final AWS.
+- `final-{page}-{theme}-{width}.png`: 76 current images for home, catalogue,
   certification, vouchers, community, updates, pathway and preparation.
-- `final-*-full-*.png` — full-page home, catalogue, certification, vouchers and updates.
+- `final-*-full-*.png`: full-page home, catalogue, certification, vouchers and updates.
 - `fidelity-after-menu-*`, `fidelity-after-search-*`, `fidelity-after-bookmarks-*`,
-  `fidelity-after-home-dark-toggle-1280.png` — interaction evidence.
+  `fidelity-after-home-dark-toggle-1280.png`: interaction evidence.
 
 The OpenCode browser-debug overlay is visible in some raw captures but is not page
 content; it is ignored in the comparison.

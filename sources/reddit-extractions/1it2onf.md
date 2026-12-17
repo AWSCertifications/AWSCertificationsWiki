@@ -57,26 +57,26 @@ A zero-cost on-ramp for people with no AWS background who want to reach the poin
 
 Official AWS resources:
 
-- **AWS Educate** — https://aws.amazon.com/education/awseducate/ — free — starting point; hundreds of hours of beginner content plus labs in a provided console.
-- **AWS Educate badge catalogue (Credly)** — https://www.credly.com/organizations/amazon-web-services/collections/aws-educate-program/badge_templates — free — the post calls this "10 free badges"; the companion post says 11. Count is unverified.
-- **Cloud Essentials - Knowledge Badge Readiness Path** — https://skillbuilder.aws/learning-plan/XKS3J4FAS7/cloud-essentials--knowledge-badge-readiness-path--includes-labs/Y4YASRJEVX — free tier — includes foundational material, cloud job roles, Cloud Practitioner Essentials and cloud economics.
-- **AWS Knowledge: Cloud Essentials badge** — https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-cloud-essentials — free — awarded after the unproctored assessment.
-- **AWS Cloud Quest: Cloud Practitioner** — https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT — mixed free/paid — gamified, console-based challenges; see outdated-information note about tier changes.
-- **AWS Cloud Quest: Cloud Practitioner badge** — https://www.credly.com/org/amazon-web-services/badge/aws-cloud-quest-cloud-practitioner — free — issued on completing all quest assignments.
-- **AWS SimuLearn: Generative AI Practitioner** — https://skillbuilder.aws/learning-plan/3HCD821CNZ/aws-simulearn-generative-ai-practitioner/BFKGA5VM8H — mixed free/paid — author flags that access has moved between free and subscription tiers over time.
-- **AWS Cloud Quest: Generative AI Practitioner** — https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83V — mixed free/paid — alternative to SimuLearn; do one or the other.
-- **AWS Cloud Quest: Generative AI Practitioner badge** — https://www.credly.com/org/amazon-web-services/badge/aws-cloud-quest-generative-ai-practitioner — free — badge for the above.
-- **AWS Card Clash** — https://skillbuilder.aws/search?page=1&typeId=aws_card_clash — mixed — game-style learning; no badge, no certification mapping.
-- **AWS Skill Builder Trivia** — https://explore.skillbuilder.aws/learn/courses/22827/aws-skill-builder-trivia — free — quiz-game retention practice.
-- **AWS Training and Certification on Twitch** — https://twitch.tv/awstraininglive — free — live sessions on new services and skills; live-only, no structured archive described.
+- **AWS Educate**: https://aws.amazon.com/education/awseducate/ (free): starting point; hundreds of hours of beginner content plus labs in a provided console.
+- **AWS Educate badge catalogue (Credly)**: https://www.credly.com/organizations/amazon-web-services/collections/aws-educate-program/badge_templates (free): the post calls this "10 free badges"; the companion post says 11. Count is unverified.
+- **Cloud Essentials - Knowledge Badge Readiness Path**: https://skillbuilder.aws/learning-plan/XKS3J4FAS7/cloud-essentials--knowledge-badge-readiness-path--includes-labs/Y4YASRJEVX (free tier): includes foundational material, cloud job roles, Cloud Practitioner Essentials and cloud economics.
+- **AWS Knowledge: Cloud Essentials badge**: https://www.credly.com/org/amazon-web-services/badge/aws-knowledge-cloud-essentials (free): awarded after the unproctored assessment.
+- **AWS Cloud Quest: Cloud Practitioner**: https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT (mixed free/paid): gamified, console-based challenges; see outdated-information note about tier changes.
+- **AWS Cloud Quest: Cloud Practitioner badge**: https://www.credly.com/org/amazon-web-services/badge/aws-cloud-quest-cloud-practitioner (free): issued on completing all quest assignments.
+- **AWS SimuLearn: Generative AI Practitioner**: https://skillbuilder.aws/learning-plan/3HCD821CNZ/aws-simulearn-generative-ai-practitioner/BFKGA5VM8H (mixed free/paid): author flags that access has moved between free and subscription tiers over time.
+- **AWS Cloud Quest: Generative AI Practitioner**: https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83V (mixed free/paid): alternative to SimuLearn; do one or the other.
+- **AWS Cloud Quest: Generative AI Practitioner badge**: https://www.credly.com/org/amazon-web-services/badge/aws-cloud-quest-generative-ai-practitioner (free): badge for the above.
+- **AWS Card Clash**: https://skillbuilder.aws/search?page=1&typeId=aws_card_clash (mixed): game-style learning; no badge, no certification mapping.
+- **AWS Skill Builder Trivia**: https://explore.skillbuilder.aws/learn/courses/22827/aws-skill-builder-trivia (free): quiz-game retention practice.
+- **AWS Training and Certification on Twitch**: https://twitch.tv/awstraininglive (free): live sessions on new services and skills; live-only, no structured archive described.
 
 Community and third-party resources:
 
-- **Adrian Cantrill - Tech Fundamentals** — https://learn.cantrill.io/p/tech-fundamentals — price not stated in the post (listed inside the free roadmap; verify before labelling free) — recommended foundation for people with no IT background; the author calls it optional but recommended.
-- **Cross-reference: 10 basic free labs for Cloud Practitioner** — https://www.reddit.com/r/AWSCertifications/comments/1mj962d/10_basic_free_labs_for_cloud_practitioner/ — free — the hands-on step of the path.
-- **Cross-reference: SAA resource guide** — https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/ — free — where the author sends readers after this path.
-- **AWS Educate student content portal (comment addition)** — https://www.awseducate.com/student/s/content — free — offered as the working entry point when Credly badge links failed for a commenter.
-- **Trainocate "top AWS certifications" article (comment addition)** — https://trainocate.com.my/top-aws-certifications/ — free to read; vendor marketing content — cited by a commenter as a resource list. Low editorial value; verify claims independently before using.
+- **Adrian Cantrill - Tech Fundamentals**: https://learn.cantrill.io/p/tech-fundamentals (price not stated in the post (listed inside the free roadmap; verify before labelling free)): recommended foundation for people with no IT background; the author calls it optional but recommended.
+- **Cross-reference: 10 basic free labs for Cloud Practitioner**: https://www.reddit.com/r/AWSCertifications/comments/1mj962d/10_basic_free_labs_for_cloud_practitioner/ (free): the hands-on step of the path.
+- **Cross-reference: SAA resource guide**: https://www.reddit.com/r/AWSCertifications/comments/1d5kkuw/aws_certified_solutions_architect_associate/ (free): where the author sends readers after this path.
+- **AWS Educate student content portal (comment addition)**: https://www.awseducate.com/student/s/content (free): offered as the working entry point when Credly badge links failed for a commenter.
+- **Trainocate "top AWS certifications" article (comment addition)**: https://trainocate.com.my/top-aws-certifications/ (free to read; vendor marketing content): cited by a commenter as a resource list. Low editorial value; verify claims independently before using.
 
 ## Community experiences
 
@@ -88,12 +88,12 @@ Community and third-party resources:
 
 ## Useful comments and corrections
 
-- `u/Dangerous-Meat4066` (2025-05-22) — https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/mtqal15/ — reports the foundational and associate free-voucher rewards had ended. Directly affects the post's motivational premise; do not promise vouchers.
-- `u/flipflapslap` (2026-03-08) — https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/o9c4h5p/ — Credly badge links error out; use the AWS Educate portal instead. `u/madrasi2021` replied the same day accepting that URLs drift and free content can become paid.
-- `u/madrasi2021` (2025-03-25) — https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/mjp3d0h/ — advises skipping the foundation exam and using the voucher on associate instead. Opinion, and tied to a 2025 voucher scheme.
-- `u/soulker0609` (2025-04-22) — https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/moiuav4/ — describes using a 50% voucher for CLF-C02 and reserving a 100% voucher for associate. Illustrates the 2025 scheme; eligibility has since changed per the comment above.
-- `u/Think_Experience1257` (2026-05-17) and `u/Zealousideal-End3405` (2026-07-12) — both ask whether the path still holds in 2026 / after a year. No substantive author re-audit in the brief; treat currency as unresolved.
-- `u/PerspectiveNo8537` (2025-04-28) — https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/mpetegi/ — used the path after passing CCP to close foundational gaps; a real use case for the "don't skip the basics" argument.
+- `u/Dangerous-Meat4066` (2025-05-22), https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/mtqal15/: reports the foundational and associate free-voucher rewards had ended. Directly affects the post's motivational premise; do not promise vouchers.
+- `u/flipflapslap` (2026-03-08), https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/o9c4h5p/: Credly badge links error out; use the AWS Educate portal instead. `u/madrasi2021` replied the same day accepting that URLs drift and free content can become paid.
+- `u/madrasi2021` (2025-03-25), https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/mjp3d0h/: advises skipping the foundation exam and using the voucher on associate instead. Opinion, and tied to a 2025 voucher scheme.
+- `u/soulker0609` (2025-04-22), https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/moiuav4/: describes using a 50% voucher for CLF-C02 and reserving a 100% voucher for associate. Illustrates the 2025 scheme; eligibility has since changed per the comment above.
+- `u/Think_Experience1257` (2026-05-17) and `u/Zealousideal-End3405` (2026-07-12): both ask whether the path still holds in 2026 / after a year. No substantive author re-audit in the brief; treat currency as unresolved.
+- `u/PerspectiveNo8537` (2025-04-28), https://www.reddit.com/r/AWSCertifications/comments/1it2onf/absolute_beginners_guide_to_starting_on_aws_and/mpetegi/: used the path after passing CCP to close foundational gaps; a real use case for the "don't skip the basics" argument.
 - Two deleted comments and several one-word replies carry no extractable content.
 
 ## Outdated information
@@ -113,7 +113,7 @@ Community and third-party resources:
 - Confirm current AWS Educate badge count and whether badges still feed the Emerging Talent Community.
 - Confirm whether any exam discount or voucher pathway currently exists for learners; make no promises.
 - Confirm Adrian Cantrill Tech Fundamentals pricing before labelling it free.
-- Confirm AWS Educate no longer requires a credit card and that labs still run in a provided environment (a 2024 comment reported some labs replaced by simulations requiring a personal account — see the companion beginner post).
+- Confirm AWS Educate no longer requires a credit card and that labs still run in a provided environment (a 2024 comment reported some labs replaced by simulations requiring a personal account, see the companion beginner post).
 - Confirm the "skip Cloud Practitioner" advice is still the author's current position, or present it as one community opinion.
 
 ## Proposed destination page

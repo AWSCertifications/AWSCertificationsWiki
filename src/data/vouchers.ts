@@ -129,7 +129,7 @@ export const VOUCHERS: VoucherEntry[] = [
     availabilityStatus: 'active',
     discountLabel: 'Conditional certification exam voucher (amount not guaranteed in the 2026 terms)',
     eligibility:
-      'Employees of an AWS Partner registered with the AWS Partner Network. Register for an APCR programme, complete more than 50% of the assigned self-paced learning plan, and attend more than one live session. One voucher per participant while supplies last.',
+      'Employees aged 18+ of an AWS Partner registered with the AWS Partner Network. AWS employees, immediate family members and household members are not eligible. Register for an APCR programme, complete more than 50% of the assigned self-paced learning plan, and attend more than one live session. One voucher per participant while supplies last.',
     eligibleAudience:
       'Employees of AWS Partner Network organisations. Registering for an APCR training cohort does not by itself guarantee a voucher.',
     countryOrRegion:
@@ -223,18 +223,19 @@ export const VOUCHERS: VoucherEntry[] = [
     id: 'cee-ai-get-certified-2026',
     title: 'AWS AI Get Certified Challenge for Central and Eastern Europe',
     availabilityStatus: 'closed-to-new-purchases',
-    discountLabel: '50% off one AWS AI/ML certification exam for eligible participants',
+    discountLabel:
+      '50% off one eligible AI/ML certification exam (AIF-C01, Machine Learning Engineer - Associate, or AIP-C01) for eligible participants',
     eligibility:
-      'Developers residing in the listed Central and Eastern European countries who registered by the deadline, completed the learning programme, and passed the pre-assessment. One voucher per person.',
+      'Developers aged 18+ residing in the listed Central and Eastern European countries who registered by 2026-08-25, completed the learning period, and scored at least 80% on the exam pre-test. One voucher per customer and account, limited to the first 5,000 eligible participants and while supplies last. Registration is closed.',
     eligibleAudience:
-      'Registered participants in the Central and Eastern Europe challenge who completed the learning programme and passed the pre-assessment. Registration is closed.',
+      'Registered participants in the Central and Eastern Europe challenge who completed the learning programme and scored at least 80% on the pre-test. Registration is closed.',
     countryOrRegion:
       'Albania, Armenia, Azerbaijan, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Greece, Hungary, Kosovo, Malta, Moldova, Mongolia, Montenegro, North Macedonia, Romania, Serbia, Slovakia, Slovenia, and Ukraine',
     geographicRestrictions:
-      'Limited to residents of the listed Central and Eastern European countries.',
+      'Limited to residents of the listed Central and Eastern European countries and excludes residents located in Argentina, Brazil, France, Germany, Italy, Mexico, Quebec, Russia, Cuba, Iran, North Korea, Syria and the Crimea region.',
     examLevels: ['Foundational', 'Associate', 'Professional'],
     startsAt: '2026-06-30',
-    expiresAt: '2026-08-25',
+    expiresAt: '2027-01-30',
     purchaseDeadline: null,
     participationDeadline: '2026-08-25',
     participationDeadlineLabel: 'Registration closed',
@@ -249,7 +250,7 @@ export const VOUCHERS: VoucherEntry[] = [
     evidence: evidenceByIds(['builder-aws-get-certified-cee']),
     verificationStatus: 'verified',
     notes:
-      'Applications closed on 2026-08-25; the AWS page says registration had been expected to close on 15 August but records 25 August as the deadline. Registered participants may still receive a voucher after the December 2026 pre-assessment. No new registrations are accepted and no replacement programme is stated.',
+      'Checked 2026-12-16. Registration opened 2026-06-30 and closed 2026-08-25 at 5:00 PM CEST. Limited to the first 5,000 eligible participants, one benefit per customer and account while supplies last. Registrants complete the September-November 2026 learning period and score at least 80% on the applicable exam pre-test to receive 3 months of premium Skill Builder access and a 50% discount voucher for one of AIF-C01, Machine Learning Engineer - Associate, or AIP-C01 (standard USD 100/150/300; discounted USD 50/75/150). Voucher must be used on or before 2027-01-30, cannot be used for beta exams, and may not be combined with other offers. Certification registration and exams were scheduled for November-December 2026. No new registrations; no replacement programme is stated.',
     sourceIds: ['builder-aws-get-certified-cee'],
   },
 ];

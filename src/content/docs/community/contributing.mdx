@@ -4,6 +4,7 @@ description: How to report an issue, make a small browser edit, or work locally 
 ---
 
 import { withBase } from '../../../lib/paths';
+import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 This wiki is community-maintained. Anyone can report a fix, suggest a new resource or correct a mistake. The maintainer owns merge and publication decisions, and every material fact needs a source before it goes live.
 
@@ -68,7 +69,7 @@ Do not use the browser editor for exam or voucher facts, `src/data/` changes, ne
    pnpm dev
    ```
 
-   Open [http://localhost:4321/AWSCertificationsWiki/](http://localhost:4321/AWSCertificationsWiki/). The production base path is `/AWSCertificationsWiki`, so local URLs include it too.
+   Open `http://localhost:4321/AWSCertificationsWiki/`. The production base path is `/AWSCertificationsWiki`, so local URLs include it too.
 
 4. **Edit the relevant file.** Public pages are in `src/content/docs/`. Structured exam and voucher records are in `src/data/`. Shared UI is in `src/components/`, and base-path helpers are in `src/lib/`. The repository map below shows the main locations.
 
@@ -314,6 +315,8 @@ These are useful without being large. A small, well-sourced fix is easier to rev
 
 ## Sources
 
+<SourceAttribution label="View sources and verification">
+
 - [archived contributor guide](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/contributor-guide.md), historical migration reference reviewed 2026-12-02. It is not authority for the current workflow.
 - [AGENTS.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/AGENTS.md) and [CONTRIBUTING.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTING.md) for the project's factual-integrity, safety and review rules.
 - [Package manifest](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/package.json), [Node version file](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/.node-version) and [Astro config](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/astro.config.mjs) for the commands, pinned pnpm version, edit link and site base path.
@@ -321,4 +324,6 @@ These are useful without being large. A small, well-sourced fix is easier to rev
 - [README.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/README.md) for the local development and command reference.
 - Reddit policy threads cited on the <a href={withBase('/community/rules/')}>community rules page</a> for the dump, voucher and promotion rules summarized here.
 
-Last reviewed: 2026-12-05.
+Last reviewed: 2026-12-05; local development URL formatting and link-check workflow description updated 2026-12-16.
+
+</SourceAttribution>

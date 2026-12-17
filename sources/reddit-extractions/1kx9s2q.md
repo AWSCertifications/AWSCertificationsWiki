@@ -55,9 +55,9 @@ Daily repeat questions about what happened to ETC vouchers prompted this FAQ. It
 
 Official AWS resources:
 
-- **AWS Educate** — http://awseducate.com — free — entry point for the free learning that can lead to an ETC invitation; the post uses the misspelled display text "AWSEdcuate.com" but the link resolves to AWS Educate.
-- **AWS Educate learner FAQs, Emerging Talent Community section** — https://www.awseducate.com/student/s/learner-faqs#emerging-talent-community — free — source of the quoted statement that points do not expire and can be accumulated for later rewards. This is an official page but its current text must be rechecked.
-- **AWS Educate ETC activity detail (rewards-change notice)** — https://www.awseducate.com/student/s/etc-content-details?content-id=a1daq000000x16XAAQ — free — the author cites this activity page for the notice that AWS reserves the right to remove rewards.
+- **AWS Educate**: http://awseducate.com (free): entry point for the free learning that can lead to an ETC invitation; the post uses the misspelled display text "AWSEdcuate.com" but the link resolves to AWS Educate.
+- **AWS Educate learner FAQs, Emerging Talent Community section**: https://www.awseducate.com/student/s/learner-faqs#emerging-talent-community (free): source of the quoted statement that points do not expire and can be accumulated for later rewards. This is an official page but its current text must be rechecked.
+- **AWS Educate ETC activity detail (rewards-change notice)**: https://www.awseducate.com/student/s/etc-content-details?content-id=a1daq000000x16XAAQ (free): the author cites this activity page for the notice that AWS reserves the right to remove rewards.
 
 ## Community experiences
 

@@ -1,0 +1,81 @@
+---
+import type { CertificationProfile } from '../../data/certification-content';
+import { getPublicLifecycle, type ExamLifecycle, type ExamMeta } from '../../data/exams';
+import { publicValue } from '../../data/evidence';
+import BookmarkButton from '../BookmarkButton.astro';
+import ExamBadge from '../ExamBadge.astro';
+
+interface Props {
+  exam: ExamMeta;
+  profile: CertificationProfile;
+}
+
+const { exam, profile } = Astro.props;
+const lifecycle = getPublicLifecycle(exam);
+
+const lifecycleLabels: Record<ExamLifecycle, string> = {
+  current: 'Current exam',
+  new: 'New exam',
+  beta: 'Beta exam',
+  retiring: 'Retiring exam',
+  retired: 'Retired exam',
+  unknown: 'Lifecycle unverified',
+};
+
+const isHttpUrl = (value: string | null): value is string =>
+  value !== null && /^https?:\/\//i.test(value);
+
+const officialGuideUrl = publicValue(exam.officialGuideUrl);
+const officialPageUrl = publicValue(exam.officialPageUrl);
+const heroGuideUrl = isHttpUrl(officialGuideUrl)
+  ? officialGuideUrl
+  : isHttpUrl(officialPageUrl)
+    ? officialPageUrl
+    : null;
+const heroGuideLabel = isHttpUrl(officialGuideUrl)
+  ? 'Open the official exam guide'
+  : 'Open the AWS certification page';
+const heroSecondaryUrl =
+  isHttpUrl(officialPageUrl) && officialPageUrl !== heroGuideUrl ? officialPageUrl : null;
+const heroSecondaryLabel = 'AWS certification page';
+---
+
+<header class="cert-hero" id="overview">
+  <div class="cert-hero__badge">
+    <ExamBadge code={exam.code} tier={exam.tier} label={`${exam.title} (${exam.code})`} />
+  </div>
+
+  <div class="cert-hero__content">
+    <p class="cert-hero__eyebrow">
+      <span class="cert-hero__tier">{exam.tier} tier</span>
+      <span aria-hidden="true">·</span>
+      <span>AWS Certification</span>
+    </p>
+    <h1 class="cert-hero__title" id="_top">{exam.title}</h1>
+
+    <p class="cert-hero__meta">
+      <span class="cert-hero__code">{exam.code}</span>
+      <span aria-hidden="true">·</span>
+      <span class="cert-hero__lifecycle" data-lifecycle={lifecycle ?? 'unknown'}>
+        <span class="cert-hero__dot" aria-hidden="true"></span>
+        {lifecycle ? lifecycleLabels[lifecycle] : 'Lifecycle unverified'}
+      </span>
+    </p>
+
+    <p class="cert-hero__description">{profile.heroSummary}</p>
+
+    <div class="cert-hero__actions">
+      {heroGuideUrl && (
+        <a class="cert-hero__cta" href={heroGuideUrl}>
+          {heroGuideLabel} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {heroSecondaryUrl && (
+        <a class="cert-hero__secondary" href={heroSecondaryUrl}>
+          {heroSecondaryLabel} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      <BookmarkButton title={exam.title} url={Astro.url.pathname} />
+    </div>
+  </div>
+</header>

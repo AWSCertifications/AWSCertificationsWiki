@@ -35,7 +35,7 @@ The six candidate records without a verified release date are AIF-C01, SAA-C03, 
 
 ## Candidate records
 
-### AIB-C01 — AWS Certified AI Business Strategist
+### AIB-C01: AWS Certified AI Business Strategist
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Evidence:
 
 The Exam Prep Plan labels some trainings as subscription content. The full Official Practice Exam is not available during beta. The Early Adopter badge deadline remains 2027-02-15; no GA date is inferred.
 
-### CLF-C02 — AWS Certified Cloud Practitioner
+### CLF-C02: AWS Certified Cloud Practitioner
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ The Exam Prep Plan labels some trainings as subscription content. The full Offic
 
 Notes: the AWS page says the Italian and German exam versions retire after 2026-12-31. That is a language-version retirement, not an exam retirement. The exam remains current in the other listed languages.
 
-### AIF-C01 — AWS Certified AI Practitioner
+### AIF-C01: AWS Certified AI Practitioner
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ Notes: the AWS page says the Italian and German exam versions retire after 2026-
 
 Notes: the page says the Italian and German versions retire after 2026-10-15. That date passed before the 2026-12-04 maintenance review; the language versions are now retired, while the exam remains current in the other listed languages. The Reddit thread's beta-era price and voucher discussion is historical and is not used.
 
-### SAA-C03 — AWS Certified Solutions Architect - Associate
+### SAA-C03: AWS Certified Solutions Architect - Associate
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ Notes: the page says the Italian and German versions retire after 2026-10-15. Th
 
 Notes: the page says the Italian version retires after 2026-12-31. The exam remains current in the other languages.
 
-### DVA-C03 — AWS Certified Developer - Associate
+### DVA-C03: AWS Certified Developer - Associate
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -136,7 +136,7 @@ Transition evidence:
 - https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/ (2026-09-01): DVA-C03 GA delivery begins 2026-12-01; DVA-C02 last day 2026-11-30.
 - https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/ (2026-10-27): repeats the DVA-C02 last day as 2026-11-30.
 
-### SOA-C03 — AWS Certified CloudOps Engineer - Associate
+### SOA-C03: AWS Certified CloudOps Engineer - Associate
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -153,7 +153,7 @@ Transition evidence:
 
 Notes: the comparison page states SOA-C02 was in use until 2025-09-29 and SOA-C03 was in use beginning 2025-09-30. The page explicitly says the certification was formerly AWS Certified SysOps Administrator - Associate. The page also says the Simplified Chinese and Korean versions retire after 2026-11-19; that date has passed relative to the reference date, and the exam remains current in English and Japanese.
 
-### DEA-C01 — AWS Certified Data Engineer - Associate
+### DEA-C01: AWS Certified Data Engineer - Associate
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -168,7 +168,7 @@ Notes: the comparison page states SOA-C02 was in use until 2025-09-29 and SOA-C0
 | Release date | Pending | No primary first-delivery statement retrieved |
 | Domains | 34 / 26 / 22 / 18 | DEA-C01 guide |
 
-### MLA-C02 — AWS Certified Machine Learning Engineer - Associate
+### MLA-C02: AWS Certified Machine Learning Engineer - Associate
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -188,7 +188,7 @@ Transition evidence:
 - https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/ (2026-09-01): beta registration opened 2026-09-01; MLA-C01 English last day 2026-09-28; beta delivery began 2026-09-29; MLA-C02 GA delivery begins 2027-01-14; MLA-C01 retires in all languages on 2027-01-14.
 - AWS page comparison table: MLA-C02 beta is 170 minutes, 85 questions, USD 75; MLA-C01 current is 130 minutes, 65 questions, USD 150.
 
-### SAP-C03 — AWS Certified Solutions Architect - Professional
+### SAP-C03: AWS Certified Solutions Architect - Professional
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -208,7 +208,7 @@ Transition evidence:
 - https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/ (2026-09-01): registration opens 2026-10-27; SAP-C02 last day 2026-11-16; SAP-C03 GA delivery begins 2026-11-17.
 - https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/ (2026-10-27): repeats the SAP-C02 last day as 2026-11-16.
 
-### DOP-C02 — AWS Certified DevOps Engineer - Professional
+### DOP-C02: AWS Certified DevOps Engineer - Professional
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -225,7 +225,7 @@ Transition evidence:
 
 Notes: the page says the Korean version retires after 2026-12-31. The exam remains current in the other languages.
 
-### AIP-C01 — AWS Certified Generative AI Developer - Professional
+### AIP-C01: AWS Certified Generative AI Developer - Professional
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -242,7 +242,7 @@ Notes: the page says the Korean version retires after 2026-12-31. The exam remai
 
 Notes: the beta exam was 205 minutes and 85 questions, per the November 2025 AWS announcement. The standard exam is 180 minutes and 75 questions. The beta ended 2026-03-31. The Reddit thread's "AP1-C01" is not an AWS code; AWS uses AIP-C01 only.
 
-### SCS-C03 — AWS Certified Security - Specialty
+### SCS-C03: AWS Certified Security - Specialty
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -259,7 +259,7 @@ Notes: the beta exam was 205 minutes and 85 questions, per the November 2025 AWS
 
 Notes: the page says the Simplified Chinese, Spanish (Latin America) and Portuguese (Brazil) versions retire after 2026-12-31. The exam remains current in English, Japanese and Korean.
 
-### ANS-C01 — AWS Certified Advanced Networking - Specialty
+### ANS-C01: AWS Certified Advanced Networking - Specialty
 
 | Field | Verified value | Evidence |
 | --- | --- | --- |
@@ -296,12 +296,12 @@ Notes: the AWS page states the exam is being retired, the last day to take it is
 
 Evidence:
 
-- DVA-C02: last day 2026-11-30 — https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/ and https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/
-- SAP-C02: last day 2026-11-16 — same two announcements.
-- SOA-C02: last day 2025-09-29 — https://aws.amazon.com/blogs/training-and-certification/exam-update-and-new-name-for-operations-certification/
-- SCS-C02: last day 2025-12-01 — https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification
-- MLA-C01: English last day 2026-09-28; all-language retirement 2027-01-14 — https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/
-- MLS-C01: last day 2026-03-31 — https://aws.amazon.com/certification/certified-machine-learning-specialty/ and the October 2025 announcement.
+- DVA-C02: last day 2026-11-30: https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/ and https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/
+- SAP-C02: last day 2026-11-16: same two announcements.
+- SOA-C02: last day 2025-09-29: https://aws.amazon.com/blogs/training-and-certification/exam-update-and-new-name-for-operations-certification/
+- SCS-C02: last day 2025-12-01: https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification
+- MLA-C01: English last day 2026-09-28; all-language retirement 2027-01-14: https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/
+- MLS-C01: last day 2026-03-31: https://aws.amazon.com/certification/certified-machine-learning-specialty/ and the October 2025 announcement.
 
 Historical guide availability:
 

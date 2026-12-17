@@ -57,27 +57,27 @@ This guide was created for the then-new AWS Certified Data Engineer - Associate 
 
 **Official AWS resources**
 
-- **AWS Certified Data Engineer - Associate** — https://aws.amazon.com/certification/certified-data-engineer-associate/ — free — certification page; the "Prepare for the exam" section is the starting point.
-- **DEA Official Exam Guide** — https://docs.aws.amazon.com/aws-certification/latest/examguides/data-engineer-associate-01.html — free — domain, skill and task reference; confirm that the January 2026 update is reflected.
-- **Fundamentals of Data Analytics on AWS, Part 1** — https://explore.skillbuilder.aws/learn/course/internal/view/elearning/18437/fundamentals-of-analytics-on-aws-part-1 — free — beginner-level analytics foundation.
-- **Fundamentals of Data Analytics on AWS, Part 2** — https://explore.skillbuilder.aws/learn/course/internal/view/elearning/18440/fundamentals-of-analytics-on-aws-part-2 — free — continuation of the beginner analytics course.
-- **Exam Prep Standard Course: AWS Certified Data Engineer - Associate (DEA-C01)** — https://explore.skillbuilder.aws/learn/course/internal/view/elearning/18546/exam-prep-standard-course-aws-certified-data-engineer-associate-dea-c01 — free — blended exam-prep course covering domains at a high level.
-- **Exam Prep Enhanced Course: AWS Certified Data Engineer - Associate (DEA-C01)** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/18603/exam-prep-enhanced-course-aws-certified-data-engineer-associate-dea-c01-english — paid or subscription — added features and lab access; the former seven-day trial was already gone.
-- **AWS Certified Data Engineer - Associate Official Practice Question Set (DEA-C01)** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/16985/aws-certified-data-engineer-associate-official-practice-question-set-dea-c01-english — free — 20 official questions.
-- **Exam Prep Official Pretest: AWS Certified Data Engineer - Associate (DEA-C01)** — https://explore.skillbuilder.aws/learn/course/external/view/elearning/18609/exam-prep-official-pretest-aws-certified-data-engineer-associate-dea-c01-english — paid or subscription — fuller official practice; the former trial is not assumed.
+- **AWS Certified Data Engineer - Associate**: https://aws.amazon.com/certification/certified-data-engineer-associate/ (free): certification page; the "Prepare for the exam" section is the starting point.
+- **DEA Official Exam Guide**: https://docs.aws.amazon.com/aws-certification/latest/examguides/data-engineer-associate-01.html (free): domain, skill and task reference; confirm that the January 2026 update is reflected.
+- **Fundamentals of Data Analytics on AWS, Part 1**: https://explore.skillbuilder.aws/learn/course/internal/view/elearning/18437/fundamentals-of-analytics-on-aws-part-1 (free): beginner-level analytics foundation.
+- **Fundamentals of Data Analytics on AWS, Part 2**: https://explore.skillbuilder.aws/learn/course/internal/view/elearning/18440/fundamentals-of-analytics-on-aws-part-2 (free): continuation of the beginner analytics course.
+- **Exam Prep Standard Course: AWS Certified Data Engineer - Associate (DEA-C01)**: https://explore.skillbuilder.aws/learn/course/internal/view/elearning/18546/exam-prep-standard-course-aws-certified-data-engineer-associate-dea-c01 (free): blended exam-prep course covering domains at a high level.
+- **Exam Prep Enhanced Course: AWS Certified Data Engineer - Associate (DEA-C01)**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/18603/exam-prep-enhanced-course-aws-certified-data-engineer-associate-dea-c01-english (paid or subscription): added features and lab access; the former seven-day trial was already gone.
+- **AWS Certified Data Engineer - Associate Official Practice Question Set (DEA-C01)**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/16985/aws-certified-data-engineer-associate-official-practice-question-set-dea-c01-english (free): 20 official questions.
+- **Exam Prep Official Pretest: AWS Certified Data Engineer - Associate (DEA-C01)**: https://explore.skillbuilder.aws/learn/course/external/view/elearning/18609/exam-prep-official-pretest-aws-certified-data-engineer-associate-dea-c01-english (paid or subscription): fuller official practice; the former trial is not assumed.
 
 **Community and third-party resources**
 
-- **QA Learn DEA course** — https://platform.qa.com/learning-paths/aws-certified-data-engineer-associate-dea-c01-certification-preparation-for-aws-1-12529/ — paid — the author's first choice when access is free; includes labs.
-- **Stephane Maarek and Frank Kane's DEA course on Udemy** — https://www.udemy.com/course/aws-data-engineer/ — paid — main paid video course; the author recommends buying through DataCumulus for coupons.
-- **Stephane Maarek's DataCumulus site** — https://courses.datacumulus.com/ — paid — coupon portal for Stephane's courses; not a free resource.
-- **TutorialsDojo DEA practice-exam sampler** — https://portal.tutorialsdojo.com/courses/free-aws-certified-data-engineer-associate-practice-exam-sampler/ — free — 20-question sampler.
-- **TutorialsDojo DEA full practice exam** — https://portal.tutorialsdojo.com/courses/aws-certified-data-engineer-associate-practice-exam-dea-c01/ — paid — full-length practice set.
-- **Neal Davis / Digital Cloud Training DEA practice exams** — https://www.udemy.com/course/aws-certified-data-engineer-associate-practice-exams-dea — paid — 150 questions according to the post.
-- **Stephane Maarek's DEA practice exams on Udemy** — https://www.udemy.com/course/practice-exams-aws-certified-data-engineer-associate-r/ — paid — four full practice exams of 65 questions each according to the post.
-- **Nikolai Schuler's DEA course on Udemy** — https://www.udemy.com/course/aws-certified-data-engineer-associate-dea-c01/ — paid — community-contributed video course, not an endorsement.
-- **Thomas Hass's DEA practice exams on Udemy** — https://www.udemy.com/course/practice-exams-aws-certified-data-engineer-associate/ — paid — community-contributed practice set, not an endorsement.
-- **Paweł Krakowiak's DEA practice exams on Udemy** — https://www.udemy.com/course/aws-certified-data-engineer-associate-dea-c01-exams/ — paid — community-contributed practice set, not an endorsement.
+- **QA Learn DEA course**: https://platform.qa.com/learning-paths/aws-certified-data-engineer-associate-dea-c01-certification-preparation-for-aws-1-12529/ (paid): the author's first choice when access is free; includes labs.
+- **Stephane Maarek and Frank Kane's DEA course on Udemy**: https://www.udemy.com/course/aws-data-engineer/ (paid): main paid video course; the author recommends buying through DataCumulus for coupons.
+- **Stephane Maarek's DataCumulus site**: https://courses.datacumulus.com/ (paid): coupon portal for Stephane's courses; not a free resource.
+- **TutorialsDojo DEA practice-exam sampler**: https://portal.tutorialsdojo.com/courses/free-aws-certified-data-engineer-associate-practice-exam-sampler/ (free): 20-question sampler.
+- **TutorialsDojo DEA full practice exam**: https://portal.tutorialsdojo.com/courses/aws-certified-data-engineer-associate-practice-exam-dea-c01/ (paid): full-length practice set.
+- **Neal Davis / Digital Cloud Training DEA practice exams**: https://www.udemy.com/course/aws-certified-data-engineer-associate-practice-exams-dea (paid): 150 questions according to the post.
+- **Stephane Maarek's DEA practice exams on Udemy**: https://www.udemy.com/course/practice-exams-aws-certified-data-engineer-associate-r/ (paid): four full practice exams of 65 questions each according to the post.
+- **Nikolai Schuler's DEA course on Udemy**: https://www.udemy.com/course/aws-certified-data-engineer-associate-dea-c01/ (paid): community-contributed video course, not an endorsement.
+- **Thomas Hass's DEA practice exams on Udemy**: https://www.udemy.com/course/practice-exams-aws-certified-data-engineer-associate/ (paid): community-contributed practice set, not an endorsement.
+- **Paweł Krakowiak's DEA practice exams on Udemy**: https://www.udemy.com/course/aws-certified-data-engineer-associate-dea-c01-exams/ (paid): community-contributed practice set, not an endorsement.
 
 ## Community experiences
 

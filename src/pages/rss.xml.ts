@@ -40,7 +40,7 @@ export const GET: APIRoute = async ({ site }) => {
   }));
 
   return rss({
-    title: 'AWS Certifications Wiki — verified changes',
+    title: 'AWS Certifications Wiki - verified changes',
     description:
       'Dated certification, exam-guide, retirement and voucher changes confirmed against official AWS or Pearson VUE sources.',
     site: homeUrl,

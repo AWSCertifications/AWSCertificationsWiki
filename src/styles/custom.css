@@ -10,7 +10,7 @@
 @import '@fontsource/ibm-plex-mono/latin-700.css';
 
 /* ==========================================================================
-   AWS Certifications Wiki — reference-led interface
+   AWS Certifications Wiki, reference-led interface
    --------------------------------------------------------------------------
    A close AWS adaptation of the MSFTHub discovery hierarchy: compact masthead,
    compact serif editorial headings, IBM Plex Sans interface, bordered cards,
@@ -393,7 +393,7 @@ body {
 }
 
 /* ==========================================================================
-   Masthead — 64px, search 288px, compact nav
+   Masthead: 64px, search 288px, compact nav
    ========================================================================== */
 
 .page > .header {
@@ -1106,7 +1106,7 @@ body[data-site-menu-open] {
 }
 
 /* ==========================================================================
-   Documentation shell — 240px sidebar, up to 896px article, 224px right rail
+   Documentation shell: 240px sidebar, up to 896px article, 224px right rail
    ========================================================================== */
 
 .main-frame {
@@ -1119,6 +1119,7 @@ main {
 
 .main-pane {
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 .sidebar-pane .sidebar-content {
@@ -1126,6 +1127,7 @@ main {
 }
 
 .content-panel {
+  min-width: 0;
   padding-block: var(--space-page-y);
 }
 
@@ -1140,6 +1142,7 @@ main {
 
 .sl-container {
   margin-inline: 0;
+  min-width: 0;
 }
 
 /* Documentation measure: 48rem at medium widths, 56rem on wide desktops,
@@ -1583,6 +1586,7 @@ main:has(.cert-page) .content-panel + .content-panel {
 .right-sidebar {
   width: 100% !important;
   max-width: 100% !important;
+  min-width: 0;
   border-inline-start-color: var(--atlas-border);
   background: var(--atlas-surface-muted);
 }
@@ -1612,12 +1616,39 @@ main:has(.cert-page) .content-panel + .content-panel {
 
 .right-sidebar-panel :where(a) {
   color: var(--atlas-ink-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-decoration: none;
 }
 
-.right-sidebar-panel :where(a):hover {
+.right-sidebar-panel starlight-toc nav a,
+.right-sidebar-panel nav a {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--atlas-ink-secondary);
+  text-decoration: none;
+}
+
+.right-sidebar-panel starlight-toc nav a:hover,
+.right-sidebar-panel nav a:hover {
+  background: var(--atlas-row-hover);
+  color: var(--atlas-ink);
+}
+
+.right-sidebar-panel starlight-toc nav a[aria-current='true'],
+.right-sidebar-panel nav a[aria-current='true'] {
+  background: var(--atlas-accent-soft);
+  box-shadow: inset 2px 0 0 var(--atlas-accent);
   color: var(--atlas-accent-text);
+  font-weight: 500;
+}
+
+.right-sidebar-panel starlight-toc nav a:focus-visible,
+.right-sidebar-panel nav a:focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: 2px;
 }
 
 .right-sidebar starlight-toc,
@@ -1929,10 +1960,6 @@ main:has(.cert-page) .cert-hero__actions .bookmark-control .bookmark-toggle {
   padding: 0.45rem 0.7rem;
   border-radius: var(--radius-sm);
   font-size: 0.85rem;
-}
-
-main:has(.cert-page) .cert-prose h2 {
-  font-size: 1.875rem;
 }
 
 @media (min-width: 50rem) and (max-width: 79.999rem) {
@@ -2397,11 +2424,145 @@ main:has(.voucher) footer.sl-flex {
   }
 }
 
-/* Certification guide headings at the narrowest phone width. "Documentation"
-   otherwise breaks mid-word at 320px because the display face is 30px. */
-@media (max-width: 22.5rem) {
-  main:has(.cert-page) .cert-prose h2 {
-    font-size: 1.35rem;
+/* Shared source attribution disclosure ---------------------------------- */
+
+.source-attribution {
+  min-width: 0;
+  margin-top: 0.75rem;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--radius-md);
+  background: var(--atlas-surface);
+  color: var(--atlas-ink);
+}
+
+.source-attribution + .source-attribution {
+  margin-top: 0.55rem;
+}
+
+.source-attribution > .source-attribution__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  color: var(--atlas-ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+  list-style: none;
+}
+
+.source-attribution > .source-attribution__summary::-webkit-details-marker {
+  display: none;
+}
+
+.source-attribution > .source-attribution__summary::marker {
+  content: '';
+}
+
+/* Starlight adds a chevron through summary::before. Keep it for other
+   disclosures, but use the single +/− indicator owned by this component. */
+.source-attribution > .source-attribution__summary::before {
+  content: none;
+  display: none;
+}
+
+.source-attribution > .source-attribution__summary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--atlas-ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.source-attribution[open] > .source-attribution__summary::after {
+  content: '−';
+}
+
+.source-attribution > .source-attribution__summary:hover {
+  background: var(--atlas-row-hover);
+}
+
+.source-attribution > .source-attribution__summary:focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: 2px;
+}
+
+.source-attribution__meta {
+  color: var(--atlas-ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.source-attribution__body {
+  min-width: 0;
+  padding: 0.65rem 0.8rem 0.8rem;
+  border-top: 1px solid var(--atlas-border);
+  color: var(--atlas-ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.source-attribution__body > :first-child {
+  margin-top: 0;
+}
+
+.source-attribution__body > :last-child {
+  margin-bottom: 0;
+}
+
+.source-attribution__body p {
+  max-width: 76ch;
+  margin: 0.45rem 0;
+}
+
+.source-attribution__body ul,
+.source-attribution__body ol {
+  margin: 0.45rem 0;
+  padding-inline-start: 1.25rem;
+}
+
+.source-attribution__body li {
+  margin: 0.3rem 0;
+}
+
+.source-attribution__body li > p {
+  margin: 0.25rem 0;
+}
+
+.source-attribution__body a {
+  color: var(--atlas-accent-text);
+  overflow-wrap: anywhere;
+}
+
+.source-attribution__body a:hover {
+  color: var(--atlas-accent-hover);
+}
+
+.source-attribution__body strong {
+  color: var(--atlas-ink);
+  font-weight: 600;
+}
+
+.source-attribution__body code {
+  font-size: 0.8125em;
+}
+
+@media (max-width: 40rem) {
+  .source-attribution > .source-attribution__summary {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .source-attribution__body {
+    padding: 0.6rem 0.65rem 0.7rem;
   }
 }
 

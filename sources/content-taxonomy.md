@@ -1,4 +1,4 @@
-# Content Taxonomy — AWSCertificationsWiki v2
+# Content Taxonomy: AWSCertificationsWiki v2
 
 Last updated: 2026-12-02 (Phase 2A)
 
@@ -59,16 +59,16 @@ Retired exam versions do not get standalone live guides in Phase 2A. They belong
 | Inventory | Reddit ID | Source category | Primary destination | Secondary destination |
 | --- | --- | --- | --- | --- |
 | 1 | `1q0vu4p` | vouchers | `/vouchers-discounts/` | `/updates/` |
-| 2 | `1d1xg1p` | certification-resources | `/foundational/cloud-practitioner/` | — |
-| 3 | `1eazhs2` | certification-resources | `/foundational/ai-practitioner/` | — |
-| 4 | `1d5kkuw` | certification-resources | `/associate/solutions-architect/` | — |
+| 2 | `1d1xg1p` | certification-resources | `/foundational/cloud-practitioner/` | N/A |
+| 3 | `1eazhs2` | certification-resources | `/foundational/ai-practitioner/` | N/A |
+| 4 | `1d5kkuw` | certification-resources | `/associate/solutions-architect/` | N/A |
 | 5 | `1db1vhf` | certification-resources | `/associate/developer/` | `/archive/` for DVA-C02 notes |
-| 6 | `195sbcj` | certification-resources | `/associate/data-engineer/` | — |
+| 6 | `195sbcj` | certification-resources | `/associate/data-engineer/` | N/A |
 | 7 | `1fn0hrw` | certification-resources | `/associate/machine-learning/` | `/archive/` for MLA-C01 notes |
 | 8 | `1ncudf1` | certification-resources | `/associate/cloudops/` | `/archive/` for SOA-C02 notes |
 | 9 | `1go5tv9` | certification-resources | `/professional/solutions-architect-pro/` | `/archive/` for SAP-C02 notes |
-| 10 | `1hpk48l` | certification-resources | `/professional/devops-engineer-pro/` | — |
-| 11 | `1ovzn53` | certification-resources | `/professional/genai-developer-pro/` | — |
+| 10 | `1hpk48l` | certification-resources | `/professional/devops-engineer-pro/` | N/A |
+| 11 | `1ovzn53` | certification-resources | `/professional/genai-developer-pro/` | N/A |
 | 12 | `1pahzk0` | certification-resources | `/specialty/security/` | `/archive/` for SCS-C02 notes |
 | 13 | `1iqaqck` | certification-resources | `/specialty/advanced-networking/` | `/archive/` if retirement confirmed |
 | 14 | `1l1pmnr` | exam-logistics | `/exam-results/` | `/faq/` |

@@ -1,0 +1,154 @@
+---
+import type { CertificationProfile } from '../../data/certification-content';
+import { getEvidence, type EvidenceSource } from '../../data/evidence';
+import type { ExamMeta } from '../../data/exams';
+import SourceAttribution from '../SourceAttribution.astro';
+
+export interface ThreadSource {
+  id: string;
+  author: string;
+  commentsReviewed?: number;
+  commentsAvailable?: number;
+}
+
+interface Props {
+  exam: ExamMeta;
+  profile: CertificationProfile;
+  threads: readonly ThreadSource[];
+}
+
+const { exam, profile, threads } = Astro.props;
+
+const isHttpUrl = (value: string | null): value is string =>
+  value !== null && /^https?:\/\//i.test(value);
+
+const officialSources: EvidenceSource[] = Array.from(
+  new Map(
+    exam.evidence
+      .filter(
+        (source) =>
+          (source.type === 'aws-official' || source.type === 'exam-provider') &&
+          isHttpUrl(source.url)
+      )
+      .map((source) => [source.id, source])
+  ).values()
+);
+
+const threadSources = threads
+  .map((thread) => {
+    const source = getEvidence(thread.id);
+    return source && isHttpUrl(source.url) ? { ...thread, source } : null;
+  })
+  .filter(
+    (thread): thread is ThreadSource & { source: EvidenceSource & { url: string } } =>
+      thread !== null
+  );
+
+const hasCommentCoverage = threadSources.some(
+  (thread) => thread.commentsReviewed !== undefined
+);
+
+const countLabel = (thread: ThreadSource): string => {
+  if (thread.commentsReviewed === undefined) return '';
+  const total =
+    thread.commentsAvailable === undefined ? '' : ` of ${thread.commentsAvailable}`;
+  return ` (${thread.commentsReviewed}${total} comments reviewed)`;
+};
+
+const lastVerified = exam.lastVerified ?? null;
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const formatDate = (value: string): string => {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
+};
+---
+
+<section class="cert-section" aria-labelledby="sources">
+  <div class="cert-section__head">
+    <h2 class="cert-section__title" id="sources">Sources</h2>
+    <span class="cert-section__kicker">Community and verification</span>
+  </div>
+
+  {officialSources.length > 0 && (
+    <SourceAttribution
+      label="View official sources and verification"
+      count={officialSources.length}
+      countLabel={officialSources.length === 1 ? 'source' : 'sources'}
+    >
+      <ul class="cert-sources">
+        {officialSources.map((source) => (
+          <li class="cert-sources__item">
+            <a class="cert-sources__link" href={source.url ?? undefined}>
+              {source.title} <span aria-hidden="true">↗</span>
+            </a>
+            {source.accessedAt && (
+              <p class="cert-sources__meta">
+                Official source accessed <time datetime={source.accessedAt}>{formatDate(source.accessedAt)}</time>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="cert-footer__verified">
+        Last verified:{' '}
+        <strong>{lastVerified ? formatDate(lastVerified) : 'not recorded'}</strong>. Fields without a
+        verified official source are hidden or marked pending.
+      </p>
+    </SourceAttribution>
+  )}
+
+  {officialSources.length === 0 && (
+    <p class="cert-section__pending">No official source is recorded for this page yet.</p>
+  )}
+
+  {threadSources.length > 0 && (
+    <SourceAttribution
+      label="View community experiences and discussion"
+      count={threadSources.length}
+      countLabel={threadSources.length === 1 ? 'thread' : 'threads'}
+    >
+      <p class="cert-section__note">
+        Anecdotal candidate reports from r/AWSCertifications, not official AWS guidance or a
+        representative sample. Preparation time, difficulty and scores varied widely. No recalled
+        exam questions are reproduced here.
+      </p>
+      <ul class="cert-sources">
+        {threadSources.map((thread) => (
+          <li class="cert-sources__item">
+            <a class="cert-sources__link" href={thread.source.url}>
+              {thread.source.title} <span aria-hidden="true">↗</span>
+            </a>
+            <p class="cert-sources__meta">
+              {thread.author}, r/AWSCertifications
+              {thread.source.publishedAt ? `, ${thread.source.publishedAt}` : ''}
+              {countLabel(thread)}
+            </p>
+            {profile.communityTakeaways?.[thread.id] && (
+              <p class="cert-community__takeaway">
+                Reported takeaway: {profile.communityTakeaways[thread.id]}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="cert-section__note">
+        {hasCommentCoverage
+          ? 'Threads were sampled, not read in full; comment coverage is stated above.'
+          : 'Comment counts were not tallied for these threads; read the linked posts for context, not as a representative sample.'}{' '}
+        Verify any recommendation against the current official guide before acting on it.
+      </p>
+    </SourceAttribution>
+  )}
+
+  <div class="cert-verification">
+    <p class="cert-footer__disclaimer">
+      AWS Certifications Wiki is an independent community project, not affiliated with or endorsed
+      by Amazon Web Services.
+    </p>
+  </div>
+</section>

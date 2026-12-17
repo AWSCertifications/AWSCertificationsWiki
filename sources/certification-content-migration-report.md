@@ -60,7 +60,7 @@ evidence-pending fields were retained.
 
 ## Executed work by priority
 
-### P0 — live-page link failures
+### P0: live-page link failures
 
 All 10 dead `explore.skillbuilder.aws` deep links on CLF-C02 and DEA-C01 were removed. No numeric
 course ID was guessed.
@@ -76,7 +76,7 @@ A new finding: the baseline audit's CLF category URL
 `-CLF-C02` variant also did not render a category page. The migration therefore used search links
 for CLF rather than restoring a broken category.
 
-### P1 — free-path parity and the book/pass-report decisions
+### P1: free-path parity and the book/pass-report decisions
 
 - **DOP-C02:** added the verified Skill Builder DOP-C02 exam-prep category as the free/mixed option.
 - **ANS-C01:** added the verified Skill Builder ANS-C01 exam-prep category as the free/mixed option.
@@ -90,7 +90,7 @@ for CLF rather than restoring a broken category.
 - **MLA pass reports:** four MLA-C01-era Reddit reports were restored on the archive page as
   attributed historical anecdotes, not current MLA-C02 guidance.
 
-### P2 — FAQ, exam-day, reading and paid-practice gaps
+### P2: FAQ, exam-day, reading and paid-practice gaps
 
 - Added 41 FAQ answers to current pages and three to the MLA-C01 archive. Answers either use verified
   exam facts or explicitly label the legacy community claim; unverified voucher, renewal, retake and
@@ -108,7 +108,7 @@ for CLF rather than restoring a broken category.
 - Provider names without a usable stable URL (Thomas Hass, Paweł Krakowiak) remain unendorsed names,
   not invented links.
 
-### P3 — labs discoverability and redirects
+### P3: labs discoverability and redirects
 
 - Added a shared `/labs/` row to 12 current certification pages: Free Tier, Builder Center Sandbox,
   Skill Builder labs and project ideas. AIB-C01 intentionally has no console-lab row.
@@ -139,7 +139,7 @@ All commands were run from the repository root under **Node v24.23.0** and pnpm 
 
 | Command | Result |
 | --- | --- |
-| `pnpm validate` | `validate: OK — 13 candidate exams, 6 retired/transition records, 5 vouchers (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries, 59 evidence sources` |
+| `pnpm validate` | `validate: OK: 13 candidate exams, 6 retired/transition records, 5 vouchers (2 active, 1 redemption-open, 2 expired/closed), 8 changelog entries, 59 evidence sources` |
 | `pnpm check` | `Result (38 files): - 0 errors - 0 warnings - 0 hints` |
 | `pnpm test:paths` | `withBase tests passed (11 assertions)` |
 | `pnpm test:bookmarks` | `bookmark tests passed (71 assertions)` |

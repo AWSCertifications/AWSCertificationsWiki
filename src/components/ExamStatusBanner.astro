@@ -1,17 +1,23 @@
 ---
 import { getPublicLifecycle, type ExamLifecycle, type ExamMeta } from '../data/exams';
 import { publicValue } from '../data/evidence';
+import SourceAttribution from './SourceAttribution.astro';
 
 interface Props {
   exam: ExamMeta;
+  notice?: string;
 }
 
-const { exam } = Astro.props;
+const { exam, notice } = Astro.props;
 
-type BannerStatus = 'new' | 'beta' | 'retiring';
+type BannerStatus = 'new' | 'beta' | 'retiring' | 'retired' | 'unknown';
 
 const isBannerStatus = (value: ExamLifecycle | null): value is BannerStatus =>
-  value === 'new' || value === 'beta' || value === 'retiring';
+  value === 'new' ||
+  value === 'beta' ||
+  value === 'retiring' ||
+  value === 'retired' ||
+  value === 'unknown';
 
 const lifecycle = getPublicLifecycle(exam);
 const status = isBannerStatus(lifecycle) ? lifecycle : null;
@@ -20,17 +26,27 @@ const labels: Record<BannerStatus, string> = {
   new: 'New exam',
   beta: 'Beta exam',
   retiring: 'Retiring exam',
+  retired: 'Retired exam',
+  unknown: 'Lifecycle unverified',
+};
+
+const eyebrows: Record<BannerStatus, string> = {
+  new: 'New exam notice',
+  beta: 'Lifecycle notice',
+  retiring: 'Retirement warning',
+  retired: 'Historical exam warning',
+  unknown: 'Verification notice',
 };
 
 const dateFact =
-  status === 'retiring'
+  status === 'retiring' || status === 'retired'
     ? exam.retirementDate
     : status === 'new' || status === 'beta'
       ? exam.releaseDate
       : null;
 
 const dateValue = dateFact ? publicValue(dateFact) : null;
-const dateLabel = status === 'retiring' ? 'Official retirement date' : 'Official release date';
+const dateLabel = status === 'retiring' || status === 'retired' ? 'Official retirement date' : 'Official release date';
 
 const formatDate = (value: string): string => {
   const date = new Date(`${value}T00:00:00Z`);
@@ -49,11 +65,10 @@ const evidenceSource = status
       (source) =>
         (source.type === 'aws-official' || source.type === 'exam-provider') &&
         source.url !== null &&
-        /^https?:\/\//i.test(source.url),
+        /^https?:\/\//i.test(source.url)
     )
   : undefined;
 const evidenceUrl = evidenceSource?.url ?? null;
-
 const bannerLabel = status ? labels[status] : null;
 ---
 
@@ -64,7 +79,7 @@ const bannerLabel = status ? labels[status] : null;
   >
     <span class="exam-status__dot" aria-hidden="true"></span>
     <div class="exam-status__copy">
-      <p class="exam-status__eyebrow">Lifecycle notice</p>
+      <p class="exam-status__eyebrow">{eyebrows[status]}</p>
       <p class="exam-status__headline">{bannerLabel}</p>
       {dateValue && (
         <p class="exam-status__date">
@@ -74,18 +89,21 @@ const bannerLabel = status ? labels[status] : null;
           </strong>
         </p>
       )}
+      {notice && <p class="exam-status__note">{notice}</p>}
     </div>
     {evidenceUrl && (
-      <a class="exam-status__link" href={evidenceUrl}>
-        Official source <span aria-hidden="true">↗</span>
-      </a>
+      <SourceAttribution class="exam-status__source" label="View official source">
+        <a href={evidenceUrl}>
+          {evidenceSource?.title ?? 'Official AWS source'} <span aria-hidden="true">↗</span>
+        </a>
+      </SourceAttribution>
     )}
   </aside>
 )}
 
 <style>
   .exam-status {
-    --exam-status-fg: var(--status-warning-fg, #8a4f12);
+    --exam-status-fg: var(--status-neutral-fg, #525252);
     --exam-status-bg: color-mix(in srgb, var(--exam-status-fg) 10%, transparent);
     display: flex;
     flex-wrap: wrap;
@@ -100,11 +118,20 @@ const bannerLabel = status ? labels[status] : null;
   }
 
   .exam-status--new {
-    --exam-status-fg: var(--status-current-fg, #347456);
+    --exam-status-fg: var(--status-current-fg, #166534);
   }
 
   .exam-status--beta {
     --exam-status-fg: var(--status-beta-fg, #9d174d);
+  }
+
+  .exam-status--retiring {
+    --exam-status-fg: var(--status-danger-fg, #b91c1c);
+  }
+
+  .exam-status--retired,
+  .exam-status--unknown {
+    --exam-status-fg: var(--status-neutral-fg, #525252);
   }
 
   .exam-status__dot {
@@ -119,57 +146,54 @@ const bannerLabel = status ? labels[status] : null;
   .exam-status__copy {
     display: flex;
     flex-direction: column;
-    gap: 0.05rem;
+    gap: 0.08rem;
     min-width: 0;
+    flex: 1 1 18rem;
   }
 
   .exam-status__eyebrow {
     margin: 0;
     color: var(--atlas-ink-secondary);
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.07em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
     text-transform: uppercase;
   }
 
   .exam-status__headline {
     margin: 0;
-    color: var(--atlas-ink, #242b32);
+    color: var(--atlas-ink);
     font-family: var(--font-display, serif);
-    font-size: 1.15rem;
-    font-weight: 500;
+    font-size: 1.08rem;
+    font-weight: 600;
     line-height: 1.3;
   }
 
-  .exam-status__date {
+  .exam-status__date,
+  .exam-status__note {
     margin: 0;
-    color: var(--atlas-ink-secondary, #58636d);
-    font-size: 0.82rem;
-    line-height: 1.5;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
   }
 
   .exam-status__date strong {
-    color: var(--atlas-ink, #242b32);
+    color: var(--atlas-ink);
     font-weight: 500;
   }
 
-  .exam-status__link {
-    margin-left: auto;
-    padding-top: 0.15rem;
-    color: var(--atlas-accent-text, #8a4f12);
-    font-size: 0.78rem;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 0.16em;
-  }
-
-  .exam-status__link:hover {
-    color: var(--atlas-accent-hover, #6f3d0d);
+  .exam-status :global(.exam-status__source) {
+    flex: 0 1 auto;
+    margin: 0 0 0 auto;
+    align-self: flex-start;
   }
 
   @media (max-width: 30rem) {
-    .exam-status__link {
+    .exam-status :global(.exam-status__source) {
+      flex-basis: 100%;
       margin-left: 1.1rem;
     }
   }
