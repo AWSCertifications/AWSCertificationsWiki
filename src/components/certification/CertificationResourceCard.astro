@@ -21,9 +21,9 @@ const accessLabel = RESOURCE_ACCESS_LABELS[resource.access];
     <span class="cert-resource__head">
       <span class="cert-resource__title">
         {resource.title}
-        <span class="cert-resource__external" aria-hidden="true">↗</span>
+        <span class="cert-resource__external" aria-hidden="true" data-pagefind-ignore>↗</span>
       </span>
-      <span class="cert-resource__badges">
+      <span class="cert-resource__badges" data-pagefind-ignore>
         {officialAws && <span class="cert-label cert-label--official">Official AWS</span>}
         <span class="cert-label">{accessLabel}</span>
       </span>

@@ -1,46 +1,139 @@
 ---
 title: Contributing to the wiki
-description: How to report an issue, make a small browser edit, or work locally to improve the community AWS certification wiki.
+description: How anyone can report issues, propose study resources through a public Pull Request, complete contributor QA and follow evidence, independence and Council review rules.
 ---
 
 import { withBase } from '../../../lib/paths';
 import SourceAttribution from '../../../components/SourceAttribution.astro';
+import ResourceDisclosure from '../../../components/ResourceDisclosure.astro';
 
-This wiki is community-maintained. Anyone can report a fix, suggest a new resource or correct a mistake. The maintainer owns merge and publication decisions, and every material fact needs a source before it goes live.
+This wiki is community-maintained. Anyone can report a problem, fix ordinary documentation, propose a study resource through a public Pull Request or suggest an evidence-backed correction. The maintainer owns merge and publication decisions, and material factual claims need sources before publication.
 
-This page describes the current Astro and Starlight workflow. It replaces the old MkDocs instructions in the legacy contributor guide.
+This page describes the current Astro, Starlight and GitHub workflow. It replaces the old MkDocs contributor instructions and the old suggestion-issue workflow.
+
+<ResourceDisclosure />
+
+## Editorial independence
+
+AWS Certifications Wiki is an independent, community-maintained project. It is not affiliated with, sponsored by or endorsed by Amazon Web Services (AWS) or any training provider listed on this website.
+
+- **No sponsorships or paid placements:** We do not accept payment in exchange for listing, highlighting or prioritising a course, practice test, book or other learning resource.
+- **No affiliate or referral commissions:** We do not earn commissions when visitors click resource links or purchase training products.
+- **No paid endorsements:** Providers do not receive preferential placement or favourable coverage in exchange for compensation.
+- **Informational listings:** Resources are included to help certification candidates discover potentially useful study material. Inclusion is not an endorsement, guarantee of quality, recommendation to purchase or guarantee of examination success.
+- **Independent evaluation:** Resource suggestions are assessed for relevance, exam-version compatibility, available evidence, content quality, access conditions and the project's editorial standards.
+- **Changing provider information:** Course content, exam coverage, pricing, availability and access conditions can change. Verify current details directly with the provider.
+
+Popularity or community discussion may be context, not proof of quality. It is not presented as an independently verified fact without evidence. Do not claim a resource is best-selling, most popular or top-rated without support.
+
+The short disclosure shown beside resource directories is also available in the [ResourceDisclosure component](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/src/components/ResourceDisclosure.astro).
 
 ## Three ways to contribute
 
 | Path | Best for | What you need |
 | --- | --- | --- |
-| 1. Report an issue | Broken links, wrong facts, outdated vouchers, unclear docs, resource suggestions | A GitHub account. No coding. |
-| 2. Edit in the browser | A typo, a short wording fix, a broken link or a small clarification in a docs page | A GitHub account. Small fixes only. |
-| 3. Work locally | Data changes, new pages, components, larger rewrites or repeated testing | Node 24, pnpm, Git and the full check suite |
+| 1. Report an issue | Broken links, wrong facts, outdated vouchers, unclear docs, website bugs, accessibility barriers, search problems or source conflicts | A GitHub account. No coding required. |
+| 2. Propose a resource through a public Pull Request | Suggesting a new or replacement course, practice test, book, tutorial, lab or study resource, or a removal or correction | A GitHub account. Add a proposal record and use the Resource Proposal PR template. |
+| 3. Use the local workflow | Documentation changes, certification data, components, tests or larger edits | Node 24, pnpm 10.34.9, Git and the relevant validation commands |
 
 ### Path 1: Report an issue
 
-Use the matching issue form. These are the repository's actual forms, not a generic blank issue:
+Use the repository's matching issue form. Issue templates live in [`.github/ISSUE_TEMPLATE/`](https://github.com/AWSCertifications/AWSCertificationsWiki/tree/main/.github/ISSUE_TEMPLATE). Blank issues are disabled so reports reach the right form.
 
 | Form | Use it for |
 | --- | --- |
-| [Incorrect certification information](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=incorrect-certification.yml) | An exam code, lifecycle state, fee, date or other official fact that is wrong or out of date. |
+| [Incorrect certification information](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=incorrect-certification.yml) | An exam code, lifecycle state, fee, date, duration, question count, passing score or domain weight that is wrong or out of date. |
 | [Broken link](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=broken-link.yml) | A dead, redirected or incorrect link on the site or in repository documentation. |
-| [Voucher or promotion](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=voucher-promotion.yml) | A new voucher, discount or benefit, or changed terms and expiry. |
+| [Existing resource listing issue](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=exam-prep-resource.yml) | An objective factual, link, access, attribution or integrity problem with a resource already published on the wiki. This is **not** for new-resource suggestions. |
+| [Voucher or promotion](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=voucher-promotion.yml) | A new voucher, discount or benefit, or changed terms, eligibility, region or expiry. |
 | [Documentation improvement](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=documentation-improvement.yml) | Clearer wording, a missing section, a correction or a navigation improvement. |
-| [Exam-prep resource suggestion](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=exam-prep-resource.yml) | A course, practice test, lab, notes or video for Council of Testers review. |
+| [Website bug](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=website-bug.yml) | Reproducible display, navigation, interaction or build-related website problems. |
+| [Accessibility report](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=accessibility-report.yml) | Keyboard, screen-reader, focus, contrast, reflow or other accessibility barriers. |
+| [Search quality](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=search-quality.yml) | Missing, misranked, irrelevant or alias-related search results, with the exact query. |
+| [Source conflict](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=source-conflict.yml) | Two sources disagree about a claim on a wiki page. Include both sources and dates. |
+| [Resource integrity](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=resource-integrity.yml) | A suspected dump, leaked exam content, misleading coverage, hidden affiliate link or other concern about an existing listing. Never post confidential exam questions. |
+| [Page QA audit](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=page-qa-audit.yml) | Requesting or recording a focused audit of a page across facts, sources, resources, mobile layout, accessibility and search. |
 
-Include the page URL, the source, the date you checked it, and what you expected to see. Do not include voucher codes, account details, personal data or confidential exam content. Council membership is not required to report an issue.
+Include the page URL, source links, the date checked and what you expected to see. Do not include voucher codes, account details, personal data or confidential exam content.
 
-### Path 2: Edit in the browser
+**Issues are for reports, not new resource suggestions.** To suggest a resource or listing change, use the public Resource Proposal Pull Request process below.
 
-Each docs page has an **Edit page** link at the bottom. The site's `editLink` is configured in `astro.config.mjs` with the base URL `https://github.com/AWSCertifications/AWSCertificationsWiki/edit/main/`. It opens the page's source file under `src/content/docs/` on `main`.
+<a id="resource-proposal-process"></a>
 
-Use this route only for small fixes: a typo, a broken link, a short clarification or a formatting correction. GitHub will offer to fork the repository if you do not have write access.
+### Path 2: Propose a resource through a public Pull Request
 
-If the Edit page link is missing or points to the wrong file, open the [documentation source tree](https://github.com/AWSCertifications/AWSCertificationsWiki/tree/main/src/content/docs) and use GitHub's **Edit** button on the relevant `.mdx` file instead.
+**Anyone may suggest a course, practice test, book, tutorial, lab, learning path or other AWS certification resource through a public Pull Request. You do not need to be a Council member to submit a proposal.** A proposal may be an addition, update, replacement, removal request or factual correction.
 
-Do not use the browser editor for exam or voucher facts, `src/data/` changes, new pages, components or resource listing changes. Those need the local workflow, the evidence rules and, for listings, Council review.
+Open a Pull Request using the [Resource Proposal template](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-proposal.md) and follow the [resource proposal staging guide](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/sources/resource-proposals/README.md). Add your structured proposal record under `sources/resource-proposals/`.
+
+Use the [exam-preparation resource proposal record template](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/sources/resource-proposals/_template.md) as a base. Record the action, examination code, provider, canonical URL, real content, evidence, access terms, known limitations, conflict disclosure and reason for the change. Write Unknown, Not verified or Not applicable where facts cannot be established; do not invent them.
+
+A Resource Proposal PR is an evaluation request only. It must not modify `src/data/certification-resources.ts`, `src/data/resource-providers.ts`, resource cards or any published certification listing. The proposal record is not imported into the live data registry.
+
+#### Two stages
+
+1. **Stage A: Public proposal.** Anyone submits the proposal PR to request evaluation and public discussion.
+2. **Stage B: Council decision and implementation.** An active, unconflicted Council of Testers member reviews the proposal and posts an explicit decision with a rationale. An accepted proposal then needs a separate Council-prepared implementation Pull Request with a second, different, unconflicted Council member as reviewer and maintainer merge approval.
+
+Acceptance is not publication. No contributor receives permission to edit live listings merely by submitting a proposal.
+
+#### Council decision format
+
+**For an unconflicted Council reviewer only. The proposal author must not complete this section.**
+
+An active, unconflicted Council member posts the exact decision as a separate public review comment. The proposal author's own statements never count as the Council decision. A Council member who has a conflict must recuse and cannot act as reviewer or decision-maker; another unconflicted Council member must take over. Use this format:
+
+```text
+Council Review Decision: Accepted / Rejected / Deferred
+
+Reviewing Council Member:
+Conflict of Interest: No conflict / Recused
+
+Criteria assessed:
+- Exam-version compatibility:
+- Content and domain relevance:
+- Quality and accuracy:
+- Access and pricing transparency:
+- Evidence and source verification:
+- Distinct value compared with existing resources:
+
+Evidence considered:
+
+Decision rationale:
+
+Missing evidence or limitations:
+
+Next step:
+- Accepted: link the Council implementation PR.
+- Rejected: explain the rejection and close the proposal.
+- Deferred: list the evidence required to continue.
+```
+
+- **Accepted:** the reviewer identifies the criteria met, adds an evidence-based rationale, links the proposal to the separate Council implementation PR and merges only through the implementation path.
+- **Rejected:** the reviewer explains the failed criteria publicly and closes the proposal. A rejected PR remains viewable as a public PR and its discussion; it is not described as part of Git commit history.
+- **Deferred:** the reviewer lists the missing evidence or uncertainty and what the contributor must provide. The proposal stays open or is clearly documented as deferred; it is never represented as approved.
+
+No proposal may be closed silently. Generic dismissals without a reason are not valid decisions.
+
+#### Council implementation safeguards
+
+Only an active, unconflicted Council member may prepare the live resource implementation PR using the [resource listing change template](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-listing-change.md). A second, different active, unconflicted Council member must review it. The preparer cannot approve their own change. The maintainer keeps final merge authority. No proxy additions, no self-approval and no automatic publication follow from acceptance.
+
+<a id="conflicts-and-self-promotion"></a>
+
+#### Self-promotion, conflicts and recusal
+
+Council members must not:
+
+- submit, prepare or arrange a proposal to promote their own course, practice test, book, website, training business or other educational product;
+- use another contributor as a proxy for their own resource;
+- use Council access to influence placement of their own or an affiliated resource;
+- review, approve or implement a resource with which they have a material conflict;
+- give their own or an affiliated resource preferential treatment.
+
+A conflict includes ownership, authorship, teaching or creation, employment, financial interest, affiliate or referral arrangements, paid partnership, sponsorship or another material relationship with the provider. Disclose it and recuse from the discussion and review.
+
+Other independent contributors may propose a resource connected to a Council member, but that member must not sponsor, advocate for, act as proxy for, review or implement it. An independent, unconflicted Council member evaluates it on the same criteria as any other resource. For non-Council contributors, disclose relationships with the provider; disclosure does not replace independent verification.
 
 ### Path 3: Work locally
 
@@ -54,26 +147,20 @@ Do not use the browser editor for exam or voucher facts, `src/data/` changes, ne
    git switch -c docs/short-description upstream/main
    ```
 
-   Work from `main`, not the old `v2-astro-starlight` branch. The old branch guidance in the legacy contributor guide is obsolete. Do not commit directly to `main` in the upstream repository.
+   Work from `main`, not the old `v2-astro-starlight` branch. Do not commit directly to `main` in the upstream repository.
 
-2. **Use Node 24 and the pinned pnpm.** The repository records Node 24 in `.node-version` and pins pnpm 10.34.9 in `package.json`.
+2. **Use Node 24 and the pinned pnpm.** `.node-version` records Node 24 and `package.json` pins pnpm 10.34.9.
 
    ```bash
    corepack enable
    pnpm install --frozen-lockfile
    ```
 
-3. **Start the local site.**
+3. **Start the local site.** Run `pnpm dev` and open `http://localhost:4321/AWSCertificationsWiki/`.
 
-   ```bash
-   pnpm dev
-   ```
+4. **Edit the relevant files.** Public pages live under `src/content/docs/`; data belongs in `src/data/`; shared UI in `src/components/`; path helpers in `src/lib/`; validation scripts in `scripts/`.
 
-   Open `http://localhost:4321/AWSCertificationsWiki/`. The production base path is `/AWSCertificationsWiki`, so local URLs include it too.
-
-4. **Edit the relevant file.** Public pages are in `src/content/docs/`. Structured exam and voucher records are in `src/data/`. Shared UI is in `src/components/`, and base-path helpers are in `src/lib/`. The repository map below shows the main locations.
-
-5. **Run the checks.** Start with the specific check for your change, then run the full gate before opening a pull request.
+5. **Run the checks relevant to your change**, then the full gate before opening a PR:
 
    ```bash
    pnpm validate
@@ -81,187 +168,136 @@ Do not use the browser editor for exam or voucher facts, `src/data/` changes, ne
    pnpm test:paths
    pnpm test:bookmarks
    pnpm build
+   pnpm test:search
    ```
 
-   `pnpm validate` is mandatory for data changes. `pnpm test:paths` covers `withBase()` edge cases, and `pnpm test:bookmarks` covers bookmark storage and URL safety. `pnpm build` runs `scripts/generate-redirects.mjs` first and rewrites the legacy redirect stubs under `public/`. Do not hand-edit those stubs; change `migration-manifest.json` instead.
+   `pnpm test:search` requires a production build first. `pnpm build` runs the redirect generator and regenerates redirect stubs under `public/`; do not edit generated stubs by hand.
 
-6. **Open a pull request to `main`.** Include what changed, why, the sources and access dates, and what you could not verify. Complete `.github/PULL_REQUEST_TEMPLATE.md`. Add a screenshot for a visual change. A maintainer reviews and merges; a pull request does not deploy directly.
+6. **Open a pull request to `main`.** Use the matching [PR template](https://github.com/AWSCertifications/AWSCertificationsWiki/tree/main/.github/PULL_REQUEST_TEMPLATE) and provide evidence, access dates and screenshots for visual changes. General contributors may submit documentation or ordinary code changes; resource listing changes need the public proposal and Council implementation process.
 
-## Who can contribute what?
+### Path 2 alternative: Edit in the browser
 
-There are two contributor categories. Both follow the same evidence, writing and conduct rules on this page.
+Each docs page has an **Edit page** link at the bottom using the `editLink` configuration in `astro.config.mjs`. Use it only for small fixes such as typos, broken links, short clarifications or formatting. Do not use it for exam or voucher facts, `src/data/`, new pages, components or resource listings.
 
-| Contribution | General contributors | Council of Testers |
-| --- | --- | --- |
-| Submit a voucher, discount or benefit with official terms, dates and evidence | Yes | Yes |
-| Correct an official certification fact with official AWS, Pearson VUE or issuing-provider evidence | Yes | Yes |
-| Propose a changelog update | Yes | Yes |
-| Fix a bug, broken link, accessibility issue, UI problem or ordinary documentation | Yes | Yes |
-| Suggest a course, practice test, book, tutorial, lab or other study resource | Yes, as a suggestion only | Yes |
-| Add, edit or remove a course, practice-test, book, tutorial, lab or study-resource listing | No | Yes |
-| Approve a resource listing change as the second reviewer | No | Yes, if different and unconflicted |
-| Change an official AWS fact to match a course or provider claim | No | No, the official source governs |
+## Resource assessment criteria
 
-**General contributors** can report and fix things that do not change the substance of an educational resource listing. They can submit resource suggestions, but they cannot add, edit, remove or approve course, practice-test, book, tutorial, lab or study-resource listings.
+Council reviewers should assess proposals consistently and evidence-basedly against:
 
-**Council of Testers members** can maintain those listings directly. They verify exam and version coverage, domain relevance, provider attribution, free/paid/account access, pricing caveats, dump or misleading claims, and compatibility warnings. Council status does not give them authority over official AWS facts. Exam codes, lifecycle, fees, dates, domains and voucher terms still require official AWS, Pearson VUE or issuing-provider evidence.
+- relevance to the current AWS certification and examination code;
+- actual syllabus, content and curriculum, not just the title;
+- coverage of the official examination domains;
+- technical accuracy and currency;
+- quality of explanations and learning material;
+- practice-question quality, explanations and answer rationales;
+- hands-on usefulness where applicable;
+- author, publisher and provider attribution;
+- access conditions, subscription requirements, regional availability and pricing transparency;
+- evidence supporting the contributor's description;
+- distinct value compared with existing listings;
+- conflicts of interest and promotional intent;
+- whether the provider makes misleading claims about examination coverage or passing.
 
-A documentation fix covers explanatory pages, UI, navigation and accessibility. A broken link or typo inside a resource listing is still a listing edit: report it, and an active Council member will handle the change through the resource workflow below.
+Do not accept a resource solely because it is popular or frequently mentioned. Do not reject an independent creator solely because they are not a large training company. Popularity is not a substitute for syllabus verification.
+
+**Not accepted:** brain dumps, leaked or NDA-protected examination questions, stolen or pirated course material, false claims of live examination questions, misleading guarantees of passing, deceptive or unverifiable claims, spam, deceptive redirects and affiliate manipulation.
+
+AI-assisted content is assessed on its actual accuracy, originality, quality, transparency and editorial responsibility. AI use alone is not an automatic rejection; unverified, inaccurate, repetitive or low-quality material is rejected on its merits.
 
 ## Council of Testers
 
-The Council of Testers is the group that maintains the wiki's educational resource listings: courses, practice tests, books, tutorials, labs and other study resources. Council members review a resource's exam-version fit, domain relevance, provider attribution, access model, pricing caveats, compatibility limits and any dump-adjacent or misleading claims before a listing is published.
+The Council of Testers maintains the wiki's educational resource listings alongside the maintainer. Council members review examination-version fit, domain relevance, provider attribution, access, pricing caveats, evidence, compatibility and integrity concerns.
 
-Council status does not make someone an AWS official, a Reddit moderator or a repository maintainer. It does not grant repository write access, merge rights or authority to speak for r/AWSCertifications.
+Council status does not make someone an AWS official, a Reddit moderator or a repository maintainer. It grants no write access, merge rights or authority to speak for r/AWSCertifications.
 
-### Membership
+Membership is administered exclusively by the r/AWSCertifications moderators through subreddit modmail. Use **Message the moderators** on [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/). Do not open a GitHub issue or PR to apply, add yourself to a roster, create a team, invent a handle or publish a member list.
 
-Council membership is administered exclusively by the r/AWSCertifications moderators through subreddit modmail. Use **Message the moderators** on [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/). Do not open a GitHub issue or pull request to apply, do not add yourself to a roster, and do not create a team, invent a handle or publish a member list.
+## Contributor QA
 
-The wiki maintainers do not grant, revoke or adjudicate Council membership, and this page does not publish a member roster. The moderators decide who is active. The maintainer keeps final merge and publication authority regardless of Council status.
+Read [CONTRIBUTOR_QA_CHECKLIST.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTOR_QA_CHECKLIST.md) before opening a PR. It covers repository hygiene, documentation, certification data, resource listings, Council and conflict rules, vouchers and programmes, search and Pagefind, responsive UI and accessibility, privacy and integrity, and validation commands.
 
-### Resource suggestion and review workflow
-
-1. **Anyone suggests a resource.** Open the [exam-preparation resource form](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=exam-prep-resource.yml) with the URL, provider, exam code and version, access and pricing details, source, and any conflict of interest. A suggestion is not an approval, and publication is not guaranteed.
-2. **An active, unconflicted Council member reviews it.** The reviewer checks the official exam version and domains, provider attribution, free/paid/account access, pricing caveats, compatibility warnings, and whether the resource is a dump or makes misleading claims.
-3. **A Council member prepares the update.** Only an active Council member prepares the listing change, with the evidence and access dates recorded in the pull request.
-4. **A second, different, unconflicted Council member reviews it.** The preparer cannot approve their own change. If a second eligible reviewer is not available, the change waits.
-5. **The maintainer merges or declines.** The maintainer reviews the evidence, the two Council attestations and the policy fit. Council review does not replace maintainer review, and merge is the only publication path.
-
-For an urgent dump, malware or safety removal, the maintainer may remove a listing immediately and record the reason. Normal additions still require the two-review path.
-
-## Conflict of interest and self-promotion
-
-The wiki exists to help candidates, not to distribute provider marketing. These rules apply to general contributors and Council members alike.
-
-- **No self-promotion.** Do not add, edit or approve your own course, practice test, book, tutorial, lab or study resource, or one made by your employer, client, affiliate or sponsor.
-- **No proxy additions.** Do not ask another person to add a resource on your behalf to get around the conflict rule.
-- **Disclose relationships.** State any ownership, employment, teaching, sales, affiliate or referral, sponsorship, free-access or other material relationship in the issue and the pull request.
-- **Recuse.** A person with a material conflict must not prepare or approve the affected listing. Default to exclusion while the conflict exists; the change waits for an unconflicted reviewer or is declined.
-- **Disclosure is not permission.** A disclosure does not make a resource eligible for self-add, guarantee review, or turn a promotional suggestion into an independent recommendation.
-- **No ranking or endorsement claims.** Do not rank providers, present provider marketing as fact, imply AWS endorsement, or promise a pass, score or exam outcome.
-- **No paid placement.** Paid, sponsored and affiliate resources must be labelled. The wiki does not sell placement or present referral links as neutral advice.
-
-If you are unsure whether a relationship is material, disclose it and ask for a review before preparing the change.
+Use the labels `Passed`, `Not applicable`, `Not tested` and `Blocked`. Explain every `Not tested` or `Blocked` check. Do not claim checks you did not run. Complete only the sections relevant to your change.
 
 ## Before you start
 
-- **Small fixes** to ordinary documentation, UI, navigation or accessibility can go straight to a pull request.
-- **New pages, rewrites, or changes to exam or voucher facts** should start with an issue or discussion so the scope and sources are agreed first.
-- **Course, practice-test, book, tutorial, lab and study-resource listings** start with a suggestion and follow the Council review workflow above. Do not edit a listing directly unless you are an active, unconflicted Council member.
-- **Do not edit Reddit posts or comments.** The wiki paraphrases and links them; it never changes the source.
-- **Do not delete legacy or source material.** The [legacy documentation archive](https://github.com/AWSCertifications/AWSCertificationsWiki/tree/main/_legacy_docs) and the [research and audit records](https://github.com/AWSCertifications/AWSCertificationsWiki/tree/main/sources) are the audit trail.
+- **Small documentation fixes** can go through a PR using the documentation template.
+- **New pages, large rewrites or certification or voucher fact changes** should start with an issue so scope and sources can be agreed.
+- **Resource additions, updates, replacements, removals and listing corrections** start as a public Resource Proposal PR under the process above. Do not edit live listings directly unless you are an active, unconflicted Council member preparing an accepted implementation with a second Council reviewer.
+- **Do not edit Reddit posts or comments.** Paraphrase, attribute and link.
+- **Do not delete legacy or source material.** Audit records are retained.
 
 ## Repository map
 
 | Path | What lives there |
 | --- | --- |
-| `src/content/docs/certs/` | Current certification pages and tier hubs. Page prose belongs here; structured exam facts belong in `src/data/exams.ts`. |
-| `src/data/exams.ts` | Exam records: codes, lifecycle, fees, durations, domains and evidence references. |
-| `src/data/vouchers.ts` | Voucher and discount records, eligibility, expiry state and evidence. |
-| `src/data/evidence.ts` | Evidence source registry and the verified-fact helpers. |
-| `src/data/changelog.ts` | Verified changelog entries shown on the updates page and in RSS. |
-| `src/content/docs/programs/` | AWS program pages, with closed programs moved to the archive. |
-| `src/content/docs/archive/` | Retired exams, expired vouchers and discontinued programs, clearly dated. |
-| `src/content/docs/prepare/` | Study strategy, free learning, practice exams and score interpretation. |
-| `src/components/` | Exam cards, tables, banners, header, bookmarks and other shared UI. |
-| `src/lib/` | `withBase()`, exam-link helpers, bookmark storage and markdown export. |
-| `sources/` | Research records, extraction notes, audits and verification ledgers. |
-| `public/` | Badges, images and generated legacy redirect stubs. Do not edit the stubs by hand. |
-| `scripts/` | Catalogue validation, path tests, bookmark tests and redirect generation. |
+| `src/content/docs/certs/` | Certification pages and tier hubs |
+| `src/data/exams.ts` | Exam records: codes, lifecycle, fees, durations and domains |
+| `src/data/certification-resources.ts` | Curated resource registries and categories |
+| `src/data/resource-providers.ts` | Approved provider registry |
+| `src/data/vouchers.ts` | Voucher records, eligibility and expiry state |
+| `src/data/evidence.ts` | Evidence registry and verification helpers |
+| `src/data/changelog.ts` | Verified updates |
+| `sources/` | Research, audits and verification records |
+| `sources/resource-proposals/` | Public proposal staging records; not imported into live data |
+| `src/content/docs/prepare/` | Study strategy, free learning, practice exams and scores |
+| `src/components/` | Shared UI components |
+| `scripts/` | Validation, path, bookmark, search and redirect scripts |
+| `public/` | Badges, images and generated legacy redirect stubs; do not hand-edit stubs |
 
-Structured exam and voucher facts have one source of truth: `src/data/`. Do not copy a code, fee, date, domain or voucher term into several MDX pages and update them separately. Change the data record, keep the evidence with it, and let the page render the value. Prose can explain a fact, but it should not become a second database.
+Structured facts have one source of truth in `src/data/`. Do not copy a code, fee, date, domain or voucher term into several MDX pages separately. Update the record and its evidence together.
 
 ## Rules that matter most
 
 1. **No dumps or gray-market vouchers.** Do not add, link, request or describe leaked exam content or voucher resale.
-2. **Verify, do not guess.** If you cannot source a claim, leave it out, mark it unverified or ask for help.
-3. **Official sources first.** Use AWS, Pearson VUE or the named issuing provider for exam and voucher facts. A community thread is context, not official verification.
+2. **Verify, do not guess.** If a claim cannot be sourced, leave it out, mark it unverified or ask for help.
+3. **Official sources first.** Use AWS, Pearson VUE or the issuing provider for official facts. Community threads are context.
 4. **Attribute community material.** Name the author, link the original thread and record the date.
-5. **No affiliate links or paid placement.** Disclose commercial relationships and do not present referral links as neutral advice.
+5. **No affiliate links or paid placement.** Disclose commercial relationships and never present referral links as neutral advice.
 6. **No URL shorteners.** Link the destination so readers can see where they are going.
 7. **No invented social proof.** No fake pass rates, review counts, student numbers, testimonials or rankings.
-8. **No personal or confidential data.** Do not publish voucher codes, account details, private messages, exam content or someone else's identity.
+8. **No personal or confidential data.** No voucher codes, account details, private messages, exam content or another person's identity.
 9. **Expired is not active.** Move closed offers to the archive and label them.
-10. **Version labels are required.** Say which exam code and version a resource targets, and use the compatibility labels below.
+10. **Version labels are required.** State which exam code and version a resource targets.
 
 ## Compatibility labels
 
-Use one of these labels for a course, practice test, book, tutorial or lab:
-
 | Label | Meaning |
 | --- | --- |
-| `verified-for-current-exam` | The listing was checked against the current exam guide and version, and the check date is recorded. No current listing on the site carries this label yet. Do not add it without that check. |
-| `potentially-reusable-not-verified` | The material may still teach useful concepts, but its coverage of the current exam version has not been confirmed. |
-| `outdated` | The resource is known to target an older version, miss current domains or use obsolete exam codes. |
-| `unknown` | There is not enough evidence to classify it. Say what is missing rather than guessing. |
+| `verified-for-current-exam` | Checked against the current exam guide and version, with the check date recorded |
+| `potentially-reusable-not-verified` | May teach useful concepts; current examination-version coverage is not confirmed |
+| `outdated` | Known to target an older version, miss current domains or use obsolete codes |
+| `unknown` | Not enough evidence to classify; say what is missing |
 
-The [SCS-C03 page](https://awscertifications.github.io/AWSCertificationsWiki/certs/specialty/security-specialty/) has current examples of `potentially-reusable-not-verified`, `outdated` and `unknown`. The [SAA-C03 page](https://awscertifications.github.io/AWSCertificationsWiki/certs/associate/solutions-architect-associate/) has more `unknown` examples. Do not reuse an old exam code as an example for a current label.
+Do not reuse an old exam code as an example for a current label.
 
 ## Evidence requirements
 
-Every material claim needs one of the following. If you cannot supply it, write "unverified" or leave the claim out.
-
 | Claim type | Minimum evidence | Where it belongs |
 | --- | --- | --- |
-| Exam code, title, lifecycle, fee, duration, question count, passing score, domains | Official AWS certification page or exam guide, with the access date | [exam data](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/src/data/exams.ts) and the exam page |
-| Exam retirement or launch | Official AWS announcement or certification page | [exam data](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/src/data/exams.ts); archive page for retired exams |
-| Voucher or discount | Official AWS, Pearson VUE or issuing-provider terms, including eligibility, region, start and end dates | [voucher data](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/src/data/vouchers.ts); active or archive page as appropriate |
-| Program status or eligibility | Official Program page, dated | The relevant Program page; archive it if concluded |
-| Community recommendation or experience | Direct Reddit permalink, author, post date and retrieval date | Prose, with attribution; never presented as official |
-| Historical claim | A dated source, clearly labelled as historical | Archive section, with the date and uncertainty stated |
+| Exam code, title, lifecycle, fee, duration, question count, passing score, domains | Official AWS certification page or exam guide with access date | `src/data/exams.ts` and exam page |
+| Exam retirement or launch | Official AWS announcement or certification page | Exam data; archive page when retired |
+| Voucher or discount | Official AWS, Pearson VUE or issuing-provider terms including eligibility, region, dates | `src/data/vouchers.ts`; active or archive page |
+| Programme status or eligibility | Official programme page, dated | Relevant programme page; archived if concluded |
+| Community recommendation or experience | Direct Reddit permalink, author, post date and retrieval date | Prose with attribution; never presented as official |
+| Historical claim | Dated source, clearly labelled historical | Archive with uncertainty stated |
 
-Rules for evidence:
-
-- **Link the primary source.** A blog quoting AWS is weaker than the AWS page itself.
-- **Record the date.** "Verified on 2026-12-02" is useful; an undated "currently" is not.
-- **Keep conflicts visible.** If two sources disagree, record both and say which one is official, rather than silently picking one.
-- **Do not launder a community claim into an official fact.** A comment saying "the voucher was extended" is not evidence that it was.
-- **Do not publish a code, price, date, author or URL you cannot source.** Do not fill gaps with plausible guesses.
-- **Expired is not active.** Move closed offers to the archive and label them.
-- **Retired is not current.** Do not present a retired exam as a study recommendation.
+Rules: link the primary source; record the access date; keep conflicts visible with both sources; never launder a community claim into an official fact; do not publish an unsourced code, price, date, author or URL; mark expired and retired material appropriately.
 
 ### Public-page source rule
 
-Every material claim on a public page needs a clickable, relevant source, or it must be removed, narrowed or clearly marked historical.
-
-- Link the primary source. A bare repository path, a local filename or "the legacy page" alone is not a public citation.
-- Use a descriptive label, so the reader can tell whether the link is official AWS, a provider, a Reddit thread, an archived legacy file or an internal audit.
-- Legacy files are historical references. A link to the [legacy documentation archive](https://github.com/AWSCertifications/AWSCertificationsWiki/tree/main/_legacy_docs) does not verify a current rule, benefit, price, eligibility condition or program status.
-- If a current source cannot be found, narrow the claim and label it historical or community-reported. Do not promote it to current fact.
-- Never manufacture a source, date, quotation, author or verification result to fill a gap.
+Every material claim on a public page needs a clickable, relevant source, or must be removed, narrowed or clearly marked historical. Link primary sources; use descriptive labels so readers can distinguish official AWS, provider, Reddit or archived material. A legacy file is historical reference only. Never manufacture a source, date, quotation, author or verification result.
 
 ## Writing standards
 
-- **Paraphrase Reddit material.** Short quotes are acceptable when the exact wording matters. Do not mirror a whole post or comment tree.
+- **Paraphrase Reddit material.** Short quotes are fine when exact wording matters; do not mirror whole posts or comment trees.
 - **Attribute inline.** Name the author and link the thread the first time you use a community claim.
-- **Separate official facts from community advice.** Use different sections or an explicit sentence; do not blend them into one confident paragraph.
-- **Date historical content.** Say when a Program closed, when an offer expired, or when a snapshot was taken.
-- **Do not add generic study advice.** If the sources do not support a recommendation, leave it out.
-- **Keep core content crawlable.** Do not hide the only copy of important information behind JavaScript tabs or client-side rendering.
-- **No exam dumps.** Do not link, describe or endorse resources that claim to reproduce live exam questions.
-- **No fake social proof.** No invented pass rates, review counts, student numbers or testimonials.
-- **Respect licensing and affiliate disclosure.** Do not add affiliate links or paid placement.
+- **Separate official facts from community advice.** Do not blend them into one confident paragraph.
+- **Date historical content.** Say when a programme closed, an offer expired or a snapshot was taken.
+- **Do not invent study advice.** If sources do not support a recommendation, leave it out.
+- **Keep core content crawlable.** Do not hide the only copy of important facts behind JavaScript.
+- **No exam dumps or fake social proof.**
+- **Respect licensing and affiliate disclosure.**
 
-## Page structure
-
-Most pages use Starlight frontmatter with at least a title and description:
-
-```mdx
----
-title: A clear page title
-description: One or two sentences explaining what the page covers.
----
-```
-
-Then:
-
-- an introduction that states the page's scope and status;
-- the main content, with official facts and community context clearly separated;
-- a "Related pages" section with internal links;
-- a "Sources and verification" section with a last-reviewed date.
-
-Use `withBase()` for internal links in MDX and Astro components so the GitHub Pages base path is preserved:
+Use `withBase()` for internal links in MDX and Astro components:
 
 ```mdx
 import { withBase } from '../../../lib/paths';
@@ -269,61 +305,60 @@ import { withBase } from '../../../lib/paths';
 <a href={withBase('/vouchers/')}>Vouchers and benefits</a>
 ```
 
-Do not hardcode `/AWSCertificationsWiki/` into a link. Do not use root-relative links that bypass the base path in components.
+Do not hardcode `/AWSCertificationsWiki/` into a link or use root-relative links that bypass the base path.
 
-## Review checklist
+## Page structure
 
-Before requesting review, confirm:
+Use Starlight frontmatter with a clear `title` and `description`, then an introduction, main content with official facts and community context separated, related pages and a sources section with the review date.
 
-- [ ] The page builds with `pnpm check` and `pnpm build`.
-- [ ] Internal links resolve under the site base path.
-- [ ] Every material fact has a source and a date.
-- [ ] Community claims are paraphrased and attributed.
-- [ ] Resource listing changes name an active Council preparer and a second, different, unconflicted Council reviewer.
-- [ ] No dump links, voucher resale offers or expired offers presented as active.
-- [ ] Retired exams and concluded Programs are labelled, not recommended.
-- [ ] No placeholder text, invented statistics or unfinished sections presented as complete.
-- [ ] The page is useful without JavaScript.
+## Templates
+
+| Template | Use it for |
+| --- | --- |
+| [Issue form chooser](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new/choose) | Objective bugs, broken links, accessibility, search quality, source conflicts, integrity concerns, existing listing problems, vouchers and page QA |
+| [Resource proposal PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-proposal.md) | Anyone proposing a new, updated, replaced or removed study resource; evaluation request only |
+| [Council resource listing implementation PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-listing-change.md) | Active, unconflicted Council member implementing an accepted proposal |
+| [Certification data PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=certification-data.md) | Official exam fact and blueprint changes |
+| [Voucher and programme PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=voucher-programme.md) | Offer, benefit, eligibility and deadline changes |
+| [Documentation PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=documentation.md) | Ordinary editorial and documentation improvements |
+| [UI and accessibility PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=ui-accessibility.md) | Layout, components, themes, interaction and accessibility changes |
+| [Search and indexing PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=search-index.md) | Pagefind, aliases, ranking and indexing changes |
+| [General fallback PR template](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/.github/pull_request_template.md) | Changes that do not fit a specialised template |
+
+Template URLs use the repository's `template` query parameter with the actual filename in `.github/PULL_REQUEST_TEMPLATE/`. Search for past proposals with GitHub's public PR search, for example [`[Resource Proposal]` in pull requests](https://github.com/AWSCertifications/AWSCertificationsWiki/pulls?q=is%3Apr+%22%5BResource+Proposal%5D%22). Optional labels such as `resource-proposal` or `editorial-decision` are not assumed to exist until repository maintainers configure them.
 
 ## Review and publication
 
-The maintainer reviews for accuracy, sourcing, tone and duplication. Review may ask for a narrower claim, a newer source, or a rewrite that separates fact from community opinion. Resource listing changes also need the two Council attestations described above; the maintainer still decides whether to merge. Merge does not guarantee that a claim is permanently correct; pages are rechecked when sources change.
-
-The wiki does not publish on a schedule. A page can remain marked "unverified" until someone supplies a current source. That is better than publishing a confident guess.
+The maintainer reviews accuracy, sourcing, tone and duplication. Review may ask for a narrower claim, a newer source or clearer separation of fact and community context. Resource listing changes additionally require the public proposal decision, two unconflicted Council attestations and maintainer approval. Merge does not guarantee a claim remains correct forever; pages are rechecked when sources change.
 
 ## Community conduct
 
-Contributors are expected to follow the same standards as the subreddit: be civil, argue with evidence, do not spam, and do not use the wiki to settle a personal dispute. See the <a href={withBase('/community/rules/')}>community rules</a>, especially the exam-dump, voucher and promotion sections.
+Follow the same standards as the subreddit: be civil, argue with evidence, do not spam and do not use the wiki to settle a personal dispute. See the <a href={withBase('/community/rules/')}>community rules</a>, especially the exam-dump, voucher and promotion sections.
 
 ## Good first contributions
 
-- Report a broken link with the page URL, the failing URL and the date you checked it.
-- Fix a typo or an unclear sentence with the Edit page link.
-- Add a dated source to a page that says "unverified".
+- Report a broken link with page URL, failing URL and date checked.
+- Fix a typo or unclear sentence.
+- Add a dated source to an unverified claim.
 - Report an exam code or lifecycle change with an official AWS link.
-- Improve a table, heading or link for mobile readability.
-- Suggest a resource with its exam code, version, access model and any affiliation.
-- Check an old voucher thread and report whether the offer is closed or still active.
-
-These are useful without being large. A small, well-sourced fix is easier to review than a broad rewrite.
+- Improve mobile readability.
+- Propose a resource through the public Resource Proposal PR process with actual syllabus evidence and a conflict disclosure.
+- Check a voucher thread and report whether an offer is closed or active.
 
 ## Need help?
 
-- Open an issue in the [GitHub repository](https://github.com/AWSCertifications/AWSCertificationsWiki/issues).
-- Ask in [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/) if the question is about community practice rather than a specific page.
-- Read the project's [AGENTS.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/AGENTS.md) and [CONTRIBUTING.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTING.md) for repository-specific rules. This page does not override them.
+Open an issue in the [GitHub repository](https://github.com/AWSCertifications/AWSCertificationsWiki/issues) or ask in [r/AWSCertifications](https://www.reddit.com/r/AWSCertifications/) for community practice. Repository-specific rules also live in [AGENTS.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/AGENTS.md) and [CONTRIBUTING.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTING.md).
 
 ## Sources
 
 <SourceAttribution label="View sources and verification">
 
-- [archived contributor guide](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/_legacy_docs/contributor-guide.md), historical migration reference reviewed 2026-12-02. It is not authority for the current workflow.
-- [AGENTS.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/AGENTS.md) and [CONTRIBUTING.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTING.md) for the project's factual-integrity, safety and review rules.
-- [Package manifest](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/package.json), [Node version file](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/.node-version) and [Astro config](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/astro.config.mjs) for the commands, pinned pnpm version, edit link and site base path.
-- [Issue templates](https://github.com/AWSCertifications/AWSCertificationsWiki/tree/main/.github/ISSUE_TEMPLATE) and [pull request template](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/.github/PULL_REQUEST_TEMPLATE.md) for the current forms and review fields.
-- [README.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/README.md) for the local development and command reference.
-- Reddit policy threads cited on the <a href={withBase('/community/rules/')}>community rules page</a> for the dump, voucher and promotion rules summarized here.
+- [Editorial Independence policy and contributor workflow](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/src/content/docs/community/contributing.mdx), maintained in this repository.
+- [CONTRIBUTOR_QA_CHECKLIST.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTOR_QA_CHECKLIST.md) and [resource proposal guide](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/sources/resource-proposals/README.md).
+- [AGENTS.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/AGENTS.md), [CONTRIBUTING.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTING.md) and the [package manifest](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/package.json).
+- [GitHub issue form syntax documentation](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms) and [pull request template documentation](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository).
+- Archived contributor material remains a historical reference, not current policy.
 
-Last reviewed: 2026-12-05; local development URL formatting and link-check workflow description updated 2026-12-16.
+Last reviewed: 2026-12-17.
 
 </SourceAttribution>

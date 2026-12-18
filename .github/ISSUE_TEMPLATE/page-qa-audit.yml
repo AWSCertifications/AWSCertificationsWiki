@@ -1,0 +1,67 @@
+name: Page QA audit request
+description: Request or record a focused quality audit of a wiki page covering facts, sources, resources, mobile layout, accessibility and search.
+title: "[Page QA audit]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request or record a focused page audit. Link follow-up issues or pull requests separately. Use [CONTRIBUTOR_QA_CHECKLIST.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTOR_QA_CHECKLIST.md) to choose checks.
+  - type: input
+    id: page
+    attributes:
+      label: Page to audit
+      description: Wiki URL or repository path.
+    validations:
+      required: true
+  - type: input
+    id: exam-code
+    attributes:
+      label: Examination code, if applicable
+      placeholder: SAA-C03
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Audit scope
+      multiple: true
+      options:
+        - Factual accuracy and official sources
+        - Resource links and listing metadata
+        - Search indexing and aliases
+        - Mobile and desktop layout
+        - Accessibility and keyboard use
+        - Contributor documentation consistency
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks performed or requested
+      description: List what was reviewed or what should be reviewed. Do not claim checks that were not performed.
+    validations:
+      required: true
+  - type: textarea
+    id: findings
+    attributes:
+      label: Findings
+      description: Separate verified findings from questions. Include dates and source URLs where relevant.
+    validations:
+      required: true
+  - type: input
+    id: sources
+    attributes:
+      label: Sources checked
+      description: Official AWS, Pearson VUE, provider or internal sources reviewed.
+    validations:
+      required: true
+  - type: textarea
+    id: follow-ups
+    attributes:
+      label: Follow-up issues or pull requests
+      description: Link any related issue, proposal or PR, or write None yet.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I did not include secrets, voucher codes, personal data or confidential examination content.
+          required: true

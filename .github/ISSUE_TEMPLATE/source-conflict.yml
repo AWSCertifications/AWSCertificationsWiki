@@ -1,0 +1,62 @@
+name: Source conflict report
+description: Report two sources that disagree about a claim on a wiki page so the evidence can be compared and resolved.
+title: "[Source conflict]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a page cites one source but another source says something different. Include both sides and dates. Do not ask the wiki to guess or to treat a community post as official.
+  - type: input
+    id: page
+    attributes:
+      label: Affected page and claim
+      description: Link the wiki page and quote or describe the claim briefly.
+    validations:
+      required: true
+  - type: input
+    id: source-a
+    attributes:
+      label: Source A
+      description: Title, publisher and URL.
+    validations:
+      required: true
+  - type: input
+    id: source-b
+    attributes:
+      label: Source B
+      description: Title, publisher and URL.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: What differs
+      description: Explain each claim and quote the relevant wording or values.
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Publication or effective dates
+      description: Include the dates that matter for each source, or say Unknown.
+    validations:
+      required: true
+  - type: input
+    id: accessed
+    attributes:
+      label: Access dates
+      description: Record when each source was checked.
+    validations:
+      required: true
+  - type: textarea
+    id: investigation
+    attributes:
+      label: Suggested investigation
+      description: Identify an official or primary source that may resolve the conflict. Do not assert which side is correct without evidence.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I linked both sources and described the difference without inventing a resolution.
+          required: true

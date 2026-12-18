@@ -1,0 +1,71 @@
+name: Accessibility report
+description: Report an accessibility barrier on a wiki page or interface. Do not include personal medical or disability information.
+title: "[Accessibility]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report accessibility barriers such as keyboard traps, unreadable contrast, focus problems, missing labels or zoom and reflow issues.
+
+        Please do not include personal medical or disability information. Describe the interface barrier, the assistive technology if relevant and safe reproduction steps.
+  - type: input
+    id: page-url
+    attributes:
+      label: Page URL
+      placeholder: https://awscertifications.github.io/AWSCertificationsWiki/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Accessibility problem
+      description: Describe what prevents you from reading or operating the page.
+    validations:
+      required: true
+  - type: textarea
+    id: keyboard
+    attributes:
+      label: Keyboard behaviour
+      description: Describe the keys used, focus location and where focus becomes stuck or unexpected.
+  - type: textarea
+    id: screen-reader
+    attributes:
+      label: Screen-reader behaviour
+      description: If tested, name the browser, screen reader and version and describe the announced label or state.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and assistive technology
+      placeholder: Browser, version, screen reader or other relevant settings
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Safe screenshot or reproduction details
+      description: Do not include personal information, account details or private messages.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I did not include personal medical, disability or account information.
+          required: true

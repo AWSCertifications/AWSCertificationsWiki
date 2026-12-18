@@ -5,10 +5,13 @@ description: Official AWS starting points, community discussion spaces and selec
 
 import { withBase } from '../../../lib/paths';
 import SourceAttribution from '../../../components/SourceAttribution.astro';
+import ResourceDisclosure from '../../../components/ResourceDisclosure.astro';
 
 This page collects starting points rather than endorsements. Official AWS links are listed first. Community threads are included when they explain a Program change, a recurring question or a source of confusion better than a short summary can. Each thread is dated and attributed.
 
-Certification-specific course and practice-test recommendations live on the individual certification pages. This page does not repeat those lists. The wiki's resource listings are maintained through the Council of Testers review described in the <a href={withBase('/community/contributing/')}>contribution guide</a>.
+<ResourceDisclosure />
+
+Certification-specific course and practice-test recommendations live on the individual certification pages. This page does not repeat those lists. The wiki's resource listings are maintained under public proposal, review and independence rules. Anyone may submit a suggestion through a public Resource Proposal Pull Request; a Council of Testers member reviews it and explains the decision publicly. See the <a href={withBase('/community/contributing/')}>contribution guide</a> and [CONTRIBUTOR_QA_CHECKLIST.md](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTOR_QA_CHECKLIST.md).
 
 Resource lists age quickly. Check the date on a recommendation and the exam version it refers to before spending money or time.
 
@@ -119,17 +122,24 @@ Ask these questions before trusting a course, question bank, YouTube channel or 
 
 ## Suggesting a resource
 
-Use the [exam-preparation resource form](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=exam-prep-resource.yml) to suggest a course, practice test, book, tutorial, lab or video. Include:
+**Anyone may suggest a course, practice test, book, tutorial, lab, learning path or other AWS certification resource through a public Pull Request.** Council of Testers membership is not required to submit a proposal.
 
-- the URL and the provider;
-- whether it is free or paid;
-- the exam code and version it targets;
-- the date you last checked it;
-- any affiliation or referral relationship.
+Follow the <a href={withBase('/community/contributing/#resource-proposal-process')}>public resource proposal process</a>:
 
-A suggestion is not publication. Only active Council of Testers members may add, edit or remove a listing, and a second, different, unconflicted Council member must review it before the maintainer merges. Council membership is administered by the r/AWSCertifications moderators through subreddit modmail, not through GitHub. Disclose any ownership, employment, teaching, sales, affiliate or sponsorship relationship. The <a href={withBase('/community/contributing/')}>contribution guide</a> has the full conflict-of-interest rules.
+1. Open a [Resource Proposal Pull Request](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-proposal.md).
+2. Add a structured record under `sources/resource-proposals/` using the [proposal template](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/sources/resource-proposals/_template.md).
+3. Describe the resource or change, target exam code and version, canonical URL, actual content, evidence, access terms, known limitations and any relationship with the provider. Do not invent unknown values.
+4. Do not modify `src/data/certification-resources.ts`, resource cards or published listings in the proposal PR.
 
-Resources that claim to reproduce live exam content are not accepted, regardless of how popular they are.
+An active, unconflicted Council member must post a public decision with a reason: **Accepted**, **Rejected** or **Deferred**. The proposal author must not complete the Council decision section, and the author's own statements never count as the decision. A conflicted Council member recuses; another unconflicted Council member takes over. Accepted proposals still require a separate implementation PR prepared by an active, unconflicted Council member and reviewed by a different, unconflicted Council member. The maintainer retains final merge authority.
+
+Inspect past proposals and Council decisions through the [public Resource Proposal PR search](https://github.com/AWSCertifications/AWSCertificationsWiki/pulls?q=is%3Apr+%22%5BResource+Proposal%5D%22).
+
+Council members must not promote their own courses, practice tests, books, providers or affiliated products, including through a proxy. Disclose material relationships and recuse from conflicted reviews. See the <a href={withBase('/community/contributing/#conflicts-and-self-promotion')}>conflict and self-promotion rules</a> and the <a href={withBase('/community/contributing/#resource-assessment-criteria')}>assessment criteria</a>.
+
+Resources that claim to reproduce live exam content, leak protected questions, guarantee a pass or use deceptive affiliate links are not accepted, regardless of popularity. AI-assisted content is evaluated on its actual quality and accuracy, not rejected automatically for using AI.
+
+The [existing resource listing issue form](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new?template=exam-prep-resource.yml) is for objective problems with resources already published on the wiki, not new-resource suggestions.
 
 ## Sources and attribution
 

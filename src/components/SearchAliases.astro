@@ -1,0 +1,44 @@
+---
+import { getSearchAliases, getSearchCorrections } from '../data/search-aliases';
+
+interface Props {
+  aliases?: readonly string[];
+}
+
+const { aliases: providedAliases } = Astro.props;
+const aliases = (providedAliases ?? getSearchAliases(Astro.url.pathname)).filter(
+  (alias) => alias.trim().length > 0
+);
+const corrections = getSearchCorrections(Astro.url.pathname).filter(
+  (alias) => alias.trim().length > 0
+);
+---
+
+{
+  (aliases.length > 0 || corrections.length > 0) && (
+    <p class="search-aliases">
+      {aliases.length > 0 && (
+        <>
+          <span class="search-aliases__label" data-pagefind-ignore>
+            Also known as:
+          </span>{' '}
+          <span class="search-aliases__terms" data-pagefind-weight="1.0">
+            {aliases.join(', ')}
+          </span>
+        </>
+      )}
+      {corrections.length > 0 && (
+        <>
+          {aliases.length > 0 ? ' ' : null}
+          <span
+            class="search-aliases__corrections"
+            data-pagefind-weight="1.0"
+            aria-hidden="true"
+          >
+            {corrections.join(', ')}
+          </span>
+        </>
+      )}
+    </p>
+  )
+}

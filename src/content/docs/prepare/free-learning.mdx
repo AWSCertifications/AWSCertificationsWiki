@@ -6,8 +6,11 @@ description: Zero-cost AWS learning options, what the free Skill Builder account
 import { Aside } from '@astrojs/starlight/components';
 import { withBase } from '../../../lib/paths';
 import SourceAttribution from '../../../components/SourceAttribution.astro';
+import ResourceDisclosure from '../../../components/ResourceDisclosure.astro';
 
 "Free" on this page means no payment for the learning resource itself. It does not always mean no account, no credit card or no AWS bill. Several free courses send you into a real AWS account, and the services you launch there can cost money.
+
+<ResourceDisclosure />
 
 <Aside type="caution" title="Free course, chargeable lab">
   AWS Educate, Skill Builder labs, workshops and documentation tutorials differ in where the lab runs. If a lab opens your own AWS account, you are responsible for what it creates. Use a sandbox where available, set a budget alarm, and clean up. See <a href={withBase('/labs/free-tier/')}>Free tier</a>.

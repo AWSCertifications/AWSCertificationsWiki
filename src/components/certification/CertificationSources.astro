@@ -94,7 +94,7 @@ const formatDate = (value: string): string => {
           </li>
         ))}
       </ul>
-      <p class="cert-footer__verified">
+      <p class="cert-footer__verified" data-pagefind-ignore>
         Last verified:{' '}
         <strong>{lastVerified ? formatDate(lastVerified) : 'not recorded'}</strong>. Fields without a
         verified official source are hidden or marked pending.
@@ -146,7 +146,7 @@ const formatDate = (value: string): string => {
   )}
 
   <div class="cert-verification">
-    <p class="cert-footer__disclaimer">
+    <p class="cert-footer__disclaimer" data-pagefind-ignore>
       AWS Certifications Wiki is an independent community project, not affiliated with or endorsed
       by Amazon Web Services.
     </p>

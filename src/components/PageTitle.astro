@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { withBase } from '../lib/paths';
+import SearchAliases from './SearchAliases.astro';
 
 /**
  * Starlight's page title override. Renders the breadcrumb trail above the H1.
@@ -105,3 +106,5 @@ const jsonLd = JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c');
 {!hasOwnTitle && !isCertificationDetail && (
   <h1 id={PAGE_TITLE_ID}>{route.entry.data.title}</h1>
 )}
+
+{!isCertificationDetail && <SearchAliases />}
