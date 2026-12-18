@@ -27,12 +27,16 @@ export default defineConfig({
         },
       },
       components: {
-        // Custom masthead with the primary navigation and mobile menu.
+        // Custom product-style masthead; navigation uses the native Starlight sidebar drawer on mobile.
         Header: './src/components/SiteHeader.astro',
         // Site-wide breadcrumbs rendered above the page title.
         PageTitle: './src/components/PageTitle.astro',
         // Right rail: the standard TOC plus a compact exam fact sheet.
         PageSidebar: './src/components/SitePageSidebar.astro',
+        // Explicit Light, Dark and System appearance menu.
+        ThemeSelect: './src/components/SiteThemeSelect.astro',
+        // Global footer with the editorial independence statement.
+        Footer: './src/components/SiteFooter.astro',
       },
       head: [
         // Starlight defaults to `summary_large_image`, but the site does not
@@ -67,8 +71,9 @@ export default defineConfig({
         { label: 'Updates', link: '/updates/' },
         {
           label: 'Certifications',
+          collapsed: false,
           items: [
-            { label: 'Certification catalogue', link: '/certs/' },
+            { label: 'All certifications', link: '/certs/' },
             { label: 'Business', link: '/certs/business/' },
             { label: 'Foundational', link: '/certs/foundational/' },
             { label: 'Associate', link: '/certs/associate/' },
@@ -79,18 +84,17 @@ export default defineConfig({
         },
         {
           label: 'Guides',
+          collapsed: false,
           items: [
             { label: 'Exam guide', link: '/guide/' },
             { label: 'Getting started', link: '/guide/getting-started/' },
             { label: 'What the exam is like', link: '/guide/exam-experience/' },
+            { label: 'Learning pathways', link: '/pathways/' },
           ],
         },
         {
-          label: 'Pathways',
-          items: [{ label: 'Learning pathways', link: '/pathways/' }],
-        },
-        {
           label: 'Vouchers & Benefits',
+          collapsed: true,
           items: [
             { label: 'Vouchers and discounts', link: '/vouchers/' },
             { label: 'Active offers', link: '/vouchers/active/' },
@@ -101,16 +105,19 @@ export default defineConfig({
         },
         {
           label: 'Prepare',
+          collapsed: true,
           items: [
             { label: 'Preparation overview', link: '/prepare/' },
             { label: 'Study strategy', link: '/prepare/study-strategy/' },
             { label: 'Free learning', link: '/prepare/free-learning/' },
             { label: 'Microcredentials', link: '/prepare/microcredentials/' },
             { label: 'Practice exams', link: '/prepare/practice-exams/' },
+            { label: 'Practice exam scores', link: '/prepare/practice-exam-scores/' },
           ],
         },
         {
           label: 'Hands-on',
+          collapsed: true,
           items: [
             { label: 'Hands-on overview', link: '/labs/' },
             { label: 'Projects and labs', link: '/labs/projects/' },
@@ -120,6 +127,7 @@ export default defineConfig({
         },
         {
           label: 'Programs',
+          collapsed: true,
           items: [
             { label: 'Program directory', link: '/programs/' },
             { label: 'Students', link: '/programs/students/' },
@@ -131,6 +139,7 @@ export default defineConfig({
         },
         {
           label: 'Community',
+          collapsed: true,
           items: [
             { label: 'Community overview', link: '/community/' },
             { label: 'Rules and integrity', link: '/community/rules/' },
@@ -140,6 +149,7 @@ export default defineConfig({
         },
         {
           label: 'Archive',
+          collapsed: true,
           items: [
             { label: 'Archive overview', link: '/archive/' },
             { label: 'Retired certifications', link: '/archive/retired-certifications/' },

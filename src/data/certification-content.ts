@@ -105,7 +105,7 @@ export const CERTIFICATION_PROFILES: readonly CertificationProfile[] = [
       },
     },
     lifecycleNotice:
-      'Beta candidates may take the exam once; results arrive within five business days and a pass earns a three-year certification. No general-availability date is announced.',
+      'Beta candidates may take the exam once; results arrive within five business days and a pass earns a three-year certification. AWS does not publish a separate beta passing score; the 700 minimum in the standard-format guide is not the beta threshold. Candidates who earn the certification by 15 February 2027 receive an Early Adopter badge. No general-availability date is announced.',
     communityTakeaways: {
       '1wtz7gu':
         'Self-reported little exam-specific preparation; stressed logic, scenario interpretation and business judgement over memorising services.',
