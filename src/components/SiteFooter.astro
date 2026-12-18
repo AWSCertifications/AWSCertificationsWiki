@@ -1,0 +1,45 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import { withBase } from '../lib/paths';
+---
+
+<div class="site-footer">
+  <p class="site-footer__statement">
+    Community-maintained <span aria-hidden="true">&middot;</span> Unsponsored <span aria-hidden="true">&middot;</span> Zero affiliate links <span aria-hidden="true">&middot;</span>{' '}
+    <a href={withBase('/community/contributing/')}>Propose changes via public PR</a>.
+  </p>
+  <DefaultFooter />
+</div>
+
+<style>
+  .site-footer {
+    margin-top: 2rem;
+  }
+
+  .site-footer__statement {
+    margin: 0 0 1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--atlas-border);
+    color: var(--atlas-ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.825rem;
+    line-height: 1.55;
+  }
+
+  .site-footer__statement a {
+    color: var(--atlas-accent-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .site-footer__statement a:hover {
+    color: var(--atlas-ink);
+  }
+
+  .site-footer__statement a:focus-visible {
+    outline: 2px solid var(--hub-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+</style>

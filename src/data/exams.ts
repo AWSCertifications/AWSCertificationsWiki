@@ -90,7 +90,9 @@ export const EXAMS: readonly ExamMeta[] = [
       ['aib-c01-official-page'],
       'Beta price. The same AWS page states the standard exam price is USD 100.'
     ),
-    passingScore: verified(700, ['aib-c01-exam-guide'], 'Minimum scaled passing score 700.'),
+    passingScore: pendingFact(
+      'The standard-format guide states a minimum scaled passing score of 700. AWS does not publish a separate beta passing score, so 700 is not the beta threshold.'
+    ),
     officialPageUrl: verified(
       'https://aws.amazon.com/certification/certified-ai-business-strategist/',
       ['aib-c01-official-page']
@@ -343,7 +345,7 @@ export const EXAMS: readonly ExamMeta[] = [
     lifecycle: verified(
       'current',
       ['soa-c03-official-page'],
-      'SOA-C03 is the current exam. SOA-C02 was last available on 2025-09-29.'
+      'SOA-C03 is the current exam. Its Simplified Chinese and Korean versions were retired after 2026-11-19. SOA-C02 was last available on 2025-09-29.'
     ),
     durationMinutes: verified(130, ['soa-c03-official-page']),
     questionCount: verified(
@@ -381,7 +383,7 @@ export const EXAMS: readonly ExamMeta[] = [
       'soa-c03-comparison',
       '1ncudf1',
     ]),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-18',
   },
   {
     id: 'exam-dea-c01',

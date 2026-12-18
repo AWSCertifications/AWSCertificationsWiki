@@ -1356,6 +1356,8 @@ main:has(.cert-page) .content-panel + .content-panel {
    bulletin entries); the prose measure must not narrow them. */
 .sl-markdown-content :is(
   .cert-directory__list,
+  .cert-directory__grid,
+  .hub-benefit-list,
   .exam-hub__grid,
   .hub-level-index ul,
   .hub-quick__list,
@@ -2611,5 +2613,1534 @@ main:has(.voucher) footer.sl-flex {
   body {
     background: #fff;
     color: #000;
+  }
+}
+
+/* Documentation-first UI redesign overrides --------------------------------- */
+
+@media (min-width: 50rem) {
+  :root {
+    --sidebar-width: 16.25rem;
+    --sl-sidebar-width: 16.25rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --sidebar-width: 17rem;
+    --sl-sidebar-width: 17rem;
+  }
+}
+
+/* Header: brand/start zone, primary nav, search and utility actions. */
+.page > .header {
+  height: var(--sl-nav-height);
+  padding: 0;
+  border-bottom: 1px solid var(--atlas-border);
+  background: var(--atlas-nav-surface);
+}
+
+.site-header,
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.site-header__top {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: normal;
+  column-gap: 0.25rem;
+  row-gap: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--sl-nav-height);
+  margin: 0;
+  padding: 0;
+}
+
+.site-header__start {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding-inline: 0.85rem 1rem;
+}
+
+.site-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--atlas-ink-secondary);
+  cursor: pointer;
+}
+
+.site-icon-button:hover {
+  background: var(--atlas-row-hover);
+  color: var(--atlas-ink);
+}
+
+.site-icon-button:focus-visible {
+  outline: 2px solid var(--hub-focus);
+  outline-offset: 2px;
+}
+
+.site-sidebar-toggle {
+  color: var(--atlas-ink-secondary);
+}
+
+.site-sidebar-toggle > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-sidebar-toggle__desktop {
+  display: inline-flex;
+}
+
+.site-sidebar-toggle__mobile {
+  display: none;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  border-radius: 0.5rem;
+  color: var(--atlas-ink);
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  color: var(--atlas-ink);
+}
+
+.site-brand:focus-visible {
+  outline: 2px solid var(--hub-focus);
+  outline-offset: 3px;
+}
+
+.site-brand__mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.27rem;
+  border: 1px solid var(--atlas-border-strong);
+  border-radius: 0.62rem;
+  background: var(--atlas-surface);
+  color: var(--hub-amber-text);
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .site-brand__mark {
+  border-color: #525252;
+  background: #1c1c1c;
+  color: var(--hub-amber-on-dark);
+}
+
+.site-brand__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.site-brand__text {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-width: 0;
+}
+
+.site-brand__name {
+  display: inline;
+  overflow: hidden;
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.site-brand__name--short {
+  display: none;
+}
+
+.site-brand__sub {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.34rem;
+  border: 1px solid var(--atlas-border);
+  border-radius: 0.34rem;
+  background: var(--atlas-surface-muted);
+  color: var(--atlas-ink-secondary);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.site-header__nav,
+.site-nav {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.12rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__list li {
+  margin: 0;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.58rem;
+  border-radius: var(--radius-sm);
+  color: var(--atlas-ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav__link:hover {
+  background: var(--atlas-row-hover);
+  color: var(--atlas-ink);
+}
+
+.site-nav__link.is-active,
+.site-nav__link[aria-current='page'] {
+  background: var(--atlas-row-hover);
+  color: var(--atlas-ink);
+  font-weight: 650;
+}
+
+.site-nav__link:focus-visible {
+  outline: 2px solid var(--hub-focus);
+  outline-offset: 2px;
+}
+
+.site-header__search {
+  display: flex;
+  justify-content: flex-end;
+  justify-self: end;
+  width: clamp(15rem, 25vw, 20rem);
+  min-width: 0;
+  padding-inline: 0.45rem;
+}
+
+.site-header__search site-search {
+  display: block;
+  width: 100%;
+}
+
+.site-header__search button[data-open-modal] {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  height: 2.45rem;
+  padding: 0 0.55rem 0 0.7rem;
+  border: 1px solid var(--atlas-border);
+  border-radius: 0.55rem;
+  background: var(--atlas-nav-surface);
+  color: var(--atlas-ink-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-header__search button[data-open-modal]:hover {
+  border-color: var(--atlas-border-strong);
+  background: var(--atlas-row-hover);
+  color: var(--atlas-ink);
+}
+
+.site-header__search button[data-open-modal]:focus-visible {
+  outline: 2px solid var(--hub-focus);
+  outline-offset: 2px;
+}
+
+.site-header__search button[data-open-modal] > span {
+  display: none !important;
+}
+
+.site-header__search button[data-open-modal]::before {
+  content: 'Search exams, guides, vouchers...';
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--atlas-ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 450;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-header__search button[data-open-modal] > kbd {
+  display: inline-flex !important;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.18rem;
+  margin: 0;
+  color: var(--atlas-ink-secondary);
+  font-family: inherit;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.site-header__search button[data-open-modal] > kbd kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  padding: 0.18rem 0.28rem;
+  border: 1px solid var(--atlas-border);
+  border-radius: 0.3rem;
+  background: var(--atlas-surface-muted);
+  color: var(--atlas-ink-secondary);
+  font-family: inherit;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.site-header__end {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-inline-end: var(--gutter);
+}
+
+.site-header__divider {
+  display: block;
+  flex: 0 0 auto;
+  width: 1px;
+  height: 1.55rem;
+  background: var(--atlas-border);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.18rem;
+}
+
+.site-header__theme {
+  display: block;
+  width: auto;
+}
+
+.site-header__github {
+  display: inline-flex !important;
+}
+
+.site-bookmarks {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-bookmarks[hidden],
+.site-bookmarks__trigger[hidden] {
+  display: none !important;
+}
+
+.site-bookmarks__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-bookmarks__count {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: var(--hub-amber);
+  color: #1c1917;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-bookmarks__count[hidden] {
+  display: none !important;
+}
+
+.site-sidebar-close {
+  display: none !important;
+}
+
+/* Compact header below the small-desktop breakpoint. */
+@media (max-width: 63.999rem) {
+  .site-header__top {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 0.4rem;
+    padding-inline: 0.9rem;
+  }
+
+  .site-header__start {
+    gap: 0.45rem;
+    padding-inline: 0;
+  }
+
+  .site-header__nav,
+  .site-nav {
+    display: none !important;
+  }
+
+  .site-header__search {
+    width: auto;
+    padding-inline: 0;
+    justify-self: end;
+    justify-content: flex-end;
+  }
+
+  .site-header__search button[data-open-modal] {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .site-header__search button[data-open-modal]:hover {
+    border-color: transparent;
+    background: var(--atlas-row-hover);
+  }
+
+  .site-header__search button[data-open-modal]::before,
+  .site-header__search button[data-open-modal] > kbd {
+    display: none !important;
+  }
+
+  .site-header__end {
+    gap: 0.35rem;
+    padding-inline-end: 0;
+  }
+
+  .site-header__divider {
+    display: none;
+  }
+
+  .site-brand__mark {
+    width: 2rem;
+    height: 2rem;
+    padding: 0.24rem;
+  }
+
+  .site-brand__name {
+    font-size: 0.93rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .site-brand__name--long {
+    display: none;
+  }
+
+  .site-brand__name--short {
+    display: inline;
+  }
+
+  .site-brand__sub {
+    display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-header__top {
+    padding-inline: 0.65rem;
+  }
+
+  .site-header__start {
+    gap: 0.35rem;
+  }
+
+  .site-header__github {
+    display: none !important;
+  }
+
+  .site-brand__name {
+    font-size: 0.85rem;
+  }
+
+  .site-icon-button {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .site-header__search button[data-open-modal] {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* Sidebar: hierarchy, active state, thin scrollbars and desktop collapse. */
+@media (min-width: 50rem) {
+  .page > nav.sidebar {
+    border-inline-end: 1px solid var(--atlas-border);
+    background: var(--atlas-surface-muted);
+  }
+
+  .sidebar-pane,
+  .sidebar-content {
+    scrollbar-width: thin;
+    scrollbar-color: var(--atlas-border-strong) transparent;
+  }
+
+  .sidebar-pane::-webkit-scrollbar,
+  .sidebar-content::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .sidebar-pane::-webkit-scrollbar-track,
+  .sidebar-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-pane::-webkit-scrollbar-thumb,
+  .sidebar-content::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--atlas-border-strong);
+  }
+
+  .sidebar-content {
+    padding-top: 0.9rem;
+    padding-bottom: 2rem;
+    font-size: 0.875rem;
+  }
+
+  .sidebar-content details > summary {
+    margin-top: 0.22rem;
+    padding-block: 0.42rem;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .sidebar-content summary:hover {
+    color: var(--atlas-ink);
+  }
+
+  .sidebar-content a {
+    border-inline-start: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    padding-inline-start: 0.55rem;
+    color: var(--atlas-ink-secondary);
+    font-weight: 450;
+    line-height: 1.38;
+  }
+
+  .sidebar-content a:hover,
+  .sidebar-content a:focus-visible {
+    background: var(--atlas-row-hover);
+    color: var(--atlas-ink);
+  }
+
+  .sidebar-content a[aria-current='page'] {
+    border-inline-start: 3px solid var(--hub-amber);
+    background: var(--atlas-row-hover);
+    color: var(--atlas-ink);
+    font-weight: 650;
+    box-shadow: none;
+  }
+
+  .sidebar-content .large {
+    color: var(--atlas-ink);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  html[data-sidebar-collapsed='true'] .page > nav.sidebar {
+    display: none !important;
+  }
+
+  html[data-sidebar-collapsed='true'] .main-frame {
+    padding-inline-start: 0 !important;
+  }
+
+  .site-sidebar-close {
+    display: none !important;
+  }
+}
+
+@media (min-width: 64rem) {
+  html[data-sidebar-collapsed='true'] .site-header__top {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+
+  html[data-sidebar-collapsed='true'] .site-header__start {
+    width: auto;
+    padding-inline: 1rem 0.75rem;
+  }
+}
+
+/* Mobile sidebar uses the native Starlight popover drawer. */
+@media (max-width: 49.999rem) {
+  .site-sidebar-toggle__desktop {
+    display: none;
+  }
+
+  .site-sidebar-toggle__mobile {
+    display: inline-flex;
+  }
+
+  #starlight__sidebar.sidebar-pane {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 1000;
+    width: min(88vw, 20rem) !important;
+    max-width: 20rem !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 2.8rem 0 1.5rem !important;
+    border: 0 !important;
+    border-inline-end: 1px solid var(--atlas-border) !important;
+    background: var(--atlas-surface) !important;
+    box-shadow: 0 18px 44px rgb(0 0 0 / 30%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #starlight__sidebar.sidebar-pane::backdrop {
+    background: rgb(0 0 0 / 48%);
+  }
+
+  #starlight__sidebar .sidebar-content {
+    padding: 0 1rem 1.5rem 0.8rem;
+  }
+
+  #starlight__sidebar .sidebar-content details > summary {
+    margin-top: 0.2rem;
+    padding-block: 0.45rem;
+    color: var(--atlas-ink-secondary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  #starlight__sidebar .sidebar-content a {
+    border-inline-start: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    padding-inline-start: 0.55rem;
+  }
+
+  #starlight__sidebar .sidebar-content a[aria-current='page'] {
+    border-inline-start: 3px solid var(--hub-amber);
+    background: var(--atlas-row-hover);
+    color: var(--atlas-ink);
+    font-weight: 650;
+    box-shadow: none;
+  }
+
+  .sidebar-pane .site-sidebar-close {
+    display: inline-flex !important;
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    border: 1px solid var(--atlas-border);
+    background: var(--atlas-surface);
+  }
+
+  html.js .sl-menu-button {
+    display: none !important;
+  }
+}
+
+/* Homepage within the documentation layout. */
+.hub-home .cert-directory {
+  margin-top: 0.55rem;
+  margin-bottom: 0.35rem;
+}
+
+html:not(.js) .cert-directory__toolbar {
+  display: none;
+}
+
+main:has(.hub-home) .site-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--layout-wide);
+  margin-inline: auto;
+  padding: 0 clamp(1rem, 2.4vw, 2rem) 1.25rem;
+}
+
+@media (min-width: 58rem) {
+  main:has(.hub-home) .site-footer {
+    padding-inline: clamp(1rem, 2.4vw, 2rem);
+  }
+}
+
+/* Final homepage refinement and polish overrides --------------------------- */
+
+.site-sidebar-toggle > .site-sidebar-toggle__desktop {
+  display: inline-flex;
+}
+
+.site-sidebar-toggle > .site-sidebar-toggle__mobile {
+  display: none;
+}
+
+@media (max-width: 49.999rem) {
+  .site-sidebar-toggle > .site-sidebar-toggle__desktop {
+    display: none;
+  }
+
+  .site-sidebar-toggle > .site-sidebar-toggle__mobile {
+    display: inline-flex;
+  }
+}
+
+.sl-menu-button {
+  display: none !important;
+}
+
+@media (min-width: 64rem) {
+  .site-header__top {
+    grid-template-columns: minmax(var(--sidebar-width), max-content) auto minmax(0, 1fr) auto;
+  }
+}
+
+.site-brand {
+  flex: 0 0 auto;
+  min-width: auto;
+}
+
+.site-brand__name {
+  flex: 0 0 auto;
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 0.93rem;
+}
+
+.site-brand__name--long {
+  display: inline;
+}
+
+.site-brand__name--short {
+  display: none;
+}
+
+.site-brand__sub {
+  display: none !important;
+}
+
+@media (max-width: 63.999rem) {
+  .site-brand__name--long {
+    display: none;
+  }
+
+  .site-brand__name--short {
+    display: inline;
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-brand {
+    gap: 0.35rem;
+  }
+
+  .site-brand__mark {
+    width: 1.85rem;
+    height: 1.85rem;
+    padding: 0.2rem;
+  }
+
+  .site-brand__name {
+    font-size: 0.78rem;
+  }
+}
+
+.site-header__search button[data-open-modal] > svg {
+  order: 0;
+  flex: 0 0 auto;
+}
+
+.site-header__search button[data-open-modal]::before {
+  content: 'Search the wiki...';
+  order: 1;
+}
+
+.site-header__search button[data-open-modal] > kbd {
+  order: 2;
+}
+
+.main-frame:has(.hub-home) {
+  padding-inline-end: 0 !important;
+}
+
+.main-pane:has(.hub-home) {
+  max-width: none !important;
+}
+
+main:has(.hub-home) {
+  background: var(--atlas-bg);
+}
+
+main:has(.hub-home) .content-panel {
+  padding: 0;
+  border: 0;
+}
+
+main:has(.hub-home) .content-panel > .sl-container,
+main:has(.hub-home) .sl-container {
+  width: 100%;
+  max-width: none !important;
+  margin-inline: 0;
+}
+
+main:has(.hub-home) .site-footer {
+  display: none !important;
+}
+
+.sl-markdown-content .hub-transparency__links {
+  max-width: none;
+}
+
+/* Premium UI system: command bar, surfaces, typography and theme tokens. */
+:root {
+  --wiki-canvas: #f4f5f7;
+  --wiki-shell: #ffffff;
+  --wiki-card: #ffffff;
+  --wiki-card-hover: #f7f8fa;
+  --wiki-border: rgba(15, 23, 42, 0.12);
+  --wiki-border-hover: rgba(15, 23, 42, 0.24);
+  --wiki-amber: #e5a93b;
+  --wiki-amber-hover: #d99a2b;
+  --wiki-amber-ink: #1a1205;
+  --wiki-amber-text: #8a4b08;
+  --wiki-amber-soft: rgba(229, 169, 59, 0.16);
+  --wiki-amber-border: rgba(180, 120, 20, 0.34);
+  --wiki-crimson: #b42318;
+  --wiki-crimson-soft: rgba(180, 35, 24, 0.1);
+  --wiki-crimson-border: rgba(180, 35, 24, 0.28);
+  --wiki-neutral-soft: rgba(100, 116, 139, 0.1);
+  --wiki-text: #14171c;
+  --wiki-muted: #5f6b7a;
+  --wiki-focus: #8a4b08;
+  --atlas-bg: #f4f5f7;
+  --atlas-surface: #ffffff;
+  --atlas-surface-muted: #f6f7f9;
+  --atlas-elevated: #ffffff;
+  --atlas-nav-surface: #ffffff;
+  --atlas-ink: #14171c;
+  --atlas-ink-secondary: #4b5563;
+  --atlas-ink-muted: #5f6b7a;
+  --atlas-border: rgba(15, 23, 42, 0.12);
+  --atlas-border-strong: rgba(15, 23, 42, 0.24);
+  --atlas-row-hover: #f1f3f6;
+  --atlas-focus: #8a4b08;
+}
+
+:root[data-theme='dark'] {
+  --wiki-canvas: #0e0f12;
+  --wiki-shell: #131519;
+  --wiki-card: #181b21;
+  --wiki-card-hover: #1e222a;
+  --wiki-border: rgba(255, 255, 255, 0.08);
+  --wiki-border-hover: rgba(255, 255, 255, 0.2);
+  --wiki-amber: #e5a93b;
+  --wiki-amber-hover: #f0b75a;
+  --wiki-amber-ink: #1a1205;
+  --wiki-amber-text: #f0bd62;
+  --wiki-amber-soft: rgba(229, 169, 59, 0.14);
+  --wiki-amber-border: rgba(229, 169, 59, 0.32);
+  --wiki-crimson: #f87171;
+  --wiki-crimson-soft: rgba(248, 113, 113, 0.14);
+  --wiki-crimson-border: rgba(248, 113, 113, 0.32);
+  --wiki-neutral-soft: rgba(156, 163, 175, 0.14);
+  --wiki-text: #f4f4f5;
+  --wiki-muted: #9ca3af;
+  --wiki-focus: #f0bd62;
+  --atlas-bg: #0e0f12;
+  --atlas-surface: #181b21;
+  --atlas-surface-muted: #15181e;
+  --atlas-elevated: #1e222a;
+  --atlas-nav-surface: #131519;
+  --atlas-ink: #f4f4f5;
+  --atlas-ink-secondary: #c4c9d2;
+  --atlas-ink-muted: #9ca3af;
+  --atlas-border: rgba(255, 255, 255, 0.08);
+  --atlas-border-strong: rgba(255, 255, 255, 0.2);
+  --atlas-row-hover: #1e222a;
+  --atlas-focus: #f0bd62;
+}
+
+html,
+body {
+  background: var(--wiki-canvas);
+}
+
+body {
+  color: var(--wiki-text);
+}
+
+.main-frame,
+main {
+  background: var(--wiki-canvas);
+}
+
+.page > .header {
+  background: var(--wiki-shell);
+  border-bottom: 1px solid var(--wiki-border);
+}
+
+.site-header,
+.site-header__inner {
+  height: 100%;
+  min-width: 0;
+}
+
+.site-header__top {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  align-items: stretch;
+  column-gap: 0;
+  row-gap: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--sl-nav-height);
+  margin: 0;
+  padding: 0;
+}
+
+.site-header__brand-zone {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 0.85rem 1rem;
+  border-inline-end: 1px solid var(--wiki-border);
+  background: var(--wiki-shell);
+}
+
+.site-header__command {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 1.1rem var(--gutter);
+  background: var(--wiki-shell);
+}
+
+.site-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--wiki-muted);
+  cursor: pointer;
+}
+
+.site-icon-button:hover {
+  background: var(--wiki-card-hover);
+  color: var(--wiki-text);
+}
+
+.site-icon-button:focus-visible {
+  outline: 2px solid var(--wiki-focus);
+  outline-offset: 2px;
+}
+
+.site-sidebar-toggle > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-sidebar-toggle > .site-sidebar-toggle__desktop {
+  display: inline-flex !important;
+}
+
+.site-sidebar-toggle > .site-sidebar-toggle__mobile {
+  display: none !important;
+}
+
+.sl-menu-button {
+  display: none !important;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.42rem;
+  min-width: 0;
+  border-radius: 0.4rem;
+  color: var(--wiki-text);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  color: var(--wiki-text);
+}
+
+.site-brand:focus-visible {
+  outline: 2px solid var(--wiki-focus);
+  outline-offset: 3px;
+}
+
+.site-brand__aws {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--wiki-amber-text);
+  white-space: nowrap;
+}
+
+.site-brand__text {
+  display: inline;
+  font-family: var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--wiki-text);
+  white-space: nowrap;
+}
+
+.site-header__search {
+  display: flex;
+  flex: 1 1 26rem;
+  width: auto;
+  max-width: 32rem;
+  min-width: 0;
+  padding-inline: 0;
+  justify-self: start;
+  justify-content: flex-start;
+}
+
+.site-header__search site-search {
+  display: block;
+  width: 100%;
+}
+
+.site-header__search button[data-open-modal] {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.6rem 0 0.8rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.6rem;
+  background: var(--wiki-card);
+  color: var(--wiki-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.site-header__search button[data-open-modal]:hover {
+  border-color: var(--wiki-border-hover);
+  background: var(--wiki-card-hover);
+  color: var(--wiki-text);
+}
+
+.site-header__search button[data-open-modal]:focus-visible {
+  outline: 2px solid var(--wiki-focus);
+  outline-offset: 2px;
+}
+
+.site-header__search button[data-open-modal] > svg {
+  order: 0;
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.site-header__search button[data-open-modal] > span {
+  display: none !important;
+}
+
+.site-header__search button[data-open-modal]::before {
+  content: 'Search exams, codes, vouchers...';
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--wiki-muted);
+  font-size: 0.84rem;
+  font-weight: 450;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-header__search button[data-open-modal] > kbd {
+  order: 2;
+  display: inline-flex !important;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.18rem;
+  margin: 0;
+  color: var(--wiki-muted);
+  font-family: inherit;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.site-header__search button[data-open-modal] > kbd kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  padding: 0.18rem 0.28rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.3rem;
+  background: var(--wiki-card-hover);
+  color: var(--wiki-muted);
+  font-family: inherit;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.site-header__divider {
+  display: block;
+  flex: 0 0 auto;
+  width: 1px;
+  height: 1.5rem;
+  background: var(--wiki-border);
+}
+
+.site-header__end {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  margin-inline-start: auto;
+  padding-inline-end: 0;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.site-header__theme {
+  display: block;
+  width: auto;
+}
+
+.site-header__github {
+  display: inline-flex !important;
+}
+
+.site-bookmarks {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-bookmarks__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-bookmarks__count {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: var(--wiki-amber);
+  color: var(--wiki-amber-ink);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-bookmarks__count[hidden] {
+  display: none !important;
+}
+
+/* Mobile command bar: brand and one toggle on the left, compact search and utilities on the right. */
+@media (max-width: 49.999rem) {
+  .site-header__top {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.4rem;
+    align-items: center;
+    padding-inline: 0.75rem;
+  }
+
+  .site-header__brand-zone {
+    width: auto;
+    min-width: 0;
+    padding-inline: 0;
+    border-inline-end: 0;
+    background: transparent;
+    gap: 0.45rem;
+  }
+
+  .site-header__command {
+    padding-inline: 0;
+    gap: 0.3rem;
+    justify-content: flex-end;
+  }
+
+  .site-header__search {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    padding-inline: 0;
+    justify-self: end;
+  }
+
+  .site-header__search button[data-open-modal] {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .site-header__search button[data-open-modal]:hover {
+    border-color: transparent;
+    background: var(--wiki-card-hover);
+  }
+
+  .site-header__search button[data-open-modal]::before,
+  .site-header__search button[data-open-modal] > kbd {
+    display: none !important;
+  }
+
+  .site-header__divider {
+    display: none;
+  }
+
+  .site-header__end {
+    margin-inline-start: 0;
+  }
+
+  .site-header__actions {
+    gap: 0.15rem;
+  }
+
+  .site-sidebar-toggle > .site-sidebar-toggle__desktop {
+    display: none !important;
+  }
+
+  .site-sidebar-toggle > .site-sidebar-toggle__mobile {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 50rem) and (max-width: 71.999rem) {
+  .site-header__search {
+    flex-basis: 20rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-header__top {
+      padding-inline: 0.5rem;
+      column-gap: 0.25rem;
+  }
+
+  .site-header__brand-zone {
+    gap: 0.35rem;
+  }
+
+  .site-sidebar-toggle.site-icon-button,
+  .site-header__search button[data-open-modal],
+  .site-header__actions .site-icon-button {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .site-brand {
+    gap: 0.3rem;
+  }
+
+  .site-brand__aws {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+
+  .site-brand__text {
+    font-size: 0.76rem;
+    letter-spacing: 0.015em;
+  }
+
+  .site-header__actions {
+    gap: 0;
+  }
+
+  .site-header__command {
+    gap: 0.15rem;
+  }
+
+  .site-header__github {
+    display: inline-flex !important;
+  }
+}
+
+/* Sidebar and shell alignment with the command bar seam. */
+@media (min-width: 50rem) {
+  .page > nav.sidebar {
+    background: var(--wiki-shell);
+    border-inline-end: 1px solid var(--wiki-border);
+  }
+
+  .sidebar-pane {
+    border-inline-end-color: var(--wiki-border);
+  }
+
+  .sidebar-content details > summary {
+    color: var(--wiki-muted);
+  }
+
+  .sidebar-content a[aria-current='page'] {
+    border-inline-start: 3px solid var(--wiki-amber);
+    background: var(--wiki-neutral-soft);
+    color: var(--wiki-text);
+    font-weight: 650;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 49.999rem) {
+  #starlight__sidebar.sidebar-pane {
+    background: var(--wiki-shell) !important;
+    border-inline-end-color: var(--wiki-border) !important;
+  }
+}
+
+main:has(.hub-home) {
+  background: var(--wiki-canvas) !important;
+}
+
+:root[data-theme='dark'] main:has(.hub-home) {
+  background: var(--wiki-canvas) !important;
+}
+
+main:has(.hub-home) .content-panel {
+  background: transparent !important;
+}
+
+main:has(.hub-home) .site-footer {
+  display: none !important;
+}
+
+main:has(.hub-home) .cert-directory {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Premium redesign follow-up fixes */
+:root {
+  --wiki-input-bg: #f7f8fa;
+}
+
+:root[data-theme='dark'] {
+  --wiki-input-bg: #181b21;
+}
+
+@media (min-width: 50rem) {
+  .page > nav.sidebar {
+    background: var(--wiki-shell) !important;
+    border-inline-end-color: var(--wiki-border) !important;
+  }
+
+  .sidebar-pane {
+    background-color: var(--wiki-shell) !important;
+    border-inline-end-color: var(--wiki-border) !important;
+  }
+
+  .site-header__brand-zone {
+    border-inline-end-color: var(--wiki-border) !important;
+  }
+
+  .site-header__search button[data-open-modal] {
+    height: 2.625rem !important;
+    background: var(--wiki-input-bg) !important;
+  }
+
+  .site-header__search button[data-open-modal]:hover {
+    background: var(--wiki-card-hover) !important;
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-header__top {
+    padding-inline: 0.5rem !important;
+    column-gap: 0.25rem !important;
+  }
+}
+
+@media (max-width: 49.999rem) {
+  #starlight__sidebar.sidebar-pane {
+    background: var(--wiki-shell) !important;
+    border-inline-end-color: var(--wiki-border) !important;
+  }
+}
+
+main:has(.hub-home) .hub-benefit {
+  min-height: 5.2rem;
+}
+
+/* r/AWSCertifications header brand */
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+  min-width: 0;
+  color: var(--wiki-text);
+  text-decoration: none;
+}
+
+.site-brand__logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.9rem;
+  height: auto;
+  padding: 0.15rem 0.17rem;
+  box-sizing: content-box;
+  border: 1px solid var(--wiki-border);
+  border-radius: 0.4rem;
+  background: #ffffff;
+}
+
+.site-brand__text {
+  display: inline;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-transform: none;
+  color: var(--wiki-text);
+  white-space: nowrap;
+}
+
+.site-brand__text--short {
+  display: none;
+}
+
+.site-brand:hover {
+  color: var(--wiki-text);
+}
+
+.site-brand:focus-visible {
+  outline: 2px solid var(--wiki-focus);
+  outline-offset: 3px;
+  border-radius: 0.4rem;
+}
+
+@media (min-width: 50rem) {
+  .site-header__brand-zone {
+    gap: 0.45rem;
+    padding-inline: 0.7rem 0.6rem;
+  }
+
+  .site-brand {
+    gap: 0.5rem;
+  }
+
+  .site-brand__text {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 29.999rem) {
+  .site-brand__text--full {
+    display: none;
+  }
+
+  .site-brand__text--short {
+    display: inline;
+  }
+
+  .site-brand {
+    gap: 0.45rem;
+  }
+
+  .site-brand__logo {
+    width: 1.8rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-brand {
+    gap: 0.35rem;
+  }
+
+  .site-brand__text {
+    font-size: 0.9rem;
+  }
+
+  .site-brand__logo {
+    width: 1.7rem;
+    padding: 0.13rem 0.15rem;
   }
 }
