@@ -5,6 +5,7 @@ import {
   type ResourceCategory,
 } from '../../data/certification-resources';
 import CertificationResourceCard from './CertificationResourceCard.astro';
+import ResourceDisclosure from '../ResourceDisclosure.astro';
 
 interface Props {
   groups: Array<{ category: ResourceCategory; resources: CertificationResource[] }>;
@@ -55,9 +56,11 @@ const reviewLabel = dates.length === 0 ? '' : `Resource listings reviewed ${revi
     <span class="cert-section__kicker">Verified recommendations</span>
   </div>
 
+  <ResourceDisclosure />
+
   {groups.length > 0 ? (
     <>
-      <p class="cert-section__note cert-resources__review">
+      <p class="cert-section__note cert-resources__review" data-pagefind-ignore>
         {reviewLabel} Official exam facts are verified separately in Sources.
       </p>
       <div class="cert-tabs" data-cert-tabs>
@@ -74,7 +77,7 @@ const reviewLabel = dates.length === 0 ? '' : `Resource listings reviewed ${revi
               data-cert-tab={group.category}
             >
               {RESOURCE_CATEGORY_LABELS[group.category]}
-              <span class="cert-tabs__count" aria-hidden="true">{group.resources.length}</span>
+              <span class="cert-tabs__count" aria-hidden="true" data-pagefind-ignore>{group.resources.length}</span>
             </button>
           ))}
         </div>

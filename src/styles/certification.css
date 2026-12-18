@@ -951,6 +951,19 @@
   white-space: nowrap;
 }
 
+.cert-page .cert-related__status {
+  display: inline-block;
+  margin-inline-start: 0.45rem;
+  padding: 0.08rem 0.4rem;
+  border: 1px solid var(--atlas-border-strong);
+  border-radius: 999px;
+  color: var(--atlas-accent-text);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
 .cert-page .cert-related__arrow {
   grid-area: arrow;
   color: var(--atlas-ink-muted);

@@ -1,0 +1,52 @@
+---
+import { withBase } from '../lib/paths';
+---
+
+<aside class="resource-disclosure" aria-label="Editorial independence">
+  <p>
+    <strong>Editorial independence:</strong> AWS Certifications Wiki is an independent,
+    community-maintained project. We are not sponsored by AWS or the providers listed here, and we
+    do not accept paid placements or earn affiliate commissions. Resources are listed for
+    informational purposes, not as endorsements or guarantees. Suggestions and resource decisions
+    are reviewed publicly through GitHub Pull Requests.
+  </p>
+  <p class="resource-disclosure__links">
+    <a href={withBase('/community/contributing/#editorial-independence')}>Editorial policy</a>
+    <span aria-hidden="true"> · </span>
+    <a href={withBase('/community/contributing/#resource-proposal-process')}>Propose a resource</a>
+    <span aria-hidden="true"> · </span>
+    <a href="https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/CONTRIBUTOR_QA_CHECKLIST.md">Contributor QA checklist</a>
+  </p>
+</aside>
+
+<style>
+  .resource-disclosure {
+    margin: 1rem 0 1.15rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--atlas-border);
+    border-left: 3px solid var(--atlas-border-strong);
+    border-radius: 0.4rem;
+    background: var(--atlas-surface-muted);
+    color: var(--atlas-ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  .resource-disclosure p {
+    margin: 0;
+  }
+
+  .resource-disclosure__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin-top: 0.45rem !important;
+  }
+
+  .resource-disclosure__links a {
+    color: var(--atlas-accent-text);
+    font-weight: 600;
+    text-underline-offset: 0.15em;
+  }
+</style>

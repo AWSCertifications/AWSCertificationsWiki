@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Propose a study resource through a public Pull Request
+    url: https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-proposal.md
+    about: Anyone can submit a Resource Proposal PR. A Council member reviews and explains the decision publicly; proposals do not publish listings directly.
+  - name: Read the contribution guide
+    url: https://awscertifications.github.io/AWSCertificationsWiki/community/contributing/
+    about: Workflow, evidence rules, editorial independence, Council governance and available templates.
+  - name: Ask the community in r/AWSCertifications
+    url: https://www.reddit.com/r/AWSCertifications/
+    about: Community discussion for AWS certification preparation and study questions.

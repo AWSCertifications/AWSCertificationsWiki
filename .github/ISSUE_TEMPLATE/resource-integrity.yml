@@ -1,0 +1,63 @@
+name: Resource integrity concern
+description: Report a suspected policy or integrity concern about a course, practice test, book, tutorial, lab or other learning resource already listed on the wiki.
+title: "[Resource integrity]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a suspected policy or integrity concern about an **existing listing**, such as leaked or NDA-protected examination material, misleading examination coverage, hidden affiliate or referral links, misrepresented authorship, spam or deceptive redirects.
+
+        Do not post or upload confidential examination questions. Provide a safe URL and explain what you observed. AI-assisted material is not automatically a violation; describe the actual quality, accuracy or integrity concern.
+
+        To suggest a new resource or request listing changes, use the public Resource Proposal Pull Request process instead.
+  - type: input
+    id: listing-page
+    attributes:
+      label: Wiki page and existing resource title
+    validations:
+      required: true
+  - type: input
+    id: destination-url
+    attributes:
+      label: Destination URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: concern
+    attributes:
+      label: Suspected concern
+      options:
+        - Exam dump or leaked or NDA-protected examination questions
+        - Misleading examination coverage or test claims
+        - Guaranteed-pass, live-question or insider-access claim
+        - Hidden affiliate, referral or sponsored link
+        - Misrepresented author, provider or affiliation
+        - Clearly outdated or mislabelled examination version
+        - Spam, deceptive redirect or low-quality copied material
+        - Other integrity concern
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What you observed and where
+      description: Describe the concern and link the public page or safe evidence. Do not reproduce confidential or copyrighted exam content.
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date checked
+      placeholder: "2026-12-17"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I did not include copied examination questions, voucher codes, personal information or confidential material.
+          required: true
+        - label: This report is about an existing listing or a policy concern, not a new-resource advertisement.
+          required: true

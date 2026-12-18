@@ -1,0 +1,80 @@
+name: Search quality report
+description: Report a missing, misranked, irrelevant or alias-related search result so Pagefind behavior can be evaluated.
+title: "[Search quality]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search uses the built-in Starlight and Pagefind index. Report the exact query and the results you saw. Search tests must be run against the production build or preview, not only the development server.
+  - type: input
+    id: query
+    attributes:
+      label: Exact search query
+      description: Copy the query exactly, including spelling and spacing.
+      validations:
+        required: true
+  - type: input
+    id: expected-result
+    attributes:
+      label: Expected result
+      description: Name the page or result type you expected.
+    validations:
+      required: true
+  - type: input
+    id: expected-url
+    attributes:
+      label: Expected page URL
+      placeholder: https://awscertifications.github.io/AWSCertificationsWiki/...
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual first result and top three
+      description: List the first result and as many of the top three as you can see, with titles or URLs.
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Issue type
+      options:
+        - Missing result
+        - Wrong ranking
+        - Irrelevant result
+        - Alias or alternative name issue
+        - Historical or archive lookup issue
+        - Typo or similarity behaviour
+        - Other search concern
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you test it?
+      options:
+        - Published production site
+        - Local production preview
+        - Local development server
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, device and viewport
+      placeholder: Chrome on Android, 390px wide
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date checked
+      placeholder: "2026-12-17"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I copied the exact query and did not include secrets, voucher codes or personal data.
+          required: true

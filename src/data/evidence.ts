@@ -1233,16 +1233,18 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/certified-solutions-architect-professional/',
     title: 'AWS Certified Solutions Architect - Professional official page',
-    accessedAt: '2026-12-02',
-    notes: 'SAP-C03 current version: 180 minutes, 75 questions, USD 300, Professional.',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: SAP-C03 is current with 180 minutes, 75 questions either multiple choice or multiple response, USD 300, Professional tier, and Pearson VUE testing centre or online proctored delivery. GA delivery began 2026-11-17; SAP-C02 was last available 2026-11-16.',
   },
   {
     id: 'sap-c03-exam-guide',
     type: 'aws-official',
     url: 'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html',
     title: 'AWS Certified Solutions Architect - Professional (SAP-C03) exam guide',
-    accessedAt: '2026-12-02',
-    notes: '65 scored questions, minimum passing score 750, domains 25/25/15/15/20.',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: 65 scored and 10 unscored questions, minimum passing score 750, five content domains weighted 25/25/15/15/20. Target candidate has at least two years designing and implementing AWS solutions and can advise on architecture across multiple applications and projects in complex organizations, including cloud-native, serverless, multi-account and AI-integrated environments.',
   },
   {
     id: 'dop-c02-official-page',
@@ -1438,16 +1440,243 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'aws-official',
     url: 'https://aws.amazon.com/certification/certified-generative-ai-developer-professional/',
     title: 'AWS Certified Generative AI Developer - Professional official page',
-    accessedAt: '2026-12-02',
-    notes: '180 minutes, 75 questions, USD 300, Professional.',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: 180 minutes, 75 questions using multiple choice or multiple response, USD 300, Professional; Pearson VUE testing center or online proctored; English, Japanese, Korean and Simplified Chinese. Standard exam is current; beta ended 2026-03-31. Links the four-step Skill Builder Exam Prep Plan, Official Practice Question Set, Official Pretest, Official Practice Exam and free microcredentials including Agentic AI Demonstrated and Databases for Agentic AI Demonstrated.',
   },
   {
     id: 'aip-c01-exam-guide',
     type: 'aws-official',
     url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html',
     title: 'AWS Certified Generative AI Developer - Professional (AIP-C01) exam guide',
-    accessedAt: '2026-12-02',
-    notes: '65 scored questions, minimum passing score 750, domains 31/26/20/12/11.',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: 75 questions presented, 65 scored and 10 unscored; minimum passing score 750; domains Foundation Model Integration, Data Management, and Compliance 31%, Implementation and Integration 26%, AI Safety, Security, and Governance 20%, Operational Efficiency and Optimization for GenAI Applications 12%, Testing, Validation, and Troubleshooting 11%; multiple choice and multiple response. Target candidate has at least two years building production-grade applications on AWS or open-source technologies, general AI/ML or data-engineering experience, and at least one year of hands-on generative AI implementation experience. Recommended knowledge includes compute, storage, networking, IAM and security, deployment and infrastructure as code, monitoring and observability, and cost optimization; these are recommendations, not formal eligibility requirements.',
+  },
+  {
+    id: 'aip-exam-prep-plan',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learning-plan/9VXVGYT38G/exam-prep-plan-aws-certified-generative-ai-developer--professional-aipc01--english/4SCMN2659K',
+    title: 'Exam Prep Plan: AWS Certified Generative AI Developer - Professional (AIP-C01)',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 in browser: 18h 58m four-step plan with 17 trainings, 130+ exam-style questions, domain review videos, hands-on labs and flashcard activities; last updated 2026-09-25; some trainings require a Skill Builder subscription. Outline includes the Official Practice Question Set, Official Pretest, five domain review and practice activities, SimuLearn Domain 1 and Domain 2 activities, Official Practice Exam and Exam Prep Summary.',
+  },
+  {
+    id: 'aip-advanced-learning-plan',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learning-plan/BGTH16YCTU/aws-generative-ai-developer-advanced-learning-plan-includes-labs/ZDN46CX881',
+    title: 'AWS Generative AI Developer Advanced Learning Plan (includes Labs)',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 in browser: 45h 20m five-part advanced learning plan with 22 trainings, last updated 2025-11-19; includes an AWS Builder Lab with Guardrails for Amazon Bedrock and other guided lab/digital course activities. Page states some trainings in this learning plan require a Skill Builder subscription, so access is Freemium. Distinct from the 17-training AIP-C01 Exam Prep Plan.',
+  },
+  {
+    id: 'aip-generative-ai-lens',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html',
+    title: 'AWS Well-Architected Generative AI Lens',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: canonical official Well-Architected Generative AI Lens documentation covering responsible AI, generative AI lifecycle, security, reliability, performance, cost and sustainability considerations.',
+  },
+  {
+    id: 'aip-in-scope-services',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/aip-01-in-scope-services.html',
+    title: 'In-Scope AWS Services - AWS Certified Generative AI Developer - Professional',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: official AIP-C01 in-scope AWS services list organized by service category. Inclusion defines exam scope and does not guarantee every listed service appears in a given exam form.',
+  },
+  {
+    id: 'aip-out-of-scope-services',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/aip-01-out-of-scope-services.html',
+    title: 'Out-of-Scope AWS Services - AWS Certified Generative AI Developer - Professional',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: official AIP-C01 out-of-scope AWS services list. Supports scope checks when evaluating third-party course and practice-bank coverage.',
+  },
+  {
+    id: 'aip-technologies-concepts',
+    type: 'aws-official',
+    url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-technologies-concepts.html',
+    title: 'Technologies and Concepts - AWS Certified Generative AI Developer - Professional',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: official AIP-C01 technologies and concepts reference that supplements the exam guide task statements.',
+  },
+  {
+    id: 'aip-official-question-set',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/HSEKTD11NX/official-practice-question-set-aws-certified--generative-ai-developer--professional-aipc01--english/ZDANP82P4V',
+    title: 'Official Practice Question Set: AWS Certified Generative AI Developer - Professional (AIP-C01)',
+    accessedAt: '2026-12-17',
+    notes:
+      'Official AIP-C01 practice question set with answer feedback and recommended resources; free access. Short question set, distinct from the full 75-question Official Practice Exam.',
+  },
+  {
+    id: 'aip-official-pretest',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/24FDAZ9UKG/official-pretest-aws-certified--generative-ai-developer--professional-aipc01--english/VFBSB1C83U',
+    title: 'Official Pretest: AWS Certified Generative AI Developer - Professional (AIP-C01)',
+    accessedAt: '2026-12-17',
+    notes:
+      'Official AIP-C01 diagnostic pretest with scaled pass/fail scoring and answer feedback; requires a Skill Builder subscription. Distinct from the full Official Practice Exam.',
+  },
+  {
+    id: 'aip-official-practice-exam',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/HNPB91W7JE/official-practice-exam-aws-certified-generative-ai-developer--professional-aipc01--english/WQAJK2UA19',
+    title: 'Official Practice Exam: AWS Certified Generative AI Developer - Professional (AIP-C01)',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 in browser: 75 questions with a 180-minute time limit, 3-hour listed course duration, scaled pass/fail scoring, detailed answer feedback with recommended resources, repeated attempts with the same questions reordered; updated 2026-09-25; subscription access required with Skill Builder sign-in. Temporary price not recorded.',
+  },
+  {
+    id: 'aip-agentic-ai-microcredential',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/GTGKXBWUGU/aws-agentic-ai-demonstrated/SJK9ZKVCYU',
+    title: 'AWS Agentic AI Demonstrated',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 in browser: Microcredential titled AWS Agentic AI Demonstrated, 2h 10m, Access Free, last updated 2026-05-28. Timed hands-on assessment in a live AWS-provisioned environment covering Amazon Bedrock AgentCore, Guardrails, Cognito, Lambda and OpenSearch; no Skill Builder subscription required.',
+  },
+  {
+    id: 'aip-securing-agent-identities-microcredential',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/Z8M87YZWXB/aws-securing-agent-identities-demonstrated/9ZRC3U51YT',
+    title: 'AWS Securing Agent Identities Demonstrated',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: Microcredential titled AWS Securing Agent Identities Demonstrated, 2h 15m, Access Free. Timed hands-on assessment in a live AWS-provisioned environment covering workload identities, tag-based access, JWT authorization, SigV4, CloudTrail and CloudWatch detection; services include Bedrock, Cognito, IAM, EC2, S3, Systems Manager, CloudTrail and CloudWatch. AWS announcement 2026-09-29 confirms free access with no Skill Builder subscription.',
+  },
+  {
+    id: 'aip-databases-agentic-ai-microcredential',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/2MHE4K7STM/aws-databases-for-agentic-ai-demonstrated/NYCNC3CU6X',
+    title: 'AWS Databases for Agentic AI Demonstrated',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: Microcredential titled AWS Databases for Agentic AI Demonstrated, 2h 20m, Access Free. Timed hands-on assessment in a live AWS-provisioned environment covering Aurora PostgreSQL, pgvector, DynamoDB, Amazon Bedrock Knowledge Bases, Lambda, MCP servers, Secrets Manager and CloudWatch; AWS announcement 2026-09-29 confirms free access with no Skill Builder subscription.',
+  },
+  {
+    id: 'aip-frank-kane-maarek-course',
+    type: 'exam-provider',
+    url: 'https://www.udemy.com/course/ultimate-aws-certified-generative-ai-developer-professional/',
+    title: 'Ultimate AWS Certified Generative AI Developer Professional - Udemy',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 via live Udemy listing: created by Frank Kane and Stephane Maarek; last updated 12/2026; 21 sections, 312 lectures, 25h 8m total. Includes two full 75-question practice exams, 50+ hands-on activities and labs, 120 section quiz questions; listing discloses AI used to assist drafting assessment questions and states no AI avatars or synthetic voices. Hands-on external AWS lab usage may require separate access or cost. Paid Udemy; prices and ratings omitted.',
+  },
+  {
+    id: 'aip-tutorialsdojo-course',
+    type: 'exam-provider',
+    url: 'https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-aip-c01-video-course/',
+    title: 'AWS Certified Generative AI Developer Professional AIP-C01 Video Course - Tutorials Dojo',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 in browser: COURSE INCLUDES 27+ hours of video, 500+ downloadable slides, 1 full 75-question practice exam, 10+ PlayCloud hands-on labs, course certificate, interactive flashcards, 1 quiz and 277 lessons; paid direct. LinkedIn Learning lists the Tutorials Dojo AWS Certified Generative AI Developer - Professional (AIP-C01) Cert Prep course at 30h 16m, released 2026-03-03, as an alternate distribution platform; separate LinkedIn card removed.',
+  },
+  {
+    id: 'aip-pluralsight-path',
+    type: 'exam-provider',
+    url: 'https://www.pluralsight.com/paths/aws-certified-generative-ai-developer-professional-aip-c01',
+    title: 'AWS Certified Generative AI Developer - Professional (AIP-C01) - Pluralsight',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: optional Pluralsight path with 6 courses, 20h 18m and a practice exam; subscription or business library plan required and a free trial is advertised.',
+  },
+  {
+    id: 'aip-tutorialsdojo-study-guide',
+    type: 'exam-provider',
+    url: 'https://portal.tutorialsdojo.com/product/tutorials-dojo-study-guide-ebook-aws-certified-generative-ai-developer-professional-aip-c01/',
+    title: 'Study Guide eBook - AWS Certified Generative AI Developer Professional AIP-C01 - Tutorials Dojo',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: AIP-C01 companion study guide eBook with domain discussions, topic explanations, service comparisons, study tips and exam-focused revision material. Live page advertised 300+ pages; note that the earlier 360+ estimate was not used. Supplementary material, not a video course; paid direct; download access and updates expire one year after purchase.',
+  },
+  {
+    id: 'aip-tutorialsdojo-study-path-candidate',
+    type: 'other',
+    url: 'https://tutorialsdojo.com/aws-certified-generative-ai-developer-professional-study-path-aip-c01-exam-guide/',
+    title: 'AWS Certified Generative AI Developer Professional Study Path AIP-C01 Exam Guide - Tutorials Dojo',
+    accessedAt: '2026-12-17',
+    notes:
+      'Held out pending content refresh. Checked 2026-12-17: page returns 200 but says last updated 2026-01-15 and still describes beta registration from 2025-11-18, a 204-minute beta exam with 85 questions and USD 150, an unreleased official guide and an eBook as forthcoming while claiming no free official practice questions exist. Those claims conflict with the current official AIP-C01 guide and free Official Practice Question Set, so the page is not recommended.',
+  },
+  {
+    id: 'aip-tutorialsdojo-sampler',
+    type: 'exam-provider',
+    url: 'https://portal.tutorialsdojo.com/product/free-aws-certified-generative-ai-developer-professional-practice-exams-aip-c01-sampler/',
+    title: 'Tutorials Dojo AIP-C01 Free Sampler',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: free sampler with 30 AIP-C01 practice questions in timed and review modes plus bonus flashcards; free access; separate from the paid full practice-exam bank.',
+  },
+  {
+    id: 'aip-tutorialsdojo-practice',
+    type: 'exam-provider',
+    url: 'https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-aip-c01-practice-exams/',
+    title: 'Tutorials Dojo AWS Certified Generative AI Developer Professional Practice Exams AIP-C01 2026',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 in browser: one randomized test, five timed-mode sets, five review-mode sets, five section-based tests, 16 quizzes, interactive flashcards and one-year access; paid direct. Listing describes a randomized test drawing questions from the bank; no card claim is made that it is a full 75-question exam simulation without independent test-instruction confirmation.',
+  },
+  {
+    id: 'aip-kodekloud-practice',
+    type: 'exam-provider',
+    url: 'https://kodekloud.com/practice-test/aws-certified-generative-ai-developer-professional-aip-c01',
+    title: 'AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Practice Questions by KodeKloud',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: 25 free multiple-choice practice questions covering all five AIP-C01 domains in a browser-based format; no credit card required.',
+  },
+  {
+    id: 'aip-udemy-frank-kane-practice',
+    type: 'exam-provider',
+    url: 'https://www.udemy.com/course/aws-generative-ai-developer-pro-practice-exam-pack-2026/',
+    title: 'AWS Generative AI Developer Pro: Practice Exam 6-Pack [2026] - Udemy',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 via live Udemy listing: listing discloses AI use. Newer marketing copy advertises six full-length 75-question tests (450 total), but other copy still describes three full-length exams. Internal count conflict unresolved, so no test or question count is published. Old slug aws-certified-generative-ai-developer-pro-3-practice-exams does not resolve; replaced by this URL.',
+  },
+  {
+    id: 'aip-singh-maarek-practice',
+    type: 'exam-provider',
+    url: 'https://www.udemy.com/course/practice-exams-aws-certified-generative-ai-developer-pro/',
+    title: 'Practice Exams: AWS Certified Generative AI Developer Pro (AIP-C01) - Udemy',
+    accessedAt: '2026-12-17',
+    notes:
+      'Current listing identifies four full 75-question practice tests with 300 questions, detailed explanations and AWS-documentation-based learning support; updated November 2026 and revised December 2026. Separate paid Udemy product from the Singh and Maarek video course; prices and ratings omitted.',
+  },
+  {
+    id: 'aip-exampro-practice',
+    type: 'exam-provider',
+    url: 'https://www.exampro.co/aip-c01',
+    title: 'AWS Certified Generative AI Developer - Professional Practice Exam Sets - ExamPro',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17: ExamPro product with 1-year access, three practice exams and 210+ practice exam questions covering Amazon Bedrock, agents, RAG, evaluations and safety practices; paid direct. Temporary prices and ratings not recorded.',
+  },
+  {
+    id: 'aip-skillbuilder-simulearn-domain-1',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/NC3GDYFK1H/domain-1-practice-aws-simulearn--aws-certified-generative-ai-developer--professional-aipc01--english/261CTRTY13',
+    title: 'Domain 1 Practice: AWS SimuLearn - AWS Certified Generative AI Developer - Professional (AIP-C01 - English)',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 in browser: one-hour AIP-C01 Domain 1 practice activity in the official Exam Prep Plan; subscription required. Guided scenario with an AI-guided customer conversation and live AWS console lab covering RAG grounding with Amazon Bedrock Knowledge Bases, OpenSearch Serverless and S3.',
+  },
+  {
+    id: 'aip-skillbuilder-simulearn-domain-2',
+    type: 'aws-official',
+    url: 'https://skillbuilder.aws/learn/G9DCFD6UCB/domain-2-practice-aws-simulearn--aws-certified-generative-ai-developer--professional-aipc01--english/9FJJU2CTMS',
+    title: 'Domain 2 Practice: AWS SimuLearn - AWS Certified Generative AI Developer - Professional (AIP-C01 - English)',
+    accessedAt: '2026-12-17',
+    notes:
+      'Checked 2026-12-17 in browser: one-hour AIP-C01 Domain 2 practice activity in the official Exam Prep Plan; subscription required. Guided scenario with an AI-guided customer conversation and live AWS console lab covering event processing with AWS Lambda, Amazon Bedrock models, SQS, S3 and DynamoDB.',
   },
   {
     id: 'scs-c03-official-page',

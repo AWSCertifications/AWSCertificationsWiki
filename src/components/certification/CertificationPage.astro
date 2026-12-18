@@ -17,6 +17,7 @@ import {
 import { publicValue } from '../../data/evidence';
 import { getExamByCode, type ExamMeta } from '../../data/exams';
 import { isArchivedExam } from '../../lib/exam-links';
+import SearchAliases from '../SearchAliases.astro';
 
 interface ThreadSource {
   id: string;
@@ -51,6 +52,7 @@ const relatedExams = related
 
 <div class="cert-page" data-cert-page data-exam-code={exam.code} data-exam-tier={exam.tier}>
   <CertificationHero exam={exam} profile={profile} />
+  <SearchAliases />
   <CertificationStatus exam={exam} profile={profile} />
   <CertificationSnapshot exam={exam} />
   {(!archived || hasDomains) && <CertificationDomains exam={exam} profile={profile} />}

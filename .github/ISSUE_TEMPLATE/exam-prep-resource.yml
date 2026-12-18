@@ -1,129 +1,93 @@
-name: Suggest an exam-preparation resource for Council review
-description: Suggest a course, practice test, lab, notes or video for Council of Testers review. Anyone may suggest; publication is not guaranteed.
-title: "Suggest an exam-preparation resource for Council review: "
+name: Report a problem with an existing resource listing
+description: Report an objective factual, technical or integrity problem with a course, practice test, book, tutorial, lab or other study resource already listed on the wiki.
+title: "[Resource issue]: "
 body:
   - type: markdown
     attributes:
       value: |
-        Anyone may suggest an exam-preparation resource. A suggestion is not an approval, and publication is not guaranteed.
+        Use this form for an objective problem with a resource that is **already published** on a certification page.
 
-        Only active Council of Testers members may add, edit or remove course, practice-test, book, tutorial, lab or study-resource listings. Council membership is administered by r/AWSCertifications moderators through subreddit modmail; this form is not a membership application. Do not claim Council membership or ask to be added to a GitHub team or roster.
+        **To suggest a new resource, propose a replacement, request a resource addition or removal, or suggest an editorial change to a listing, open a Resource Proposal Pull Request instead.** Do not use this issue form to propose new resources or editorial decisions. See the [resource proposal process](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/sources/resource-proposals/README.md).
 
-        Include a source and the exam code and version. Disclose any relationship to the resource. A disclosure does not make you eligible to add your own resource, and a Council member with a material conflict must recuse from preparing or approving the listing.
-
+        Only active, unconflicted Council of Testers members prepare changes to live resource listings. Do not include vouchers, personal data or confidential examination content.
   - type: input
-    id: certification
+    id: page
     attributes:
-      label: Certification and exam code
-      placeholder: AWS Certified Solutions Architect - Associate (SAA-C03)
+      label: Affected certification page
+      description: The wiki page where the existing resource appears.
+      placeholder: https://awscertifications.github.io/AWSCertificationsWiki/certs/...
     validations:
       required: true
-
   - type: input
-    id: resource
+    id: resource-title
     attributes:
-      label: Resource name and URL
-      placeholder: Example course: https://example.com/course
+      label: Existing resource title
+      description: Copy the title shown on the wiki card.
     validations:
       required: true
-
+  - type: input
+    id: provider-url
+    attributes:
+      label: Provider URL
+      description: The canonical URL shown on the listing.
+      placeholder: https://...
+    validations:
+      required: true
   - type: dropdown
-    id: type
+    id: problem-type
     attributes:
-      label: Resource type
+      label: Problem observed
       options:
-        - Course
-        - Practice exam
-        - Hands-on lab or project
-        - Video
-        - Notes or cheat sheet
-        - Book
-        - Tutorial
-        - Other
+        - Broken or redirected provider link
+        - Incorrect provider or instructor attribution
+        - Resource page or course no longer available
+        - Incorrect examination version or coverage statement
+        - Access, subscription or regional information changed
+        - Incorrect factual detail in the listing
+        - Suspected misleading or prohibited material
+        - Other objective listing problem
     validations:
       required: true
-
   - type: textarea
-    id: fit
+    id: observed
     attributes:
-      label: Why it belongs on this page
-      description: What it covers, who it suits, how it maps to the exam domains, and any limits or caveats.
+      label: What is wrong
+      description: Describe what the page currently says and what you observed. Keep this about an existing listing, not a new-resource proposal.
     validations:
       required: true
-
   - type: input
-    id: compatibility
+    id: evidence
     attributes:
-      label: Exam version compatibility
-      description: State the exam code and version the resource was made for, or say that it was not verified. Include the date you checked the current exam guide.
-      placeholder: SAA-C03; checked against the current exam guide on 2026-12-04
+      label: Evidence or official source URL
+      description: Link the page or document that shows the problem. Include any relevant date or access note.
+      placeholder: https://...
     validations:
       required: true
-
   - type: input
-    id: attribution
+    id: checked
     attributes:
-      label: Author or publisher
-      description: Credit the person or organisation that created the resource.
+      label: Date checked
+      placeholder: "2026-12-17"
     validations:
       required: true
-
-  - type: textarea
-    id: access
-    attributes:
-      label: Cost, access and pricing caveats
-      description: State free, paid, trial, subscription or account required, the price you saw, any regional or expiry caveats, and the date you checked.
-    validations:
-      required: true
-
-  - type: input
-    id: source
-    attributes:
-      label: Source or official listing URL
-      description: A page that documents the resource and its access terms. Community recommendations need their original thread. Include the access date.
-      placeholder: https://..., checked 2026-12-04
-    validations:
-      required: true
-
   - type: dropdown
-    id: conflict
+    id: objective
     attributes:
-      label: Conflict of interest
-      description: Disclose any ownership, employment, teaching, sales, affiliate or referral, sponsorship or free-access relationship. Disclosure does not make you eligible for Council self-add; a conflicted Council member must recuse.
+      label: Is this an objective factual or technical error?
       options:
-        - None
-        - I created it
-        - I own it
-        - I teach it
-        - I sell it
-        - I have an affiliate or referral relationship
-        - Other relationship
+        - Yes, the page can be checked against an objective source
+        - No, this is an editorial, quality or inclusion request
+        - Not sure
     validations:
       required: true
-
-  - type: textarea
-    id: disclosure
-    attributes:
-      label: Relationship details
-      description: Required if you selected anything other than None. Name the employer, affiliate, sponsor or free-access relationship, and say whether you would benefit from a listing.
-      placeholder: I teach this course for Example Training; I receive no referral fee.
-    validations:
-      required: false
-
   - type: checkboxes
     id: checks
     attributes:
-      label: Checklist
+      label: Confirmation
       options:
-        - label: I understand this is a suggestion, not publication, and only active Council members can add, edit or remove listings.
+        - label: This report concerns a resource already listed on the wiki and is not a request to add a new resource.
           required: true
-        - label: The resource is relevant to the current exam version, or its compatibility limit is stated.
+        - label: I included a source or evidence and the date checked.
           required: true
-        - label: The author or publisher is credited.
-          required: true
-        - label: Any ownership, employment, teaching, sales, affiliate, sponsorship or free-access relationship is disclosed.
-          required: true
-        - label: The resource does not claim to reproduce live exam questions, guarantee a pass or make misleading score claims.
-          required: true
-        - label: I did not copy a full Reddit post, comment tree or paid course material.
+        - label: I did not include voucher codes, personal data, account information or confidential examination content.
           required: true

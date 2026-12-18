@@ -1,37 +1,231 @@
 ---
 title: What the exam is like
-description: Before, during and after an AWS certification appointment, including how results arrive and what community reports do and do not establish.
+description: Test-centre and OnVUE requirements, identification, check-in, breaks, incident playbooks, results and what community reports do and do not establish.
 ---
 
 import SourceAttribution from '../../../components/SourceAttribution.astro';
 
-This page covers the appointment experience rather than exam content. Official rules are linked. Timing patterns and portal behaviour come from community reports and are labelled accordingly.
+This page is the practical test-day handbook for an AWS certification appointment. Official AWS and Pearson VUE rules are linked. Community timing reports are labelled as anecdotes and are not official policy.
 
 ## Before the appointment
 
-- Re-read the appointment confirmation. It carries the time, the delivery format and the provider's rules for the day.
-- Confirm the time zone. A remote appointment and a test-centre appointment can look identical in a confirmation email and still start at different local times.
-- Check the exam code on the confirmation against the current exam version. Sitting a retiring version is fine if that is what you booked, but do not prepare for one code and expect another.
-- Keep the official [Before Testing policies](https://aws.amazon.com/certification/policies/before-testing/) handy for rescheduling limits and voucher rules.
+- Re-read the appointment confirmation. It carries the date, local time, delivery format, location or online check-in instructions, and the provider's rules for the day.
+- Confirm the time zone and whether the appointment is at a test centre or delivered through OnVUE online proctoring.
+- Check the exam code on the confirmation against the version you prepared for.
+- Check the current ID rules below and make sure your AWS Certification account name matches your ID.
+- Run the OnVUE system test before booking where possible if you are taking an online exam.
 
-## During the appointment
+## Identification requirements
 
-The exam guide for your certification states the number of questions and the minimum passing score. The certification page states the appointment duration. Those are the numbers to plan around; forum claims about "about 65 questions" do not override the guide for your exam.
+| Rule | Test centre | OnVUE online |
+| --- | --- | --- |
+| IDs required | Two primary IDs, or one primary plus one secondary | One primary ID |
+| Primary ID | Original, unexpired, government-issued | Original, unexpired, government-issued |
+| Photo | Recent and recognizable | Recent and recognizable |
+| Signature | Visible signature on the primary ID | Follow the AWS primary-ID requirement |
+| First and last name | Must match the AWS Certification account | Must match the exam booking and AWS Certification account |
+| Secondary ID | Required when not presenting two primary IDs | Not required |
+| Digital ID | Not accepted except documented regional exceptions | Not accepted except documented regional exceptions |
+| Photocopy | Not accepted | Not accepted |
 
-Exam delivery includes scored questions and may include unscored items. The exam guide says how many questions affect the score. Do not assume every question you see carries equal weight.
+### Primary ID
 
-If something goes wrong during delivery (a disconnect, a test-centre issue, an interrupted appointment), record what happened and when. AWS's [General policies](https://aws.amazon.com/certification/policies/general-policies/) state that an appeal of an exam-delivery issue must be submitted within 14 calendar days.
+A primary ID must generally be original, unexpired and government-issued. It must show your first and last names in Roman or English characters, subject to published local-language exceptions, and include a recent recognizable photograph and a visible signature. Qualifying passports and government-issued driving licences are examples.
 
-## How results arrive
+### Secondary ID
 
-AWS states that results are available within **five business days**. That is the official outer bound to plan around.
+A secondary ID must show your first and last names in Roman or English characters, together with either a visible signature or a recent recognizable photograph. Do not assume every student or employee ID is accepted; check the current official policy before travelling.
 
-Community reports are usually much faster: a few hours to one day is the common range in the subreddit's results thread. The thread's author collected self-selected reports and described a typical window of about five hours to one day, with longer and faster cases both occurring. Those reports are anecdotes, not a service-level agreement.
+### Name matching
 
-The same thread notes:
+First and last names must match between the AWS Certification account and the ID. Special-character normalization is allowed under AWS's published rule. Middle names, titles and suffixes are not required. Correct profile errors at least two business days before the exam; business days are not the same as a guaranteed 48-hour turnaround.
+
+### India: physical Aadhaar exception
+
+Only a UIDAI-issued physical PVC Aadhaar card is accepted under Pearson's Aadhaar exception. It must include first and last names, a recognizable photograph, the ghost image and the guilloche pattern.
+
+The following are not accepted under this exception:
+
+- digital Aadhaar or e-Aadhaar;
+- an Aadhaar letter, photocopy or printed Aadhaar;
+- laminated-paper Aadhaar;
+- a PVC card not issued by UIDAI.
+
+The India Aadhaar exception does not remove the second-ID requirement for test-centre appointments. Candidates still need two accepted IDs as required by the examination format. See [Pearson's Aadhaar ID policy](https://www.pearsonvue.com/content/dam/VUE/vue/global/documents/global-id-policy/Aadhaar-ID-Policy-English.pdf).
+
+<details>
+<summary>Regional, language and age exceptions</summary>
+
+Pearson and AWS publish limited identification exceptions in addition to the general rules. Where verified, these include EU candidates testing within the EU Zone, a Japanese candidate identification exception, local-language IDs under applicable country and OnVUE rules, and candidates aged 13 to 17 who may need candidate ID plus parent or legal-guardian consent and identification requirements. International candidates may need a qualifying passport where applicable.
+
+These exceptions do not apply worldwide. Check the current [During Testing policies](https://aws.amazon.com/certification/policies/during-testing/), [Pearson VUE AWS page](https://www.pearsonvue.com/us/en/aws.html) and [OnVUE requirements](https://www.pearsonvue.com/us/en/onvue/requirements.html) for the rules that apply to your location and delivery method.
+
+</details>
+
+## Before leaving for the test centre
+
+- Read the appointment confirmation and verify the examination date, local time and test-centre location.
+- Check the current primary and secondary ID rules and carry the original physical IDs.
+- Arrive 15 to 30 minutes before the appointment.
+- Plan to store personal belongings according to centre instructions.
+- Do not bring personal writing materials or prohibited items into the examination room.
+
+At check-in, candidates may be asked to provide their registration name and exam title, present IDs, sign the provider's candidate agreement, have their photograph taken, store belongings and complete a log sheet.
+
+## What to bring to a test centre
+
+Required or relevant items:
+
+- Two qualifying IDs under the test-centre rule, or one primary plus one secondary ID.
+- Appointment details or confirmation for reference.
+- Approved accommodation documentation where applicable.
+- Approved medical comfort aids, if required.
+
+Personal belongings such as phones, watches, wallets, keys, bags and notes are stored according to the centre's instructions.
+
+### Water bottle update for Pearson-owned centres
+
+Effective 2 November 2026, Pearson-owned centres allow a qualifying water bottle as a comfort aid. The bottle must be:
+
+- fully transparent, colorless plastic;
+- filled with water only;
+- no more than 750 mL or 25 oz;
+- leak-proof with a resealable cap;
+- free of labels, stickers or sleeves;
+- free of metal or electronic components;
+- not a noisy disposable bottle.
+
+Third-party centres may have their own restrictions. Check the appointment confirmation and specific test-centre instructions rather than assuming every centre permits water. See the [Pearson comfort aid list](https://www.pearsonvue.com/us/en/test-takers/accommodations/comfort-aid-list.html) and [Pearson customer service](https://www.pearsonvue.com/us/en/test-takers/customer-service.html).
+
+## What to prepare for OnVUE online delivery
+
+### Technology requirements
+
+At the time of this verification, Pearson publishes these minimum requirements:
+
+- Windows 10 or newer, or macOS 14 or newer.
+- A working webcam, microphone and speaker.
+- One display only.
+- No headphones or headsets.
+- Stable internet with at least 6 Mbps download and 2 Mbps upload.
+- Ability to close other applications.
+- No virtual machines or beta operating systems.
+- No VPN, corporate network or public/shared network.
+- No secondary or touchscreen display.
+
+Requirements can change. Use the current [AWS OnVUE page](https://www.pearsonvue.com/us/en/aws/onvue.html) and [OnVUE requirements](https://www.pearsonvue.com/us/en/onvue/requirements.html) before booking.
+
+### System test and preparation
+
+- Run the official [OnVUE system test](https://system-test.onvue.com/) before booking where possible.
+- Use the same computer and internet connection planned for exam day.
+- Restart the computer and close unnecessary applications.
+- Do not use a VPN.
+- Avoid competing network activity during the exam.
+- Ensure reliable power and internet, and keep an appropriate charger connected.
+
+### Testing room
+
+- Use a private, quiet room where you will remain alone.
+- Clear the desk of paper, pens, books and prohibited electronics.
+- Clear whiteboards or noticeboards.
+- No one else may view the screen.
+- One beverage in an unmarked container is permitted under the current AWS OnVUE page.
+- Only approved comfort aids may remain.
+
+### Phone
+
+A phone is not permitted as an ordinary exam aid. Keep it out of immediate reach after check-in and do not access it during the exam unless the proctor explicitly permits it for a technical issue. Follow the [Pearson OnVUE candidate guide](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/onvue/pearson-vue-online-testing-guide-en.pdf) for any proctor-initiated call or technical-support procedure.
+
+### Digital whiteboard
+
+AWS and Pearson currently list a digital whiteboard allowance for OnVUE. It does not permit physical writing paper, pens or a physical whiteboard. Do not assume that notes persist through an interruption; verify actual functionality before relying on it.
+
+## Check-in times
+
+| Delivery | Guidance |
+| --- | --- |
+| Test centre | Arrive 15 to 30 minutes before the appointment |
+| OnVUE | Begin check-in 30 minutes before the appointment |
+| OnVUE late arrival | More than 15 minutes late may prevent launching the exam and may result in fee forfeiture |
+
+OnVUE check-in can include technology checks, candidate photo capture, ID photo verification, a 360-degree room scan and proctor connection. Check-in alone does not guarantee permission to test; ID and room compliance must also pass.
+
+## Candidate Code of Conduct
+
+Candidates are shown the Candidate Code of Conduct and have five minutes to read and agree. Failure to accept it, or timing out, ends the exam without a refund. Follow all on-screen instructions carefully. See [AWS Certification: During Testing](https://aws.amazon.com/certification/policies/during-testing/) and the [Pearson Candidate Rules Agreement](https://www.pearsonvue.com/content/dam/VUE/vue/global/documents/candidate-rules/candidate-rules-agreement.pdf).
+
+## Breaks and timing
+
+| Rule | Test centre | OnVUE |
+| --- | --- | --- |
+| Scheduled breaks | None | None |
+| Unscheduled restroom breaks | Permitted | Not permitted |
+| Exam timer | Continues running | No ordinary break |
+| Leaving the room or building | Cannot leave the test-centre building during the exam | Cannot leave camera view |
+| Re-entry | Complete check-in again | Leaving camera view may revoke the exam |
+
+Approved medical accommodations may have separately arranged conditions. Follow the approval instructions exactly. Do not assume that OnVUE allows casual restroom or stretching breaks.
+
+## Test-day incident playbook
+
+### Scenario A: OnVUE power outage or internet disconnection
+
+1. Do not panic or repeatedly launch other applications.
+2. If power or internet returns, follow Pearson's reconnection procedure.
+3. If the computer is frozen or disconnected, close and relaunch OnVUE from the Downloads folder as Pearson instructs.
+4. Use proctor chat whenever it is available.
+5. Follow any proctor instruction about phone access.
+6. If the appointment cannot be resumed, contact Pearson VUE customer service as soon as possible after the incident.
+7. Record the approximate time, error code, connection failure and steps taken.
+8. Obtain a support reference or case number where available.
+9. Preserve relevant emails and confirmation details.
+
+Pearson's proctor cannot pause or extend the exam or troubleshoot your device or network. Do not assume the timer automatically pauses for a household power or internet outage, and do not assume a disrupted exam will be automatically restored or compensated with a voucher or refund. Home electricity and internet availability are part of the candidate's online-testing responsibility, and outcomes must be reviewed by the provider.
+
+Never photograph or record examination questions or protected examination content.
+
+### Scenario B: Computer or equipment failure at a test centre
+
+1. Raise a hand immediately.
+2. Notify the test administrator.
+3. Do not restart or leave the workstation without instructions.
+4. Ask the administrator to record the incident.
+5. Request the Pearson VUE reference or case details where available.
+6. Keep the appointment confirmation and incident information.
+7. Contact Pearson VUE and AWS if the incident is not resolved.
+8. Submit an AWS exam-delivery appeal within 14 calendar days.
+
+Pearson says test-day incidents should be reported to the administrator immediately; most cases are investigated and resolved within 3 to 5 business days. Do not assume every equipment failure results in a free replacement.
+
+### Scenario C: Test-centre closure
+
+Candidates affected by a test-centre closure should receive an email from Pearson with rescheduling information. Keep the registered email address current and monitor spam or junk folders.
+
+### Scenario D: Medical emergency during the exam
+
+1. Inform the proctor or test administrator immediately.
+2. Prioritize emergency medical care.
+3. Ask that the event is recorded as an incident.
+4. Obtain a reference number where available.
+5. Preserve medical documentation.
+6. Contact Pearson VUE and AWS for review.
+7. Submit an exam-delivery appeal within 14 calendar days where applicable.
+
+Do not assume that an in-progress exam will be paused, that you can return later, or that the fee is automatically refunded. An emergency during the active exam is different from the documented pre-exam excused-absence policy described in the [Exam guide](../).
+
+## After the examination
+
+AWS states that results are available within **five business days**. Check **AWS Certification Account -> Exam History** for the result. Credly may issue the badge before the result appears in Exam History.
+
+If an exam-delivery issue occurred, respect the separate 14-calendar-day appeal window in [General policies](https://aws.amazon.com/certification/policies/general-policies/).
+
+Community reports are usually faster: a few hours to one day is common in the subreddit's results thread. Those reports are anecdotes, not a service-level agreement.
+
+The same community thread notes:
 
 - remote and test-centre delivery were reported to make no difference to timing;
-- delivery order varies: sometimes the Credly badge appears first, sometimes the AWS email;
+- delivery order varies, with the Credly badge sometimes appearing before the AWS email;
 - results often land in an evening batch in the candidate's local time, which community readers inferred was a scheduled processing job (not confirmed by AWS);
 - a stale "Upcoming Appointments" entry in CertMetrics can remain after the exam and is not by itself evidence that the attempt was lost.
 
@@ -39,11 +233,11 @@ The same thread notes:
 
 The results thread was last edited in October 2025. Its extraction reviewed 19 of 56 comments, so it is a partial snapshot, not a distribution. Reported waits ranged from about two hours to roughly three days, with clusters around six to twelve hours. Do not turn those anecdotes into a pass/fail prediction or an official SLA.
 
-There is also a conflict about instant results. The thread body said Cloud Practitioner was the only exam returning a pass/fail at the end of the appointment. A later commenter reported an instant AI Practitioner result and a non-instant Cloud Practitioner result. The safest reading is that instant results vary and should not be expected; this page does not publish the older "only Cloud Practitioner" claim as current policy.
+There is also a conflict about instant results. The thread body said Cloud Practitioner was the only exam returning a pass/fail at the end of the appointment. A later commenter reported an instant AI Practitioner result and a non-instant Cloud Practitioner result. Instant results vary and should not be expected; this page does not publish the older "only Cloud Practitioner" claim as current policy.
 
 ## If the result is late
 
-1. Confirm five business days have actually passed. Weekends and North American holidays affect the count if AWS is counting business days.
+1. Confirm five business days have actually passed. Weekends and holidays affect business-day counts.
 2. Check the certification account and the email attached to it, including spam and promotions folders.
 3. Check whether the badge has arrived through Credly even if the AWS email has not.
 4. If the official bound has passed, contact AWS Certification support through the official support route and keep the appointment details.
@@ -65,15 +259,26 @@ There is also a conflict about instant results. The thread body said Cloud Pract
 
 <SourceAttribution label="View sources and verification">
 
-Official:
+Official sources opened on 17 December 2026:
 
-- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/): results within five business days; 14-calendar-day retake wait; passed exams cannot be retaken for two years.
-- [AWS Certification: Before Testing](https://aws.amazon.com/certification/policies/before-testing/).
-- [AWS Certification: General policies](https://aws.amazon.com/certification/policies/general-policies/): 14-calendar-day appeal window for exam-delivery issues.
+- [AWS Certification: Before Testing](https://aws.amazon.com/certification/policies/before-testing/): appointment and identification rules.
+- [AWS Certification: During Testing](https://aws.amazon.com/certification/policies/during-testing/): identification, code of conduct, breaks and test-day rules.
+- [AWS Certification: General policies](https://aws.amazon.com/certification/policies/general-policies/): 14-calendar-day exam-delivery appeal window.
+- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/): results within five business days; retake and missed-appointment rules.
+- [Pearson VUE: AWS Certification exams](https://www.pearsonvue.com/us/en/aws.html): delivery provider rules and incident guidance.
+- [Pearson VUE: AWS OnVUE](https://www.pearsonvue.com/us/en/aws/onvue.html): online proctoring guidance and digital whiteboard allowance.
+- [Pearson VUE: OnVUE requirements](https://www.pearsonvue.com/us/en/onvue/requirements.html): technology and environment requirements.
+- [Pearson VUE customer service](https://www.pearsonvue.com/us/en/test-takers/customer-service.html): incident reporting, closures and support.
+- [Pearson comfort aid list](https://www.pearsonvue.com/us/en/test-takers/accommodations/comfort-aid-list.html): approved comfort aids and water bottle rules.
+- [Pearson Aadhaar ID policy](https://www.pearsonvue.com/content/dam/VUE/vue/global/documents/global-id-policy/Aadhaar-ID-Policy-English.pdf).
+- [Pearson Candidate Rules Agreement](https://www.pearsonvue.com/content/dam/VUE/vue/global/documents/candidate-rules/candidate-rules-agreement.pdf).
+- [Pearson OnVUE candidate guide](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/onvue/pearson-vue-online-testing-guide-en.pdf).
 - [Benefits for AWS Certified Individuals](https://aws.amazon.com/certification/benefits/).
+
+The official [OnVUE system test](https://system-test.onvue.com/) is linked from Pearson's OnVUE guidance; its availability can change, so use the link provided by Pearson on the current OnVUE page.
 
 Community: [The "How long does it take for Exam Results" thread](https://www.reddit.com/r/AWSCertifications/comments/1l1pmnr/the_how_long_does_it_take_for_exam_results_thread/) by `u/madrasi2021`, created 2 June 2025 and last edited 10 October 2025. The extraction reviewed 19 of 56 comments; the timing table is a partial 2025 snapshot. Community views are not official AWS guidance.
 
-Last verified: 2 December 2026.
+Last verified: 17 December 2026.
 
 </SourceAttribution>

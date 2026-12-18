@@ -1,0 +1,86 @@
+name: Website bug report
+description: Report a reproducible functional or display bug on the wiki website.
+title: "[Website bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report a bug in the website itself, such as broken layout, navigation, forms, tables or interactive behavior. For a dead URL, use the broken link form. For an inaccurate factual claim, use the certification, voucher or resource issue form that matches it.
+  - type: input
+    id: page-url
+    attributes:
+      label: Page URL
+      placeholder: https://awscertifications.github.io/AWSCertificationsWiki/...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the click, keyboard or navigation steps that consistently show the problem.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 140, Safari 18
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04, Android, iOS
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and viewport size
+      description: Include approximate viewport width and height where relevant.
+      placeholder: Desktop 1440px wide
+    validations:
+      required: true
+  - type: dropdown
+    id: occurrence
+    attributes:
+      label: Where does it occur?
+      options:
+        - Desktop only
+        - Mobile only
+        - Both desktop and mobile
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or recording
+      description: Drag in a safe screenshot or recording if useful. Do not include personal information, voucher codes or private messages.
+  - type: input
+    id: checked
+    attributes:
+      label: Date observed
+      placeholder: "2026-12-17"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I described a reproducible website problem and did not include secrets or personal data.
+          required: true

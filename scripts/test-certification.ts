@@ -13,6 +13,14 @@ import {
 } from '../src/data/certification-resources.ts';
 import { CERTIFICATION_PROFILES } from '../src/data/certification-content.ts';
 import { getEvidence } from '../src/data/evidence.ts';
+import {
+  EXAM_SEARCH_ALIASES,
+  ROUTE_SEARCH_ALIASES,
+  SEARCH_CORRECTION_ALIASES,
+  getSearchAliases,
+  getSearchCorrections,
+  normalizeSearchPath,
+} from '../src/data/search-aliases.ts';
 import { EXAMS, RETIRED_EXAMS } from '../src/data/exams.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -1474,6 +1482,532 @@ check(
 );
 check(!/\u2014/.test(JSON.stringify(dopProfile)), 'DOP-C02 preparation content must not contain em dashes');
 
+// AIP-C01 has a curated official set, consolidated Exam Prep Plan, free microcredentials,
+// verified courses and practice banks, and specific SimuLearn hands-on activities.
+const groupsAip = categoryMap('AIP-C01');
+assert.deepEqual(groupsAip.official, [
+  'aip-exam-prep-plan',
+  'aip-official-question-set',
+  'aip-official-pretest',
+  'aip-official-practice-exam',
+  'aip-advanced-learning-plan',
+  'aip-generative-ai-lens',
+  'aip-in-scope-services',
+  'aip-out-of-scope-services',
+  'aip-technologies-concepts',
+  'aip-agentic-ai-microcredential',
+  'aip-securing-agent-identities-microcredential',
+  'aip-databases-agentic-ai-microcredential',
+]);
+assert.deepEqual(groupsAip.course, [
+  'aip-exam-prep-plan',
+  'aip-advanced-learning-plan',
+  'aip-frank-kane-maarek-course',
+  'aip-tutorialsdojo-course',
+  'aip-pluralsight-path',
+  'aip-tutorialsdojo-study-guide',
+]);
+assert.deepEqual(groupsAip.practice, [
+  'aip-official-question-set',
+  'aip-official-pretest',
+  'aip-official-practice-exam',
+  'aip-tutorialsdojo-sampler',
+  'aip-tutorialsdojo-practice',
+  'aip-kodekloud-practice',
+  'aip-frank-kane-practice',
+  'aip-singh-maarek-practice',
+  'aip-exampro-practice',
+]);
+assert.deepEqual(groupsAip['hands-on'], [
+  'aip-advanced-learning-plan',
+  'aip-agentic-ai-microcredential',
+  'aip-securing-agent-identities-microcredential',
+  'aip-databases-agentic-ai-microcredential',
+  'aip-simulearn-domain-1',
+  'aip-simulearn-domain-2',
+]);
+for (const id of [
+  'aip-domain-1-review',
+  'aip-domain-2-review',
+  'aip-domain-3-review',
+  'aip-domain-4-review',
+  'aip-domain-5-review',
+  'aip-generative-ai-app-builder',
+  'aip-linkedin-learning-course',
+  'aip-tutorialsdojo-study-path',
+  'aip-hands-on-skill-builder-labs',
+  'aip-hands-on-builder-center-sandbox',
+  'aip-hands-on-free-tier',
+]) {
+  check(
+    !Object.values(groupsAip).some((list) => list.includes(id)),
+    `AIP-C01 must not list removed resource ${id}`
+  );
+}
+const aipRecords = CERTIFICATION_RESOURCES.filter((resource) => resource.examCode === 'AIP-C01');
+check(aipRecords.length === 24, 'AIP-C01 must have 24 curated unique resources');
+check(
+  !aipRecords.some(
+    (resource) =>
+      resource.url.includes('generative-ai-developer-pro-3-practice-exams') ||
+      resource.url.includes('tutorials-dojo-study-guide-ebook-aws-certified-generative-ai-developer') ||
+      resource.url.includes('generative-ai-developer-professional-AIP-C01') ||
+      resource.title.includes('Generative AI Application Builder')
+  ),
+  'AIP-C01 must not list broken, old or unsuitable URLs'
+);
+const expectedAipUrls: Record<string, string> = {
+  'aip-exam-prep-plan':
+    'https://skillbuilder.aws/learning-plan/9VXVGYT38G/exam-prep-plan-aws-certified-generative-ai-developer--professional-aipc01--english/4SCMN2659K',
+  'aip-official-question-set':
+    'https://skillbuilder.aws/learn/HSEKTD11NX/official-practice-question-set-aws-certified--generative-ai-developer--professional-aipc01--english/ZDANP82P4V',
+  'aip-official-pretest':
+    'https://skillbuilder.aws/learn/24FDAZ9UKG/official-pretest-aws-certified--generative-ai-developer--professional-aipc01--english/VFBSB1C83U',
+  'aip-official-practice-exam':
+    'https://skillbuilder.aws/learn/HNPB91W7JE/official-practice-exam-aws-certified-generative-ai-developer--professional-aipc01--english/WQAJK2UA19',
+  'aip-advanced-learning-plan':
+    'https://skillbuilder.aws/learning-plan/BGTH16YCTU/aws-generative-ai-developer-advanced-learning-plan-includes-labs/ZDN46CX881',
+  'aip-generative-ai-lens':
+    'https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html',
+  'aip-in-scope-services':
+    'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/aip-01-in-scope-services.html',
+  'aip-out-of-scope-services':
+    'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/aip-01-out-of-scope-services.html',
+  'aip-technologies-concepts':
+    'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-technologies-concepts.html',
+  'aip-agentic-ai-microcredential':
+    'https://skillbuilder.aws/learn/GTGKXBWUGU/aws-agentic-ai-demonstrated/SJK9ZKVCYU',
+  'aip-securing-agent-identities-microcredential':
+    'https://skillbuilder.aws/learn/Z8M87YZWXB/aws-securing-agent-identities-demonstrated/9ZRC3U51YT',
+  'aip-databases-agentic-ai-microcredential':
+    'https://skillbuilder.aws/learn/2MHE4K7STM/aws-databases-for-agentic-ai-demonstrated/NYCNC3CU6X',
+  'aip-frank-kane-maarek-course':
+    'https://www.udemy.com/course/ultimate-aws-certified-generative-ai-developer-professional/',
+  'aip-tutorialsdojo-course':
+    'https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-aip-c01-video-course/',
+  'aip-pluralsight-path':
+    'https://www.pluralsight.com/paths/aws-certified-generative-ai-developer-professional-aip-c01',
+  'aip-tutorialsdojo-study-guide':
+    'https://portal.tutorialsdojo.com/product/study-guide-ebook-aws-certified-generative-ai-developer-professional-aip-c01/',
+  'aip-tutorialsdojo-sampler':
+    'https://portal.tutorialsdojo.com/product/free-aws-certified-generative-ai-developer-professional-practice-exams-aip-c01-sampler/',
+  'aip-tutorialsdojo-practice':
+    'https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-aip-c01-practice-exams/',
+  'aip-kodekloud-practice':
+    'https://kodekloud.com/practice-test/aws-certified-generative-ai-developer-professional-aip-c01',
+  'aip-frank-kane-practice':
+    'https://www.udemy.com/course/aws-generative-ai-developer-pro-practice-exam-pack-2026/',
+  'aip-singh-maarek-practice':
+    'https://www.udemy.com/course/practice-exams-aws-certified-generative-ai-developer-pro/',
+  'aip-exampro-practice': 'https://www.exampro.co/aip-c01',
+  'aip-simulearn-domain-1':
+    'https://skillbuilder.aws/learn/NC3GDYFK1H/domain-1-practice-aws-simulearn--aws-certified-generative-ai-developer--professional-aipc01--english/261CTRTY13',
+  'aip-simulearn-domain-2':
+    'https://skillbuilder.aws/learn/G9DCFD6UCB/domain-2-practice-aws-simulearn--aws-certified-generative-ai-developer--professional-aipc01--english/9FJJU2CTMS',
+};
+for (const [id, url] of Object.entries(expectedAipUrls)) {
+  check(
+    aipRecords.some((resource) => resource.id === id && resource.url === url),
+    `AIP-C01 resource ${id}: expected direct URL ${url}`
+  );
+}
+for (const resource of aipRecords) {
+  const text = `${resource.title} ${resource.summary} ${resource.note ?? ''}`;
+  check(resource.verifiedAt === '2026-12-17', `AIP-C01 resource ${resource.id}: expected verifiedAt 2026-12-17`);
+  check(
+    !/Community-listed|legacy guide|community guide|whitepapers|Search Skill Builder|confirm current coverage|most updated popular set/i.test(
+      text
+    ),
+    `AIP-C01 resource ${resource.id}: contains removed boilerplate or unsupported wording`
+  );
+  check(!/\u2014/.test(text), `AIP-C01 resource ${resource.id}: must not contain em dashes`);
+}
+const aipPlan = aipRecords.find((resource) => resource.id === 'aip-exam-prep-plan');
+const aipAdvancedPlan = aipRecords.find((resource) => resource.id === 'aip-advanced-learning-plan');
+check(
+  Boolean(
+    aipPlan &&
+      aipPlan.access === 'freemium' &&
+      /18h 58m/i.test(aipPlan.summary) &&
+      /17 trainings/i.test(aipPlan.summary) &&
+      /130\+/i.test(aipPlan.summary) &&
+      /Some trainings require a Skill Builder subscription/i.test(aipPlan.note ?? '') &&
+      aipAdvancedPlan &&
+      aipAdvancedPlan.access === 'freemium' &&
+      /45h 20m/i.test(aipAdvancedPlan.summary) &&
+      /22 trainings/i.test(aipAdvancedPlan.summary) &&
+      /labs/i.test(aipAdvancedPlan.summary) &&
+      aipPlan.url !== aipAdvancedPlan.url &&
+      !groupsAip['hands-on']?.includes(aipPlan.id) &&
+      groupsAip['hands-on']?.includes(aipAdvancedPlan.id)
+  ),
+  'AIP-C01 Exam Prep Plan and Advanced Learning Plan must be distinct and correctly placed'
+);
+const aipQuestionSet = aipRecords.find((resource) => resource.id === 'aip-official-question-set');
+const aipPretest = aipRecords.find((resource) => resource.id === 'aip-official-pretest');
+const aipPracticeExam = aipRecords.find((resource) => resource.id === 'aip-official-practice-exam');
+check(
+  Boolean(
+    aipQuestionSet?.access === 'free' &&
+      aipQuestionSet.featuredOfficial === true &&
+      aipPretest?.access === 'subscription' &&
+      aipPracticeExam?.access === 'subscription' &&
+      aipPracticeExam.flags?.includes('subscription-required') &&
+      /75-question/i.test(aipPracticeExam.summary) &&
+      /180-minute/i.test(aipPracticeExam.summary) &&
+      new Set([aipQuestionSet.url, aipPretest.url, aipPracticeExam.url]).size === 3
+  ),
+  'AIP-C01 official assessments must remain distinct with 75-question/180-minute full practice exam metadata'
+);
+for (const id of [
+  'aip-agentic-ai-microcredential',
+  'aip-securing-agent-identities-microcredential',
+  'aip-databases-agentic-ai-microcredential',
+]) {
+  const microcredential = aipRecords.find((resource) => resource.id === id);
+  check(
+    Boolean(
+      microcredential &&
+        microcredential.access === 'free' &&
+        !microcredential.flags?.includes('subscription-required') &&
+        microcredential.featuredOfficial === true &&
+        groupsAip.official?.includes(id) &&
+        groupsAip['hands-on']?.includes(id)
+    ),
+    `AIP-C01 free microcredential ${id} must appear in Official AWS and Hands-on without subscription gating`
+  );
+}
+check(
+  Boolean(
+    !aipRecords.some((resource) => resource.providerId === 'adrian-cantrill') &&
+      aipRecords.find((resource) => resource.id === 'aip-generative-ai-lens')?.url ===
+        expectedAipUrls['aip-generative-ai-lens'] &&
+      aipRecords.filter((resource) => resource.featuredOfficial === true).length === 12
+  ),
+  'AIP-C01 official curated collection must contain twelve resources and no unverified Cantrill course'
+);
+const aipFrankCourse = aipRecords.find((resource) => resource.id === 'aip-frank-kane-maarek-course');
+check(
+  Boolean(
+    aipFrankCourse?.access === 'paid-udemy' &&
+      aipFrankCourse.flags?.includes('ai-use-disclosed') &&
+      /25h 8m/i.test(aipFrankCourse.summary) &&
+      /312 lectures/i.test(aipFrankCourse.summary) &&
+      /two 75-question/i.test(aipFrankCourse.summary) &&
+      /50\+/i.test(aipFrankCourse.note ?? '') &&
+      /120 quiz questions/i.test(aipFrankCourse.note ?? '') &&
+      /extra AWS lab access may cost/i.test(aipFrankCourse.note ?? '')
+  ),
+  'AIP-C01 Frank Kane and Maarek course must use the current 25h 8m, 312-lecture listing with AI disclosure and lab-cost caveat'
+);
+const aipTdCourse = aipRecords.find((resource) => resource.id === 'aip-tutorialsdojo-course');
+check(
+  Boolean(
+    aipTdCourse?.access === 'paid-direct' &&
+      /27\+ hour/i.test(aipTdCourse.summary) &&
+      /500\+ slides/i.test(aipTdCourse.summary) &&
+      /one 75-question exam/i.test(aipTdCourse.summary) &&
+      /277 lessons/i.test(aipTdCourse.summary) &&
+      /LinkedIn Learning/i.test(aipTdCourse.note ?? '')
+  ),
+  'AIP-C01 Tutorials Dojo video course must use verified details and mention LinkedIn Learning distribution'
+);
+const aipPluralsight = aipRecords.find((resource) => resource.id === 'aip-pluralsight-path');
+check(
+  Boolean(
+    aipPluralsight?.access === 'subscription' &&
+      /six courses/i.test(aipPluralsight.summary) &&
+      /about 20 hours/i.test(aipPluralsight.summary) &&
+      /practice exam/i.test(aipPluralsight.summary) &&
+      /free trial is advertised/i.test(aipPluralsight.note ?? '')
+  ),
+  'AIP-C01 Pluralsight path must remain optional subscription access'
+);
+const aipStudyGuide = aipRecords.find((resource) => resource.id === 'aip-tutorialsdojo-study-guide');
+check(
+  Boolean(
+    aipStudyGuide?.type === 'documentation' &&
+      aipStudyGuide.access === 'paid-direct' &&
+      /300\+ page/i.test(aipStudyGuide.summary) &&
+      /Supplementary revision material/i.test(aipStudyGuide.note ?? '')
+  ),
+  'AIP-C01 Tutorials Dojo study guide must be verified 300+ page supplementary documentation'
+);
+const aipStalePath = getEvidence('aip-tutorialsdojo-study-path-candidate');
+check(
+  Boolean(
+    aipStalePath &&
+      aipStalePath.url ===
+        'https://tutorialsdojo.com/aws-certified-generative-ai-developer-professional-study-path-aip-c01-exam-guide/' &&
+      /2026-01-15/i.test(aipStalePath.notes ?? '') &&
+      /not recommended/i.test(aipStalePath.notes ?? '')
+  ),
+  'AIP-C01 must record the outdated Tutorials Dojo study path as evidence-only and not publish it'
+);
+const aipTdSampler = aipRecords.find((resource) => resource.id === 'aip-tutorialsdojo-sampler');
+const aipTdPractice = aipRecords.find((resource) => resource.id === 'aip-tutorialsdojo-practice');
+check(
+  Boolean(
+    aipTdSampler?.access === 'free' &&
+      /30 free/i.test(aipTdSampler.summary) &&
+      /timed and review/i.test(aipTdSampler.summary) &&
+      aipTdSampler.flags?.includes('sampler') &&
+      aipTdPractice?.access === 'paid-direct' &&
+      /five timed, five review and five section-based/i.test(aipTdPractice.summary) &&
+      /16 quizzes/i.test(aipTdPractice.summary) &&
+      /one-year access/i.test(aipTdPractice.note ?? '') &&
+      !/75-question|150-question/i.test(`${aipTdPractice.summary} ${aipTdPractice.note ?? ''}`)
+  ),
+  'AIP-C01 Tutorials Dojo sampler and practice bank must keep verified mode details without a full-length claim'
+);
+const aipKodeKloud = aipRecords.find((resource) => resource.id === 'aip-kodekloud-practice');
+check(
+  Boolean(
+    aipKodeKloud?.access === 'free' &&
+      aipKodeKloud.providerId === 'kodekloud' &&
+      /25 free multiple-choice questions/i.test(aipKodeKloud.summary) &&
+      /No credit card required/i.test(aipKodeKloud.note ?? '')
+  ),
+  'AIP-C01 KodeKloud free practice test must record 25 questions and free access'
+);
+const aipFrankPractice = aipRecords.find((resource) => resource.id === 'aip-frank-kane-practice');
+check(
+  Boolean(
+    aipFrankPractice?.access === 'paid-udemy' &&
+      aipFrankPractice.flags?.includes('ai-use-disclosed') &&
+      /conflict/i.test(aipFrankPractice.note ?? '') &&
+      /counts withheld/i.test(aipFrankPractice.note ?? '') &&
+      !/\b(three|six|75|450)\b/i.test(aipFrankPractice.summary)
+  ),
+  'AIP-C01 Frank Kane practice exams must report the test-count conflict without publishing a count'
+);
+const aipSinghPractice = aipRecords.find((resource) => resource.id === 'aip-singh-maarek-practice');
+const aipExamPro = aipRecords.find((resource) => resource.id === 'aip-exampro-practice');
+check(
+  Boolean(
+    aipSinghPractice?.access === 'paid-udemy' &&
+      /300 original AIP-C01 questions/i.test(aipSinghPractice.summary) &&
+      /four full-length 75-question/i.test(aipSinghPractice.summary) &&
+      /November and December 2026/i.test(aipSinghPractice.note ?? '') &&
+      aipExamPro?.access === 'paid-direct' &&
+      /Three practice exams/i.test(aipExamPro.summary) &&
+      /210\+ questions/i.test(aipExamPro.summary)
+  ),
+  'AIP-C01 third-party practice banks must keep current verified counts and access types'
+);
+const aipSimu1 = aipRecords.find((resource) => resource.id === 'aip-simulearn-domain-1');
+const aipSimu2 = aipRecords.find((resource) => resource.id === 'aip-simulearn-domain-2');
+check(
+  Boolean(
+    aipSimu1?.access === 'subscription' &&
+      aipSimu1.flags?.includes('subscription-required') &&
+      /Official Exam Prep Plan activity/i.test(aipSimu1.note ?? '') &&
+      aipSimu2?.access === 'subscription' &&
+      aipSimu2.flags?.includes('subscription-required') &&
+      /Official Exam Prep Plan activity/i.test(aipSimu2.note ?? '')
+  ),
+  'AIP-C01 SimuLearn Domain 1 and Domain 2 must be specific subscription plan activities'
+);
+const aipExam = EXAMS.find((exam) => exam.code === 'AIP-C01');
+check(
+  Boolean(
+    aipExam?.lastVerified === '2026-12-17' &&
+      aipExam.durationMinutes.value === 180 &&
+      aipExam.questionCount.value === 75 &&
+      /65 scored questions.*10 are unscored/i.test(aipExam.questionCount.notes ?? '') &&
+      aipExam.feeUsd.value === 300 &&
+      aipExam.passingScore.value === 750
+  ),
+  'AIP-C01 official facts must keep 180 minutes, 75 questions (65 scored, 10 unscored), USD 300 and passing score 750'
+);
+assert.deepEqual(
+  aipExam?.domains.map((domain) => [domain.name, domain.weight.value]),
+  [
+    ['Foundation Model Integration, Data Management, and Compliance', 31],
+    ['Implementation and Integration', 26],
+    ['AI Safety, Security, and Governance', 20],
+    ['Operational Efficiency and Optimization for GenAI Applications', 12],
+    ['Testing, Validation, and Troubleshooting', 11],
+  ],
+  'AIP-C01 domains and weights must remain unchanged'
+);
+const aipProfile = CERTIFICATION_PROFILES.find((profile) => profile.code === 'AIP-C01');
+check(aipProfile?.showSharedHandsOnLinks === false, 'AIP-C01 must opt out of shared generic hands-on links');
+check(aipProfile?.prepSteps?.length === 7, 'AIP-C01 preparation sequence must contain 7 steps');
+check(
+  Boolean(
+    aipProfile &&
+      /at least two years/i.test(aipProfile.background ?? '') &&
+      /at least one year/i.test(aipProfile.background ?? '') &&
+      /not formal eligibility requirements/i.test(aipProfile.background ?? '') &&
+      /one commenter/i.test(aipProfile.communityTakeaways?.['1ovzn53'] ?? '') &&
+      /not consensus/i.test(aipProfile.communityTakeaways?.['1ovzn53'] ?? '')
+  ),
+  'AIP-C01 preparation must state recommended background vs formal eligibility and frame the Reddit thread as one commenter'
+);
+check(
+  Boolean(
+    aipProfile?.examTips?.some((tip) => /embeddings/i.test(tip) && /Knowledge Bases/i.test(tip)) &&
+      aipProfile.examTips.some((tip) => /AgentCore/i.test(tip)) &&
+      aipProfile.examTips.some((tip) => /Guardrails/i.test(tip) && /KMS/i.test(tip)) &&
+      aipProfile.examTips.some((tip) => /hallucination measurement/i.test(tip) && /CI\/CD/i.test(tip))
+  ),
+  'AIP-C01 preparation tips must cover RAG, AgentCore, security and evaluation/operations scenarios'
+);
+check(!/\u2014/.test(JSON.stringify(aipProfile)), 'AIP-C01 preparation content must not contain em dashes');
+
+// SAP-C03 explanatory profile, verified exam metadata and retiring related-exam label.
+// Resource listing changes remain a Council review proposal and are not tested as active.
+const sapProfile = CERTIFICATION_PROFILES.find((profile) => profile.code === 'SAP-C03');
+assert.deepEqual(Object.keys(sapProfile?.domainDetails ?? {}), [
+  'Architecture Design and Implementation Built for the Cloud',
+  'Security, Compliance, and Governance',
+  'Cost-Optimized Architecture Design',
+  'Resilience, Migration, and Business Continuity',
+  'Operational Excellence and Automation',
+]);
+for (const [domain, detail] of Object.entries(sapProfile?.domainDetails ?? {})) {
+  check(detail.explanation.length > 20, `SAP-C03 ${domain}: explanation too short`);
+  check(
+    detail.topics.length >= 3 && detail.topics.length <= 5,
+    `SAP-C03 ${domain}: expected 3-5 topics`
+  );
+}
+const sapDomainText = JSON.stringify(sapProfile?.domainDetails ?? {});
+for (const keyword of [
+  'Bedrock',
+  'AgentCore',
+  'RAG',
+  'service mesh',
+  'multi-Region',
+  'Lakehouse',
+  'Step Functions',
+  'OIDC',
+  'SAML',
+  'IAM Identity Center',
+  'Roles Anywhere',
+  'SCPs',
+  'RCPs',
+  'KMS',
+  'CloudHSM',
+  'ML-DSA',
+  'ML-KEM',
+  'Guardrails',
+  'Savings Plans',
+  'Reserved Instances',
+  'Graviton',
+  'Compute Optimizer',
+  'chargeback',
+  'showback',
+  'AWS Transform',
+  'DataSync',
+  'Vault Lock',
+  'Fault Injection',
+  'CloudFormation',
+  'CDK',
+  'StackSets',
+  'DevSecOps',
+  'Bedrock Evaluations',
+  'X-Ray',
+  'OpenTelemetry',
+  'runbooks',
+]) {
+  check(sapDomainText.includes(keyword), `SAP-C03 domain details missing ${keyword}`);
+}
+check(
+  Boolean(
+    sapProfile?.background?.includes('There are no formal certification prerequisites.') &&
+      /at least two years of experience designing and implementing AWS solutions/i.test(
+        sapProfile.background
+      ) &&
+      /cloud-native, serverless, multi-account and AI-integrated environments/i.test(
+        sapProfile.background
+      ) &&
+      /not formal eligibility requirements/i.test(sapProfile.background)
+  ),
+  'SAP-C03 background must state official recommended experience separately from formal prerequisites'
+);
+check(sapProfile?.prepSteps?.length === 7, 'SAP-C03 preparation sequence must contain 7 steps');
+const sapPrepText = (sapProfile?.prepSteps ?? []).join(' ');
+for (const phrase of [
+  /official SAP-C03 exam guide and five domains/i,
+  /Official Practice Question Set \(20 questions\)/i,
+  /official SAP-C03 Exam Prep Plan/i,
+  /Advanced Learning Plan/i,
+  /SAP-C02 and SAP-C03/i,
+  /scenario-based practice exams/i,
+  /error log organized by domain/i,
+]) {
+  check(phrase.test(sapPrepText), `SAP-C03 preparation sequence missing ${phrase}`);
+}
+check(sapProfile?.examTips?.length === 5, 'SAP-C03 must keep five exam tips');
+const sapTips = (sapProfile?.examTips ?? []).join(' ');
+for (const phrase of [
+  /Bedrock/,
+  /SageMaker AI/,
+  /AgentCore/,
+  /RAG/,
+  /invocation logging/,
+  /RCPs/,
+  /SCPs/,
+  /ML-DSA/,
+  /ML-KEM/,
+  /post-quantum/,
+  /observability/,
+  /cost, performance, latency, resilience and security/i,
+]) {
+  check(phrase.test(sapTips), `SAP-C03 exam tips missing ${phrase}`);
+}
+check(
+  !/language accommodations|test-centre logistics|test center logistics|before booking/i.test(
+    sapTips
+  ),
+  'SAP-C03 technical exam tips must not include language or test-centre logistics'
+);
+check(!/\u2014/.test(JSON.stringify(sapProfile)), 'SAP-C03 preparation content must not contain em dashes');
+const sapExam = EXAMS.find((exam) => exam.code === 'SAP-C03');
+check(
+  Boolean(
+    sapExam?.lastVerified === '2026-12-17' &&
+      sapExam.durationMinutes.value === 180 &&
+      sapExam.questionCount.value === 75 &&
+      /65 scored questions/.test(sapExam.questionCount.notes ?? '') &&
+      /10 questions are unscored/.test(sapExam.questionCount.notes ?? '') &&
+      sapExam.feeUsd.value === 300 &&
+      sapExam.passingScore.value === 750 &&
+      sapExam.releaseDate.value === '2026-11-17'
+  ),
+  'SAP-C03 verified exam facts must remain 180 minutes, 75 questions, USD 300 and 750'
+);
+assert.deepEqual(
+  sapExam?.domains.map((domain) => [domain.name, domain.weight.value]),
+  [
+    ['Architecture Design and Implementation Built for the Cloud', 25],
+    ['Security, Compliance, and Governance', 25],
+    ['Cost-Optimized Architecture Design', 15],
+    ['Resilience, Migration, and Business Continuity', 15],
+    ['Operational Excellence and Automation', 20],
+  ],
+  'SAP-C03 domain weights must remain unchanged'
+);
+check(
+  getEvidence('sap-c03-exam-guide')?.accessedAt === '2026-12-17' &&
+    getEvidence('sap-c03-official-page')?.accessedAt === '2026-12-17',
+  'SAP-C03 official exam evidence should record the 2026-12-17 verification'
+);
+const nextStepsSource = read('src/components/certification/CertificationNextSteps.astro');
+for (const needle of [
+  'getPublicLifecycle',
+  'retirementDate',
+  'Retiring',
+  'cert-related__status',
+]) {
+  requireText(nextStepsSource, needle, 'CertificationNextSteps.astro');
+}
+check(
+  !nextStepsSource.includes('2026-12-31'),
+  'CertificationNextSteps.astro must derive retirement dates from metadata, not hardcode them'
+);
 for (const [code, id] of [
   ['AIB-C01', 'aib-official-learning-plan'],
   ['AIB-C01', 'aib-coursera-professional-certificate'],
@@ -1605,6 +2139,7 @@ check((domains.match(/<summary\b/g) ?? []).length === 1, 'expandable domain rows
 
 const certCss = read('src/styles/certification.css');
 for (const needle of [
+  '.cert-page .cert-related__status',
   '.cert-page .cert-domain__summary::-webkit-details-marker',
   '.cert-page .cert-domain__summary::marker',
   '.cert-page .cert-domain__summary::before',
@@ -1718,6 +2253,113 @@ for (const full of sourceDocs) {
     `${file}: expected exactly one SourceAttribution disclosure`
   );
 }
+
+// ---- Search alias and Pagefind indexing checks -------------------------
+check(normalizeSearchPath('/AWSCertificationsWiki/guide/') === '/guide', 'search aliases: base-path normalization failed');
+check(normalizeSearchPath('/guide/getting-started/?q=1') === '/guide/getting-started', 'search aliases: query normalization failed');
+for (const exam of [...EXAMS, ...RETIRED_EXAMS]) {
+  const aliases = EXAM_SEARCH_ALIASES[exam.code];
+  check(Boolean(aliases && aliases.length > 0), `search aliases: missing aliases for ${exam.code}`);
+  if (aliases) {
+    check(
+      aliases.every((alias) => alias.trim().length > 0),
+      `search aliases: empty alias for ${exam.code}`
+    );
+    check(
+      new Set(aliases.map((alias) => alias.toLowerCase())).size === aliases.length,
+      `search aliases: duplicate aliases for ${exam.code}`
+    );
+    check(
+      getSearchAliases(`/certs/associate/${exam.slug}/`).length === aliases.length,
+      `search aliases: route lookup failed for ${exam.code}`
+    );
+  }
+}
+for (const route of [
+  '/guide',
+  '/guide/getting-started',
+  '/guide/exam-experience',
+  '/guide/exam-rescheduling',
+  '/guide/exam-retakes',
+  '/guide/exam-accommodations',
+  '/prepare/tutorials-dojo',
+  '/prepare/practice-exams',
+  '/prepare/study-strategy',
+  '/vouchers',
+  '/vouchers/exam-pass-benefit',
+]) {
+  check((ROUTE_SEARCH_ALIASES[route]?.length ?? 0) > 0, `search aliases: missing aliases for ${route}`);
+  check(
+    getSearchAliases(`/AWSCertificationsWiki${route}/`).length > 0,
+    `search aliases: base-path lookup failed for ${route}`
+  );
+}
+for (const [key, aliases] of [...Object.entries(EXAM_SEARCH_ALIASES), ...Object.entries(ROUTE_SEARCH_ALIASES)]) {
+  check(!/\u2014/.test(aliases.join(' ')), `search aliases: ${key} contains an em dash`);
+  check(aliases.length <= 20, `search aliases: ${key} is too broad`);
+}
+const searchAliasesComponent = read('src/components/SearchAliases.astro');
+requireText(searchAliasesComponent, 'Also known as:', 'SearchAliases.astro');
+requireText(searchAliasesComponent, 'getSearchCorrections', 'SearchAliases.astro');
+requireText(searchAliasesComponent, 'search-aliases__corrections', 'SearchAliases.astro');
+check(
+  (searchAliasesComponent.match(/data-pagefind-weight="1\.0"/g) ?? []).length >= 2,
+  'SearchAliases.astro: visible aliases and hidden corrections should use normal body weight'
+);
+requireText(searchAliasesComponent, 'aria-hidden="true"', 'SearchAliases.astro');
+requireText(searchAliasesComponent, 'data-pagefind-ignore', 'SearchAliases.astro');
+check(
+  getSearchCorrections('/AWSCertificationsWiki/prepare/practice-exams/').includes('maerek'),
+  'search corrections: maerek should resolve to the practice exams page'
+);
+check(
+  getSearchCorrections('/guide/exam-rescheduling/').includes('aws rescedule'),
+  'search corrections: aws rescedule should resolve to the rescheduling page'
+);
+for (const [route, terms] of Object.entries(SEARCH_CORRECTION_ALIASES)) {
+  check(route.startsWith('/'), `search corrections: route must start with slash: ${route}`);
+  check(terms.length > 0 && terms.length <= 3, `search corrections: ${route} should stay tiny`);
+  check(
+    terms.every((term) => term.trim().length > 0 && !/[\u2014]/.test(term)),
+    `search corrections: ${route} has an empty or em-dash term`
+  );
+  check(
+    ROUTE_SEARCH_ALIASES[route]?.some((term) => term.toLowerCase() === 'maerek') !== true,
+    `search corrections: ${route} must not expose misspellings as visible route aliases`
+  );
+}
+requireText(
+  read('src/styles/custom.css'),
+  '.search-aliases__corrections',
+  'custom.css search corrections style'
+);
+const resourceCardSource = read('src/components/certification/CertificationResourceCard.astro');
+check(
+  (resourceCardSource.match(/data-pagefind-ignore/g) ?? []).length >= 2,
+  'CertificationResourceCard.astro: badges and external arrow should be ignored by Pagefind'
+);
+const resourceTabsSource = read('src/components/certification/CertificationResourceTabs.astro');
+requireText(resourceTabsSource, 'cert-resources__review" data-pagefind-ignore', 'CertificationResourceTabs.astro');
+requireText(resourceTabsSource, 'cert-tabs__count" aria-hidden="true" data-pagefind-ignore', 'CertificationResourceTabs.astro');
+const sourcesSource = read('src/components/certification/CertificationSources.astro');
+check(
+  (sourcesSource.match(/data-pagefind-ignore/g) ?? []).length >= 2,
+  'CertificationSources.astro: repeated verification footer and disclaimer should be ignored by Pagefind'
+);
+requireText(read('src/components/SourceAttribution.astro'), 'source-attribution__summary" data-pagefind-ignore', 'SourceAttribution.astro');
+requireText(read('src/components/PageTitle.astro'), '<SearchAliases />', 'PageTitle.astro');
+requireText(read('src/components/certification/CertificationPage.astro'), '<SearchAliases />', 'CertificationPage.astro');
+const astroConfigSource = read('astro.config.mjs');
+requireText(astroConfigSource, 'pagefind:', 'astro.config.mjs');
+requireText(astroConfigSource, 'excludeSelectors:', 'astro.config.mjs');
+requireText(read('README.md'), 'Pagefind', 'README.md');
+check(
+  getSearchCorrections('/AWSCertificationsWiki/prepare/practice-exams/').includes('maerek') &&
+    getSearchCorrections('/AWSCertificationsWiki/guide/exam-rescheduling/').includes('aws rescedule'),
+  'search corrections: curated misspellings must resolve to the intended pages'
+);
+requireText(read('README.md'), 'pnpm test:search', 'README.md');
+requireText(read('package.json'), '"test:search": "tsx scripts/test-search.ts"', 'package.json');
 
 if (errors.length > 0) {
   console.error(`test:certification FAILED (${errors.length})`);

@@ -504,19 +504,80 @@ export const CERTIFICATION_PROFILES: readonly CertificationProfile[] = [
     bestFor:
       'Experienced solutions architects and senior engineers who design complex, multi-account AWS environments and want to validate professional-level architecture judgement.',
     background:
-      'No formal prerequisite is recorded; associate-level AWS knowledge and several years of architecture experience are expected, and professional courses assume that foundation.',
+      'There are no formal certification prerequisites. AWS recommends at least two years of experience designing and implementing AWS solutions. Candidates should be comfortable advising on architecture across multiple applications and projects in complex organizations, including cloud-native, serverless, multi-account and AI-integrated environments. These are recommendations, not formal eligibility requirements.',
     prepSteps: [
-      'Read the SAP-C03 exam guide and map architecture, security, cost, resilience and automation domains to designs you have owned.',
-      'Complete the official SAP-C03 Exam Prep Plan or a verified current course, comparing any SAP-C02 material for scope gaps.',
-      'Practise long scenario questions and review trade-offs against Well-Architected guidance and AWS documentation.',
+      'Study the official SAP-C03 exam guide and five domains.',
+      'Complete the free AWS Official Practice Question Set (20 questions).',
+      'Follow the official SAP-C03 Exam Prep Plan and its domain reviews, exercises and labs.',
+      'Supplement knowledge through the AWS Solutions Architect Advanced Learning Plan where appropriate.',
+      'Compare SAP-C02 and SAP-C03 requirements, focusing on the new objectives.',
+      'Use verified current courses and scenario-based practice exams.',
+      'Maintain an error log organized by domain and review explanations against AWS documentation.',
     ],
     examTips: [
-      'Design for organizations, governance and multi-account boundaries, including SCPs, delegated administration and central logging.',
-      'Compare hybrid networking, migration, disaster recovery and resilience trade-offs across availability, cost and operational complexity.',
-      'Justify cost-optimized choices with explicit assumptions rather than defaulting to the cheapest option.',
-      'Automate identity, guardrails and operations across accounts, and know when manual controls create unacceptable risk.',
-      'Arrange language accommodations and test-centre logistics before booking if eligible; these are community logistics notes, not guaranteed exceptions.',
+      'Compare Amazon Bedrock and Amazon SageMaker AI architecture choices, and connect generative AI integration, AgentCore, RAG and responsible AI to business constraints.',
+      'Apply model invocation logging, traceability, observability, Amazon Bedrock Evaluations and AI-output validation to production designs.',
+      'Design security across IAM, resource-based policies, SCPs and RCPs, KMS encryption including post-quantum ML-DSA and ML-KEM concepts, and data residency.',
+      'Evaluate cost, performance, latency, resilience and security together, including Savings Plans, Graviton, caching, inference cost and RTO/RPO trade-offs.',
+      'Compare architectural alternatives against business requirements and explicit constraints, and do not assume every in-scope AWS service will appear on the exam.',
     ],
+    domainDetails: {
+      'Architecture Design and Implementation Built for the Cloud': {
+        explanation:
+          'Designing cloud-native, hybrid, multi-tenant and AI-integrated architectures, and selecting services that satisfy business and technical constraints.',
+        topics: [
+          'Event-driven and serverless architectures; stateful and stateless application patterns.',
+          'Containers, ECS, EKS, ECR, service mesh and enterprise application integration.',
+          'Multi-tenant isolation; hybrid networking, IPv6 and multi-Region connectivity.',
+          'Amazon Bedrock, AgentCore, retrieval-augmented generation (RAG) and foundation-model integration.',
+          'Lakehouse architecture, data sharing and Step Functions workflow orchestration.',
+        ],
+      },
+      'Security, Compliance, and Governance': {
+        explanation:
+          'Designing identity, network, data protection, governance and responsible AI controls across accounts and generative AI workloads.',
+        topics: [
+          'IAM federation, OIDC, SAML, IAM Identity Center, IAM Roles Anywhere and workload identity.',
+          'AWS Organizations, SCPs, RCPs, data perimeters and cross-account governance.',
+          'KMS, CloudHSM, encryption and post-quantum cryptography including ML-DSA and ML-KEM.',
+          'Centralized logging and security monitoring; regulatory compliance and data residency.',
+          'Responsible AI, Amazon Bedrock Guardrails and AgentCore Identity.',
+        ],
+      },
+      'Cost-Optimized Architecture Design': {
+        explanation:
+          'Balancing cost with performance and resilience through pricing models, efficient resource use, data movement and AI inference economics.',
+        topics: [
+          'Savings Plans, Reserved Instances, Spot, Graviton, rightsizing and Compute Optimizer.',
+          'Amazon Bedrock and SageMaker AI inference-cost optimization; caching, batching and request efficiency.',
+          'Cross-Region data transfer, S3 lifecycle policies and database cost optimization.',
+          'Cost allocation, chargeback and showback.',
+          'Monitoring and logging costs.',
+        ],
+      },
+      'Resilience, Migration, and Business Continuity': {
+        explanation:
+          'Planning migration and recovery strategies that meet explicit recovery objectives, testing, ransomware protection and multi-Region resilience needs.',
+        topics: [
+          'Migration discovery, AWS Transform, DMS, DataSync, rehosting, replatforming and refactoring.',
+          'RTO and RPO design; backup and restore, pilot light, warm standby and active-active architectures.',
+          'Multi-Region recovery and replication.',
+          'AWS Backup, Resilience Hub and Fault Injection Service.',
+          'Ransomware protection with Vault Lock; business continuity and disaster recovery testing.',
+        ],
+      },
+      'Operational Excellence and Automation': {
+        explanation:
+          'Automating infrastructure, delivery, governance, observability and AI operations so workloads can be operated and improved reliably.',
+        topics: [
+          'CloudFormation, CDK, infrastructure as code, StackSets and multi-account deployments.',
+          'CI/CD, DevSecOps, policy as code and governance automation.',
+          'Artifact signing and vulnerability scanning.',
+          'Amazon Bedrock Evaluations, AI-output validation and model invocation logging.',
+          'Centralized observability with X-Ray and OpenTelemetry; AI workload monitoring, SLOs, automated remediation and runbooks.',
+        ],
+      },
+    },
     optionalHandsOnNote:
       'Professional scenarios need more than a single sandbox account. Practise Organizations controls, hybrid networking, migration and disaster recovery, and note where shared sandboxes limit cross-account patterns.',
     nextStep:
@@ -560,25 +621,30 @@ export const CERTIFICATION_PROFILES: readonly CertificationProfile[] = [
     bestFor:
       'Generative AI developers and engineers who build production RAG, agent, foundation-model and integrated AI applications on AWS.',
     background:
-      'No formal prerequisite is recorded; the community guide treats hands-on experience with Bedrock, SageMaker, Lambda and patterns such as RAG, agents, guardrails and fine-tuning as essential.',
+      'AWS describes the target candidate as having at least two years of experience building production-grade applications on AWS or open-source technologies, general AI/ML or data-engineering experience, and at least one year of hands-on generative AI implementation experience. Recommended knowledge includes compute, storage, networking, IAM and security best practices, deployment and infrastructure as code, monitoring and observability, and cost optimization. These are recommendations, not formal eligibility requirements.',
     prepSteps: [
-      'Read the official AIP-C01 guide and audit your experience against its five domains, especially security and operations.',
-      'Use the official domain reviews, advanced learning plan or a verified current course to close foundation-model and governance gaps.',
-      'Build or review a production-style RAG or agent workflow, then use practice questions to diagnose gaps and verify answers in AWS documentation.',
+      'Study the official AIP-C01 exam guide and its five domains and task statements.',
+      'Complete the free official practice question set to confirm question format and baseline gaps.',
+      'Take the official pretest to identify weak domains.',
+      'Complete the four-step official AIP-C01 Exam Prep Plan, including its domain reviews, assessments and labs.',
+      'Strengthen practical knowledge of Bedrock, RAG, agents, security, optimization and evaluation.',
+      'Use independently verified third-party courses and practice exams for additional coverage.',
+      'Take the full official practice exam and review every mistake against the official guide and AWS documentation.',
     ],
     examTips: [
-      'Connect foundation-model choice, data management and compliance to integration and implementation decisions.',
-      'Know RAG architecture, vector stores, prompt engineering, agents, evaluation and troubleshooting patterns in AWS generative AI services.',
-      'Treat AI safety, security, governance and operational efficiency as first-class design constraints, not afterthoughts.',
-      'Generative AI content ages quickly; check course and practice listings against the current guide before buying.',
-      'The community guide notes that the beta code AP1-C01 was a typo; use AIP-C01 for all current material.',
+      'Connect foundation-model selection and evaluation to model quality, cost, latency, safety and provider trade-offs.',
+      'Know embeddings, chunking, vector databases, RAG grounding, Amazon Bedrock Knowledge Bases and Prompt Management.',
+      'Design agent workflows with Amazon Bedrock AgentCore, orchestration, tool integration and appropriate runtime permissions.',
+      'Apply prompt-injection defenses, sensitive-data protection, Guardrails, IAM, KMS, private connectivity and responsible AI practices.',
+      'Address inference cost, latency, throughput, caching, hallucination measurement, tracing, monitoring, CI/CD, event-driven integration, serverless, containers and IaC; official task statements and scope lists are references, not a guarantee that every in-scope service appears.',
     ],
     communityTakeaways: {
       '1ovzn53':
-        'Author recommends the official guide, a paid video course, practice exams and optionally a Skill Builder plan with labs; calls generative AI coverage fast-moving and says practice-exam realism matters more than volume. Older beta pricing, code and promotion links are historical.',
+        'One commenter recommended the official guide, a paid video course, practice exams and optionally a Skill Builder plan with labs; they described generative AI content as fast-moving and practice realism as more important than volume. One thread is not consensus.',
     },
     optionalHandsOnNote:
-      'Hands-on building matters. Practise Amazon Bedrock foundation models, agents, knowledge bases, RAG with vector stores, SageMaker fine-tuning and Lambda orchestration in a protected account with billing alarms.',
+      'Hands-on practice includes the free AWS microcredentials, the advanced learning plan labs and AIP-C01 SimuLearn Domain 1 and Domain 2 activities; some Skill Builder content requires a subscription.',
+    showSharedHandsOnLinks: false,
     nextStep:
       'MLA-C02 and AIF-C01 cover associate and foundational AI skills; AIB-C01 covers AI business strategy and governance rather than implementation.',
   },

@@ -21,6 +21,11 @@ export default defineConfig({
           'https://github.com/AWSCertifications/AWSCertificationsWiki/edit/main/',
       },
       customCss: ['./src/styles/custom.css'],
+      pagefind: {
+        index: {
+          excludeSelectors: ['.cert-section__kicker'],
+        },
+      },
       components: {
         // Custom masthead with the primary navigation and mobile menu.
         Header: './src/components/SiteHeader.astro',

@@ -1,6 +1,7 @@
 ---
 import type { CertificationProfile } from '../../data/certification-content';
-import type { ExamMeta } from '../../data/exams';
+import { publicValue } from '../../data/evidence';
+import { getPublicLifecycle, type ExamMeta } from '../../data/exams';
 import { getExamRoute } from '../../lib/exam-links';
 import { withBase } from '../../lib/paths';
 
@@ -11,6 +12,20 @@ interface Props {
 }
 
 const { exam, profile, relatedExams } = Astro.props;
+const retirementDateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const relatedExamItems = relatedExams.map((relatedExam) => {
+  const retirementDate = publicValue(relatedExam.retirementDate);
+  const retirementLabel =
+    getPublicLifecycle(relatedExam) === 'retiring' && retirementDate !== null
+      ? `Retiring · Last exam ${retirementDateFormat.format(new Date(`${retirementDate}T00:00:00Z`))}`
+      : null;
+  return { relatedExam, retirementLabel };
+});
 ---
 
 <section class="cert-section" aria-labelledby="next-steps">
@@ -23,11 +38,16 @@ const { exam, profile, relatedExams } = Astro.props;
 
   {relatedExams.length > 0 && (
     <ul class="cert-related">
-      {relatedExams.map((relatedExam) => (
+      {relatedExamItems.map(({ relatedExam, retirementLabel }) => (
         <li>
           <a class="cert-related__link" href={withBase(getExamRoute(relatedExam))}>
             <span class="cert-related__title">{relatedExam.title}</span>
-            <span class="cert-related__meta">{relatedExam.code} · {relatedExam.tier}</span>
+            <span class="cert-related__meta">
+              {relatedExam.code} · {relatedExam.tier}
+              {retirementLabel && (
+                <span class="cert-related__status">{retirementLabel}</span>
+              )}
+            </span>
             <span class="cert-related__arrow" aria-hidden="true">→</span>
           </a>
         </li>

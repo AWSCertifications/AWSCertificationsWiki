@@ -487,7 +487,7 @@ export const EXAMS: readonly ExamMeta[] = [
     questionCount: verified(
       75,
       ['sap-c03-official-page', 'sap-c03-exam-guide'],
-      '75 questions are presented; 65 questions affect the score.'
+      '75 questions are presented: 65 scored questions affect the score and 10 questions are unscored.'
     ),
     feeUsd: verified(300, ['sap-c03-official-page']),
     passingScore: verified(750, ['sap-c03-exam-guide']),
@@ -518,7 +518,7 @@ export const EXAMS: readonly ExamMeta[] = [
       'sap-c03-exam-guide',
       'aws-september-2026-offerings',
     ]),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-17',
   },
   {
     id: 'exam-dop-c02',
@@ -576,7 +576,7 @@ export const EXAMS: readonly ExamMeta[] = [
     questionCount: verified(
       75,
       ['aip-c01-official-page', 'aip-c01-exam-guide'],
-      '75 questions are presented; 65 questions affect the score.'
+      '75 questions are presented; 65 scored questions affect the score and 10 are unscored.'
     ),
     feeUsd: verified(300, ['aip-c01-official-page']),
     passingScore: verified(750, ['aip-c01-exam-guide']),
@@ -606,7 +606,7 @@ export const EXAMS: readonly ExamMeta[] = [
       'aws-ai-security-expansion-2025',
       '1ovzn53',
     ]),
-    lastVerified: LAST_VERIFIED,
+    lastVerified: '2026-12-17',
   },
   {
     id: 'exam-scs-c03',

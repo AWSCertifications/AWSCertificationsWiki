@@ -1240,6 +1240,35 @@ html[data-theme]:not([data-has-sidebar]) .sl-container {
   overflow-wrap: anywhere;
 }
 
+.search-aliases {
+  margin: 0.35rem 0 0.8rem;
+  color: var(--atlas-ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.search-aliases__label {
+  font-weight: 600;
+}
+
+.search-aliases__terms {
+  overflow-wrap: anywhere;
+}
+
+.search-aliases__corrections {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 main h1,
 .content-panel h1 {
   margin: 0;
