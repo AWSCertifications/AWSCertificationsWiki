@@ -342,7 +342,7 @@ export const zonedTimeToUtcMs = (dateValue: string, timeValue: string, timeZone:
   try {
     let guess = localAsUtc - timeZoneOffsetMs(new Date(localAsUtc), timeZone);
     guess = localAsUtc - timeZoneOffsetMs(new Date(guess), timeZone);
-    return guess + 59_999;
+    return guess;
   } catch {
     return null;
   }
@@ -355,9 +355,9 @@ const deadlineInstant = (
 ): number | null => {
   const date = parseDate(dateValue);
   if (!date) return null;
-  if (timeValue && timeZone) {
-    const exact = zonedTimeToUtcMs(dateValue ?? '', timeValue, timeZone);
-    if (exact !== null) return exact;
+  if (timeValue !== undefined || timeZone !== undefined) {
+    if (!timeValue || !timeZone) return null;
+    return zonedTimeToUtcMs(dateValue ?? '', timeValue, timeZone);
   }
   return dayStart(date) + DAY_MS;
 };
@@ -438,6 +438,19 @@ export const splitVouchersByExpiry = (
       continue;
     }
 
+    const expiresAtInstant = deadlineInstant(voucher.expiresAt, voucher.expiresAtTime, voucher.expiresAtTimeZone);
+    if (expiresAtInstant === null) {
+      buckets.unverified.push(voucher);
+      continue;
+    }
+    if (
+      voucher.purchaseDeadline !== null &&
+      deadlineInstant(voucher.purchaseDeadline, voucher.purchaseDeadlineTime, voucher.purchaseDeadlineTimeZone) === null
+    ) {
+      buckets.unverified.push(voucher);
+      continue;
+    }
+
     if (voucher.availabilityStatus === 'historical') {
       buckets.historical.push(voucher);
       continue;
@@ -462,12 +475,6 @@ export const splitVouchersByExpiry = (
       } else {
         buckets.expired.push(voucher);
       }
-      continue;
-    }
-
-    const expiresAtInstant = deadlineInstant(voucher.expiresAt, voucher.expiresAtTime, voucher.expiresAtTimeZone);
-    if (expiresAtInstant === null) {
-      buckets.unverified.push(voucher);
       continue;
     }
 

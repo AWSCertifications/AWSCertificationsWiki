@@ -21,7 +21,8 @@
     "validate": "tsx scripts/validate-catalog.ts && tsx scripts/test-certification.ts",
     "test:certification": "tsx scripts/test-certification.ts",
     "test:bookmarks": "node scripts/test-bookmarks.ts",
-    "test:search": "tsx scripts/test-search.ts"
+    "test:search": "tsx scripts/test-search.ts",
+    "test:postbuild": "node scripts/test-postbuild.ts"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",

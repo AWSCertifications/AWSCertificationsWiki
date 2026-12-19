@@ -49,6 +49,9 @@ jobs:
       - name: Test voucher status boundaries
         run: pnpm test:vouchers
 
+      - name: Test postbuild safeguards
+        run: pnpm test:postbuild
+
       - name: Test bookmarks contract
         run: pnpm test:bookmarks
 

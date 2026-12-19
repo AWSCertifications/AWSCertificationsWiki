@@ -13,6 +13,9 @@ export interface Bookmark {
 
 type BookmarkStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
+const DUMMY_ORIGIN = 'https://wiki.local';
+const UNSAFE_PATH_CHARS = /[\\\u0000-\u001f\u007f]/;
+
 const getStorage = (): BookmarkStorage | null => {
   if (typeof window === 'undefined') return null;
 
@@ -23,8 +26,71 @@ const getStorage = (): BookmarkStorage | null => {
   }
 };
 
-const isLocalPath = (path: string): boolean =>
-  path.startsWith('/') && !path.startsWith('//') && !/[\\\0-\x1f]/.test(path);
+const normalizeBasePath = (base?: string): string => {
+  const root = withBase('/', base);
+  return root === '/' ? '' : root.replace(/\/+$/, '');
+};
+
+const decodeRepeated = (segment: string): string | null => {
+  let decoded = segment;
+  for (let pass = 0; pass < 8; pass += 1) {
+    let next: string;
+    try {
+      next = decodeURIComponent(decoded);
+    } catch {
+      return null;
+    }
+    if (next === decoded) return decoded;
+    decoded = next;
+    if (/[\u0000-\u001f\u007f/\\]/.test(decoded)) return null;
+    if (pass === 7) return null;
+  }
+  return null;
+};
+
+const hasSafePathSegments = (path: string): boolean => {
+  if (UNSAFE_PATH_CHARS.test(path) || !path.startsWith('/') || path.startsWith('//')) return false;
+
+  for (const segment of path.split('/')) {
+    if (!segment) continue;
+    const decoded = decodeRepeated(segment);
+    if (decoded === null || decoded === '.' || decoded === '..' || /[/\\]/.test(decoded)) {
+      return false;
+    }
+  }
+  return true;
+};
+
+export const normalizeBookmarkUrl = (url: string, base?: string): string => {
+  const trimmed = (url ?? '').trim();
+  if (!trimmed || /[?#]/.test(trimmed.split(/[?#]/, 1)[0] ?? '')) return '';
+
+  const pathPart = trimmed.split(/[?#]/, 1)[0] ?? '';
+  if (!hasSafePathSegments(pathPart)) return '';
+
+  const withConfiguredBase = withBase(trimmed, base);
+  let parsed: URL;
+  try {
+    parsed = new URL(withConfiguredBase, DUMMY_ORIGIN);
+  } catch {
+    return '';
+  }
+
+  if (parsed.origin !== DUMMY_ORIGIN) return '';
+  if (UNSAFE_PATH_CHARS.test(parsed.pathname)) return '';
+  if (!hasSafePathSegments(parsed.pathname)) return '';
+
+  const normalizedBase = normalizeBasePath(base);
+  if (
+    normalizedBase &&
+    parsed.pathname !== `${normalizedBase}/` &&
+    !parsed.pathname.startsWith(`${normalizedBase}/`)
+  ) {
+    return '';
+  }
+
+  return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+};
 
 const cleanTitle = (value: string | undefined, url: string): string => {
   const title = (value ?? '').replace(/\s+/g, ' ').trim();
@@ -41,13 +107,6 @@ const cleanTitle = (value: string | undefined, url: string): string => {
   }
 
   return url;
-};
-
-export const normalizeBookmarkUrl = (url: string, base?: string): string => {
-  const trimmed = (url ?? '').trim();
-  if (!trimmed || !isLocalPath(trimmed)) return '';
-  const normalized = withBase(trimmed, base);
-  return isLocalPath(normalized) ? normalized : '';
 };
 
 const parseEntry = (value: unknown, base?: string): Bookmark | null => {
@@ -112,43 +171,51 @@ const notify = (bookmarks: Bookmark[]): void => {
   window.dispatchEvent(new CustomEvent<Bookmark[]>(BOOKMARKS_CHANGED_EVENT, { detail: bookmarks }));
 };
 
+const removeLegacyBestEffort = (storage: BookmarkStorage): void => {
+  try {
+    storage.removeItem(LEGACY_BOOKMARK_STORAGE_KEY);
+  } catch {
+    // The new key is authoritative; leaving an old key behind cannot resurrect bookmarks.
+  }
+};
+
 export const getBookmarks = (base?: string): Bookmark[] => {
   const storage = getStorage();
   if (!storage) return [];
 
   try {
     const currentRaw = storage.getItem(BOOKMARK_STORAGE_KEY);
-    const current = currentRaw === null ? [] : parseBookmarks(currentRaw, base);
-    if (current.length > 0) {
-      if (storage.getItem(LEGACY_BOOKMARK_STORAGE_KEY) !== null) {
-        try {
-          storage.removeItem(LEGACY_BOOKMARK_STORAGE_KEY);
-        } catch {
-          // The new namespace already has valid saved pages; cleanup is best-effort.
-        }
-      }
+    if (currentRaw !== null) {
+      // Once the new key exists it is authoritative, including explicit empty or corrupt values.
+      const current = parseBookmarks(currentRaw, base);
+      if (current.length > 0) removeLegacyBestEffort(storage);
       return current;
     }
 
     const legacyRaw = storage.getItem(LEGACY_BOOKMARK_STORAGE_KEY);
-    if (legacyRaw === null) return current;
+    if (legacyRaw === null) return [];
 
     const migrated = parseBookmarks(legacyRaw, base);
-    if (migrated.length === 0) return current;
+    if (migrated.length === 0) return [];
+    if (!persist(migrated)) return [];
 
-    const serialized = JSON.stringify(migrated);
-    storage.setItem(BOOKMARK_STORAGE_KEY, serialized);
-    const confirmedRaw = storage.getItem(BOOKMARK_STORAGE_KEY);
-    if (confirmedRaw !== serialized) return current;
-    const confirmed = parseBookmarks(confirmedRaw, base);
-    if (confirmed.length === 0) return current;
+    const persistedRaw = storage.getItem(BOOKMARK_STORAGE_KEY);
+    if (persistedRaw === null) return [];
 
-    try {
-      storage.removeItem(LEGACY_BOOKMARK_STORAGE_KEY);
-    } catch {
-      // New key is persisted and valid; a leftover legacy key is ignored on later reads.
-    }
-    return confirmed;
+    const persisted = parseBookmarks(persistedRaw, base);
+    const serializedMatches = persistedRaw === JSON.stringify(migrated);
+    const valuesMatch =
+      persisted.length === migrated.length &&
+      persisted.every(
+        (bookmark, index) =>
+          bookmark.url === migrated[index]?.url &&
+          bookmark.title === migrated[index]?.title &&
+          bookmark.addedAt === migrated[index]?.addedAt
+      );
+    if (!serializedMatches || !valuesMatch) return [];
+
+    removeLegacyBestEffort(storage);
+    return persisted;
   } catch {
     return [];
   }

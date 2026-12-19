@@ -1,10 +1,10 @@
-# AGENTS.md: AWSCertificationsWiki v2
+# AGENTS.md: AWSCertificationsWiki
 
-Permanent project rules for every agent and every phase. Read this file before doing any work.
+Project rules for agents. Read this file before doing any work. The v2 rebuild remains historical context; current work follows the current branch and maintainer instruction.
 
 ## Mission
 
-Rebuild `AWSCertifications/AWSCertificationsWiki` as the community-maintained, searchable AWS Certification Hub for r/AWSCertifications, published at `https://awscertifications.github.io/AWSCertificationsWiki/`.
+Maintain `AWSCertifications/AWSCertificationsWiki` as the community-maintained, searchable AWS Certification Hub for r/AWSCertifications, published at `https://awscertifications.github.io/AWSCertificationsWiki/`.
 
 The site replaces the subreddit FAQ post's role as the central knowledge index. It does not replace or erase the original Reddit discussions. The maintainer owns all merge, publish and Reddit decisions.
 
@@ -12,7 +12,7 @@ The site replaces the subreddit FAQ post's role as the central knowledge index. 
 
 1. **Community advice/resources**: the parent FAQ post and its 25 linked discussions. Preserve recommendations, distinctions, caveats and author context.
 2. **Official AWS facts**: AWS certification pages, exam guides, AWS blogs, Pearson VUE and named issuing providers. Use these for exam codes, lifecycle, fees, durations, domains, dates and voucher terms.
-3. **Legacy MkDocs site**: migration input and route/asset inventory. Never let it override richer or newer Reddit material.
+3. **Legacy MkDocs site**: historical migration input and route/asset inventory only. It is subordinate to current official sources and verified repository records and must not override them.
 4. **MSFTHub**: UX/discovery reference only. Do not copy Microsoft branding, text, code, CSS or exact designs.
 
 Never blur community recommendations, official AWS facts and third-party claims.
@@ -25,7 +25,7 @@ Never blur community recommendations, official AWS facts and third-party claims.
 - Never reset, clean, stash, overwrite or reformat the maintainer's uncommitted changes. Report them and stop if found.
 - Preserve `_legacy_docs/`, `_legacy_mkdocs.yml`, `sources/`, manifests and migration reports. Do not delete them without explicit maintainer approval, even after Phase 4.
 - Do not run destructive cleanups. No `git clean`, no force pushes, no history rewrites.
-- Work only on branch `v2-astro-starlight` (or a documented, safely named child branch).
+- Work on `main` or a documented branch created from the current base as authorized by the maintainer. The old `v2-astro-starlight` branch is historical only.
 
 ## Factual integrity
 
@@ -59,14 +59,15 @@ Nothing in this file requires consulting live services for ordinary local work. 
 - Preserve the existing `.github/workflows/deploy.yml` Pages Actions pattern. Do not create a competing deploy workflow.
 - `withBase(path)` in `src/lib/paths.ts` must handle leading/trailing slashes and avoid double-prefixing. Never hardcode root-relative links that bypass the repo base.
 
-## Phase protocol
+## Phase protocol (historical context)
 
-- Execute only the phase explicitly authorized by the latest instruction. The first run is Phase 1 only.
-- Read this file, the manifests and prior reports at the start of every phase.
-- Run the full phase verification gate. Report exact commands and results.
+The v2 rebuild originally ran in phases; those phase boundaries are historical and do not limit current maintenance work. For current work, execute only the scope explicitly authorized by the latest maintainer instruction.
+
+- Read this file, the manifests and prior reports at the start.
+- Run the full verification gate for the change. Report exact commands and results.
 - Never mark partial work complete. If blocked, state what is complete, what is partial and what remains.
-- Stop after each phase and wait for explicit authorization before the next.
-- New content areas: Home, Certifications, Learning Paths, Vouchers & Benefits, Resources, Hands-on, Microcredentials & Badges, Programs, Community, Updates, Archive.
+- Stop and wait for explicit authorization before release or publication actions.
+- Historical v2 content areas: Home, Certifications, Learning Paths, Vouchers & Benefits, Resources, Hands-on, Microcredentials & Badges, Programs, Community, Updates, Archive.
 
 ## UI and design work
 
@@ -80,18 +81,21 @@ requirements win, then `DESIGN.md`, then the live MSFTHub reference.
 
 ```bash
 pnpm install --frozen-lockfile
+pnpm validate
 pnpm check
 pnpm test:paths
+pnpm test:redirects
+pnpm test:vouchers
+pnpm test:postbuild
+pnpm test:bookmarks
 pnpm build
+pnpm test:search
+pnpm audit --audit-level=moderate
 ```
 
-Phase 2 adds `pnpm validate` for the catalog and content data model.
+## Current workflow
 
-## Current phase
-
-v2 release candidate verified locally. Commit, push, pull request, CI, merge and
-deployment are authorized only by the maintainer's current release instruction.
-Do not weaken verified exam or voucher facts to satisfy a test.
+The current site is the Astro and Starlight wiki on `main`. The v2 rebuild is historical context. Commit, push, pull request, merge and deployment require the maintainer's explicit current authorization; repository checks support review but do not replace it. Do not weaken verified exam or voucher facts to satisfy a test.
 
 ## Current security and untrusted-data rules (2026-12-19)
 

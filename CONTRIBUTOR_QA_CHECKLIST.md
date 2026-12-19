@@ -152,3 +152,11 @@ Do not invent commands or claim a test passed when it was not run. Explain envir
 - [ ] Specialised PR template links use real repository URLs and filenames.
 - [ ] No claim that a closed, unmerged proposal is part of Git commit history.
 - [ ] No repository settings, labels, teams, permissions or remote configuration were changed by a contributor PR.
+
+## 12. MDX and frontmatter safety
+
+- [ ] `pnpm validate` passes the MDX/frontmatter safety validator.
+- [ ] Frontmatter uses allowlisted fields; `head:` and `banner:` content is validated and contains no script-capable tags, event-handler attributes or unsafe URL schemes.
+- [ ] No raw `<script>`, `<iframe>`, `<object>`, `<embed>`, `<form>`, `<svg>`, event-handler or `set:html`/`dangerouslySetInnerHTML` content is added to docs.
+- [ ] Markdown and HTML links use safe schemes and no affiliate, referral or tracking query parameters.
+- [ ] Code fences and legitimate Starlight components remain valid and are not removed to satisfy the check.

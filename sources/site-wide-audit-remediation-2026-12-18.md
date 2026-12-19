@@ -212,4 +212,4 @@ Untracked:
 
 ## Correction notice (2026-12-19)
 
-This is a historical research record. Later verification confirmed that AWS does not publish separate beta passing scores for AIB-C01 or MLA-C02; any earlier statement treating 700 or 720 as a verified beta threshold is unverified and must not be used. The standard-format guide minimum is not a published beta threshold. See the current `src/data/exams.ts` and `sources/site-wide-audit-remediation-2026-12-19.md` remediation record.
+This is a historical research record. Later verification confirmed that AWS does not publish separate beta passing scores for AIB-C01 or MLA-C02; any earlier statement treating 700 or 720 as a verified beta threshold is unverified and must not be used. The standard-format guide minimum is not a published beta threshold. See the current `src/data/exams.ts` and `sources/site-wide-audit-remediation-2026-12-18.md` remediation record.
