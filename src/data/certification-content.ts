@@ -105,7 +105,7 @@ export const CERTIFICATION_PROFILES: readonly CertificationProfile[] = [
       },
     },
     lifecycleNotice:
-      'Beta candidates may take the exam once; results arrive within five business days and a pass earns a three-year certification. AWS does not publish a separate beta passing score; the 700 minimum in the standard-format guide is not the beta threshold. Candidates who earn the certification by 15 February 2027 receive an Early Adopter badge. No general-availability date is announced.',
+      'Beta candidates may take the exam once; results arrive within five business days and a pass earns a three-year certification. AWS does not publish a beta passing score; the standard-format guide states 700 for the standard exam only. Candidates who earn the certification by 15 February 2027 receive an Early Adopter badge. No general-availability date is announced.',
     communityTakeaways: {
       '1wtz7gu':
         'Self-reported little exam-specific preparation; stressed logic, scenario interpretation and business judgement over memorising services.',
@@ -486,7 +486,7 @@ export const CERTIFICATION_PROFILES: readonly CertificationProfile[] = [
       evidenceIds: ['mla-c02-comparison', 'mla-c02-exam-guide', 'mla-c02-update-blog'],
     },
     lifecycleNotice:
-      'MLA-C02 beta (booking code ME1-C02) is English only, costs USD 75 and is delivered at a Pearson VUE test center or online proctored; it does not use the standard 720 passing score. Beta registration opened 1 September 2026; MLA-C01 English delivery ended 28 September 2026. General availability begins 14 January 2027, when MLA-C01 retires in all languages.',
+      'MLA-C02 beta (booking code ME1-C02) is English only, costs USD 75 and is delivered at a Pearson VUE test center or online proctored; it does not use the standard 720 passing score. Beta registration opened 1 September 2026; MLA-C01 English delivery ended 28 September 2026. General availability begins 14 January 2027 according to the AWS blog of 1 September 2026 (the certification page lists the date as TBD), when MLA-C01 retires in all languages; the last day to take MLA-C01 is 13 January 2027.',
     communityTakeaways: {
       '1fn0hrw':
         'Thread covers MLA-C01 and predates MLA-C02 added foundation-model and agentic scope. Durable advice: read the official guide, combine sources, make your own notes and treat older course and practice recommendations as outdated.',
@@ -695,7 +695,7 @@ export const CERTIFICATION_PROFILES: readonly CertificationProfile[] = [
       'Know hybrid connectivity, Transit Gateway routing, VPC endpoints, Route 53 policies, Direct Connect and Network Firewall trade-offs.',
       'Read the guide in-scope service list and current revision notes; removed out-of-scope services are not automatically guaranteed exam topics.',
       'Verify appointment language and availability before planning, since the exam retires after 31 December 2026.',
-      'Use the official guide to catch topics popular courses under-cover, such as Cloud WAN.',
+      'Use the official guide to catch topics popular courses under-cover, such as hybrid connectivity and Transit Gateway integrations named in the guide.',
     ],
     lifecycleNotice:
       'Certifications earned before retirement remain active for the standard three-year period; AWS names no replacement certification.',
@@ -783,11 +783,11 @@ export const CERTIFICATION_PROFILES: readonly CertificationProfile[] = [
   {
     code: 'MLA-C01',
     heroSummary:
-      'Transitioning MLA-C01 version; English delivery ended 28 September 2026 and it retires in all languages on 14 January 2027.',
+      'Transitioning MLA-C01 version; English delivery ended 28 September 2026; final test day 13 January 2027.',
     lifecycleNotice:
-      'English delivery ended 28 September 2026; Japanese, Korean and Simplified Chinese remain available until MLA-C01 retires in all languages on 14 January 2027.',
+      'English delivery ended 28 September 2026; Japanese, Korean and Simplified Chinese remain available through 13 January 2027, the last test day; MLA-C01 retires in all languages on 14 January 2027.',
     historicalContext: [
-      'English delivery ended on 28 September 2026; Japanese, Korean and Simplified Chinese versions remain available until MLA-C01 retires in all languages on 14 January 2027, the day MLA-C02 reaches general availability.',
+      'English delivery ended on 28 September 2026; Japanese, Korean and Simplified Chinese versions remain available through 13 January 2027, the last test day. MLA-C01 retires in all languages on 14 January 2027, the day the AWS blog of 1 September 2026 gives for MLA-C02 general availability; the certification page lists that date as TBD.',
       'The former MLA-C01 guide URL is no longer published, so no verified historical guide link is recorded.',
       'The MLA-C01 community guide was edited through October 2025 and predates MLA-C02 added foundation-model and generative AI scope.',
       'MLA-C01 courses and practice banks are outdated for MLA-C02 unless the provider confirms current coverage.',

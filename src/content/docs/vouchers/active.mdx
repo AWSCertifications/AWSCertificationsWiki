@@ -1,27 +1,27 @@
 ---
 title: Active vouchers & discounts
-description: AWS certification offers open to new participation on 16 December 2026, with verified terms, sources, purchase deadlines and exam windows.
+description: AWS certification offers whose terms, sources and purchase or participation window pass the active-offer check at the build reference time, with conditional eligibility and deadline caveats.
 ---
 
 import VoucherTable from '../../../components/VoucherTable.astro';
 import { withBase } from '../../../lib/paths';
 import SourceAttribution from '../../../components/SourceAttribution.astro';
 
-This page lists only offers that pass three checks: the terms are verified against an official AWS or Pearson VUE source, the source is linked, and the purchase or participation window is open on the date the page is built. A stale promo code cannot appear here just because a blog or comment still repeats it.
+This page lists only offers that pass three checks: the terms are verified against an official AWS or Pearson VUE source, the source is linked, and the purchase, participation or programme window is open at the build reference time shown in the table. A stale promo code cannot appear here just because a blog or comment still repeats it.
 
-<VoucherTable referenceDate={new Date()} sections={['active']} heading="Open now" id="open-now" />
+<VoucherTable sections={['active']} heading="Open now" id="open-now" />
 
-## What is active on 16 December 2026
+## What passes the active test at this build
 
-One dated voucher passes the test: the **APCR 2026 partner-employee voucher**. It is active while supplies last and the programme ends on 31 December 2026 at 5:00 PM PDT.
+One conditional dated programme can appear under the active test while its window is open: the **APCR 2026 partner-employee voucher**, while supplies last. The programme ends on 31 December 2026 at 5:00 PM Pacific. It is not a public code: you must work for an AWS Partner registered with the AWS Partner Network, join an APCR cohort, complete more than 50% of the assigned self-paced plan, and attend more than one live session. Registering, or attending one session, does not create a voucher.
 
-It is not a public code. You must be an employee of an AWS Partner registered with the AWS Partner Network, register for an APCR cohort, complete more than 50% of the assigned self-paced plan, and attend more than one live session. Registering, or attending one session, does not create a voucher.
+The AWS partner-training schedule checked on 19 December 2026 lists January-February 2027 cohorts, while the programme ends 31 December 2026. Confirm with the programme whether a new participant can complete its requirements before the programme end rather than treating a late registration as a guaranteed award. See the [eligibility guide](../eligibility/#apcr-2026) for the full terms and the recorded wording conflict between the terms and the voucher FAQ.
 
-The **AWS re:Invent 2026 in-person attendee voucher** is not active for new participants. The event ended on 4 December 2026. Existing in-person attendees can still redeem the voucher until 31 January 2027; that window is tracked in the [archive](../archive/) so it is not mistaken for a new offer.
+The **AWS re:Invent 2026 in-person attendee voucher** is not active for new participants. The event ended on 4 December 2026. Existing in-person attendees can still redeem the voucher under the archived terms while that window is open; it is tracked in the [archive](../archive/) so it is not mistaken for a new offer.
 
 The **AWS AI Get Certified Challenge for Central and Eastern Europe** closed registration on 25 August 2026. Registered participants who completed the learning period and scored at least 80% on the pre-test may hold a 50% voucher usable on or before 30 January 2027; it is not a new offer. See the [archive](../archive/).
 
-No verified general-public AWS certification discount code was active on 16 December 2026.
+No verified general-public AWS certification discount code was active at this build check.
 
 ## What counts as active
 
@@ -33,7 +33,7 @@ An offer is active when:
 - any purchase, registration or attendance window is still open;
 - the record is verified, not a community claim.
 
-Offers that are closed to new purchases or attendance but still usable by existing holders are deliberately excluded here. They appear under [redemption windows in the archive](../archive/) instead. A conditional award is listed only when its programme is still accepting participants, and it is marked **Conditional** rather than **Active**.
+Offers that are closed to new purchases or attendance but still usable by existing holders are deliberately excluded here. They appear under [redemption windows in the archive](../archive/) instead. A conditional award is listed only while its programme window is open, and it is marked **Conditional** rather than **Active**. Confirm with the programme that new participants can still complete its requirements before relying on a conditional entry.
 
 ## Before you rely on an offer
 
@@ -50,8 +50,8 @@ These are different dates. Missing the distinction is how people lose a voucher 
 
 | Offer | What has closed | What is still open |
 | --- | --- | --- |
-| re:Invent 2026 in-person voucher | In-person event ended 4 December 2026; no new registration or purchase | Existing in-person attendees: exam appointment on a day before 31 January 2027; voucher expires 31 January 2027 at 11:59 PM PDT |
-| APCR 2026 | Programme ends 31 December 2026 at 5:00 PM PDT; awards depend on supply | Voucher must be used within 30 days of receipt; cohort distributions include 18 December and 21 December 2026 |
+| re:Invent 2026 in-person voucher | In-person event ended 4 December 2026; no new registration or purchase | Existing in-person attendees: archived terms state an appointment before 31 January 2027 and voucher expiry 31 January 2027 at 11:59 PM Pacific; confirm in the Attendee Portal |
+| APCR 2026 | Programme ends 31 December 2026 at 5:00 PM Pacific; awards depend on supply | Vouchers held must be used within 30 days of receipt; the partner-training schedule now lists January-February 2027 cohorts, so confirm new-participant viability with the programme |
 | Q2 2026 Professional/Specialty voucher | Purchases closed 30 June 2026 at 16:00 UTC | Initial exam by 31 December 2026; eligible failed first attempt by 30 April 2027 |
 | Pearson VUE Global Retake 2026 | Opt-in and first attempt closed 17 November 2026 | Free retake for eligible existing opt-ins between 4 January and 7 April 2027 |
 | CEE AI Get Certified Challenge 2026 | Registration closed 25 August 2026 | Eligible registered participants' 50% voucher usable on or before 30 January 2027; not valid for beta exams |
@@ -92,12 +92,15 @@ The [archive](../archive/) shows what has closed and why, so an old code is not 
 
 - [AWS Certification exam vouchers](https://aws.amazon.com/certification/bulk-voucher/): Pearson VUE is the authorized team-voucher seller; no public individual discount stated.
 - [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/): Pearson VUE and Xvoucher as authorized team-voucher sellers; retake and benefit rules.
+- [APCR 2026 terms and conditions](https://pages.awscloud.com/GLOBAL_TRAINCERT_LN_Terms-and-conditions-APCR.html) and [APCR voucher FAQ](https://events.ringcentral.com/canvas/org/O21ecmfda3XwvnOVWG5rBbcXU/page/aws-partner-certification-readiness-voucher-faq): programme rules and cohort context; terms last checked 2026-12-16, FAQ and AWS partner-training schedule checked 2026-12-19.
+- [AWS partner-training certification schedule](https://aws.amazon.com/partners/training/certification/): checked 2026-12-19; lists January-February 2027 cohorts.
+- [AWS re:Invent 2026 certification experiences](https://aws.amazon.com/events/reinvent/experiences/certification/) and [AWS APN blog of 2026-10-27](https://aws.amazon.com/blogs/apn/know-before-you-go-an-aws-partners-guide-to-reinvent-2026/): 50% in-person attendee voucher, Attendee Portal and testing by 2027-01-31; checked 2026-12-19. The live [re:Invent FAQ](https://aws.amazon.com/events/reinvent/faqs/) no longer contains the certification section (rechecked 2026-12-19); detailed conditions are in the [archived 2026-12-07 FAQ](https://web.archive.org/web/20261207214738id_/https://aws.amazon.com/events/reinvent/faqs/).
 - [Voucher Campaigns Terms and Conditions](https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/).
 - [AWS Certification: Before Testing](https://aws.amazon.com/certification/policies/before-testing/): rescheduling limits and voucher expiry.
 - [AWS Certification Agreement](https://aws.amazon.com/certification/certification-agreement/): benefit non-transferability.
 
 Community context: [2026 vouchers and discounts thread](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/) by `u/madrasi2021`, 1 January 2026, last edited 14 June 2026. Only 30 of 117 comments were reviewed; community views are not official AWS guidance.
 
-Last verified: 16 December 2026 (APCR and current offer status rechecked; APCR voucher FAQ cohort details last checked 6 December 2026).
+Last verified: 19 December 2026 for current active-offer status, re:Invent source packaging, and receipt of the January-February 2027 APCR schedule; 16 December 2026 for other terms.
 
 </SourceAttribution>

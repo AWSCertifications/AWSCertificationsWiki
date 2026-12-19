@@ -123,7 +123,7 @@ Project spend limit details:
 
 1. **Secure the account.** Put MFA on the root user, create a separate administrative identity for daily work, and do not use root for labs. Do not share the root credentials.
 2. **Set a small monthly budget.** A $5 monthly cost budget with alerts at 50%, 80% and 100%, plus a forecast alert, is enough to catch a mistake without hiding the signal in a large threshold. AWS Budgets monitoring and notifications are free. The first two action-enabled budgets are free; later action-enabled budgets cost $0.10 per day.
-3. **Turn on Cost Anomaly Detection.** It is free, and it catches unusual spend that a fixed budget may miss. It can take up to 24 hours to detect an anomaly, and a new monitor can take 24 hours to start.
+3. **Turn on Cost Anomaly Detection.** Use it as an alert in addition to a budget; it catches unusual spend that a fixed budget may miss. Pricing and monitor limits should be confirmed in the AWS Billing console. It can take up to 24 hours to detect an anomaly, and a new monitor can take 24 hours to start.
 4. **Turn on billing alerts and check the Billing console** before and after each session. Do not rely only on email.
 5. **Pick one region and stay there.** Resources are regional even though the bill is global. After teardown, check every region you have used, not only the default.
 6. **Read the cleanup section first.** If the lab has no cleanup instructions, treat that as a warning.

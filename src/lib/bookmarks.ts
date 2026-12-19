@@ -1,6 +1,7 @@
 import { withBase } from './paths.ts';
 
-export const BOOKMARK_STORAGE_KEY = 'awscert_bookmarks_v1';
+export const BOOKMARK_STORAGE_KEY = 'awscert_wiki_bookmarks_v2';
+export const LEGACY_BOOKMARK_STORAGE_KEY = 'awscert_bookmarks_v1';
 export const BOOKMARKS_CHANGED_EVENT = 'awscert:bookmarks-changed';
 export const MAX_BOOKMARKS = 100;
 
@@ -22,27 +23,21 @@ const getStorage = (): BookmarkStorage | null => {
   }
 };
 
-const isSafeUrl = (url: string): boolean => {
-  if (url.startsWith('/')) return !url.startsWith('//');
-
-  try {
-    const { protocol } = new URL(url);
-    return protocol === 'https:' || protocol === 'http:';
-  } catch {
-    return false;
-  }
-};
+const isLocalPath = (path: string): boolean =>
+  path.startsWith('/') && !path.startsWith('//') && !/[\\\0-\x1f]/.test(path);
 
 const cleanTitle = (value: string | undefined, url: string): string => {
   const title = (value ?? '').replace(/\s+/g, ' ').trim();
   if (title) return title.slice(0, 160);
 
-  try {
-    const path = new URL(url, 'https://bookmarks.invalid').pathname;
-    const segment = path.split('/').filter(Boolean).pop();
-    if (segment) return decodeURIComponent(segment).slice(0, 160);
-  } catch {
-    // Fall through to the URL itself.
+  const path = url.split(/[?#]/, 1)[0] ?? url;
+  const segment = path.split('/').filter(Boolean).pop();
+  if (segment) {
+    try {
+      return decodeURIComponent(segment).slice(0, 160);
+    } catch {
+      return segment.slice(0, 160);
+    }
   }
 
   return url;
@@ -50,19 +45,16 @@ const cleanTitle = (value: string | undefined, url: string): string => {
 
 export const normalizeBookmarkUrl = (url: string, base?: string): string => {
   const trimmed = (url ?? '').trim();
-  if (!trimmed) return '';
-
+  if (!trimmed || !isLocalPath(trimmed)) return '';
   const normalized = withBase(trimmed, base);
-  return isSafeUrl(normalized) ? normalized : '';
+  return isLocalPath(normalized) ? normalized : '';
 };
 
 const parseEntry = (value: unknown, base?: string): Bookmark | null => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
 
   const record = value as Record<string, unknown>;
-  if (typeof record.url !== 'string' || typeof record.addedAt !== 'string') {
-    return null;
-  }
+  if (typeof record.url !== 'string' || typeof record.addedAt !== 'string') return null;
 
   const url = normalizeBookmarkUrl(record.url, base);
   const addedAt = new Date(record.addedAt);
@@ -117,9 +109,7 @@ const notify = (bookmarks: Bookmark[]): void => {
   if (typeof window === 'undefined') return;
   if (typeof window.dispatchEvent !== 'function') return;
 
-  window.dispatchEvent(
-    new CustomEvent<Bookmark[]>(BOOKMARKS_CHANGED_EVENT, { detail: bookmarks }),
-  );
+  window.dispatchEvent(new CustomEvent<Bookmark[]>(BOOKMARKS_CHANGED_EVENT, { detail: bookmarks }));
 };
 
 export const getBookmarks = (base?: string): Bookmark[] => {
@@ -127,7 +117,38 @@ export const getBookmarks = (base?: string): Bookmark[] => {
   if (!storage) return [];
 
   try {
-    return parseBookmarks(storage.getItem(BOOKMARK_STORAGE_KEY), base);
+    const currentRaw = storage.getItem(BOOKMARK_STORAGE_KEY);
+    const current = currentRaw === null ? [] : parseBookmarks(currentRaw, base);
+    if (current.length > 0) {
+      if (storage.getItem(LEGACY_BOOKMARK_STORAGE_KEY) !== null) {
+        try {
+          storage.removeItem(LEGACY_BOOKMARK_STORAGE_KEY);
+        } catch {
+          // The new namespace already has valid saved pages; cleanup is best-effort.
+        }
+      }
+      return current;
+    }
+
+    const legacyRaw = storage.getItem(LEGACY_BOOKMARK_STORAGE_KEY);
+    if (legacyRaw === null) return current;
+
+    const migrated = parseBookmarks(legacyRaw, base);
+    if (migrated.length === 0) return current;
+
+    const serialized = JSON.stringify(migrated);
+    storage.setItem(BOOKMARK_STORAGE_KEY, serialized);
+    const confirmedRaw = storage.getItem(BOOKMARK_STORAGE_KEY);
+    if (confirmedRaw !== serialized) return current;
+    const confirmed = parseBookmarks(confirmedRaw, base);
+    if (confirmed.length === 0) return current;
+
+    try {
+      storage.removeItem(LEGACY_BOOKMARK_STORAGE_KEY);
+    } catch {
+      // New key is persisted and valid; a leftover legacy key is ignored on later reads.
+    }
+    return confirmed;
   } catch {
     return [];
   }
@@ -159,7 +180,6 @@ export const addBookmark = (url: string, title: string, base?: string): Bookmark
   ].slice(0, MAX_BOOKMARKS);
 
   if (!persist(next)) return existing;
-
   notify(next);
   return next;
 };
@@ -171,9 +191,7 @@ export const removeBookmark = (url: string, base?: string): Bookmark[] => {
 
   const next = existing.filter((bookmark) => bookmark.url !== normalized);
   if (next.length === existing.length) return existing;
-
   if (!persist(next)) return existing;
-
   notify(next);
   return next;
 };
@@ -181,7 +199,6 @@ export const removeBookmark = (url: string, base?: string): Bookmark[] => {
 export const toggleBookmark = (url: string, title: string, base?: string): Bookmark[] => {
   const normalized = normalizeBookmarkUrl(url, base);
   if (!normalized) return getBookmarks(base);
-
   return isBookmarked(normalized, base)
     ? removeBookmark(normalized, base)
     : addBookmark(normalized, title, base);
@@ -190,7 +207,6 @@ export const toggleBookmark = (url: string, title: string, base?: string): Bookm
 export const isBookmarked = (url: string, base?: string): boolean => {
   const normalized = normalizeBookmarkUrl(url, base);
   if (!normalized) return false;
-
   return getBookmarks(base).some((bookmark) => bookmark.url === normalized);
 };
 
@@ -199,10 +215,9 @@ export const subscribeBookmarks = (listener: (bookmarks: Bookmark[]) => void): (
   if (typeof window.addEventListener !== 'function') return () => {};
 
   const emit = () => listener(getBookmarks());
-
   const onStorage = (event: StorageEvent) => {
     const { key } = event;
-    if (key === BOOKMARK_STORAGE_KEY) emit();
+    if (key === BOOKMARK_STORAGE_KEY || key === LEGACY_BOOKMARK_STORAGE_KEY) emit();
   };
 
   window.addEventListener(BOOKMARKS_CHANGED_EVENT, emit);
@@ -210,6 +225,6 @@ export const subscribeBookmarks = (listener: (bookmarks: Bookmark[]) => void): (
 
   return () => {
     window.removeEventListener(BOOKMARKS_CHANGED_EVENT, emit);
-    window.removeEventListener('storage', emit);
+    window.removeEventListener('storage', onStorage);
   };
 };

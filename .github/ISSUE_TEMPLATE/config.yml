@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Propose a study resource through a public Pull Request
-    url: https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-proposal.md
+    url: https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=resource-proposal.md
     about: Anyone can submit a Resource Proposal PR. A Council member reviews and explains the decision publicly; proposals do not publish listings directly.
   - name: Read the contribution guide
     url: https://awscertifications.github.io/AWSCertificationsWiki/community/contributing/

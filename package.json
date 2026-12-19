@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@10.34.9+sha512-9JtajqD97bRLs8DB1ldQkqU8KVDZW3rRXfEfF5dId6LeOgHAfpNOmyjOcW5RwJqUlixzBtCb4uHksYqMh2L9Mg==",
   "engines": {
     "node": ">=24 <25",
     "pnpm": ">=10"
@@ -12,9 +12,12 @@
     "dev": "astro dev",
     "prebuild": "node scripts/generate-redirects.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/fix-404.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test:paths": "node scripts/test-paths.ts",
+    "test:redirects": "node scripts/test-redirects.ts",
+    "test:vouchers": "tsx scripts/test-vouchers.ts",
     "validate": "tsx scripts/validate-catalog.ts && tsx scripts/test-certification.ts",
     "test:certification": "tsx scripts/test-certification.ts",
     "test:bookmarks": "node scripts/test-bookmarks.ts",
@@ -23,14 +26,14 @@
   "dependencies": {
     "@astrojs/rss": "4.0.20",
     "@astrojs/starlight": "0.43.2",
-    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-serif": "^5.3.0",
+    "@fontsource-variable/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-serif": "5.3.0",
     "astro": "7.4.14"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "@astrojs/check": "0.9.12",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
   }
 }

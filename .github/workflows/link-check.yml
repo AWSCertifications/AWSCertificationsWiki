@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: link-check
@@ -18,13 +17,19 @@ jobs:
   lychee:
     name: Check documentation links
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      exit_code: ${{ steps.lychee.outputs.exit_code }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run Lychee
         id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
             --config .lychee.toml
@@ -36,9 +41,31 @@ jobs:
           format: markdown
           jobSummary: true
 
-      - name: Open or update the link check issue
+      - name: Upload link-check report
         if: steps.lychee.outputs.exit_code != 0
-        uses: actions/github-script@v9
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: link-check-report
+          path: lychee/out.md
+          retention-days: 7
+
+  report:
+    name: Update link-check issue
+    needs: lychee
+    if: needs.lychee.outputs.exit_code != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Download link-check report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: link-check-report
+          path: lychee
+
+      - name: Open or update the link check issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('node:fs');
@@ -71,6 +98,5 @@ jobs:
               core.info(`Created issue #${created.number}`);
             }
 
-      - name: Fail when links are broken
-        if: steps.lychee.outputs.exit_code != 0
+      - name: Fail workflow after reporting broken links
         run: exit 1

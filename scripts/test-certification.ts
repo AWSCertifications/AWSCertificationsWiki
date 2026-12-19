@@ -684,10 +684,10 @@ check(
 );
 const clfRecords = CERTIFICATION_RESOURCES.filter((resource) => resource.examCode === 'CLF-C02');
 check(
-  isOfficialAwsResource(
+  !isOfficialAwsResource(
     clfRecords.find((resource) => resource.id === 'clf-cloud-practitioner-essentials-coursera')!
   ),
-  'CLF-C02 Coursera Essentials edition must carry the Official AWS badge'
+  'CLF-C02 Coursera Essentials is AWS-created but partner-hosted and must not carry the Official AWS badge'
 );
 for (const resource of clfRecords) {
   const text = `${resource.title} ${resource.summary} ${resource.note ?? ''}`;
@@ -2091,6 +2091,20 @@ for (const component of [
   'CertificationHistoricalContext',
 ]) {
   requireText(page, component, 'CertificationPage.astro');
+}
+
+const snapshot = read('src/components/certification/CertificationSnapshot.astro');
+requireText(snapshot, 'formatQuestionCountNote', 'CertificationSnapshot must use the question-note helper');
+const { formatQuestionCountNote } = await import('../src/lib/question-note.ts');
+check(formatQuestionCountNote('65 questions are presented; 50 questions affect the score.') === '65 questions are presented; 50 scored and 15 unscored.' || formatQuestionCountNote('65 questions are presented; 50 questions affect the score.') === '65 questions are presented; 50 affect the score.', 'semicolon question note formats');
+check(formatQuestionCountNote('65 questions are presented: 50 scored and 15 unscored.') === '65 questions are presented; 50 scored and 15 unscored.', 'colon scored/unscored note formats');
+check(formatQuestionCountNote('75 questions are presented: 65 scored questions affect the score and 10 questions are unscored.') === '75 questions are presented; 65 scored and 10 unscored.', 'mixed wording note formats');
+check(formatQuestionCountNote('75 questions are presented; 65 questions affect the score.') === '75 questions are presented; 65 affect the score.', 'simple 75-question note formats');
+check(formatQuestionCountNote('75 questions are presented; 65 scored questions affect the score and 10 are unscored.') === '75 questions are presented; 65 scored and 10 unscored.', 'scored phrasing note formats');
+for (const examItem of [...EXAMS, ...RETIRED_EXAMS]) {
+  if (typeof examItem.questionCount.notes === 'string' && /questions are presented/i.test(examItem.questionCount.notes)) {
+    check(formatQuestionCountNote(examItem.questionCount.notes) !== null, `${examItem.code}: question count note must format`);
+  }
 }
 
 const card = read('src/components/certification/CertificationResourceCard.astro');

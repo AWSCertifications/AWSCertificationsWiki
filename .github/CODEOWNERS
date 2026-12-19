@@ -1,0 +1,8 @@
+# Code owners for the AWSCertifications Wiki repository.
+# Confirm the final owner or team handle in repository settings before enabling
+# required CODEOWNERS reviews. Do not add invented Council of Testers accounts.
+* @HarshithReddyDev
+
+/.github/ @HarshithReddyDev
+/scripts/ @HarshithReddyDev
+/src/data/ @HarshithReddyDev
