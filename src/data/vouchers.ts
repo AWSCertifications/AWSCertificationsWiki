@@ -175,9 +175,9 @@ export const VOUCHERS: VoucherEntry[] = [
     availabilityStatus: 'expired',
     discountLabel: '50% off AIF-C01, then a free CLF-C02 attempt after passing AIF-C01',
     eligibility:
-      'Individuals aged 18+. Register for and take AIF-C01 through Pearson VUE with promo code AIF2CLOUD. The AIF-C01 exam must be passed by 2026-09-30 to qualify for the free CLF-C02 attempt.',
+      'Individuals aged 18+ who registered for and took AIF-C01 through Pearson VUE during the expired AI/Cloud Foundational promotion. The AIF-C01 exam had to be passed by 2026-09-30 to qualify for the free CLF-C02 attempt.',
     eligibleAudience:
-      'Individuals aged 18+ who registered for AIF-C01 through Pearson VUE with the AIF2CLOUD promo code.',
+      'Individuals aged 18+ who registered for AIF-C01 through Pearson VUE during the expired AI/Cloud Foundational promotion.',
     countryOrRegion:
       'Global excluding Cuba, Iran, North Korea, Syria, the Crimea region, and Russia',
     geographicRestrictions:

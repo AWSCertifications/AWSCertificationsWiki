@@ -205,7 +205,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     title: 'Voucher Campaigns Terms and Conditions',
     accessedAt: '2026-12-16',
     notes:
-      'Checked 2026-12-16. Publishes Q2 2026 Professional/Specialty voucher-with-free-retake terms (purchase before 2026-06-30 16:00 UTC; initial exam by 2026-12-31; failed first attempt retake by 2027-04-30; 14-day wait; 18+; excluded countries) and expired AIF2CLOUD terms (AIF-C01 by 2026-09-30; free CLF-C02 attempt by 2026-11-30).',
+      'Checked 2026-12-16. Publishes Q2 2026 Professional/Specialty voucher-with-free-retake terms (purchase before 2026-06-30 16:00 UTC; initial exam by 2026-12-31; failed first attempt retake by 2027-04-30; 14-day wait; 18+; excluded countries) and expired AI/Cloud Foundational promotion terms (AIF-C01 by 2026-09-30; free CLF-C02 attempt by 2026-11-30).',
   },
   {
     id: 'pearsonvue-aif2cloud',
@@ -214,7 +214,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     title: 'AWS AI & Cloud Foundational Certifications: 50% off AIF-C01 and free CLF-C02',
     accessedAt: '2026-12-16',
     notes:
-      'Checked 2026-12-16. Promo code AIF2CLOUD; AIF-C01 had to be passed by 2026-09-30 and CLF-C02 taken by 2026-11-30. The page still displays the expired terms, but both deadlines have passed.',
+      'Checked 2026-12-16. Expired promotion; AIF-C01 had to be passed by 2026-09-30 and CLF-C02 taken by 2026-11-30. The page still displays the expired terms, but both deadlines have passed.',
   },
   {
     id: 'aws-apcr-terms',
