@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +22,9 @@ import {
   normalizeSearchPath,
 } from '../src/data/search-aliases.ts';
 import { EXAMS, RETIRED_EXAMS } from '../src/data/exams.ts';
+import { CERTIFICATION_BADGE_FILES, getCertificationBadge } from '../src/data/certification-badges.ts';
+import { getExamBadgeSrc } from '../src/lib/exam-badges.ts';
+import { isDevelopmentOnlyBadgeEnabled } from '../src/lib/dev-badges.ts';
 import { findTrackingParams, validateMdxSource, validateMdxSources, validateTrackingInDataUrls } from './mdx-safety.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -2442,6 +2445,29 @@ const dataTrackingErrors = validateTrackingInDataUrls(
   CERTIFICATION_RESOURCES.map((resource) => ({ label: `resource ${resource.id}`, url: resource.url }))
 );
 check(dataTrackingErrors.length === 0, `tracking parameters must not appear in certification resource URLs (first: ${dataTrackingErrors[0] ?? 'none'})`);
+
+// AIB-C01 artwork is gated to the Vite development server only.
+check(isDevelopmentOnlyBadgeEnabled() === false, 'dev-only badge helper must default off under Node tests');
+check(getExamBadgeSrc('AIB-C01') === null, 'AIB-C01 exam badge must not map outside dev');
+check(
+  getCertificationBadge({ code: 'AIB-C01', title: 'AWS Certified AI Business Strategist' }) === null,
+  'AIB-C01 homepage badge must not map outside dev'
+);
+check(Object.hasOwn(CERTIFICATION_BADGE_FILES, 'AIB-C01') === false, 'AIB-C01 must not be in production badge map');
+check(Object.keys(CERTIFICATION_BADGE_FILES).length === 12, 'certification badge map must contain 12 production entries');
+for (const code of Object.keys(CERTIFICATION_BADGE_FILES)) {
+  const file = CERTIFICATION_BADGE_FILES[code];
+  check(Boolean(getExamBadgeSrc(code)), `missing exam badge mapping for ${code}`);
+  check(existsSync(join(root, 'public', 'badges', file)), `missing badge file ${file}`);
+}
+const examBadgesSource = read('src/lib/exam-badges.ts');
+requireText(examBadgesSource, "normalized === 'AIB-C01'", 'exam-badges AIB dev-only gate');
+requireText(examBadgesSource, 'isDevelopmentOnlyBadgeEnabled()', 'exam-badges dev-only helper');
+const certificationBadgesSource = read('src/data/certification-badges.ts');
+requireText(certificationBadgesSource, "exam.code === 'AIB-C01'", 'certification-badges AIB dev-only gate');
+requireText(certificationBadgesSource, 'isDevelopmentOnlyBadgeEnabled()', 'certification-badges dev-only helper');
+requireText(read('src/lib/dev-badges.ts'), "import.meta.env['DEV']", 'dev-badges Vite DEV check');
+requireText(read('scripts/fix-404.mjs'), 'RESTRICTED_BADGE', 'postbuild AIB exclusion safeguard');
 
 if (errors.length > 0) {
   console.error(`test:certification FAILED (${errors.length})`);

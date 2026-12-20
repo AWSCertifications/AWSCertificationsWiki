@@ -1,5 +1,9 @@
 import type { ExamMeta } from './exams';
 import { withBase } from '../lib/paths';
+import {
+  DEVELOPMENT_ONLY_AIB_BADGE_FILE,
+  isDevelopmentOnlyBadgeEnabled,
+} from '../lib/dev-badges';
 
 export interface CertificationBadgeAsset {
   code: string;
@@ -30,7 +34,10 @@ export const CERTIFICATION_BADGE_FILES: Readonly<Record<string, string>> = {
 export const getCertificationBadge = (
   exam: Pick<ExamMeta, 'code' | 'title'>
 ): CertificationBadgeAsset | null => {
-  const file = CERTIFICATION_BADGE_FILES[exam.code];
+  const file =
+    exam.code === 'AIB-C01' && isDevelopmentOnlyBadgeEnabled()
+      ? DEVELOPMENT_ONLY_AIB_BADGE_FILE
+      : CERTIFICATION_BADGE_FILES[exam.code];
   if (!file) return null;
 
   return {
