@@ -1,16 +1,12 @@
 #!/usr/bin/env node
 /**
  * Post-build cleanup for static output:
- * 1. Remove the fictitious /404/ canonical and og:url from dist/404.html while
- *    keeping the page noindex.
- * 2. Keep the unconfirmed-provenance AI Business Strategist badge out of the
- *    production artifact until the owner confirms redistribution rights.
+ * Remove the fictitious /404/ canonical and og:url from dist/404.html while
+ * keeping the page noindex.
  */
-import { access, readFile, unlink, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-const RESTRICTED_BADGE = ['badges', 'ai-business-strategist.png'];
 
 export const cleanup404Html = async (file) => {
   let html = await readFile(file, 'utf8');
@@ -36,28 +32,10 @@ export const cleanup404Html = async (file) => {
   return changed;
 };
 
-export const removeRestrictedAsset = async (file, unlinkFile = unlink) => {
-  try {
-    await access(file);
-  } catch (error) {
-    if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') {
-      return false;
-    }
-    throw error;
-  }
-  await unlinkFile(file);
-  return true;
-};
-
 export const runPostbuild = async ({ root = join(dirname(fileURLToPath(import.meta.url)), '..') } = {}) => {
   const changed = await cleanup404Html(join(root, 'dist', '404.html'));
   console.log(`404 metadata cleanup removed ${changed} tag(s); noindex preserved.`);
-
-  const output = join(root, 'dist', ...RESTRICTED_BADGE);
-  const removed = await removeRestrictedAsset(output);
-  if (removed) console.log('Removed unconfirmed-provenance AI Business Strategist badge from dist.');
-  else console.log('Restricted AI Business Strategist badge already absent from dist.');
-  return { changed, removed };
+  return { changed };
 };
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
