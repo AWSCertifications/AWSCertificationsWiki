@@ -8,9 +8,13 @@
  * fallback instead of inventing artwork.
  */
 
+import {
+  DEVELOPMENT_ONLY_AIB_BADGE_FILE,
+  isDevelopmentOnlyBadgeEnabled,
+} from './dev-badges';
+
 const BADGE_FILES = {
   'advanced-networking-specialty': 'advanced-networking-specialty.png',
-  'ai-business-strategist': 'ai-business-strategist.png',
   'ai-practitioner': 'ai-practitioner.png',
   'cloud-practitioner': 'cloud-practitioner.png',
   'cloudops-engineer-associate': 'cloudops-engineer-associate.png',
@@ -27,7 +31,6 @@ const BADGE_FILES = {
 type BadgeKey = keyof typeof BADGE_FILES;
 
 const CODE_TO_BADGE: Readonly<Record<string, BadgeKey>> = {
-  'AIB-C01': 'ai-business-strategist',
   'AIF-C01': 'ai-practitioner',
   'AIP-C01': 'generative-ai-developer-professional',
   'ANS-C01': 'advanced-networking-specialty',
@@ -49,6 +52,10 @@ const CODE_TO_BADGE: Readonly<Record<string, BadgeKey>> = {
 
 /** Public badge image path (relative to the site base), or null when AWS has no badge for the code. */
 export const getExamBadgeSrc = (code: string): string | null => {
-  const key = CODE_TO_BADGE[code.trim().toUpperCase()];
+  const normalized = code.trim().toUpperCase();
+  if (normalized === 'AIB-C01' && isDevelopmentOnlyBadgeEnabled()) {
+    return `/badges/${DEVELOPMENT_ONLY_AIB_BADGE_FILE}`;
+  }
+  const key = CODE_TO_BADGE[normalized];
   return key ? `/badges/${BADGE_FILES[key]}` : null;
 };
