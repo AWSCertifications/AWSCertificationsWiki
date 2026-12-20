@@ -22,6 +22,7 @@ import {
   normalizeSearchPath,
 } from '../src/data/search-aliases.ts';
 import { EXAMS, RETIRED_EXAMS } from '../src/data/exams.ts';
+import { findTrackingParams, validateMdxSource, validateMdxSources, validateTrackingInDataUrls } from './mdx-safety.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path: string): string => readFileSync(join(root, path), 'utf8');
@@ -684,10 +685,10 @@ check(
 );
 const clfRecords = CERTIFICATION_RESOURCES.filter((resource) => resource.examCode === 'CLF-C02');
 check(
-  isOfficialAwsResource(
+  !isOfficialAwsResource(
     clfRecords.find((resource) => resource.id === 'clf-cloud-practitioner-essentials-coursera')!
   ),
-  'CLF-C02 Coursera Essentials edition must carry the Official AWS badge'
+  'CLF-C02 Coursera Essentials is AWS-created but partner-hosted and must not carry the Official AWS badge'
 );
 for (const resource of clfRecords) {
   const text = `${resource.title} ${resource.summary} ${resource.note ?? ''}`;
@@ -2093,6 +2094,20 @@ for (const component of [
   requireText(page, component, 'CertificationPage.astro');
 }
 
+const snapshot = read('src/components/certification/CertificationSnapshot.astro');
+requireText(snapshot, 'formatQuestionCountNote', 'CertificationSnapshot must use the question-note helper');
+const { formatQuestionCountNote } = await import('../src/lib/question-note.ts');
+check(formatQuestionCountNote('65 questions are presented; 50 questions affect the score.') === '65 questions are presented; 50 scored and 15 unscored.' || formatQuestionCountNote('65 questions are presented; 50 questions affect the score.') === '65 questions are presented; 50 affect the score.', 'semicolon question note formats');
+check(formatQuestionCountNote('65 questions are presented: 50 scored and 15 unscored.') === '65 questions are presented; 50 scored and 15 unscored.', 'colon scored/unscored note formats');
+check(formatQuestionCountNote('75 questions are presented: 65 scored questions affect the score and 10 questions are unscored.') === '75 questions are presented; 65 scored and 10 unscored.', 'mixed wording note formats');
+check(formatQuestionCountNote('75 questions are presented; 65 questions affect the score.') === '75 questions are presented; 65 affect the score.', 'simple 75-question note formats');
+check(formatQuestionCountNote('75 questions are presented; 65 scored questions affect the score and 10 are unscored.') === '75 questions are presented; 65 scored and 10 unscored.', 'scored phrasing note formats');
+for (const examItem of [...EXAMS, ...RETIRED_EXAMS]) {
+  if (typeof examItem.questionCount.notes === 'string' && /questions are presented/i.test(examItem.questionCount.notes)) {
+    check(formatQuestionCountNote(examItem.questionCount.notes) !== null, `${examItem.code}: question count note must format`);
+  }
+}
+
 const card = read('src/components/certification/CertificationResourceCard.astro');
 check((card.match(/<a\b/g) ?? []).length === 1, 'resource card must have one anchor');
 check((card.match(/<button\b/g) ?? []).length === 0, 'resource card must not have buttons');
@@ -2360,6 +2375,73 @@ check(
 );
 requireText(read('README.md'), 'pnpm test:search', 'README.md');
 requireText(read('package.json'), '"test:search": "tsx scripts/test-search.ts"', 'package.json');
+
+
+// ---- Independent pre-PR review regression checks -------------------------
+const futurelearnRecords = ['aib-futurelearn-professional-certificate', 'aib-futurelearn-exam-prep-plan'].map((id) =>
+  CERTIFICATION_RESOURCES.find((resource) => resource.id === id)
+);
+check(
+  futurelearnRecords.every((resource) => resource && resource.isOfficialAws === false),
+  'FutureLearn partner-hosted courses must not carry the Official AWS badge flag'
+);
+const ansResources = CERTIFICATION_RESOURCES.filter((resource) => resource.examCode === 'ANS-C01');
+check(ansResources.length === 13, `ANS-C01 resource count changed unexpectedly: ${ansResources.length}`);
+for (const resource of ansResources) {
+  check(
+    /2026-12-31/.test(resource.note ?? '') && /ANS-C01/.test(resource.note ?? '') && /separate|availability|retire/.test(resource.note ?? ''),
+    `ANS-C01 ${resource.id}: missing exam-retirement caveat in note`
+  );
+}
+
+const cloudInstitute = read('src/content/docs/archive/cloud-institute.mdx');
+check(cloudInstitute.includes('total programme cost for a learner who completes the programme'), 'Cloud Institute total must be described as completion total');
+check(cloudInstitute.includes('| Full-time | 3 | USD 630 per month |'), 'Cloud Institute monthly rate row must not carry the total completion cost');
+check(!/Full-time \| 3 \| USD 630 \| USD 5,670/.test(cloudInstitute), 'Cloud Institute total must not be attached only to Full-time row');
+check(cloudInstitute.includes('aboutamazon.com/news/aws/aws-cloud-institute-virtual-training-for-cloud-developers'), 'Cloud Institute Amazon source citation missing');
+
+for (const sourceFile of [
+  'sources/exam-verification-report.md',
+  'sources/unresolved-claims.md',
+  'sources/site-wide-audit-remediation-2026-12-18.md',
+]) {
+  check(!read(sourceFile).includes('sources/site-wide-audit-remediation-2026-12-19.md'), `${sourceFile}: references a nonexistent remediation file`);
+}
+
+const footerSource = read('src/components/SiteFooter.astro');
+check(!/Zero affiliate links/.test(footerSource), 'SiteFooter must not make an unenforceable absolute affiliate-free claim');
+check(/No paid placements accepted/.test(footerSource) && /not sponsorship or endorsement/.test(footerSource), 'SiteFooter must state qualified independence wording');
+const activePage = read('src/content/docs/vouchers/active.mdx');
+check(!activePage.includes('heading="Open now"'), 'Active voucher table must not label conditional entries as Open now');
+const voucherIndex = read('src/content/docs/vouchers/index.mdx');
+for (const forbidden of ['Status on 16 December 2026', '5:00 PM PDT', '11:59 PM PDT', 'Job Board retired;']) {
+  check(!voucherIndex.includes(forbidden), `vouchers/index.mdx retains stale wording: ${forbidden}`);
+}
+const voucherArchive = read('src/content/docs/vouchers/archive.mdx');
+check(!voucherArchive.includes('were withdrawn; they are not a current offer'), 'archive.mdx must qualify historical ETC withdrawal wording');
+const agentsSource = read('AGENTS.md');
+check(!agentsSource.includes('Work only on branch `v2-astro-starlight`'), 'AGENTS.md retains obsolete branch-only instruction');
+check(agentsSource.includes('Work on `main` or a documented branch'), 'AGENTS.md must identify main as current');
+check(!agentsSource.includes('Never let it override richer or newer Reddit material'), 'AGENTS.md legacy hierarchy must not override official/current sources');
+
+// MDX/frontmatter safety validator: positive and negative fixtures.
+const safeMdx = `---\ntitle: Safe\ndescription: Safe page\ntableOfContents: false\nhead:\n  - tag: meta\n    attrs:\n      name: robots\n      content: noindex\nbanner:\n  content: 'Read the <a href="https://example.com/">guide</a>'\n---\n\n<Aside type="note">Safe text with <a href="https://example.com/path?x=1">link</a>.</Aside>\n`;
+check(validateMdxSource('fixture-safe.mdx', safeMdx).length === 0, 'mdx-safety: valid frontmatter/head/banner fixture must pass');
+check(validateMdxSource('fixture-script.mdx', '---\ntitle: T\ndescription: D\n---\n<script>alert(1)</script>').some((error) => error.includes('dangerous HTML tag')), 'mdx-safety: script tag must fail');
+check(validateMdxSource('fixture-event.mdx', '---\ntitle: T\ndescription: D\n---\n<img src="x" onerror="alert(1)">').some((error) => error.includes('event handler attribute')), 'mdx-safety: event handler must fail');
+check(validateMdxSource('fixture-scheme.mdx', '---\ntitle: T\ndescription: D\n---\n[click](javascript:alert(1))').some((error) => error.includes('unsafe Markdown URL scheme')), 'mdx-safety: javascript link must fail');
+check(validateMdxSource('fixture-head.mdx', '---\ntitle: T\ndescription: D\nhead:\n  - tag: script\n    attrs:\n      src: https://evil.example/x.js\n---\nBody').some((error) => error.includes('head tag')), 'mdx-safety: script head tag must fail');
+check(validateMdxSource('fixture-key.mdx', '---\ntitle: T\ndescription: D\nevil: value\n---\nBody').some((error) => error.includes('not allowlisted')), 'mdx-safety: unknown frontmatter key must fail');
+check(validateMdxSource('fixture-banner.mdx', '---\ntitle: T\ndescription: D\nbanner:\n  content: "<script>alert(1)</script>"\n---\nBody').some((error) => error.includes('dangerous HTML tag')), 'mdx-safety: dangerous banner content must fail');
+check(validateMdxSource('fixture-set-html.mdx', '---\ntitle: T\ndescription: D\n---\n<Aside set:html={html} />').some((error) => error.includes('raw HTML injection')), 'mdx-safety: set:html must fail');
+check(findTrackingParams('https://example.com/?utm_source=x&ref=abc&id=1').join(',') === 'ref,utm_source', 'tracking query parameter detector must identify utm_source and ref');
+check(validateTrackingInDataUrls([{ label: 'fixture', url: 'https://example.com/?affiliate=1' }]).length === 1, 'tracking parameter validator must reject affiliate params');
+const allMdxErrors = validateMdxSources(root);
+check(allMdxErrors.length === 0, `mdx-safety: current docs must pass validation (first error: ${allMdxErrors[0] ?? 'none'})`);
+const dataTrackingErrors = validateTrackingInDataUrls(
+  CERTIFICATION_RESOURCES.map((resource) => ({ label: `resource ${resource.id}`, url: resource.url }))
+);
+check(dataTrackingErrors.length === 0, `tracking parameters must not appear in certification resource URLs (first: ${dataTrackingErrors[0] ?? 'none'})`);
 
 if (errors.length > 0) {
   console.error(`test:certification FAILED (${errors.length})`);

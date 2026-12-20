@@ -1,6 +1,6 @@
 ---
 title: Voucher archive
-description: Expired AWS certification campaigns and closed voucher offers, including redemption windows that existing holders can still use on 16 December 2026.
+description: Expired AWS certification campaigns and closed voucher offers, including redemption windows that existing holders can still use at the build reference time.
 ---
 
 import VoucherTable from '../../../components/VoucherTable.astro';
@@ -9,21 +9,16 @@ import SourceAttribution from '../../../components/SourceAttribution.astro';
 
 Expired campaigns stay visible so old advice can be checked, but they are never presented as purchasable. This page also separates a **closed purchase or attendance window** from a **dead offer**: a campaign can stop accepting new people while those who already hold a voucher still have time to sit the exam or take an eligible retake.
 
-<VoucherTable
-  referenceDate={new Date()}
-  sections={['redemption', 'past']}
-  heading="Closed and expired offers"
-  id="archive-offers"
-/>
+<VoucherTable sections={['redemption', 'past']} heading="Closed and expired offers" id="archive-offers" />
 
 ## AWS re:Invent 2026 in-person attendee voucher
 
-The event ended on **4 December 2026**. The voucher is now available only to people who registered to attend re:Invent 2026 in person.
+The event ended on **4 December 2026**. The voucher was available only to people who registered to attend re:Invent 2026 in person.
 
-- **Not open to new attendees or purchases.** Virtual attendees were never eligible.
+- **Not open to new attendees or purchases.** Virtual attendees were not eligible.
 - The voucher code is in the re:Invent Attendee Portal.
-- The official FAQ says the exam appointment can be for any day **before 31 January 2027**.
-- The voucher expires **31 January 2027 at 11:59 PM PDT** (the time zone as published).
+- The archived FAQ (captured 7 December 2026) says the exam appointment could be for any day **before 31 January 2027**; the live FAQ no longer contains the certification section, while the AWS APN blog still states the 50% discount and testing by 31 January 2027. Confirm the exact deadline in the Attendee Portal.
+- The voucher expires **31 January 2027 at 11:59 PM Pacific** in the archived FAQ capture; confirm the exact time in the Attendee Portal.
 - One voucher per individual; cannot be combined with other offers; exams were not delivered onsite.
 - No verified route remains to buy or transfer an attendee voucher. A friend's code, a screenshot or a resold code is not a valid route.
 
@@ -58,9 +53,9 @@ This is a free-retake promotion for people who opted in before the first-attempt
 
 Existing opt-ins should check their Pearson VUE account and confirmation email. There is no new opt-in or new first-attempt discount here.
 
-## AIF2CLOUD: expired
+## AWS AI and Cloud Foundational certifications promotion: expired
 
-The Pearson VUE promotion gave 50% off AIF-C01 with the `AIF2CLOUD` code, then a free CLF-C02 attempt after passing AIF-C01.
+The Pearson VUE promotion gave 50% off AIF-C01 with an expired promotional code that is not reproduced here, then a free CLF-C02 attempt after passing AIF-C01.
 
 - AIF-C01 had to be **passed by 30 September 2026**.
 - CLF-C02 had to be **taken by 30 November 2026**.
@@ -82,14 +77,14 @@ No new registrations are accepted. AWS has not stated a replacement programme on
 
 ## Emerging Talent Community: retired 9 December 2026
 
-The ETC and the AWS Educate Job Board were **retired on 9 December 2026** in favour of AWS Builder Center. ETC is historical and not a current reward route.
+The Emerging Talent Community (ETC) was **retired on 9 December 2026** in favour of AWS Builder Center, according to the learner FAQ. ETC is historical and not a current reward route.
 
-- The earlier official FAQ allowed existing eligible members to earn points and request ETC rewards until **12AM UTC on 9 December 2026**; that window has closed.
-- ETC activity, progress, points and rewards did **not** transfer to AWS Builder Center or Student Rewards.
-- Student Rewards is a separate programme and does not inherit ETC eligibility.
-- The voucher and AWS credit rewards described in 2024–2025 were withdrawn; they are not a current offer.
+- An earlier learner FAQ states that existing eligible members could earn points and request ETC rewards until 12AM UTC on 9 December 2026; that window has closed.
+- The captured FAQ states that ETC activity, progress, points and rewards did not transfer to AWS Builder Center or Student Rewards. Student Rewards is a separate programme with its own requirements.
+- The FAQ also says the AWS Educate Job Board retired on 9 December 2026, but the public AWS Educate page still links a Job Board, so that Job Board retirement claim remains unconfirmed.
+- A community report and earlier FAQ copies described 2024-2025 voucher and credit rewards as withdrawn; treat that as historical, not a current offer.
 
-The public AWS Educate and AWS Academy pages still contain some Job Board or ETC references; the learner FAQ is the current status source. See the [ETC rewards archive](../../archive/etc-rewards/) for the dated community record and notes on stale AWS pages.
+See the [ETC rewards archive](../../archive/etc-rewards/) for the dated community record and notes on stale AWS pages. Treat historical voucher and credit claims as qualified.
 
 ## Udemy vouchers and Second Chance: paid third party
 
@@ -133,17 +128,17 @@ None of these is a code you should try, buy or forward. Community-reported codes
 
 Official:
 
-- [AWS re:Invent 2026 FAQ](https://aws.amazon.com/events/reinvent/faqs/): event dates, in-person eligibility, appointment and voucher expiry; checked 2026-12-16.
-- [Voucher Campaigns Terms and Conditions](https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/): Q2 2026 and AIF2CLOUD terms; checked 2026-12-16.
+- [AWS re:Invent 2026 FAQ](https://aws.amazon.com/events/reinvent/faqs/): event dates, in-person eligibility, appointment and voucher expiry; checked 2026-12-16. AWS removed the certification section from this page after the event; on 2026-12-19 it no longer listed the voucher terms. The terms quoted here are in the [archived copy of 2026-12-07](https://web.archive.org/web/20261207214738/https://aws.amazon.com/events/reinvent/faqs/). The [AWS APN blog post of 2026-10-27](https://aws.amazon.com/blogs/apn/know-before-you-go-an-aws-partners-guide-to-reinvent-2026/) still states the 50% discount, the Attendee Portal code and "complete testing by January 31, 2027". Voucher holders should confirm the terms in the re:Invent Attendee Portal.
+- [Voucher Campaigns Terms and Conditions](https://aws.amazon.com/certification/bulk-voucher/terms-and-conditions/): Q2 2026 and the expired AI/Cloud Foundational promotion terms; checked 2026-12-16.
 - [Pearson VUE Global Retake 2026](https://www.pearsonvue.com/us/en/test-takers/free-retake.html): opt-in, retake window, AWS exclusions and no-stacking rule; checked 2026-12-16.
-- [Pearson VUE AIF2CLOUD page](https://www.pearsonvue.com/us/en/aws/aif2cloud.html): expired deadlines still displayed; checked 2026-12-16.
+- [Pearson VUE expired AI/Cloud Foundational promotion page](https://www.pearsonvue.com/us/en/aws/aif2cloud.html): expired deadlines still displayed; checked 2026-12-16.
 - [AWS AI Get Certified Challenge for Central and Eastern Europe](https://builder.aws.com/content/3Er1Y5Olh0D4EuNKiyDAQbpyzQk/join-the-aws-ai-and-ml-get-certified-challenge-for-central-and-eastern-europe): applications closed; 25 August 2026 deadline, 5,000 cap, 80% pre-test threshold, 30 January 2027 voucher use-by; checked 2026-12-16.
 - [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/): 14-calendar-day retake wait and two-year wait after a pass; checked 2026-12-16.
-- [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US): ETC and Job Board retired 9 December 2026; checked 2026-12-16.
+- [AWS Educate learner FAQ](https://www.awseducate.com/registration/s/learner-faqs?language=en_US): ETC retired 9 December 2026; Job Board retirement claim unconfirmed on the stale public page; checked 2026-12-16 and qualified 2026-12-19.
 - [Udemy certification exam vouchers](https://www.udemy.com/all-certification-vouchers/), [AWS Cloud Practitioner voucher](https://www.udemy.com/certification-vouchers/aws-certified-cloud-practitioner) and the [US 10% announcement](https://about.udemy.com/udemy-news/udemy-accelerates-career-journeys-with-in-demand-aws-certification-vouchers): savings claim, coupon exclusion, nine-month validity and Second Chance terms; product pages checked 2026-12-06, announcement page live 2026-12-16.
 
 Community context: [2026: AWS Vouchers / Exam Discounts / Coupons / Other Certification related promotions](https://www.reddit.com/r/AWSCertifications/comments/1q0vu4p/2026_aws_vouchers_exam_discounts_coupons_other/) by `u/madrasi2021`, 1 January 2026, last edited 14 June 2026. The extraction reviewed 30 of 117 comments; later corrections may be missing. Community views are not official AWS guidance.
 
-Last verified: 16 December 2026 for campaign windows, CEE voucher details and ETC retirement; Udemy product terms last checked 6 December 2026.
+Last verified: 19 December 2026 for re:Invent provenance and campaign posture; CEE and ETC details checked 16 December 2026; Udemy product terms last checked 6 December 2026.
 
 </SourceAttribution>

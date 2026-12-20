@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs';
 import {
   BOOKMARKS_CHANGED_EVENT,
   BOOKMARK_STORAGE_KEY,
+  LEGACY_BOOKMARK_STORAGE_KEY,
   addBookmark,
   getBookmarks,
   isBookmarked,
   isBookmarkStorageAvailable,
+  normalizeBookmarkUrl,
   parseBookmarks,
   removeBookmark,
   subscribeBookmarks,
@@ -164,6 +166,10 @@ Object.defineProperty(otherStorageEvent, 'key', { value: 'unrelated' });
 mockWindow.dispatchEvent?.(otherStorageEvent);
 check(() => assert.equal(storageEvents, 1));
 unsubscribeStorage();
+const afterUnsubscribe = new Event('storage');
+Object.defineProperty(afterUnsubscribe, 'key', { value: BOOKMARK_STORAGE_KEY });
+mockWindow.dispatchEvent?.(afterUnsubscribe);
+check(() => assert.equal(storageEvents, 1));
 
 // Corrupt or non-array JSON falls back to an empty list.
 reset();
@@ -179,6 +185,8 @@ const mixed = [
   { url: 42, title: 'Bad URL', addedAt: '2026-01-02T03:04:05.000Z' },
   { url: '/no-date/', title: 'Bad date', addedAt: 'not-a-date' },
   { url: 'javascript://%0aalert(1)', title: 'Unsafe', addedAt: '2026-01-02T03:04:05.000Z' },
+  { url: 'https://example.com/external/', title: 'External', addedAt: '2026-01-02T03:04:05.000Z' },
+  { url: '//protocol-relative.example/', title: 'Protocol relative', addedAt: '2026-01-02T03:04:05.000Z' },
   null,
 ];
 storage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(mixed));
@@ -186,6 +194,98 @@ const parsedMixed = getBookmarks(base);
 check(() => assert.equal(parsedMixed.length, 1));
 check(() => assert.equal(parsedMixed[0]?.url, '/AWSCertificationsWiki/one/'));
 check(() => assert.equal(parsedMixed[0]?.title, 'One'));
+
+// Existing new-key entries win over legacy data and legacy cleanup is best effort.
+reset();
+storage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify([{ url: '/current/', title: 'Current', addedAt: '2026-03-01T00:00:00.000Z' }]));
+storage.setItem(LEGACY_BOOKMARK_STORAGE_KEY, JSON.stringify([{ url: '/stale-legacy/', title: 'Stale', addedAt: '2026-02-01T00:00:00.000Z' }]));
+const currentWins = getBookmarks(base);
+check(() => assert.equal(currentWins.length, 1));
+check(() => assert.equal(currentWins[0]?.url, '/AWSCertificationsWiki/current/'));
+check(() => assert.equal(storage.getItem(LEGACY_BOOKMARK_STORAGE_KEY), null));
+
+// An explicit empty new-key list is authoritative: legacy bookmarks are never resurrected.
+reset();
+storage.setItem(BOOKMARK_STORAGE_KEY, '[]');
+storage.setItem(LEGACY_BOOKMARK_STORAGE_KEY, JSON.stringify([{ url: '/old-only/', title: 'Old only', addedAt: '2026-02-01T00:00:00.000Z' }, { url: 'https://evil.example/x', title: 'Bad', addedAt: '2026-02-01T00:00:00.000Z' }]));
+check(() => assert.deepEqual(getBookmarks(base), []));
+check(() => assert.deepEqual(getBookmarks(base), []));
+check(() => assert.notEqual(storage.getItem(LEGACY_BOOKMARK_STORAGE_KEY), null));
+
+// Deleting the last bookmark persists [] and a reload stays empty even with legacy data present.
+reset();
+storage.setItem(LEGACY_BOOKMARK_STORAGE_KEY, JSON.stringify([{ url: '/deleted/', title: 'Deleted', addedAt: '2026-02-01T00:00:00.000Z' }]));
+const only = addBookmark('/deleted/', 'Deleted', base);
+check(() => assert.equal(only.length, 1));
+const deleted = removeBookmark('/deleted/', base);
+check(() => assert.deepEqual(deleted, []));
+check(() => assert.equal(storage.getItem(BOOKMARK_STORAGE_KEY), '[]'));
+check(() => assert.deepEqual(getBookmarks(base), []));
+
+// Corrupt new-key JSON is authoritative and must not fall back to legacy data.
+reset();
+storage.setItem(BOOKMARK_STORAGE_KEY, '{broken new');
+storage.setItem(LEGACY_BOOKMARK_STORAGE_KEY, JSON.stringify([{ url: '/legacy-should-not-return/', title: 'Legacy', addedAt: '2026-02-01T00:00:00.000Z' }]));
+check(() => assert.deepEqual(getBookmarks(base), []));
+check(() => assert.deepEqual(getBookmarks(base), []));
+
+// Corrupt legacy JSON yields an empty list and does not throw.
+reset();
+storage.setItem(LEGACY_BOOKMARK_STORAGE_KEY, '{broken legacy');
+check(() => assert.deepEqual(getBookmarks(base), []));
+
+// A failed legacy persist retains the old key until migration can succeed.
+reset();
+const failPersist = new MemoryStorage();
+const originalSetItem = failPersist.setItem.bind(failPersist);
+let failOnce = true;
+failPersist.setItem = (name: string, value: string) => {
+  if (failOnce && name === BOOKMARK_STORAGE_KEY) {
+    failOnce = false;
+    throw new Error('temporary quota failure');
+  }
+  return originalSetItem(name, value);
+};
+failPersist.setItem(LEGACY_BOOKMARK_STORAGE_KEY, JSON.stringify([{ url: '/retry/', title: 'Retry', addedAt: '2026-02-01T00:00:00.000Z' }]));
+mockWindow.localStorage = failPersist as unknown as Storage;
+check(() => assert.deepEqual(getBookmarks(base), []));
+check(() => assert.notEqual(failPersist.getItem(LEGACY_BOOKMARK_STORAGE_KEY), null));
+const recovered = getBookmarks(base);
+check(() => assert.equal(recovered[0]?.url, '/AWSCertificationsWiki/retry/'));
+check(() => assert.equal(failPersist.getItem(LEGACY_BOOKMARK_STORAGE_KEY), null));
+mockWindow.localStorage = storage as unknown as Storage;
+
+// A failed readback leaves the legacy key intact and does not claim migration succeeded.
+reset();
+const readbackStorage = new MemoryStorage();
+const normalSet = readbackStorage.setItem.bind(readbackStorage);
+let corruptReadback = true;
+readbackStorage.setItem = (name: string, value: string) => {
+  normalSet(name, name === BOOKMARK_STORAGE_KEY && corruptReadback ? '[]' : value);
+};
+readbackStorage.setItem(LEGACY_BOOKMARK_STORAGE_KEY, JSON.stringify([{ url: '/readback/', title: 'Readback', addedAt: '2026-02-01T00:00:00.000Z' }]));
+mockWindow.localStorage = readbackStorage as unknown as Storage;
+check(() => assert.deepEqual(getBookmarks(base), []));
+check(() => assert.notEqual(readbackStorage.getItem(LEGACY_BOOKMARK_STORAGE_KEY), null));
+corruptReadback = false;
+readbackStorage.removeItem(BOOKMARK_STORAGE_KEY);
+const readbackRecovered = getBookmarks(base);
+check(() => assert.equal(readbackRecovered[0]?.url, '/AWSCertificationsWiki/readback/'));
+check(() => assert.equal(readbackStorage.getItem(LEGACY_BOOKMARK_STORAGE_KEY), null));
+mockWindow.localStorage = storage as unknown as Storage;
+
+// Legacy storage events also notify subscribers; unsubscribe removes both listeners.
+let legacyEvents = 0;
+const unsubscribeLegacy = subscribeBookmarks(() => { legacyEvents += 1; });
+const legacyEvent = new Event('storage');
+Object.defineProperty(legacyEvent, 'key', { value: LEGACY_BOOKMARK_STORAGE_KEY });
+mockWindow.dispatchEvent?.(legacyEvent);
+check(() => assert.equal(legacyEvents, 1));
+unsubscribeLegacy();
+const afterLegacyUnsub = new Event('storage');
+Object.defineProperty(afterLegacyUnsub, 'key', { value: BOOKMARK_STORAGE_KEY });
+mockWindow.dispatchEvent?.(afterLegacyUnsub);
+check(() => assert.equal(legacyEvents, 1));
 
 // Existing stored paths are migrated to the current base on read.
 storage.setItem(
@@ -195,10 +295,59 @@ storage.setItem(
 check(() => assert.equal(getBookmarks(base)[0]?.url, '/AWSCertificationsWiki/legacy/'));
 check(() => assert.deepEqual(parseBookmarks('[]', base), []));
 
-// External URLs stay external.
+// Saved links are restricted to local wiki paths; external URLs are rejected.
 reset();
 const external = addBookmark('https://aws.amazon.com/certification/', 'AWS', base);
-check(() => assert.equal(external[0]?.url, 'https://aws.amazon.com/certification/'));
+check(() => assert.deepEqual(external, []));
+check(() => assert.equal(normalizeBookmarkUrl('https://aws.amazon.com/certification/', base), ''));
+check(() => assert.equal(normalizeBookmarkUrl('//evil.example/path/', base), ''));
+check(() => assert.equal(normalizeBookmarkUrl('javascript:alert(1)', base), ''));
+
+// Traversal probes and repeatedly encoded dot segments are rejected.
+for (const unsafe of [
+  '/../OtherSite/',
+  '/AWSCertificationsWiki/../OtherSite/',
+  '/%2e%2e/OtherSite/',
+  '/AWSCertificationsWiki/%2e%2e/OtherSite/',
+  '/%2E%2E/OtherSite/',
+  '/%2e./OtherSite/',
+  '/.%2e/OtherSite/',
+  '/%252e%252e/OtherSite/',
+  '/%25252e%25252e/OtherSite/',
+  '/certs/%2e%2e/%2e%2e/OtherSite/',
+  '/bad%2fsegment/',
+  '/bad%5csegment/',
+  '/certs/./saa-c03/',
+]) {
+  check(() => assert.equal(normalizeBookmarkUrl(unsafe, base), ''));
+  check(() => assert.equal(addBookmark(unsafe, 'Unsafe', base).length, 0));
+}
+
+// Valid internal certification, guide and archive bookmarks keep query strings and fragments.
+for (const valid of [
+  ['/certs/associate/solutions-architect-associate/', '/AWSCertificationsWiki/certs/associate/solutions-architect-associate/'],
+  ['/guide/getting-started/?from=home#book', '/AWSCertificationsWiki/guide/getting-started/?from=home#book'],
+  ['/certs/archive/security-specialty-scs-c02/', '/AWSCertificationsWiki/certs/archive/security-specialty-scs-c02/'],
+  ['/AWSCertificationsWiki/certs/business/ai-business-strategist/', '/AWSCertificationsWiki/certs/business/ai-business-strategist/'],
+] as const) {
+  check(() => assert.equal(normalizeBookmarkUrl(valid[0], base), valid[1]));
+}
+const traversalAttempt = addBookmark('/../OtherSite/', 'Unsafe', base);
+check(() => assert.deepEqual(traversalAttempt, []));
+
+// The previous shared storage key migrates into the project-specific key.
+reset();
+storage.setItem(
+  LEGACY_BOOKMARK_STORAGE_KEY,
+  JSON.stringify([{ url: '/legacy-key/', title: 'Legacy key', addedAt: '2026-02-01T00:00:00.000Z' }]),
+);
+const migrated = getBookmarks(base);
+check(() => assert.equal(migrated[0]?.url, '/AWSCertificationsWiki/legacy-key/'));
+check(() => assert.notEqual(storage.getItem(BOOKMARK_STORAGE_KEY), null));
+check(() => assert.equal(storage.getItem(LEGACY_BOOKMARK_STORAGE_KEY), null));
+check(() =>
+  assert.equal(JSON.parse(storage.getItem(BOOKMARK_STORAGE_KEY) ?? '[]')[0]?.url, '/AWSCertificationsWiki/legacy-key/'),
+);
 
 // Reading storage that throws is safe.
 const readBlocked = new MemoryStorage();

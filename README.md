@@ -85,7 +85,7 @@ AWS Certifications Wiki is an independent, community-maintained project. It is n
 
 Contributions involving documentation corrections, official source references, broken links, accessibility, technical improvements and study-resource suggestions are welcome.
 
-- **Anyone may propose a study resource or listing change through a public Pull Request.** Use the [Resource Proposal template](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-proposal.md) and add a structured record under [`sources/resource-proposals/`](sources/resource-proposals/README.md). Proposals do not edit live resource data directly.
+- **Anyone may propose a study resource or listing change through a public Pull Request.** Use the [Resource Proposal template](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=resource-proposal.md) and add a structured record under [`sources/resource-proposals/`](sources/resource-proposals/README.md). Proposals do not edit live resource data directly.
 - A Council of Testers member posts a public **Accepted**, **Rejected** or **Deferred** decision with a rationale. Accepted proposals need a separate implementation PR prepared by an active, unconflicted Council member and reviewed by a different, unconflicted Council member. Council members must not promote their own resources or affiliated providers and must recuse from conflicts.
 - **The Council decision section is for an unconflicted Council reviewer only.** The proposal author must not complete it, and the author's own statements never count as the Council decision. A conflicted Council member recuses; another unconflicted Council member takes over. Inspect past discussions through the [public Resource Proposal PR search](https://github.com/AWSCertifications/AWSCertificationsWiki/pulls?q=is%3Apr+%22%5BResource+Proposal%5D%22).
 - General issues and focused PRs use the templates in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) and [`.github/PULL_REQUEST_TEMPLATE/`](.github/PULL_REQUEST_TEMPLATE/). Complete the relevant checks in [CONTRIBUTOR_QA_CHECKLIST.md](CONTRIBUTOR_QA_CHECKLIST.md).
@@ -104,3 +104,5 @@ AWS Certifications Wiki is an independent community project. It is not affiliate
 ## License
 
 Released under the [MIT License](LICENSE).
+
+**Enforcement status (checked 2026-12-19):** the public-proposal, public Council decision and separate two-reviewer implementation rules above are the intended editorial policy. GitHub branch protection, required reviewers and automated Council enforcement are not yet configured on repository `main`, and no Council roster or approval history is invented here. Until the owner enables those controls, treat the process as a required policy goal rather than a technically guaranteed review; past merged changes should not be assumed to have completed independent Council review.

@@ -186,7 +186,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     category: 'certification',
     title: 'MLA-C02 beta delivery begins; MLA-C01 English delivery ends',
     summary:
-      'The MLA-C02 beta is available in English only: 170 minutes, 85 questions and USD 75. MLA-C01 ended in English on 28 September 2026 and remains available in Japanese, Korean and Simplified Chinese until MLA-C02 GA on 14 January 2027.',
+      'The MLA-C02 beta is available in English only: 170 minutes, 85 questions and USD 75. MLA-C01 ended in English on 28 September 2026 and remains available in Japanese, Korean and Simplified Chinese through 13 January 2027, its last test day, ahead of MLA-C02 GA on 14 January 2027 (date from the AWS blog; the certification page lists GA as TBD).',
     sourceIds: ['aws-september-2026-offerings', 'mla-c02-official-page'],
     evidence: evidenceByIds(['aws-september-2026-offerings', 'mla-c02-official-page']),
     verificationStatus: 'verified',

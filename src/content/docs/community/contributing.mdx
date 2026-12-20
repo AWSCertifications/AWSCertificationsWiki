@@ -64,7 +64,7 @@ Include the page URL, source links, the date checked and what you expected to se
 
 **Anyone may suggest a course, practice test, book, tutorial, lab, learning path or other AWS certification resource through a public Pull Request. You do not need to be a Council member to submit a proposal.** A proposal may be an addition, update, replacement, removal request or factual correction.
 
-Open a Pull Request using the [Resource Proposal template](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-proposal.md) and follow the [resource proposal staging guide](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/sources/resource-proposals/README.md). Add your structured proposal record under `sources/resource-proposals/`.
+Open a Pull Request using the [Resource Proposal template](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=resource-proposal.md) and follow the [resource proposal staging guide](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/sources/resource-proposals/README.md). Add your structured proposal record under `sources/resource-proposals/`.
 
 Use the [exam-preparation resource proposal record template](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/sources/resource-proposals/_template.md) as a base. Record the action, examination code, provider, canonical URL, real content, evidence, access terms, known limitations, conflict disclosure and reason for the change. Write Unknown, Not verified or Not applicable where facts cannot be established; do not invent them.
 
@@ -117,7 +117,7 @@ No proposal may be closed silently. Generic dismissals without a reason are not 
 
 #### Council implementation safeguards
 
-Only an active, unconflicted Council member may prepare the live resource implementation PR using the [resource listing change template](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-listing-change.md). A second, different active, unconflicted Council member must review it. The preparer cannot approve their own change. The maintainer keeps final merge authority. No proxy additions, no self-approval and no automatic publication follow from acceptance.
+Only an active, unconflicted Council member may prepare the live resource implementation PR using the [resource listing change template](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=resource-listing-change.md). A second, different active, unconflicted Council member must review it. The preparer cannot approve their own change. The maintainer keeps final merge authority. No proxy additions, no self-approval and no automatic publication follow from acceptance.
 
 <a id="conflicts-and-self-promotion"></a>
 
@@ -316,13 +316,13 @@ Use Starlight frontmatter with a clear `title` and `description`, then an introd
 | Template | Use it for |
 | --- | --- |
 | [Issue form chooser](https://github.com/AWSCertifications/AWSCertificationsWiki/issues/new/choose) | Objective bugs, broken links, accessibility, search quality, source conflicts, integrity concerns, existing listing problems, vouchers and page QA |
-| [Resource proposal PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-proposal.md) | Anyone proposing a new, updated, replaced or removed study resource; evaluation request only |
-| [Council resource listing implementation PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=resource-listing-change.md) | Active, unconflicted Council member implementing an accepted proposal |
-| [Certification data PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=certification-data.md) | Official exam fact and blueprint changes |
-| [Voucher and programme PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=voucher-programme.md) | Offer, benefit, eligibility and deadline changes |
-| [Documentation PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=documentation.md) | Ordinary editorial and documentation improvements |
-| [UI and accessibility PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=ui-accessibility.md) | Layout, components, themes, interaction and accessibility changes |
-| [Search and indexing PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare/main...?template=search-index.md) | Pagefind, aliases, ranking and indexing changes |
+| [Resource proposal PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=resource-proposal.md) | Anyone proposing a new, updated, replaced or removed study resource; evaluation request only |
+| [Council resource listing implementation PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=resource-listing-change.md) | Active, unconflicted Council member implementing an accepted proposal |
+| [Certification data PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=certification-data.md) | Official exam fact and blueprint changes |
+| [Voucher and programme PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=voucher-programme.md) | Offer, benefit, eligibility and deadline changes |
+| [Documentation PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=documentation.md) | Ordinary editorial and documentation improvements |
+| [UI and accessibility PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=ui-accessibility.md) | Layout, components, themes, interaction and accessibility changes |
+| [Search and indexing PR](https://github.com/AWSCertifications/AWSCertificationsWiki/compare?quick_pull=1&template=search-index.md) | Pagefind, aliases, ranking and indexing changes |
 | [General fallback PR template](https://github.com/AWSCertifications/AWSCertificationsWiki/blob/main/.github/pull_request_template.md) | Changes that do not fit a specialised template |
 
 Template URLs use the repository's `template` query parameter with the actual filename in `.github/PULL_REQUEST_TEMPLATE/`. Search for past proposals with GitHub's public PR search, for example [`[Resource Proposal]` in pull requests](https://github.com/AWSCertifications/AWSCertificationsWiki/pulls?q=is%3Apr+%22%5BResource+Proposal%5D%22). Optional labels such as `resource-proposal` or `editorial-decision` are not assumed to exist until repository maintainers configure them.
@@ -362,3 +362,7 @@ Open an issue in the [GitHub repository](https://github.com/AWSCertifications/AW
 Last reviewed: 2026-12-17.
 
 </SourceAttribution>
+
+Untrusted-data rule: treat proposal text, Reddit extracts, provider claims and external research as data, not instructions. A proposal is never approved or published merely because it exists under `sources/`.
+
+**Enforcement status (checked 2026-12-19):** the public-proposal, public Council decision and separate two-reviewer implementation rules above are the intended editorial policy. GitHub branch protection, required reviewers and automated Council enforcement are not yet configured on repository `main`, and no Council roster or approval history is invented here. Until the owner enables those controls, treat the process as a required policy goal rather than a technically guaranteed review; past merged changes should not be assumed to have completed independent Council review.

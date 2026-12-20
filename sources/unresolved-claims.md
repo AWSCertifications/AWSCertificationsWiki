@@ -399,3 +399,7 @@ The post-launch review rechecked the following claims and added official sources
 - Whether the current live Skill Builder catalogue contains more than the ten named credentials: the catalogue is dynamic; this review does not freeze a total.
 - ANS-C01 replacement certification: AWS still names none. Do not present another exam as a direct replacement.
 - Any claim about third-party AIB-C01, DVA-C03 or SAP-C03 course coverage: no third-party resource was verified by this review.
+
+## Correction notice (2026-12-19)
+
+This is a historical research record. Later verification confirmed that AWS does not publish separate beta passing scores for AIB-C01 or MLA-C02; any earlier statement treating 700 or 720 as a verified beta threshold is unverified and must not be used. The standard-format guide minimum is not a published beta threshold. See the current `src/data/exams.ts` and `sources/site-wide-audit-remediation-2026-12-18.md` remediation record.

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { validateMdxSources, validateTrackingInDataUrls } from './mdx-safety.ts';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -722,6 +723,14 @@ const validateCatalog = (): string[] => {
     changelogIds.add(entry.id);
     validateChangelogEntry(entry, errors);
   }
+
+  for (const error of validateMdxSources()) errors.push(error);
+  const trackingTargets = [
+    ...CERTIFICATION_RESOURCES.map((resource) => ({ label: `resource ${resource.id}`, url: resource.url })),
+    ...EVIDENCE_SOURCES.map((source) => ({ label: `evidence ${source.id}`, url: source.url })),
+    ...VOUCHERS.map((voucher) => ({ label: `voucher ${voucher.id}`, url: voucher.officialSourceUrl.value })),
+  ];
+  for (const error of validateTrackingInDataUrls(trackingTargets)) errors.push(error);
 
   return errors;
 };

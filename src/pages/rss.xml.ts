@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
   const base = import.meta.env['BASE_URL'];
   const feedUrl = new URL(withBase('/rss.xml', base), origin).href;
   const homeUrl = new URL(withBase('/', base), origin).href;
-  const items = getVerifiedChangelog().map((entry) => ({
+  const items = getVerifiedChangelog().filter((entry) => entry.category !== 'community').map((entry) => ({
     title: entry.title,
     link: entryLink(entry, origin, base),
     pubDate: new Date(`${entry.date}T00:00:00Z`),

@@ -185,9 +185,9 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     type: 'other',
     url: 'https://www.va.gov/education/other-va-education-benefits/vet-tec-2/',
     title: 'VA VET TEC 2.0',
-    accessedAt: '2026-12-05',
+    accessedAt: '2026-12-14',
     notes:
-      '4,000 paid participants per fiscal year; 2,061 openings as of 2026-12-01; funded through 2027-09-30; first participation does not require prior VA education eligibility; repeat participation requires one day of Post-9/11 entitlement and an 18-month wait.',
+      '4,000 paid participants per fiscal year; 2,018 openings as of 2026-12-14; funded through 2027-09-30; first participation does not require prior VA education eligibility; repeat participation requires one day of Post-9/11 entitlement and an 18-month wait.',
   },
   {
     id: 'aws-activate-credits',
@@ -205,7 +205,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     title: 'Voucher Campaigns Terms and Conditions',
     accessedAt: '2026-12-16',
     notes:
-      'Checked 2026-12-16. Publishes Q2 2026 Professional/Specialty voucher-with-free-retake terms (purchase before 2026-06-30 16:00 UTC; initial exam by 2026-12-31; failed first attempt retake by 2027-04-30; 14-day wait; 18+; excluded countries) and expired AIF2CLOUD terms (AIF-C01 by 2026-09-30; free CLF-C02 attempt by 2026-11-30).',
+      'Checked 2026-12-16. Publishes Q2 2026 Professional/Specialty voucher-with-free-retake terms (purchase before 2026-06-30 16:00 UTC; initial exam by 2026-12-31; failed first attempt retake by 2027-04-30; 14-day wait; 18+; excluded countries) and expired AI/Cloud Foundational promotion terms (AIF-C01 by 2026-09-30; free CLF-C02 attempt by 2026-11-30).',
   },
   {
     id: 'pearsonvue-aif2cloud',
@@ -214,7 +214,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     title: 'AWS AI & Cloud Foundational Certifications: 50% off AIF-C01 and free CLF-C02',
     accessedAt: '2026-12-16',
     notes:
-      'Checked 2026-12-16. Promo code AIF2CLOUD; AIF-C01 had to be passed by 2026-09-30 and CLF-C02 taken by 2026-11-30. The page still displays the expired terms, but both deadlines have passed.',
+      'Checked 2026-12-16. Expired promotion; AIF-C01 had to be passed by 2026-09-30 and CLF-C02 taken by 2026-11-30. The page still displays the expired terms, but both deadlines have passed.',
   },
   {
     id: 'aws-apcr-terms',
@@ -229,10 +229,38 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     id: 'aws-reinvent-2026-faq',
     type: 'aws-official',
     url: 'https://aws.amazon.com/events/reinvent/faqs/',
-    title: 'AWS re:Invent 2026 FAQ: AWS Certification',
-    accessedAt: '2026-12-16',
+    title: 'AWS re:Invent 2026 FAQ',
+    accessedAt: '2026-12-19',
     notes:
-      'Checked 2026-12-16. Event ran 2026-11-30 to 2026-12-04. In-person registrants receive one 50% discount voucher; virtual attendees are excluded; exam appointment can be for any day before 2027-01-31; voucher expires 2027-01-31 at 11:59 PM PDT; one per individual; cannot combine; exams were not delivered onsite.',
+      'The live FAQ no longer contains the AWS Certification voucher section (rechecked 2026-12-19). Event dates and general re:Invent information remain on the live page. Voucher conditions previously quoted here are preserved in the archived 2026-12-07 capture and the separate AWS Certification experiences page and APN blog records.'
+  },
+  {
+    id: 'aws-reinvent-2026-faq-archive',
+    type: 'other',
+    url: 'https://web.archive.org/web/20261207214738id_/https://aws.amazon.com/events/reinvent/faqs/',
+    title: 'Archived AWS re:Invent 2026 FAQ (capture 2026-12-07)',
+    accessedAt: '2026-12-19',
+    notes:
+      'Archived 2026-12-07 before AWS removed the certification section. The archived FAQ states event dates 2026-11-30 to 2026-12-04, in-person registrant eligibility, one 50% voucher per individual, no combination with other offers, no onsite exams, an appointment before 2027-01-31, and voucher expiry 2027-01-31 at 11:59 PM PDT.'
+  },
+  {
+    id: 'aws-reinvent-2026-experiences-certification',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/events/reinvent/experiences/certification/',
+    title: 'AWS re:Invent 2026 certification experiences',
+    accessedAt: '2026-12-19',
+    notes:
+      'Official re:Invent 2026 experiences page for certification: states the 50% discount voucher for in-person attendees and voucher delivery in the Attendee Portal. Detailed deadlines are supplemented by the APN blog and archived FAQ.'
+  },
+  {
+    id: 'aws-reinvent-2026-apn-blog',
+    type: 'aws-official',
+    url: 'https://aws.amazon.com/blogs/apn/know-before-you-go-an-aws-partners-guide-to-reinvent-2026/',
+    title: 'Know before you go: An AWS Partner guide to re:Invent 2026',
+    accessedAt: '2026-12-19',
+    publishedAt: '2026-10-27',
+    notes:
+      'AWS APN blog published 2026-10-27. Still states the 50% voucher for in-person re:Invent 2026 attendees, delivery in the Attendee Portal, and completing testing by 2027-01-31.'
   },
   {
     id: 'builder-aws-get-certified-cee',
@@ -251,16 +279,16 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     title: 'AWS Partner Certification Readiness: Voucher FAQ',
     accessedAt: '2026-12-06',
     notes:
-      'AWS Partner Training event platform. States 100% primary and 50% secondary vouchers while supplies last, exam-specific vouchers, 30-day use, one attempt, matched company email, live attendance only, and cohort distribution dates including 2026-12-18 and 2026-12-21. Its "at least 50%" and "at least one live session" wording is looser than the APCR 2026 terms and is not used as the controlling rule.',
+      'Last checked 2026-12-19 for the AWS Partner Training schedule context. The FAQ describes 100% primary and 50% secondary vouchers while supplies last, exam-specific vouchers, 30-day use, one attempt, matched company email and live attendance only. Its "at least 50%" and "at least one live session" wording is looser than the APCR 2026 terms and is not used as the controlling rule. The AWS partner-training schedule now lists January-February 2027 cohorts; earlier November-December cohort dates are historical. Confirm with the programme how new participants can complete before the 2026-12-31 programme end.',
   },
   {
     id: 'aws-partner-training-certification',
     type: 'aws-official',
     url: 'https://aws.amazon.com/partners/training/certification/',
     title: 'AWS Partner Certification Readiness training schedule',
-    accessedAt: '2026-12-06',
+    accessedAt: '2026-12-19',
     notes:
-      'Official partner-training page. Lists the November 2026 Solutions Architect and AI Business Strategist cohorts; the voucher FAQ supplies the December distribution dates.',
+      'Official partner-training page. Checked 2026-12-19: lists January-February 2027 cohorts. Earlier November-December 2026 cohort dates are historical and no longer support new participation before the programme ends.',
   },
   {
     id: 'pearsonvue-global-retake-2026',
@@ -604,7 +632,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     title: 'AWS Certified Cloud Practitioner (CLF-C02) exam guide',
     accessedAt: '2026-12-16',
     notes:
-      'Checked 2026-12-16: current guide version 1.3; 65 questions (50 scored, 15 unscored); minimum passing score 700; domains 24/30/34/12; response types are multiple choice and multiple response only; unanswered questions are scored incorrect with no guessing penalty. Out-of-scope job tasks include coding, designing cloud architecture, troubleshooting, implementation, and load and performance testing. Names the Well-Architected Framework as an objective; Cloud Adoption Framework is not an explicit objective.',
+      'Checked 2026-12-16: current guide version 1.3; 65 questions (50 scored, 15 unscored); minimum passing score 700; domains 24/30/34/12; response types are multiple choice and multiple response only; unanswered questions are scored incorrect with no guessing penalty. Out-of-scope job tasks include coding, designing cloud architecture, troubleshooting, implementation, and load and performance testing. Names both the Well-Architected Framework (Task 1.2) and the AWS Cloud Adoption Framework (Task 1.3 skill).',
   },
   {
     id: 'clf-c02-exam-guide-revisions',
@@ -779,7 +807,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-udemy-maarek-video',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/',
     title: 'Ultimate AWS Certified Solutions Architect Associate 2027 (SAA-C03) - Udemy',
     accessedAt: '2026-12-17',
@@ -788,7 +816,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-udemy-neal-video',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/aws-certified-solutions-architect-associate-hands-on/',
     title: 'AWS Certified Solutions Architect Associate (SAA-C03) Course - Udemy',
     accessedAt: '2026-12-17',
@@ -797,7 +825,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-learn-cantrill-course',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://learn.cantrill.io/p/aws-certified-solutions-architect-associate-saa-c031',
     title: 'AWS Certified Solutions Architect - Associate (SAA-C03) - Learn Cantrill',
     accessedAt: '2026-12-17',
@@ -806,7 +834,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-tutorialsdojo-video-course',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/courses/aws-certified-solutions-architect-associate-exam-video-course/',
     title: 'AWS Certified Solutions Architect Associate SAA-C03 Video Course - Tutorials Dojo',
     accessedAt: '2026-12-17',
@@ -815,7 +843,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-tutorialsdojo-study-guide',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/product/tutorials-dojo-study-guide-ebook-aws-certified-solutions-architect-associate/',
     title: 'Study Guide eBook: AWS Certified Solutions Architect Associate SAA-C03 - Tutorials Dojo',
     accessedAt: '2026-12-17',
@@ -824,7 +852,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-tutorialsdojo-sampler',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/courses/free-aws-certified-solutions-architect-associate-practice-exams-sampler/',
     title: 'AWS Certified Solutions Architect Associate SAA-C03 Free Sampler - Tutorials Dojo',
     accessedAt: '2026-12-17',
@@ -833,7 +861,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-tutorialsdojo-practice-exams',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/product/aws-certified-solutions-architect-associate-practice-exams/',
     title: 'AWS Certified Solutions Architect Associate SAA-C03 Practice Exams 2026 - Tutorials Dojo',
     accessedAt: '2026-12-17',
@@ -842,7 +870,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-udemy-maarek-singh-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/practice-exams-aws-certified-solutions-architect-associate/',
     title: 'Practice Exams: AWS Certified Solutions Architect Associate (SAA-C03) - Udemy',
     accessedAt: '2026-12-17',
@@ -851,7 +879,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-udemy-neal-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/aws-certified-solutions-architect-associate-practice-tests-k/',
     title: 'AWS Certified Solutions Architect Associate Practice Exams (SAA-C03) - Udemy',
     accessedAt: '2026-12-17',
@@ -860,7 +888,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-exampro-saa-c03',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.exampro.co/saa-c03',
     title: 'ExamPro AWS Certified Solutions Architect Associate (SAA-C03)',
     accessedAt: '2026-12-17',
@@ -869,7 +897,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-qa-path',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://platform.qa.com/learning-paths/aws-solutions-architect-associate-saa-c03-certification-preparation-for-aws-1-7446/',
     title: 'AWS Solutions Architect - Associate (SAA-C03) Certification Preparation - QA',
     accessedAt: '2026-12-17',
@@ -878,7 +906,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-pluralsight-path',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.pluralsight.com/paths/aws-certified-solutions-architect-associate-saa-c03',
     title: 'AWS Certified Solutions Architect - Associate (SAA-C03) path - Pluralsight',
     accessedAt: '2026-12-17',
@@ -887,7 +915,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-kodekloud-path',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://kodekloud.com/learning-path/aws',
     title: 'AWS Learning Path - KodeKloud',
     accessedAt: '2026-12-17',
@@ -896,7 +924,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'saa-freecodecamp-brown',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://youtu.be/c3Cn4xYfxJY',
     title: 'AWS Certified Solutions Architect Associate Certification (SAA-C03) full course - freeCodeCamp.org',
     accessedAt: '2026-12-17',
@@ -1347,7 +1375,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'dop-udemy-maarek-video',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/aws-certified-devops-engineer-professional-hands-on/',
     title: 'AWS Certified DevOps Engineer Professional 2027 - DOP-C02 - Udemy',
     accessedAt: '2026-12-17',
@@ -1356,7 +1384,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'dop-qa-path',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://platform.qa.com/learning-paths/aws-devops-engineer-professional-dop-c02-certification-preparation-for-aws-1-9637/',
     title: 'AWS DevOps Engineer - Professional (DOP-C02) Certification Preparation - QA',
     accessedAt: '2026-12-17',
@@ -1365,7 +1393,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'dop-tutorialsdojo-video-course',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/courses/aws-certified-devops-engineer-professional-dop-c02-video-course/',
     title: 'AWS Certified DevOps Engineer - Professional DOP-C02 Video Course - Tutorials Dojo',
     accessedAt: '2026-12-17',
@@ -1374,7 +1402,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'dop-tutorialsdojo-study-guide',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/product/tutorials-dojo-study-guide-ebook-aws-certified-devops-engineer-professional/',
     title: 'Study Guide eBook - AWS Certified DevOps Engineer Professional DOP-C02 - Tutorials Dojo',
     accessedAt: '2026-12-17',
@@ -1383,7 +1411,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'dop-pluralsight-path',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.pluralsight.com/paths/aws-certified-devops-engineer-professional',
     title: 'AWS Certified DevOps Engineer - Professional (DOP-C02) - Pluralsight',
     accessedAt: '2026-12-17',
@@ -1392,7 +1420,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'dop-udemy-maarek-singh-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/aws-certified-devops-engineer-professional-practice-exam-dop/',
     title: 'Practice Exams | AWS Certified DevOps Engineer Professional - Udemy',
     accessedAt: '2026-12-17',
@@ -1401,16 +1429,16 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'dop-tutorialsdojo-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/courses/aws-certified-devops-engineer-professional-practice-exams/',
     title: 'AWS Certified DevOps Engineer Professional Practice Exams DOP-C02 2026 - Tutorials Dojo',
     accessedAt: '2026-12-17',
     notes:
-      'Checked 2026-12-17: 150-question bank; one randomized 75-question final test drawn from the bank; 4 timed-mode quizzes, 4 review-mode quizzes, 6 section-based quizzes, 15 quizzes, flashcards, detailed explanations and references; one-year access; paid direct. Timed, review and section modes reuse the question bank and their counts are not added to infer unique questions.',
+      'Checked 2026-12-17: one randomized 75-question final test drawn from the provider question bank; 4 timed-mode quizzes, 4 review-mode quizzes, 6 section-based quizzes, 15 quizzes, flashcards, detailed explanations and references; one-year access; paid direct. Timed, review and section modes reuse questions; the total unique bank size was not independently confirmed.',
   },
   {
     id: 'dop-udemy-neal-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/aws-certified-devops-engineer-professional-practice-exams-course/',
     title: 'AWS Certified DevOps Engineer Professional Practice Exams - Udemy',
     accessedAt: '2026-12-17',
@@ -1563,7 +1591,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-frank-kane-maarek-course',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/ultimate-aws-certified-generative-ai-developer-professional/',
     title: 'Ultimate AWS Certified Generative AI Developer Professional - Udemy',
     accessedAt: '2026-12-17',
@@ -1572,7 +1600,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-tutorialsdojo-course',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-aip-c01-video-course/',
     title: 'AWS Certified Generative AI Developer Professional AIP-C01 Video Course - Tutorials Dojo',
     accessedAt: '2026-12-17',
@@ -1581,7 +1609,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-pluralsight-path',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.pluralsight.com/paths/aws-certified-generative-ai-developer-professional-aip-c01',
     title: 'AWS Certified Generative AI Developer - Professional (AIP-C01) - Pluralsight',
     accessedAt: '2026-12-17',
@@ -1590,8 +1618,8 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-tutorialsdojo-study-guide',
-    type: 'exam-provider',
-    url: 'https://portal.tutorialsdojo.com/product/tutorials-dojo-study-guide-ebook-aws-certified-generative-ai-developer-professional-aip-c01/',
+    type: 'other',
+    url: 'https://portal.tutorialsdojo.com/product/study-guide-ebook-aws-certified-generative-ai-developer-professional-aip-c01/',
     title: 'Study Guide eBook - AWS Certified Generative AI Developer Professional AIP-C01 - Tutorials Dojo',
     accessedAt: '2026-12-17',
     notes:
@@ -1608,7 +1636,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-tutorialsdojo-sampler',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/product/free-aws-certified-generative-ai-developer-professional-practice-exams-aip-c01-sampler/',
     title: 'Tutorials Dojo AIP-C01 Free Sampler',
     accessedAt: '2026-12-17',
@@ -1617,7 +1645,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-tutorialsdojo-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://portal.tutorialsdojo.com/courses/aws-certified-generative-ai-developer-professional-aip-c01-practice-exams/',
     title: 'Tutorials Dojo AWS Certified Generative AI Developer Professional Practice Exams AIP-C01 2026',
     accessedAt: '2026-12-17',
@@ -1626,7 +1654,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-kodekloud-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://kodekloud.com/practice-test/aws-certified-generative-ai-developer-professional-aip-c01',
     title: 'AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Practice Questions by KodeKloud',
     accessedAt: '2026-12-17',
@@ -1635,7 +1663,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-udemy-frank-kane-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/aws-generative-ai-developer-pro-practice-exam-pack-2026/',
     title: 'AWS Generative AI Developer Pro: Practice Exam 6-Pack [2026] - Udemy',
     accessedAt: '2026-12-17',
@@ -1644,7 +1672,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-singh-maarek-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.udemy.com/course/practice-exams-aws-certified-generative-ai-developer-pro/',
     title: 'Practice Exams: AWS Certified Generative AI Developer Pro (AIP-C01) - Udemy',
     accessedAt: '2026-12-17',
@@ -1653,7 +1681,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aip-exampro-practice',
-    type: 'exam-provider',
+    type: 'other',
     url: 'https://www.exampro.co/aip-c01',
     title: 'AWS Certified Generative AI Developer - Professional Practice Exam Sets - ExamPro',
     accessedAt: '2026-12-17',
@@ -1912,7 +1940,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
   },
   {
     id: 'aib-aws-builder-preparation-article',
-    type: 'aws-official',
+    type: 'other',
     url: 'https://builder.aws.com/content/3ImE9lJ2iYY80czblITDg2h3jAr/aws-certified-ai-business-strategist-who-its-for-and-how-to-prepare',
     title: 'AWS Builder Center: AWS Certified AI Business Strategist - Who It’s For and How to Prepare',
     accessedAt: '2026-12-16',
@@ -2296,7 +2324,7 @@ export const EVIDENCE_SOURCES: readonly EvidenceSource[] = [
     title: 'AWS Skill Builder subscriptions and feature comparison',
     accessedAt: '2026-12-16',
     notes:
-      'Checked 2026-12-16: monthly USD 29 or annual USD 449. Free account lists 600+ digital courses, learning plans, Exam Prep Review, Exam Prep Practice including AWS Builder Labs, AWS SimuLearn and AWS Escape Room: Exam Prep; Escape Room product page identifies its free offering as demo-only and full game access as subscription-gated.',
+      'Checked 2026-12-19: monthly USD 29 or annual USD 449. The current subscription page describes 900+ self-paced digital courses, learning plans and Exam Prep Review; Exam Prep Practice access is limited and the AWS Escape Room: Exam Prep page identifies its free offering as demo-only while full game access requires a subscription.',
   },
   {
     id: 'aif-maarek-udemy-course',

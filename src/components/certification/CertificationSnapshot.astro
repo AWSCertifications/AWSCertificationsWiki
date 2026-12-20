@@ -1,6 +1,7 @@
 ---
 import { type ExamMeta } from '../../data/exams';
 import { publicValue } from '../../data/evidence';
+import { formatQuestionCountNote } from '../../lib/question-note';
 
 interface Props {
   exam: ExamMeta;
@@ -40,10 +41,7 @@ const metrics = [
   },
 ].filter((metric): metric is { label: string; value: string } => metric.value !== null);
 
-const questionNote =
-  exam.questionCount.notes && /\d+ questions are presented; \d+ questions affect the score/.test(exam.questionCount.notes)
-    ? exam.questionCount.notes.match(/\d+ questions are presented; \d+ questions affect the score/)?.[0]
-    : null;
+const questionNote = formatQuestionCountNote(exam.questionCount.notes);
 const lifecycle = publicValue(exam.lifecycle);
 ---
 

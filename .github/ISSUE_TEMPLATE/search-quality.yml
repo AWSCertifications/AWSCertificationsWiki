@@ -11,8 +11,8 @@ body:
     attributes:
       label: Exact search query
       description: Copy the query exactly, including spelling and spacing.
-      validations:
-        required: true
+    validations:
+      required: true
   - type: input
     id: expected-result
     attributes:

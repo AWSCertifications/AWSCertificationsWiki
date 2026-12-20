@@ -91,7 +91,7 @@ export const EXAMS: readonly ExamMeta[] = [
       'Beta price. The same AWS page states the standard exam price is USD 100.'
     ),
     passingScore: pendingFact(
-      'The standard-format guide states a minimum scaled passing score of 700. AWS does not publish a separate beta passing score, so 700 is not the beta threshold.'
+      'The standard-format guide states a minimum scaled passing score of 700 for the standard exam. The AWS certification page does not publish a separate beta passing score; confirm beta scoring with AWS rather than inferring it.'
     ),
     officialPageUrl: verified(
       'https://aws.amazon.com/certification/certified-ai-business-strategist/',
@@ -433,13 +433,13 @@ export const EXAMS: readonly ExamMeta[] = [
     lifecycle: verified(
       'beta',
       ['mla-c02-official-page', 'aws-september-2026-offerings'],
-      'Beta registration opened 2026-09-01; MLA-C01 English delivery ended 2026-09-28; beta delivery began 2026-09-29 in English. GA delivery begins 2027-01-14; MLA-C01 retires in all languages that day.'
+      'Beta registration opened 2026-09-01; MLA-C01 English delivery ended 2026-09-28; beta delivery began 2026-09-29 in English. GA delivery begins 2027-01-14 per the AWS blog of 2026-09-01, and MLA-C01 retires in all languages that day; the last day to take MLA-C01 is 2027-01-13. The AWS certification page currently lists the GA dates as TBD.'
     ),
     durationMinutes: verified(170, ['mla-c02-official-page'], 'Beta exam duration.'),
     questionCount: verified(85, ['mla-c02-official-page'], 'Beta exam question count.'),
-    feeUsd: verified(75, ['mla-c02-official-page'], 'Beta price; standard price is USD 150.'),
+    feeUsd: verified(75, ['mla-c02-official-page'], 'Beta price USD 75; AWS has not published a post-beta standard price in the retrieved sources.'),
     passingScore: pendingFact(
-      'The standard exam minimum scaled passing score is 720; the standard pass or fail threshold does not apply to the beta examination, so no beta passing score is published.'
+      'The standard exam guide states a minimum scaled passing score of 720; its pass or fail threshold does not apply to the beta examination, and AWS does not publish a beta passing score.'
     ),
     officialPageUrl: verified(
       'https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/',
@@ -530,7 +530,7 @@ export const EXAMS: readonly ExamMeta[] = [
     tier: 'Professional',
     description:
       'Professional certification for provisioning, operating, and managing distributed application systems on AWS with secure, automated delivery practices.',
-    lifecycle: verified('current', ['dop-c02-official-page']),
+    lifecycle: verified('current', ['dop-c02-official-page'], 'The Korean version retires after 2026-12-31; the English exam remains current.'),
     durationMinutes: verified(180, ['dop-c02-official-page']),
     questionCount: verified(
       75,
@@ -621,7 +621,7 @@ export const EXAMS: readonly ExamMeta[] = [
     lifecycle: verified(
       'current',
       ['scs-c03-official-page', 'aws-ai-security-expansion-2025'],
-      'SCS-C03 is current; SCS-C02 was last available on 2025-12-01.'
+      'SCS-C03 is current; SCS-C02 was last available on 2025-12-01. Simplified Chinese, Spanish (Latin America) and Portuguese (Brazil) versions retire after 2026-12-31.'
     ),
     durationMinutes: verified(170, ['scs-c03-official-page']),
     questionCount: verified(
@@ -851,11 +851,11 @@ export const RETIRED_EXAMS: readonly ExamMeta[] = [
     title: 'AWS Certified Machine Learning Engineer - Associate',
     tier: 'Associate',
     description:
-      'Historical MLA-C01 version. English delivery ended 2026-09-28; Japanese, Korean, and Simplified Chinese remain available until MLA-C02 GA on 2027-01-14.',
+      'Historical MLA-C01 version. English delivery ended 2026-09-28; Japanese, Korean, and Simplified Chinese remain available through 2027-01-13, the last test day; MLA-C01 is retired on 2027-01-14, when MLA-C02 GA is planned.',
     lifecycle: verified(
       'retiring',
       ['aws-september-2026-offerings'],
-      'English delivery ended 2026-09-28. MLA-C01 is retired in all languages on 2027-01-14 when MLA-C02 reaches GA.'
+      'English delivery ended 2026-09-28. The last day to take MLA-C01 in any language is 2027-01-13. It is retired on 2027-01-14, when MLA-C02 GA is planned; the AWS certification page currently lists the GA dates as TBD.'
     ),
     durationMinutes: pendingFact('The historical MLA-C01 guide is no longer published at its former URL.'),
     questionCount: pendingFact('The historical MLA-C01 guide is no longer published at its former URL.'),
@@ -867,7 +867,7 @@ export const RETIRED_EXAMS: readonly ExamMeta[] = [
     retirementDate: verified(
       '2027-01-14',
       ['aws-september-2026-offerings'],
-      'MLA-C01 retires in all languages on the day MLA-C02 GA delivery begins.'
+      'Retirement date from the AWS blog of 2026-09-01: MLA-C01 retires in all languages on the day MLA-C02 GA delivery begins. The last day to take it is 2027-01-13 (AWS certification page).'
     ),
     domains: [],
     redditSourceIds: ['1fn0hrw'],

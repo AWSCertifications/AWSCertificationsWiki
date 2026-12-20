@@ -19,7 +19,7 @@ An active, unconflicted Council preparer and a second, different, unconflicted C
 
 ## Repository baseline
 
-- Worktree: `C:\Users\harsh\Downloads\AWSCertificationsWiki-aib-followup`
+- Worktree: `<local worktree>`
 - Branch: `docs/aib-c01-resource-follow-up`
 - HEAD before this local work: `22b17ca`
 - Pre-existing unstaged AIP-C01 work from the preceding local task is preserved.

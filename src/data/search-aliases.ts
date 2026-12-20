@@ -112,7 +112,7 @@ export const ROUTE_SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> =
     'demonstrated badges',
     'hands-on assessment',
   ],
-  '/vouchers': ['AWS voucher', 'exam voucher', 'discount voucher', 'certification coupon'],
+  '/vouchers': ['AWS voucher', 'AWS certification voucher', 'AWS certification vouchers', 'AWS voucher discounts', 'exam voucher', 'discount voucher', 'certification coupon'],
   '/vouchers/active': ['active voucher', 'discount voucher', 'current offers'],
   '/vouchers/exam-pass-benefit': ['50% Exam Pass Benefit', 'half price exam', 'pass benefit'],
   '/programs/community-builder': ['AWS Community Builder', 'community builder program'],

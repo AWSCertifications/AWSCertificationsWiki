@@ -6,6 +6,9 @@ hide:
   - toc
 ---
 
+> **Historical archive:** This legacy MkDocs material is unmaintained and kept only for migration history. It is not current guidance, is not published by the Astro site, and may describe retired exams, expired offers or obsolete links. Use the current wiki instead.
+
+
 <div class="hp-hero">
   <div class="hp-hero__inner">
     <span class="hp-hero__badge">Community Maintained</span>

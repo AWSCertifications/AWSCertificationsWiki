@@ -1,5 +1,6 @@
 ---
 import { publicValue } from '../data/evidence';
+import { BUILD_REFERENCE_DATE } from '../data/build-reference';
 import SourceAttribution from './SourceAttribution.astro';
 import {
   splitVouchersByExpiry,
@@ -14,7 +15,7 @@ type OfferTone = 'active' | 'conditional' | 'redemption' | 'closed' | 'expired' 
 
 interface Props {
   vouchers?: readonly VoucherEntry[];
-  referenceDate: Date;
+  referenceDate?: Date;
   heading?: string;
   id?: string;
   /** Which sections to render. Defaults to all; pages can keep expired offers off active pages. */
@@ -23,7 +24,7 @@ interface Props {
 
 const {
   vouchers = VOUCHERS,
-  referenceDate,
+  referenceDate = BUILD_REFERENCE_DATE,
   heading = 'Vouchers & benefits',
   id = 'vouchers',
   sections = ['active', 'redemption', 'past'],
@@ -91,9 +92,10 @@ const formatLongDate = (value: string): string => {
   return Number.isNaN(date.getTime()) ? value : longDateFormatter.format(date);
 };
 
-const referenceIso = Number.isNaN(referenceDate.getTime())
+const referenceTimestamp = Number.isNaN(referenceDate.getTime())
   ? null
-  : referenceDate.toISOString().slice(0, 10);
+  : referenceDate.toISOString();
+const referenceIso = referenceTimestamp ? referenceTimestamp.slice(0, 10) : null;
 
 const toneFor = (voucher: VoucherEntry, bucket: VoucherGroupId): OfferTone => {
   if (bucket === 'active') {
@@ -211,7 +213,7 @@ const groups: VoucherGroup[] = [];
 if (showActive) {
   groups.push({
     id: 'active',
-    title: 'Open now',
+    title: 'Passing the active test',
     note: 'Only verified offers with complete terms, an official source and an open window appear here. A conditional offer makes you eligible to be considered; it does not guarantee a voucher.',
     emptyTitle: 'No verified active voucher offers are listed.',
     emptyText:
@@ -249,8 +251,8 @@ const headingId = `${id}-heading`;
     <h2 class="voucher__heading" id={headingId}>{heading}</h2>
     {referenceIso && (
       <p class="voucher__asof">
-        Availability evaluated{' '}
-        <time datetime={referenceIso}>{formatDate(referenceIso)}</time>
+        Availability evaluated at the build reference time{' '}
+        <time datetime={referenceTimestamp}>{formatDate(referenceIso)} {referenceTimestamp?.slice(11, 16)} UTC</time>
       </p>
     )}
   </header>

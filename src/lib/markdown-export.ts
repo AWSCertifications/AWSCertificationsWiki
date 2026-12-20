@@ -1,4 +1,5 @@
 import { getCertificationProfile } from '../data/certification-content';
+import { BUILD_REFERENCE_DATE } from '../data/build-reference';
 import {
   getCertificationResources,
   getCertificationResourcesByCategory,
@@ -533,7 +534,7 @@ const renderVoucherTable = (props: string): string[] => {
     'redemption',
     'past',
   ];
-  const buckets = splitVouchersByExpiry(VOUCHERS, new Date());
+  const buckets = splitVouchersByExpiry(VOUCHERS, BUILD_REFERENCE_DATE);
   const past = [...buckets.expired, ...buckets.historical];
   const showActive = sections.includes('active');
   const showRedemption = sections.includes('redemption');

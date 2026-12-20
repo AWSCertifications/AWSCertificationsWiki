@@ -52,8 +52,13 @@ export interface VoucherEntry {
   startsAt: string | null;
   /** ISO date the offer/purchase window ends, or the voucher expiry when no purchase applies. */
   expiresAt: string | null;
+  /** Optional local deadline time (HH:mm) and IANA time zone for `expiresAt`. */
+  expiresAtTime?: string;
+  expiresAtTimeZone?: string;
   /** ISO deadline to buy the voucher. Null when the offer is not purchased. */
   purchaseDeadline: string | null;
+  purchaseDeadlineTime?: string;
+  purchaseDeadlineTimeZone?: string;
   /**
    * ISO date a non-purchase eligibility window closed, such as event attendance
    * or programme registration. Null when eligibility is not time-boxed this way.
@@ -106,6 +111,8 @@ export const VOUCHERS: VoucherEntry[] = [
     examLevels: ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty'],
     startsAt: '2026-11-30',
     expiresAt: '2027-01-31',
+    expiresAtTime: '23:59',
+    expiresAtTimeZone: 'America/Los_Angeles',
     purchaseDeadline: null,
     participationDeadline: '2026-12-04',
     participationDeadlineLabel: 'Event ended',
@@ -114,14 +121,19 @@ export const VOUCHERS: VoucherEntry[] = [
     retakeDeadline: null,
     awardBasis: 'guaranteed',
     officialSourceUrl: verifiedFact(
-      'https://aws.amazon.com/events/reinvent/faqs/',
-      evidenceByIds(['aws-reinvent-2026-faq'])
+      'https://aws.amazon.com/events/reinvent/experiences/certification/',
+      evidenceByIds(['aws-reinvent-2026-experiences-certification', 'aws-reinvent-2026-apn-blog', 'aws-reinvent-2026-faq-archive'])
     ),
-    evidence: evidenceByIds(['aws-reinvent-2026-faq']),
+    evidence: evidenceByIds([
+      'aws-reinvent-2026-experiences-certification',
+      'aws-reinvent-2026-apn-blog',
+      'aws-reinvent-2026-faq-archive',
+      'aws-reinvent-2026-faq',
+    ]),
     verificationStatus: 'verified',
     notes:
-      'Existing in-person attendees only. Voucher code is in the re:Invent Attendee Portal. The official FAQ says the exam appointment can be for any day before 2027-01-31; the voucher expires 2027-01-31 at 11:59 PM PDT as published. One voucher per individual; cannot be combined with other offers; exams are not delivered onsite.',
-    sourceIds: ['aws-reinvent-2026-faq'],
+      'AWS removed the certification section from the live FAQ after the event (rechecked 2026-12-19). Current official sources are the certification experiences page and APN blog; detailed appointment, expiry, one-per-individual, no-combination and no-onsite-exam terms are preserved in the archived 2026-12-07 FAQ capture. Existing in-person attendees should confirm the code and exact deadline in the re:Invent Attendee Portal before booking.',
+    sourceIds: ['aws-reinvent-2026-experiences-certification', 'aws-reinvent-2026-apn-blog', 'aws-reinvent-2026-faq-archive', 'aws-reinvent-2026-faq'],
   },
   {
     id: 'apcr-2026',
@@ -139,6 +151,8 @@ export const VOUCHERS: VoucherEntry[] = [
     examLevels: [],
     startsAt: '2026-01-01',
     expiresAt: '2026-12-31',
+    expiresAtTime: '17:00',
+    expiresAtTimeZone: 'America/Los_Angeles',
     purchaseDeadline: null,
     participationDeadline: null,
     claimDeadline: null,
@@ -152,7 +166,7 @@ export const VOUCHERS: VoucherEntry[] = [
     evidence: evidenceByIds(['aws-apcr-terms']),
     verificationStatus: 'verified',
     notes:
-      'Published terms do not state a percentage or fixed discount amount, or an exam-level restriction. A voucher is awarded only after the learning and live-session conditions are met, while supplies last, and must be used within 30 days of receipt; unused vouchers may be revoked. The separate APCR voucher FAQ describes 100% primary vouchers and 50% secondary vouchers once the primary supply is exhausted, and says the voucher is tied to the cohort exam. Programme ends 2026-12-31 at 5:00 PM PDT. Cohort distribution dates include 2026-12-18 for APJC/EMEA Solutions Architect and AI Business Strategist cohorts, and 2026-12-21 for the AMER Solutions Architect cohort.',
+      'Published terms do not state a percentage or fixed discount amount, or an exam-level restriction. A voucher is awarded only after the learning and live-session conditions are met, while supplies last, and must be used within 30 days of receipt; unused vouchers may be revoked. The separate APCR voucher FAQ describes 100% primary vouchers and 50% secondary vouchers once the primary supply is exhausted, and says the voucher is tied to the cohort exam. The programme ends 2026-12-31 at 5:00 PM Pacific. The AWS partner-training schedule checked 2026-12-19 lists January-February 2027 cohorts; earlier December distribution dates are historical, so confirm with the programme whether new participants can complete requirements before the programme end.',
     sourceIds: ['aws-apcr-terms', 'aws-apcr-voucher-faq'],
   },
   {
@@ -161,9 +175,9 @@ export const VOUCHERS: VoucherEntry[] = [
     availabilityStatus: 'expired',
     discountLabel: '50% off AIF-C01, then a free CLF-C02 attempt after passing AIF-C01',
     eligibility:
-      'Individuals aged 18+. Register for and take AIF-C01 through Pearson VUE with promo code AIF2CLOUD. The AIF-C01 exam must be passed by 2026-09-30 to qualify for the free CLF-C02 attempt.',
+      'Individuals aged 18+ who registered for and took AIF-C01 through Pearson VUE during the expired AI/Cloud Foundational promotion. The AIF-C01 exam had to be passed by 2026-09-30 to qualify for the free CLF-C02 attempt.',
     eligibleAudience:
-      'Individuals aged 18+ who registered for AIF-C01 through Pearson VUE with the AIF2CLOUD promo code.',
+      'Individuals aged 18+ who registered for AIF-C01 through Pearson VUE during the expired AI/Cloud Foundational promotion.',
     countryOrRegion:
       'Global excluding Cuba, Iran, North Korea, Syria, the Crimea region, and Russia',
     geographicRestrictions:
@@ -202,8 +216,10 @@ export const VOUCHERS: VoucherEntry[] = [
       'Cuba, Iran, North Korea, Syria, Russia and the Crimea region are excluded.',
     examLevels: ['Professional', 'Specialty'],
     startsAt: '2026-04-15',
-    expiresAt: '2026-06-30',
+    expiresAt: '2026-12-31',
     purchaseDeadline: '2026-06-30',
+    purchaseDeadlineTime: '16:00',
+    purchaseDeadlineTimeZone: 'UTC',
     participationDeadline: null,
     claimDeadline: null,
     initialExamDeadline: '2026-12-31',
@@ -282,24 +298,96 @@ const hasExactTerms = (voucher: VoucherEntry): boolean =>
       voucher.evidence.some((source) => hasHttpUrl(source.url))
   );
 
-const isOpenOn = (value: string | null, reference: number): boolean => {
-  const date = parseDate(value);
-  return date !== null && dayStart(date) >= reference;
+const TIME_OF_DAY = /^([01]\d|2[0-3]):([0-5]\d)$/;
+const DAY_MS = 86_400_000;
+
+const timeZoneOffsetMs = (instant: Date, timeZone: string): number => {
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
+  const parts = Object.fromEntries(
+    formatter.formatToParts(instant).map((part) => [part.type, part.value])
+  );
+  const asUtc = Date.UTC(
+    Number(parts['year']),
+    Number(parts['month']) - 1,
+    Number(parts['day']),
+    Number(parts['hour']),
+    Number(parts['minute']),
+    Number(parts['second'])
+  );
+  return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
 };
 
-const hasOpenRedemptionWindow = (voucher: VoucherEntry, reference: number): boolean =>
-  [voucher.claimDeadline, voucher.initialExamDeadline, voucher.retakeDeadline, voucher.expiresAt].some(
-    (deadline) => isOpenOn(deadline, reference)
+export const zonedTimeToUtcMs = (dateValue: string, timeValue: string, timeZone: string): number | null => {
+  const date = parseDate(dateValue);
+  const match = TIME_OF_DAY.exec(timeValue);
+  if (!date || !match) return null;
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const localAsUtc = Date.UTC(
+    date.getUTCFullYear(),
+    date.getUTCMonth(),
+    date.getUTCDate(),
+    hour,
+    minute
   );
+  try {
+    let guess = localAsUtc - timeZoneOffsetMs(new Date(localAsUtc), timeZone);
+    guess = localAsUtc - timeZoneOffsetMs(new Date(guess), timeZone);
+    return guess;
+  } catch {
+    return null;
+  }
+};
+
+const deadlineInstant = (
+  dateValue: string | null,
+  timeValue?: string,
+  timeZone?: string
+): number | null => {
+  const date = parseDate(dateValue);
+  if (!date) return null;
+  if (timeValue !== undefined || timeZone !== undefined) {
+    if (!timeValue || !timeZone) return null;
+    return zonedTimeToUtcMs(dateValue ?? '', timeValue, timeZone);
+  }
+  return dayStart(date) + DAY_MS;
+};
+
+const isOpenOn = (
+  dateValue: string | null,
+  referenceMs: number,
+  timeValue?: string,
+  timeZone?: string
+): boolean => {
+  const instant = deadlineInstant(dateValue, timeValue, timeZone);
+  return instant !== null && referenceMs < instant;
+};
+
+const hasOpenRedemptionWindow = (voucher: VoucherEntry, referenceMs: number): boolean =>
+  isOpenOn(voucher.claimDeadline, referenceMs) ||
+  isOpenOn(voucher.initialExamDeadline, referenceMs) ||
+  isOpenOn(voucher.retakeDeadline, referenceMs) ||
+  isOpenOn(voucher.expiresAt, referenceMs, voucher.expiresAtTime, voucher.expiresAtTimeZone);
 
 /**
  * A campaign can close through a voucher purchase deadline or through a
  * non-purchase window such as event attendance. Both stop new eligibility;
  * neither necessarily ends an existing holder's redemption window.
  */
-const eligibilityHasClosed = (voucher: VoucherEntry, reference: number): boolean => {
-  const deadline = parseDate(voucher.purchaseDeadline ?? voucher.participationDeadline);
-  return deadline !== null && dayStart(deadline) < reference;
+const eligibilityHasClosed = (voucher: VoucherEntry, referenceMs: number): boolean => {
+  const instant = voucher.purchaseDeadline
+    ? deadlineInstant(voucher.purchaseDeadline, voucher.purchaseDeadlineTime, voucher.purchaseDeadlineTimeZone)
+    : deadlineInstant(voucher.participationDeadline);
+  return instant !== null && referenceMs >= instant;
 };
 
 /**
@@ -328,7 +416,8 @@ export const splitVouchersByExpiry = (
     return buckets;
   }
 
-  const reference = dayStart(referenceDate);
+  const referenceMs = referenceDate.getTime();
+  const referenceDay = dayStart(referenceDate);
 
   for (const voucher of vouchers) {
     if (
@@ -345,6 +434,19 @@ export const splitVouchersByExpiry = (
     const startsAt = parseDate(voucher.startsAt);
     const expiresAt = parseDate(voucher.expiresAt);
     if (!startsAt || !expiresAt || expiresAt.getTime() < startsAt.getTime()) {
+      buckets.unverified.push(voucher);
+      continue;
+    }
+
+    const expiresAtInstant = deadlineInstant(voucher.expiresAt, voucher.expiresAtTime, voucher.expiresAtTimeZone);
+    if (expiresAtInstant === null) {
+      buckets.unverified.push(voucher);
+      continue;
+    }
+    if (
+      voucher.purchaseDeadline !== null &&
+      deadlineInstant(voucher.purchaseDeadline, voucher.purchaseDeadlineTime, voucher.purchaseDeadlineTimeZone) === null
+    ) {
       buckets.unverified.push(voucher);
       continue;
     }
@@ -368,7 +470,7 @@ export const splitVouchersByExpiry = (
       voucher.availabilityStatus === 'redemption-open' ||
       voucher.availabilityStatus === 'closed-to-new-purchases'
     ) {
-      if (hasOpenRedemptionWindow(voucher, reference)) {
+      if (hasOpenRedemptionWindow(voucher, referenceMs)) {
         buckets.redemption.push(voucher);
       } else {
         buckets.expired.push(voucher);
@@ -377,9 +479,9 @@ export const splitVouchersByExpiry = (
     }
 
     if (voucher.availabilityStatus === 'upcoming') {
-      if (dayStart(startsAt) > reference) {
+      if (dayStart(startsAt) > referenceDay) {
         buckets.upcoming.push(voucher);
-      } else if (dayStart(expiresAt) < reference) {
+      } else if (referenceMs >= expiresAtInstant) {
         buckets.expired.push(voucher);
       } else {
         buckets.active.push(voucher);
@@ -388,18 +490,18 @@ export const splitVouchersByExpiry = (
     }
 
     // availabilityStatus === 'active'
-    if (dayStart(expiresAt) < reference) {
+    if (referenceMs >= expiresAtInstant) {
       buckets.expired.push(voucher);
       continue;
     }
 
-    if (dayStart(startsAt) > reference) {
+    if (dayStart(startsAt) > referenceDay) {
       buckets.upcoming.push(voucher);
       continue;
     }
 
-    if (eligibilityHasClosed(voucher, reference)) {
-      if (hasOpenRedemptionWindow(voucher, reference)) {
+    if (eligibilityHasClosed(voucher, referenceMs)) {
+      if (hasOpenRedemptionWindow(voucher, referenceMs)) {
         buckets.redemption.push(voucher);
       } else {
         buckets.expired.push(voucher);
