@@ -2495,6 +2495,80 @@ check(
   'postbuild must not delete the approved production AIB badge'
 );
 
+// ---- Scheduled external link-check regressions --------------------------
+const onvuePageUrl = 'https://www.pearsonvue.com/us/en/aws/onvue.html';
+const examExperience = read('src/content/docs/guide/exam-experience.mdx');
+check(examExperience.includes(onvuePageUrl), 'exam-experience.mdx must reference the Pearson AWS OnVUE page');
+check(!examExperience.includes('system-test.onvue.com'), 'exam-experience.mdx must not reference the obsolete direct system-test endpoint');
+check(!examExperience.includes('rechecked 2026-12-19'), 'exam-experience.mdx must not retain the stale system-test recheck claim');
+check(
+  examExperience.includes(
+    "Open Pearson's [AWS OnVUE page](https://www.pearsonvue.com/us/en/aws/onvue.html) and select **Run system test**. Run and pass the test on the same computer and network you plan to use on exam day."
+  ),
+  'exam-experience.mdx must retain the current system-test instruction'
+);
+check(
+  examExperience.includes('current online testing requirements and the Run system test action'),
+  'exam-experience.mdx sources must describe the current Pearson AWS OnVUE page actions'
+);
+
+const programsIndex = read('src/content/docs/programs/index.mdx');
+const military = read('src/content/docs/programs/military.mdx');
+const voucherEligibility = read('src/content/docs/vouchers/eligibility.mdx');
+const spouseWorksUrl = 'https://www.militaryonesource.mil/benefits/spouseworks-scholarship/';
+const spouseWorksPattern = /https:\/\/www\.militaryonesource\.mil\/benefits\/spouseworks-scholarship\//g;
+check((programsIndex.match(spouseWorksPattern) ?? []).length === 1, 'programs/index.mdx must use the canonical SpouseWorks URL once');
+check((military.match(spouseWorksPattern) ?? []).length === 2, 'programs/military.mdx must use the canonical SpouseWorks URL twice');
+check((voucherEligibility.match(spouseWorksPattern) ?? []).length === 1, 'vouchers/eligibility.mdx must use the canonical SpouseWorks URL once');
+check(
+  !/https:\/\/militaryonesource\.mil\/benefits\/spouseworks-scholarship/.test(
+    [programsIndex, military, voucherEligibility].join('\n')
+  ),
+  'SpouseWorks references must not use the old non-canonical URL'
+);
+check(programsIndex.includes(spouseWorksUrl) && military.includes(spouseWorksUrl) && voucherEligibility.includes(spouseWorksUrl), 'SpouseWorks canonical URL must be present in all three documents');
+
+check((programsIndex.match(/https:\/\/www\.skillbridge\.mil\//g) ?? []).length >= 1, 'programs/index.mdx must retain the official SkillBridge link');
+check((military.match(/https:\/\/www\.skillbridge\.mil\//g) ?? []).length >= 2, 'programs/military.mdx must retain both official SkillBridge links');
+
+const lycheeConfig = read('.lychee.toml');
+const lycheeValues = new Map(
+  [...lycheeConfig.matchAll(/^([a-z_]+)\s*=\s*(.+)$/gm)].map((match) => [match[1], match[2]?.trim() ?? ''])
+);
+for (const [key, expectedValue] of [
+  ['max_retries', '3'],
+  ['retry_wait_time', '5'],
+  ['timeout', '45'],
+  ['max_concurrency', '16'],
+  ['host_concurrency', '1'],
+  ['host_request_interval', '"500ms"'],
+  ['accept', '["200..=204"]'],
+] as const) {
+  check(lycheeValues.get(key) === expectedValue, `.lychee.toml ${key} must be ${expectedValue}`);
+}
+const lycheeIgnore = read('.lycheeignore');
+check(!/militaryonesource|skillbridge/i.test(lycheeIgnore), '.lycheeignore must not hide Military OneSource or SkillBridge timeouts');
+
+const linkCheckWorkflow = read('.github/workflows/link-check.yml');
+check(linkCheckWorkflow.includes('exit_code: ${{ steps.lychee.outputs.exit_code }}'), 'link-check workflow must retain the Lychee exit_code output');
+check(linkCheckWorkflow.includes('name: Close resolved link-check issue'), 'link-check workflow must include the resolved-issue success job');
+const closeJobStart = linkCheckWorkflow.indexOf('  close-resolved:');
+const reportJobStart = linkCheckWorkflow.indexOf('  report:');
+const closeJob = closeJobStart >= 0 ? linkCheckWorkflow.slice(closeJobStart) : '';
+const reportJob = reportJobStart >= 0 ? linkCheckWorkflow.slice(reportJobStart, closeJobStart >= 0 ? closeJobStart : undefined) : '';
+check(closeJob.includes('needs: lychee'), 'close-resolved job must depend on Lychee');
+check(closeJob.includes("if: needs.lychee.outputs.exit_code == '0'"), 'close-resolved job must run only after a clean Lychee result');
+check(/permissions:\s*\n\s+issues: write/.test(closeJob), 'close-resolved job must have issues: write permission');
+check(!closeJob.includes('github.rest.issues.create('), 'close-resolved job must not create issues');
+check(closeJob.includes('const title = \'Scheduled link check found broken links\';'), 'close-resolved job must match the exact tracking issue title');
+check(closeJob.includes("issue.title === title && !issue.pull_request"), 'close-resolved job must exclude pull requests from issue matches');
+check(closeJob.includes('github.rest.issues.createComment'), 'close-resolved job must comment before closing');
+check(closeJob.includes('subsequent scheduled link check completed without findings'), 'close-resolved comment must explain the clean run');
+check(closeJob.includes("state: 'closed'") && closeJob.includes("state_reason: 'completed'"), 'close-resolved job must close the issue as completed');
+check(reportJob.includes("if: needs.lychee.outputs.exit_code != '0'"), 'report job must retain its failure-only condition');
+check(reportJob.includes('github.rest.issues.create') && reportJob.includes('github.rest.issues.update'), 'report job must retain issue creation and update behavior');
+check(/run:\s*exit 1\b/.test(reportJob), 'report job must retain the intentional nonzero exit after reporting');
+
 if (errors.length > 0) {
   console.error(`test:certification FAILED (${errors.length})`);
   for (const error of errors.slice(0, 40)) console.error(`  - ${error}`);
