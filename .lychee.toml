@@ -4,14 +4,16 @@
 scheme = ["https", "http"]
 
 # Retry transient failures and rate limits before reporting a link as broken.
-max_retries = 2
-retry_wait_time = 3
-timeout = 30
+# Longer waits and a lower per-host request rate reduce timeouts from slower
+# official hosts while preserving every finding and the global concurrency.
+max_retries = 3
+retry_wait_time = 5
+timeout = 45
 
 # Be polite to documentation hosts that throttle automated requests.
 max_concurrency = 16
-host_concurrency = 4
-host_request_interval = "200ms"
+host_concurrency = 1
+host_request_interval = "500ms"
 
 # 2xx is healthy. 429 is still reported so throttling is visible, not hidden.
 accept = ["200..=204"]

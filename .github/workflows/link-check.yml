@@ -100,3 +100,44 @@ jobs:
 
       - name: Fail workflow after reporting broken links
         run: exit 1
+
+  close-resolved:
+    name: Close resolved link-check issue
+    needs: lychee
+    if: needs.lychee.outputs.exit_code == '0'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Close open link-check issue when the check is clean
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = 'Scheduled link check found broken links';
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            const existing = issues.find(
+              (issue) => issue.title === title && !issue.pull_request
+            );
+            if (!existing) {
+              core.info('No open matching link-check issue to close.');
+              return;
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: existing.number,
+              body: 'A subsequent scheduled link check completed without findings. Closing this issue.',
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: existing.number,
+              state: 'closed',
+              state_reason: 'completed',
+            });
+            core.info(`Closed issue #${existing.number}`);
